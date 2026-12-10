@@ -102,6 +102,11 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 }
 </style>
+<style data-8b-part="8b-style">
+@property --i { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --n { syntax: '<number>'; inherits: true; initial-value: 0; }
+@layer base { [data-8b-items] > * { --i: calc(sibling-index() - 1); --n: sibling-count(); } }
+</style>
 <style data-8b-part="system">
 @layer atoms {
 .m-text { font-family: var(--font-1); font-size: 16px; font-weight: 400; line-height: 1.55; letter-spacing: 0; text-transform: none; font-style: normal; }
@@ -137,7 +142,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 <style data-8b-part="section:navigation">
 @layer sections {
 #navigation { position: fixed; inset: 0 0 auto 0; z-index: 50; height: var(--space-1); background: var(--color-3); color: var(--color-2); transition: transform .45s cubic-bezier(.2,.7,.2,1); }
-#navigation.is-hidden { transform: translateY(-101%); }
+:root #navigation:where(#navigation[data-8b-hidden]) { transform: translateY(-101%); }
 #navigation .nav-bar { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 0 var(--space-2); }
 #navigation .nav-mark { font-family: var(--font-1); font-size: 19px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; line-height: 1; padding: 6px 0; }
 #navigation .nav-right { display: flex; align-items: center; gap: clamp(18px, 3vw, 44px); }
@@ -158,6 +163,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
 #navigation .nav-menu__meta { color: var(--color-6); display: flex; flex-wrap: wrap; gap: 8px 32px; }
 @media (max-width: 899px) { #navigation .nav-links { display: none; } }
 }
+@layer sections {
+#navigation #site-menu[popover]:not(:popover-open) { display: none; }
+}
+@layer base { #navigation :where(#site-menu[popover]) { position: static; inset: auto; margin: 0; border: 0; padding: 0; width: auto; height: auto; max-width: none; max-height: none; overflow: visible; color: inherit; background-color: transparent; } }
 </style>
 <style data-8b-part="section:opening">
 @layer sections {
@@ -205,6 +214,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
 #opening .op-night__item { padding: 0 var(--space-2); display: grid; gap: 12px; align-content: start; }
 #opening .op-night__item p { color: var(--color-6); max-width: 26em; }
 #opening .op-night__item .m-link-2 { justify-self: start; }
+#opening .op-night__dome, #opening .op-night__ring { display: none; }
+#opening .op-night__cta { grid-column: 2 / 4; grid-row: 2; align-self: start; padding: clamp(26px, 5vh, 52px) var(--space-2) 0; }
+#opening .op-night__cta .m-btn { min-width: 15.5em; min-height: 4.6em; }
 
 @media (max-width: 899px) {
   #opening .op-glow { left: -30vw; bottom: auto; top: 30%; width: 110vw; height: 110vw; }
@@ -234,16 +246,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
   #opening .op-night__media { grid-column: 1; grid-row: auto; margin: 0 var(--space-2); width: 64%; }
   #opening .op-night__pool { width: 104vw; height: 104vw; margin: -52vw 0 0 -52vw; }
   #opening .op-night__list { grid-column: 1; grid-row: auto; grid-template-columns: 1fr; gap: 28px; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  #opening .op-col + .op-col::before { animation: op-rule 1s cubic-bezier(.3,.7,.2,1) backwards; }
-  #opening .op-title-wrap, #opening .op-room__head { animation: op-lift .9s cubic-bezier(.2,.7,.2,1) backwards; }
-  #opening .op-room__head { animation-delay: .12s; }
-  #opening .op-room--b .op-room__head { animation-delay: .22s; }
-  #opening .op-room__frame { animation: op-open 1.1s cubic-bezier(.3,.7,.2,1) .05s backwards; }
-  #opening .op-room--b .op-room__frame { animation-delay: .18s; }
-  #opening .op-btn-wrap { animation: op-disc .9s cubic-bezier(.2,.7,.2,1) .25s backwards; }
-  #opening .op-day.is-paused .op-glow__drift, #opening .op-day.is-paused .op-squiggle-wrap { animation-play-state: paused; }
+  #opening .op-night__cta { grid-column: 1; grid-row: auto; padding-top: 0; }
+  #opening .op-night__cta .m-btn { min-width: 0; width: 12.5em; min-height: 4em; }
 }
 @keyframes op-rule { from { transform: scaleY(0); } }
 @keyframes op-lift { from { transform: translateY(0.3em); clip-path: inset(0 0 45% 0); } }
@@ -251,23 +255,6 @@ button, input, select, textarea { font: inherit; color: inherit; }
 @keyframes op-disc { from { transform: scaleY(0.35); } }
 @keyframes op-drift { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(7vw, -5vh) scale(1.1); } 100% { transform: translate(-3vw, -9vh) scale(0.94); } }
 @keyframes op-sway { 0% { transform: translate(0, 0) rotate(0deg); } 100% { transform: translate(14px, -10px) rotate(7deg); } }
-#opening .op-night__dome, #opening .op-night__ring { display: none; }
-#opening .op-night__cta { grid-column: 2 / 4; grid-row: 2; align-self: start; padding: clamp(26px, 5vh, 52px) var(--space-2) 0; }
-#opening .op-night__cta .m-btn { min-width: 15.5em; min-height: 4.6em; }
-@media (max-width: 899px) {
-  #opening .op-night__cta { grid-column: 1; grid-row: auto; padding-top: 0; }
-  #opening .op-night__cta .m-btn { min-width: 0; width: 12.5em; min-height: 4em; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  #opening .op-night__rule { animation: op-rule 1.1s cubic-bezier(.3, .7, .2, 1) backwards; }
-  #opening .op-night__rule:nth-child(2) { animation-delay: .1s; }
-  #opening .op-night__title { animation: op-lift .9s cubic-bezier(.2, .7, .2, 1) .05s backwards; }
-  #opening .op-night__cta .m-btn { animation: op-disc .9s cubic-bezier(.2, .7, .2, 1) .25s backwards; }
-  #opening .op-night__media img { animation: op-open 1.1s cubic-bezier(.3, .7, .2, 1) .1s backwards; }
-  #opening .op-night__item { animation: op-lift .9s cubic-bezier(.2, .7, .2, 1) .3s backwards; }
-  #opening .op-night__item:nth-child(2) { animation-delay: .38s; }
-  #opening .op-night__item:nth-child(3) { animation-delay: .46s; }
-}
 }
 </style>
 <style data-8b-part="section:rooms">
@@ -298,6 +285,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
   #rooms .rm-room__media { height: 52%; }
   #rooms .rm-room__strip { height: 34%; }
 }
+}
+@layer sections {
+#rooms .rm-track > * { --i: calc(sibling-index() - 2); --n: calc(sibling-count() - 2); }
 }
 </style>
 <style data-8b-part="section:collection">
@@ -504,148 +494,164 @@ button, input, select, textarea { font: inherit; color: inherit; }
 @media (max-width: 899px) { #footer .ft-cols { grid-template-columns: 1fr; } }
 }
 </style>
-<style data-8b-part="motion">
+<style data-8b-part="motion" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@property --motion-rule { syntax: '<number>'; inherits: true; initial-value: 1; }
+@property --motion-squiggle { syntax: '<number>'; inherits: false; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] { --ease-power2-inout: linear(0, 0.0001, 0.0005, 0.0017, 0.004, 0.0078, 0.0135, 0.0214, 0.032, 0.0456, 0.0625, 0.0832, 0.108, 0.1373, 0.1715, 0.2109, 0.256, 0.3071, 0.3645, 0.4287, 0.5, 0.5713, 0.6355, 0.6929, 0.744, 0.7891, 0.8285, 0.8627, 0.892, 0.9168, 0.9375, 0.9544, 0.968, 0.9786, 0.9865, 0.9922, 0.996, 0.9983, 0.9995, 0.9999, 1); }
-[data-8b-live] [data-8b-motion~="rise"] > * { animation-name: motion-rise--translate, motion-rise--opacity; animation-duration: 0.9s; animation-delay: calc(0s + 0.09s * var(--i)); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); animation-fill-mode: both; animation-play-state: paused; transform: none; }
-[data-8b-live] [data-8b-motion~="rise"].is-in > * { animation-play-state: running; }
-[data-8b-live] [data-8b-motion~="rule"] { animation-name: motion-rule---rule; animation-duration: 1.1s; animation-delay: 0s; animation-timing-function: var(--ease-power2-inout); animation-fill-mode: both; animation-play-state: paused; }
-[data-8b-live] [data-8b-motion~="rule"].is-in { animation-play-state: running; }
-[data-8b-live] #try .tr-media, [data-8b-live] #contact { overflow-x: clip; overflow-y: clip; }
-[data-8b-live] [data-8b-motion~="switchOn"] { view-timeline: --motion-switchon block; view-timeline-inset: 0; animation-name: motion-switchon-filter; animation-timeline: --motion-switchon; animation-range: cover 0% cover calc(50% + 5vh); animation-timing-function: linear; animation-fill-mode: both; }
-[data-8b-live] [data-8b-motion~="glow"] { view-timeline: --motion-glow block; view-timeline-inset: 0; animation-name: motion-glow-scale, motion-glow-opacity; animation-timeline: --motion-glow; animation-range: cover 0% cover calc(50% + 5vh); animation-timing-function: linear; animation-fill-mode: both; transform: none; }
+html { --ease-power3-out: linear(0, 0.0776 2%, 0.1542 4.1%, 0.2259 6.2%, 0.2929 8.3%, 0.3555 10.4%, 0.4165 12.6%, 0.4731 14.8%, 0.5277 17.1%, 0.578 19.4%, 0.626 21.8%, 0.6699 24.2%, 0.7097 26.6%, 0.7473 29.1%, 0.7824 31.7%, 0.8137 34.3%, 0.8425 37%, 0.8669 39.6%, 0.8884 42.2%, 0.9085 45%, 0.9258 47.8%, 0.9409 50.7%, 0.9544 53.8%, 0.9658 57%, 0.9752 60.3%, 0.9883 67.1%, 0.9961 75%, 0.9994 84.3%, 1); --ease-power2-inout: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); }
+[data-8b-motion~="rise"] > * { animation-name: motion-rise--translate, motion-rise--opacity; animation-duration: 0.9s; animation-delay: calc(0s + 0.09s * var(--i)); animation-timing-function: var(--ease-power3-out); animation-fill-mode: both; animation-play-state: paused; transform: none; }
+[data-8b-motion~="rise"].is-in > * { animation-play-state: running; }
+[data-8b-motion~="rule"] { animation-name: motion-rule---rule; --rule: var(--motion-rule); animation-duration: 1.1s; animation-delay: 0s; animation-timing-function: var(--ease-power2-inout); animation-fill-mode: both; animation-play-state: paused; }
+[data-8b-motion~="rule"].is-in { animation-play-state: running; }
+#try .tr-media, #contact { overflow-x: clip; overflow-y: clip; }
+[data-8b-motion~="switchOn"] { view-timeline: --motion-switchon block; view-timeline-inset: 0; animation-name: motion-switchon-filter; animation-timeline: --motion-switchon; animation-range: cover 0% cover calc(50% + 5vh); animation-timing-function: linear; animation-fill-mode: both; }
+[data-8b-motion~="glow"] { view-timeline: --motion-glow block; view-timeline-inset: 0; animation-name: motion-glow-scale, motion-glow-opacity; animation-timeline: --motion-glow; animation-range: cover 0% cover calc(50% + 5vh); animation-timing-function: linear; animation-fill-mode: both; transform: none; }
 @keyframes motion-rise--translate { 0% { translate: 0px 26px; } 100% { translate: 0px 0px; } }
 @keyframes motion-rise--opacity { 0% { opacity: 0; } 100% { opacity: 1; } }
-@keyframes motion-rule---rule { 0% { --rule: 0; } 100% { --rule: 1; } }
+@keyframes motion-rule---rule { 0% { --motion-rule: 0; } 100% { --motion-rule: 1; } }
 @keyframes motion-switchon-filter { 0% { filter: brightness(0.42) grayscale(0.85); } 100% { filter: brightness(1) grayscale(0); } }
 @keyframes motion-glow-scale { 0% { scale: 0.35; } 100% { scale: 1; } }
 @keyframes motion-glow-opacity { 0% { opacity: 0.3; } 100% { opacity: 1; } }
+[data-8b-motion~="squiggle"] path { stroke-dasharray: calc(var(--squiggle-length, 100) * 1px); stroke-dashoffset: calc(var(--squiggle-length, 100) * var(--motion-squiggle) * 1px); animation-name: motion-squiggle; animation-duration: 1.2s; animation-delay: calc(0.15s * (sibling-index() - 1)); animation-timing-function: var(--ease-power2-inout); animation-fill-mode: both; animation-play-state: paused; }
+[data-8b-motion~="squiggle"].is-in path { animation-play-state: running; }
+@keyframes motion-squiggle { 0% { --motion-squiggle: 1; } 100% { --motion-squiggle: 0; } }
+[data-8b-motion~="thicken"] { transition: font-weight 1s linear; }
+[data-8b-motion~="thicken"]:not(.is-in) { font-weight: 200; }
+}
 }
 </style>
-<style data-8b-part="scene:opening">
+<style data-8b-part="scene:rooms" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@property --rooms-p { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --rooms-q { syntax: '<number>'; inherits: false; initial-value: 1; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] #opening .op-glow__drift, [data-8b-live] #opening .op-night__pool { animation: op-drift 7s ease-in-out infinite alternate; }
-[data-8b-live] #opening .op-squiggle-wrap { animation: op-sway 5.5s ease-in-out infinite alternate; }
-}
-</style>
-<style data-8b-part="scene:rooms">
-@property --rooms-lit { syntax: '<number>'; inherits: true; initial-value: 1; }
-@property --rooms-dash-off { syntax: '<length>'; inherits: false; initial-value: 0px; }
-@layer scenes {
-[data-8b-live] #rooms { overflow: clip; margin-bottom: var(--rooms-pin, 0px); view-timeline: --rooms-t block; view-timeline-inset: 0; animation-name: rooms-pin; animation-timeline: --rooms-t; animation-range: cover 100vh cover calc(100vh + var(--rooms-pin, 0px)); animation-timing-function: linear; animation-fill-mode: both; }
-[data-8b-live] #rooms .rm-track { display: flex; flex-wrap: nowrap; width: max-content; height: 100vh; height: 100svh; animation-name: rooms-slide; animation-timeline: --rooms-t; animation-range: cover 100vh cover calc(100vh + var(--rooms-pin, 0px)); animation-timing-function: linear; animation-fill-mode: both; }
-[data-8b-live] #rooms .rm-col { flex: none; width: 34vw; height: 100%; min-height: 0; border-bottom: 0; border-left: 1px solid var(--color-2); }
-[data-8b-live] #rooms .rm-col:first-child { border-left: 0; }
-[data-8b-live] #rooms .rm-room { animation-name: rooms-lit; animation-timeline: --rooms-t; animation-range: cover calc(100vh + var(--rooms-from, 0px)) cover calc(100vh + var(--rooms-to, 1px)); animation-timing-function: linear; animation-fill-mode: both; --rooms-on: min(1, calc(var(--rooms-lit) * 1.2)); }
-[data-8b-live] #rooms .rm-room__strip { scale: 1 var(--rooms-on); }
-[data-8b-live] #rooms .rm-room__media img { filter: brightness(calc(0.42 + 0.58 * var(--rooms-on))) grayscale(calc(0.85 - 0.85 * var(--rooms-on))); }
-[data-8b-live] #rooms .rm-room__squiggle path { --rooms-dash-off: calc(1px * var(--rooms-dash) * (0.5 - 4 * pow(min(var(--rooms-lit), 0.5), 3) + pow(2 - 2 * max(var(--rooms-lit), 0.5), 3) / 2)); stroke-dasharray: var(--rooms-dash); stroke-dashoffset: var(--rooms-dash-off); }
-@keyframes rooms-pin { 0% { translate: 0px 0px; } 100% { translate: 0px var(--rooms-pin, 0px); } }
-@keyframes rooms-slide { 0% { translate: 0px 0px; } 100% { translate: calc(-1 * var(--rooms-travel, 0px)) 0px; } }
-@keyframes rooms-lit { 0% { --rooms-lit: var(--rooms-lit-from, 0); } 100% { --rooms-lit: 1; } }
+#rooms { --rooms-col: 34vw; container-type: inline-size; overflow: clip; view-timeline: --rooms-run block; view-timeline-inset: 0; }
+#rooms .rm-track { display: flex; flex-wrap: nowrap; align-items: flex-start; width: max-content; aspect-ratio: 1 / 0.85; margin-bottom: calc(100svh - 0.85 * 100cqw); animation-name: rooms-run; animation-timeline: --rooms-run; animation-range: contain 0% contain calc(100% - 1px); animation-timing-function: linear; animation-fill-mode: both; translate: calc(-1 * var(--rooms-p) * (100% - 100cqw)) 0; }
+#rooms .rm-col { position: sticky; top: 0; flex: none; width: var(--rooms-col); height: 100vh; height: 100svh; min-height: 0; margin-bottom: calc(0.85 * 100cqw - 100svh); border-bottom: 0; border-left: 1px solid var(--color-2); }
+#rooms .rm-col:first-child { border-left: 0; }
+#rooms .rm-room__strip, #rooms .rm-room__media img, #rooms .rm-room__squiggle path { animation-name: rooms-run; animation-timeline: --rooms-run; animation-range: contain 0% contain calc(100% - 1px); animation-timing-function: linear; animation-fill-mode: both; animation-duration: auto; animation-delay: 0s; animation-play-state: running; --rooms-q: clamp(0, (var(--rooms-p) * ((var(--n) + 2) * var(--rooms-col) - 100cqw) - (var(--i) + 1) * var(--rooms-col) + 0.78 * 100cqw) / (0.5 * var(--rooms-col) + 0.28 * 100cqw), 1); }
+#rooms .rm-room__strip { transform: none; scale: 1 min(1, 1.2 * var(--rooms-q)); }
+#rooms .rm-room__media img { filter: brightness(calc(0.42 + 0.58 * min(1, 1.2 * var(--rooms-q)))) grayscale(calc(0.85 - 0.85 * min(1, 1.2 * var(--rooms-q)))); }
+#rooms .rm-room__squiggle path { stroke-dasharray: calc(var(--squiggle-length, 100) * 1px); stroke-dashoffset: calc(var(--squiggle-length, 100) * (0.5 + 4 * pow(1 - max(var(--rooms-q), 0.5), 3) - 4 * pow(min(var(--rooms-q), 0.5), 3)) * 1px); }
+@keyframes rooms-run { 0% { --rooms-p: 0; } 100% { --rooms-p: 1; } }
 @media (max-width: 899px) {
-  [data-8b-live] #rooms .rm-col { width: 86vw; padding-top: calc(var(--space-1) + 24px); }
+  #rooms { --rooms-col: 86vw; }
+  #rooms .rm-col { padding-top: calc(var(--space-1) + 24px); }
+}
 }
 }
 </style>
-<style data-8b-part="scene:collection">
+<style data-8b-part="scene:makers" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@property --makers-heat { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --makers-level { syntax: '<integer>'; inherits: true; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-@media (prefers-reduced-motion: no-preference) {
+#makers .mk-row { animation-name: makers-heat; animation-timeline: view(); animation-range: cover calc(50% - 40vh) cover calc(50% + 40vh); animation-timing-function: linear; animation-fill-mode: both; --heat: var(--makers-heat); }
+#makers .mk-name { transition: font-weight .35s cubic-bezier(.2, .7, .2, 1); }
+@container style(--makers-level: 1) { #makers .mk-name { font-weight: 400; } }
+@container style(--makers-level: 2) { #makers .mk-name { font-weight: 500; } }
+@container style(--makers-level: 3) { #makers .mk-name { font-weight: 600; } }
+@container style(--makers-level: 4) { #makers .mk-name { font-weight: 700; } }
+@keyframes makers-heat { 0% { --makers-heat: 0; --makers-level: 0; animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 1); } 50% { --makers-heat: 1; --makers-level: 4; animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 1); } 100% { --makers-heat: 0; --makers-level: 0; } }
+}
+}
+</style>
+<style data-8b-part="scene:collection"data-8b-scene-sections="collection" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer scenes {
   @media (min-width: 900px) {
-  [data-8b-live] #collection .cl-list { padding-right: calc(40% + var(--space-2)); }
+  #collection .cl-list { padding-right: calc(40% + var(--space-2)); }
 }
   @media (min-width: 900px) {
-  [data-8b-live] #collection .cl-row { grid-template-columns: minmax(0, 1fr); min-height: 58vh; position: static; }
+  #collection .cl-row { grid-template-columns: minmax(0, 1fr); min-height: 58vh; position: static; }
 }
   @media (min-width: 900px) {
-  [data-8b-live] #collection .cl-row__text, [data-8b-live]  #collection .cl-row__meta { grid-column: 1; grid-row: auto; }
+  #collection .cl-row__text, #collection .cl-row__meta { grid-column: 1; grid-row: auto; }
 }
   @media (min-width: 900px) {
-  [data-8b-live] #collection .cl-row__name { position: relative; }
+  #collection .cl-row__name { position: relative; }
 }
   @media (min-width: 900px) {
-  [data-8b-live] #collection .cl-row__lamp { display: block; position: absolute; left: calc(-1 * var(--space-2)); top: 0; width: 6px; height: 100%; background: var(--color-4); transform-origin: 50% 100%; }
+  #collection .cl-row__lamp { display: block; position: absolute; left: calc(-1 * var(--space-2)); top: 0; width: 6px; height: 100%; background: var(--color-4); transform-origin: 50% 100%; }
 }
   @media (min-width: 900px) {
-  [data-8b-live] #collection .cl-shot { position: absolute; top: 0; bottom: 0; right: 0; width: 40%; pointer-events: none; }
+  #collection .cl-shot { position: absolute; top: 0; bottom: 0; right: 0; width: 40%; pointer-events: none; }
 }
   @media (min-width: 900px) {
-  [data-8b-live] #collection .cl-shot__stick { position: sticky; top: calc(var(--space-1) + 6vh); height: calc(100vh - var(--space-1) - 14vh); aspect-ratio: auto; background: transparent; }
+  #collection .cl-shot__stick { position: sticky; top: calc(var(--space-1) + 6vh); height: calc(100vh - var(--space-1) - 14vh); aspect-ratio: auto; background: transparent; }
 }
   @media (max-width: 899px) {
-  [data-8b-live] #collection .cl-row__lamp { display: block; position: absolute; left: -14px; top: 0; width: 4px; height: 100%; background: var(--color-4); transform-origin: 50% 100%; }
-}
+  #collection .cl-row__lamp { display: block; position: absolute; left: -14px; top: 0; width: 4px; height: 100%; background: var(--color-4); transform-origin: 50% 100%; }
 }
 }
 @layer scenes {
-[data-8b-live] { --ease-power1-inout: linear(0, 0.0013, 0.005, 0.0112, 0.02, 0.0313, 0.045, 0.0612, 0.08, 0.1013, 0.125, 0.1512, 0.18, 0.2112, 0.245, 0.2813, 0.32, 0.3613, 0.405, 0.4512, 0.5, 0.5487, 0.595, 0.6388, 0.68, 0.7188, 0.755, 0.7887, 0.82, 0.8488, 0.875, 0.8988, 0.92, 0.9387, 0.955, 0.9688, 0.98, 0.9888, 0.995, 0.9988, 1); }
-[data-8b-live] #collection .cl-list > li { view-timeline: --collection-item block; view-timeline-inset: 0; }
-[data-8b-live] #collection .cl-list > li > .cl-row__lamp { animation-name: collection-span-cl-row-lamp-scale; animation-timeline: --collection-item; animation-timing-function: linear; animation-fill-mode: both; transform: none; }
+html { --ease-power1-inout: linear(0, 0.0019 3.1%, 0.0077 6.2%, 0.0173 9.3%, 0.0313 12.5%, 0.0487 15.6%, 0.0699 18.7%, 0.095 21.8%, 0.125 25%, 0.1602 28.3%, 0.201 31.7%, 0.2464 35.1%, 0.2964 38.5%, 0.3478 41.7%, 0.4032 44.9%, 0.4551 47.7%, 0.5713 53.7%, 0.6163 56.2%, 0.6589 58.7%, 0.7066 61.7%, 0.7508 64.7%, 0.7913 67.7%, 0.8295 70.8%, 0.8689 74.4%, 0.9041 78.1%, 0.933 81.7%, 0.9574 85.4%, 0.9758 89%, 0.9893 92.7%, 0.9973 96.3%, 1); }
+#collection .cl-list > li { view-timeline: --collection-item block; view-timeline-inset: 0; }
+#collection .cl-list > li > .cl-row__lamp { animation-name: collection-span-cl-row-lamp-scale; animation-timeline: --collection-item; animation-timing-function: linear; animation-fill-mode: both; transform: none; }
 @keyframes collection-span-cl-row-lamp-scale { 0% { scale: 1 0; } 26.3158% { scale: 1; } 78.9474% { scale: 1; } 100% { scale: 1 0; } }
 @keyframes collection-div-cl-shot-move-translate { 0% { translate: 0px 100%; } 100% { translate: 0px 0px; } }
 @keyframes collection-div-cl-shot-move-img-translate { 0% { translate: 0px -100%; } 100% { translate: 0px 0px; } }
 @media (min-width: 900px) {
-  [data-8b-live] #collection .cl-list > li > .cl-row__lamp { animation-range: cover calc(5% + 15.6vh) cover calc(100% - 30vh); }
-  [data-8b-live] #collection .cl-list > li:is(:nth-of-type(2), :nth-of-type(3), :nth-of-type(4), :nth-of-type(5), :nth-of-type(6)) > .cl-shot > .cl-shot__stick > .cl-shot__move, [data-8b-live] #collection .cl-list > li:is(:nth-of-type(2), :nth-of-type(3), :nth-of-type(4), :nth-of-type(5), :nth-of-type(6)) > .cl-shot > .cl-shot__stick > .cl-shot__move > img { animation-timeline: --collection-item; animation-range: cover 18vh cover calc(30% + 3.6vh); animation-timing-function: var(--ease-power1-inout); animation-fill-mode: both; transform: none; }
-  [data-8b-live] #collection .cl-list > li:nth-of-type(2) > .cl-shot > .cl-shot__stick > .cl-shot__move { animation-name: collection-div-cl-shot-move-translate; }
-  [data-8b-live] #collection .cl-list > li:nth-of-type(2) > .cl-shot > .cl-shot__stick > .cl-shot__move > img { animation-name: collection-div-cl-shot-move-img-translate; }
-  [data-8b-live] #collection .cl-list > li:nth-of-type(3) > .cl-shot > .cl-shot__stick > .cl-shot__move { animation-name: collection-div-cl-shot-move-translate; }
-  [data-8b-live] #collection .cl-list > li:nth-of-type(3) > .cl-shot > .cl-shot__stick > .cl-shot__move > img { animation-name: collection-div-cl-shot-move-img-translate; }
-  [data-8b-live] #collection .cl-list > li:nth-of-type(4) > .cl-shot > .cl-shot__stick > .cl-shot__move { animation-name: collection-div-cl-shot-move-translate; }
-  [data-8b-live] #collection .cl-list > li:nth-of-type(4) > .cl-shot > .cl-shot__stick > .cl-shot__move > img { animation-name: collection-div-cl-shot-move-img-translate; }
-  [data-8b-live] #collection .cl-list > li:nth-of-type(5) > .cl-shot > .cl-shot__stick > .cl-shot__move { animation-name: collection-div-cl-shot-move-translate; }
-  [data-8b-live] #collection .cl-list > li:nth-of-type(5) > .cl-shot > .cl-shot__stick > .cl-shot__move > img { animation-name: collection-div-cl-shot-move-img-translate; }
-  [data-8b-live] #collection .cl-list > li:nth-of-type(6) > .cl-shot > .cl-shot__stick > .cl-shot__move { animation-name: collection-div-cl-shot-move-translate; }
-  [data-8b-live] #collection .cl-list > li:nth-of-type(6) > .cl-shot > .cl-shot__stick > .cl-shot__move > img { animation-name: collection-div-cl-shot-move-img-translate; }
+  #collection .cl-list > li > .cl-row__lamp { animation-range: cover calc(5% + 15.6vh) cover calc(100% - 30vh); }
+  #collection .cl-list > li:is(:nth-of-type(2), :nth-of-type(3), :nth-of-type(4), :nth-of-type(5), :nth-of-type(6)) > .cl-shot > .cl-shot__stick > .cl-shot__move, #collection .cl-list > li:is(:nth-of-type(2), :nth-of-type(3), :nth-of-type(4), :nth-of-type(5), :nth-of-type(6)) > .cl-shot > .cl-shot__stick > .cl-shot__move > img { animation-timeline: --collection-item; animation-range: cover 18vh cover calc(30% + 3.6vh); animation-timing-function: var(--ease-power1-inout); animation-fill-mode: both; transform: none; }
+  #collection .cl-list > li:nth-of-type(2) > .cl-shot > .cl-shot__stick > .cl-shot__move { animation-name: collection-div-cl-shot-move-translate; }
+  #collection .cl-list > li:nth-of-type(2) > .cl-shot > .cl-shot__stick > .cl-shot__move > img { animation-name: collection-div-cl-shot-move-img-translate; }
+  #collection .cl-list > li:nth-of-type(3) > .cl-shot > .cl-shot__stick > .cl-shot__move { animation-name: collection-div-cl-shot-move-translate; }
+  #collection .cl-list > li:nth-of-type(3) > .cl-shot > .cl-shot__stick > .cl-shot__move > img { animation-name: collection-div-cl-shot-move-img-translate; }
+  #collection .cl-list > li:nth-of-type(4) > .cl-shot > .cl-shot__stick > .cl-shot__move { animation-name: collection-div-cl-shot-move-translate; }
+  #collection .cl-list > li:nth-of-type(4) > .cl-shot > .cl-shot__stick > .cl-shot__move > img { animation-name: collection-div-cl-shot-move-img-translate; }
+  #collection .cl-list > li:nth-of-type(5) > .cl-shot > .cl-shot__stick > .cl-shot__move { animation-name: collection-div-cl-shot-move-translate; }
+  #collection .cl-list > li:nth-of-type(5) > .cl-shot > .cl-shot__stick > .cl-shot__move > img { animation-name: collection-div-cl-shot-move-img-translate; }
+  #collection .cl-list > li:nth-of-type(6) > .cl-shot > .cl-shot__stick > .cl-shot__move { animation-name: collection-div-cl-shot-move-translate; }
+  #collection .cl-list > li:nth-of-type(6) > .cl-shot > .cl-shot__stick > .cl-shot__move > img { animation-name: collection-div-cl-shot-move-img-translate; }
 }
 @media (max-width: 899px) {
-  [data-8b-live] #collection .cl-list > li > .cl-row__lamp { animation-range: cover calc(5% + 5.85vh) cover calc(100% - 35vh); }
-  [data-8b-live] #collection .cl-list > li > .cl-shot > .cl-shot__stick > .cl-shot__move, [data-8b-live] #collection .cl-list > li > .cl-shot > .cl-shot__stick > .cl-shot__move > img { animation-timeline: --collection-item; animation-range: cover 8vh cover calc(30% - 4.9vh); animation-timing-function: var(--ease-power1-inout); animation-fill-mode: both; transform: none; }
-  [data-8b-live] #collection .cl-list > li > .cl-shot > .cl-shot__stick > .cl-shot__move { animation-name: collection-div-cl-shot-move-translate; }
-  [data-8b-live] #collection .cl-list > li > .cl-shot > .cl-shot__stick > .cl-shot__move > img { animation-name: collection-div-cl-shot-move-img-translate; }
+  #collection .cl-list > li > .cl-row__lamp { animation-range: cover calc(5% + 5.85vh) cover calc(100% - 35vh); }
+  #collection .cl-list > li > .cl-shot > .cl-shot__stick > .cl-shot__move, #collection .cl-list > li > .cl-shot > .cl-shot__stick > .cl-shot__move > img { animation-timeline: --collection-item; animation-range: cover 8vh cover calc(30% - 4.9vh); animation-timing-function: var(--ease-power1-inout); animation-fill-mode: both; transform: none; }
+  #collection .cl-list > li > .cl-shot > .cl-shot__stick > .cl-shot__move { animation-name: collection-div-cl-shot-move-translate; }
+  #collection .cl-list > li > .cl-shot > .cl-shot__stick > .cl-shot__move > img { animation-name: collection-div-cl-shot-move-img-translate; }
 }
 }
-</style>
-<style data-8b-part="scene:makers">
-@property --makers-heat { syntax: '<number>'; inherits: true; initial-value: 0; }
-@layer scenes {
-[data-8b-live] #makers .mk-list > li { view-timeline: --makers-row block; view-timeline-inset: 0; animation-name: makers-heat; animation-timeline: --makers-row; animation-range: cover calc(50% - 40vh) cover calc(50% + 40vh); animation-fill-mode: both; --heat: var(--makers-heat); }
-[data-8b-live] #makers .mk-name { transform-origin: 0 50%; scale: calc(1 + (var(--makers-wide, 1.09) - 1) * var(--makers-heat)) 1; -webkit-text-stroke: calc(0.05em * var(--makers-heat)) currentColor; }
-@keyframes makers-heat { 0% { --makers-heat: 0; animation-timing-function: linear(0, 0.0073, 0.028, 0.0607, 0.104, 0.1563, 0.216, 0.2817, 0.352, 0.4253, 0.5, 0.5748, 0.648, 0.7183, 0.784, 0.8438, 0.896, 0.9392, 0.972, 0.9928, 1); } 50% { --makers-heat: 1; animation-timing-function: linear(0, 0.0073, 0.028, 0.0607, 0.104, 0.1563, 0.216, 0.2817, 0.352, 0.4253, 0.5, 0.5748, 0.648, 0.7183, 0.784, 0.8438, 0.896, 0.9392, 0.972, 0.9928, 1); } 100% { --makers-heat: 0; } }
 }
 </style>
-<style data-8b-part="scene:repairs">
+<style data-8b-part="scene:repairs" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@property --repairs-line-p { syntax: '<number>'; inherits: false; initial-value: 1; }
 @property --repairs-lit { syntax: '<number>'; inherits: true; initial-value: 1; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-@media (prefers-reduced-motion: no-preference) {
-  [data-8b-live] #repairs .rp-line { display: block; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--color-4); pointer-events: none; z-index: 2; }
-}
+  #repairs .rp-line { display: block; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--color-4); pointer-events: none; z-index: 2; }
 }
 @layer scenes {
-[data-8b-live] #repairs .rp-line { right: auto; width: var(--repairs-line-width); top: var(--repairs-line-top); left: var(--repairs-line-left); }
-[data-8b-live] #repairs { timeline-scope: --repairs-t1; }
-[data-8b-live] #repairs .rp-frame { view-timeline: --repairs-t1 block; view-timeline-inset: 0; }
-[data-8b-live] #repairs .rp-after, [data-8b-live] #repairs .rp-after__in, [data-8b-live] #repairs .rp-line, [data-8b-live] #repairs .rp-steps > li { animation-timeline: --repairs-t1; animation-timing-function: linear; animation-fill-mode: both; }
-[data-8b-live] #repairs .rp-after { animation-name: repairs-div-rp-after-translate; animation-range: cover 28vh cover calc(97.0874% - 39.9612vh); transform: none; }
-[data-8b-live] #repairs .rp-after__in { animation-name: repairs-div-rp-after-in-translate; animation-range: cover 28vh cover calc(97.0874% - 39.9612vh); transform: none; }
-[data-8b-live] #repairs .rp-line { animation-range: cover 28vh cover calc(97.0874% - 39.9612vh), cover 28vh cover calc(100% - 42vh); transform: none; }
-[data-8b-live] #repairs .rp-steps > li { animation-name: repairs-li-rp-step---lit; animation-range: cover calc(4.3689% + 24.2719% * var(--i) + 24.9417vh - 16.9902vh * var(--i)) cover calc(14.0777% + 24.2718% * var(--i) + 18.1456vh - 16.9903vh * var(--i)); --lit: var(--repairs-lit); }
+#repairs .rp-frame { anchor-name: --repairs-frame; }
+#repairs .rp-line { top: anchor(--repairs-frame top); left: anchor(--repairs-frame left); right: 0; }
+@media (max-width: 899px) {
+#repairs .rp-line { right: auto; width: anchor-size(--repairs-frame width); }
+}
+#repairs { timeline-scope: --repairs-t1; }
+#repairs .rp-frame { view-timeline: --repairs-t1 block; view-timeline-inset: 0; }
+#repairs .rp-after, #repairs .rp-after__in, #repairs .rp-line, #repairs .rp-steps > li { animation-timeline: --repairs-t1; animation-timing-function: linear; animation-fill-mode: both; }
+#repairs .rp-after { animation-name: repairs-div-rp-after-translate; animation-range: cover 28vh cover calc(97.0874% - 39.9612vh); transform: none; }
+#repairs .rp-after__in { animation-name: repairs-div-rp-after-in-translate; animation-range: cover 28vh cover calc(97.0874% - 39.9612vh); transform: none; }
+#repairs .rp-line { animation-range: cover 28vh cover calc(100% - 42vh), cover 28vh cover calc(97.0874% - 39.9612vh); transform: none; translate: 0px calc(var(--repairs-line-p) * var(--repairs-m2-h, 0px)); animation-name: repairs-span-rp-line-opacity, repairs-line-p; }
+#repairs .rp-steps > li { --repairs-a: max(0, ((var(--i) + 0.5) / var(--n) - 0.08) / 1.03); animation-name: repairs-li-rp-step---lit; animation-range: cover calc(var(--repairs-a) * 100% + 28vh - 70vh * var(--repairs-a)) cover calc((var(--repairs-a) + 0.0971) * 100% + 28vh - 70vh * (var(--repairs-a) + 0.0971)); --lit: var(--repairs-lit); }
 @keyframes repairs-div-rp-after-translate { 0% { translate: 0px -100%; } 100% { translate: 0px 0px; } }
 @keyframes repairs-div-rp-after-in-translate { 0% { translate: 0px 100%; } 100% { translate: 0px 0px; } }
-@keyframes repairs-span-rp-line-translate { 0% { translate: 0px 0px; } 100% { translate: 0px var(--repairs-line-travel); } }
 @keyframes repairs-span-rp-line-opacity { 0% { opacity: 1; } 94.1748% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes repairs-line-p { 0% { --repairs-line-p: 0; } 100% { --repairs-line-p: 1; } }
 @keyframes repairs-li-rp-step---lit { 0% { --repairs-lit: 0; } 0.002% { --repairs-lit: 0.001; } 99.998% { --repairs-lit: 0.999; } 100% { --repairs-lit: 1; } }
-[data-8b-live] #repairs .rp-line { animation-name: repairs-span-rp-line-translate, repairs-span-rp-line-opacity; }
+}
 }
 </style>
-<style data-8b-part="scene:thursdays">
+<style data-8b-part="scene:thursdays" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] #thursdays { timeline-scope: --thursdays-t1; overflow-x: clip; overflow-y: clip; }
-[data-8b-live] #thursdays .th-disc { view-timeline: --thursdays-t1 block; view-timeline-inset: 0; }
-[data-8b-live] #thursdays .th-media { animation-name: thursdays-figure-th-media-clippath; animation-timeline: --thursdays-t1; animation-range: cover 8vh cover calc(50% - 2vh); animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0.3333); animation-fill-mode: both; }
-[data-8b-live] #thursdays .th-media > img { animation-name: thursdays-figure-th-media-img-scale; animation-timeline: --thursdays-t1; animation-range: cover 8vh cover calc(50% - 2vh); animation-timing-function: linear; animation-fill-mode: both; transform: none; }
-[data-8b-live] #thursdays .th-ring--a, [data-8b-live] #thursdays .th-ring--b { animation-name: thursdays-span-th-ring-scale; animation-timeline: --thursdays-t1; animation-range: cover 8vh cover calc(50% - 2vh); animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0.3333); animation-fill-mode: both; transform: none; }
-[data-8b-live] #thursdays .th-line--a, [data-8b-live] #thursdays .th-line--b { animation-timeline: --thursdays-t1; animation-range: cover 8vh cover calc(35% + 1vh); animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); animation-fill-mode: both; transform: none; }
+#thursdays { timeline-scope: --thursdays-t1; overflow-x: clip; overflow-y: clip; }
+#thursdays .th-disc { view-timeline: --thursdays-t1 block; view-timeline-inset: 0; }
+#thursdays .th-media { animation-name: thursdays-figure-th-media-clippath; animation-timeline: --thursdays-t1; animation-range: cover 8vh cover calc(50% - 2vh); animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0.3333); animation-fill-mode: both; }
+#thursdays .th-media > img { animation-name: thursdays-figure-th-media-img-scale; animation-timeline: --thursdays-t1; animation-range: cover 8vh cover calc(50% - 2vh); animation-timing-function: linear; animation-fill-mode: both; transform: none; }
+#thursdays .th-ring--a, #thursdays .th-ring--b { animation-name: thursdays-span-th-ring-scale; animation-timeline: --thursdays-t1; animation-range: cover 8vh cover calc(50% - 2vh); animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0.3333); animation-fill-mode: both; transform: none; }
+#thursdays .th-line--a, #thursdays .th-line--b { animation-timeline: --thursdays-t1; animation-range: cover 8vh cover calc(35% + 1vh); animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); animation-fill-mode: both; transform: none; }
 @keyframes thursdays-figure-th-media-clippath { 0% { clip-path: ellipse(50% 5% at 50% 50%); } 100% { clip-path: ellipse(50% 50% at 50% 50%); } }
 @keyframes thursdays-figure-th-media-img-scale { 0% { scale: 1.3; } 100% { scale: 1; } }
 @keyframes thursdays-span-th-ring-scale { 0% { scale: 1 0.1; } 100% { scale: 1; } }
@@ -654,49 +660,80 @@ button, input, select, textarea { font: inherit; color: inherit; }
 @keyframes thursdays-span-th-line-translate-2-d { 0% { translate: -12vw 0px; } 100% { translate: 0px 0px; } }
 @keyframes thursdays-span-th-line-translate-2-m { 0% { translate: -6vw 0px; } 100% { translate: 0px 0px; } }
 @media (min-width: 900px) {
-  [data-8b-live] #thursdays .th-line--a { animation-name: thursdays-span-th-line-translate-d; }
-  [data-8b-live] #thursdays .th-line--b { animation-name: thursdays-span-th-line-translate-2-d; }
+  #thursdays .th-line--a { animation-name: thursdays-span-th-line-translate-d; }
+  #thursdays .th-line--b { animation-name: thursdays-span-th-line-translate-2-d; }
 }
 @media (max-width: 899px) {
-  [data-8b-live] #thursdays .th-line--a { animation-name: thursdays-span-th-line-translate-m; }
-  [data-8b-live] #thursdays .th-line--b { animation-name: thursdays-span-th-line-translate-2-m; }
+  #thursdays .th-line--a { animation-name: thursdays-span-th-line-translate-m; }
+  #thursdays .th-line--b { animation-name: thursdays-span-th-line-translate-2-m; }
+}
 }
 }
 </style>
-<style data-8b-part="scene:sign">
+<style data-8b-part="scene:sign" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
 @property --footer-sign { syntax: '<number>'; inherits: true; initial-value: 1; }
+@property --footer-level { syntax: '<integer>'; inherits: true; initial-value: 5; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] #footer .ft-mark { view-timeline: --footer-t1 block; view-timeline-inset: 0; animation-name: footer-p-ft-mark---sign; animation-timeline: --footer-t1; animation-range: cover 0% cover calc(100% - 100vh); animation-timing-function: linear; animation-fill-mode: both; --sign: var(--footer-sign); transform-origin: 0 50%; scale: calc(0.869 + 0.131 * var(--footer-sign)) 1; -webkit-text-stroke: calc(0.1em * max(0, 1 - var(--footer-sign) / 0.4)) var(--color-2); }
-[data-8b-live] #footer { overflow-x: clip; overflow-y: clip; }
+#footer .ft-mark { view-timeline: --footer-t1 block; view-timeline-inset: 0; animation-name: footer-p-ft-mark---sign; animation-timeline: --footer-t1; animation-range: cover 0% cover calc(100% - 100vh); animation-timing-function: linear; animation-fill-mode: both; --sign: var(--footer-sign); }
+#footer { overflow-x: clip; overflow-y: clip; timeline-scope: --footer-t1; animation-name: footer-level; animation-timeline: --footer-t1; animation-range: cover 0% cover calc(100% - 100vh); animation-timing-function: linear; animation-fill-mode: both; }
+#footer .ft-mark { transition: font-weight .35s cubic-bezier(.2, .7, .2, 1); }
+@container style(--footer-level: 0) { #footer .ft-mark { font-weight: 200; } }
+@container style(--footer-level: 1) { #footer .ft-mark { font-weight: 300; } }
+@container style(--footer-level: 2) { #footer .ft-mark { font-weight: 400; } }
+@container style(--footer-level: 3) { #footer .ft-mark { font-weight: 500; } }
+@container style(--footer-level: 4) { #footer .ft-mark { font-weight: 600; } }
+@keyframes footer-level { 0% { --footer-level: 0; } 100% { --footer-level: 5; } }
 @keyframes footer-p-ft-mark---sign { 0% { --footer-sign: 0; } 100% { --footer-sign: 1; } }
 }
+}
 </style>
-<script data-8b-part="motion-gate">
-if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.supports('animation-timeline: view()')) document.documentElement.setAttribute('data-8b-live', '');
-</script>
+<style data-8b-part="scene:opening" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer scenes {
+  #opening .op-night__rule { animation: op-rule 1.1s cubic-bezier(.3, .7, .2, 1) backwards; }
+  #opening .op-night__rule:nth-child(2) { animation-delay: .1s; }
+  #opening .op-night__title { animation: op-lift .9s cubic-bezier(.2, .7, .2, 1) .05s backwards; }
+  #opening .op-night__cta .m-btn { animation: op-disc .9s cubic-bezier(.2, .7, .2, 1) .25s backwards; }
+  #opening .op-night__media img { animation: op-open 1.1s cubic-bezier(.3, .7, .2, 1) .1s backwards; }
+  #opening .op-night__pool { animation: op-drift 7s ease-in-out infinite alternate; }
+  #opening .op-night__item { animation: op-lift .9s cubic-bezier(.2, .7, .2, 1) calc(.3s + .08s * var(--i)) backwards; }
+  #opening .op-col + .op-col::before { animation: op-rule 1s cubic-bezier(.3,.7,.2,1) backwards; }
+  #opening .op-title-wrap, #opening .op-room__head { animation: op-lift .9s cubic-bezier(.2,.7,.2,1) backwards; }
+  #opening .op-room__head { animation-delay: .12s; }
+  #opening .op-room--b .op-room__head { animation-delay: .22s; }
+  #opening .op-room__frame { animation: op-open 1.1s cubic-bezier(.3,.7,.2,1) .05s backwards; }
+  #opening .op-room--b .op-room__frame { animation-delay: .18s; }
+  #opening .op-btn-wrap { animation: op-disc .9s cubic-bezier(.2,.7,.2,1) .25s backwards; }
+  #opening .op-glow__drift { animation: op-drift 7s ease-in-out infinite alternate; }
+  #opening .op-squiggle-wrap { animation: op-sway 5.5s ease-in-out infinite alternate; }
+  #opening .op-day.is-paused .op-glow__drift, #opening .op-day.is-paused .op-squiggle-wrap { animation-play-state: paused; }
+}
+}
+</style>
 </head>
 <body>
 <!-- navigation: white top bar: wordmark, five section links and a menu button that opens a full-screen overlay with seven links; hides on scroll down -->
-<header id="navigation" data-8b-section="navigation">
+<header id="navigation" data-8b-section="navigation" data-8b-bar="hide" data-8b-bar-after="136px">
   <nav class="nav-bar" aria-label="Main">
     <a class="nav-mark" href="#opening" aria-label="Glim, back to the top">Glim.</a>
     <div class="nav-right">
-      <ul class="nav-links" data-8b-items=":scope > li">
+      <ul class="nav-links" data-8b-items>
         <li><a class="m-link m-text-3" href="#rooms">Rooms</a></li>
         <li><a class="m-link m-text-3" href="#collection">Lamps</a></li>
         <li><a class="m-link m-text-3" href="#plans">Lighting plans</a></li>
         <li><a class="m-link m-text-3" href="#repairs">Repairs</a></li>
         <li><a class="m-link m-text-3" href="#contact">Visit</a></li>
       </ul>
-      <button class="m-icon-2 nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open the menu"><span></span><span></span></button>
+      <button class="m-icon-2 nav-toggle" type="button" aria-label="Open the menu" popovertarget="site-menu"><span></span><span></span></button>
     </div>
   </nav>
-  <div class="nav-menu" id="site-menu" hidden>
+  <div class="nav-menu" id="site-menu" popover>
     <div class="nav-menu__top">
       <span class="nav-mark" aria-hidden="true">Glim.</span>
-      <button class="m-icon-2 nav-close" type="button" aria-label="Close the menu"><span></span><span></span></button>
+      <button class="m-icon-2 nav-close" type="button" aria-label="Close the menu" popovertarget="site-menu" popovertargetaction="hide" autofocus><span></span><span></span></button>
     </div>
-    <ul class="nav-menu__list" data-8b-items=":scope > li">
+    <ul class="nav-menu__list" data-8b-items>
       <li><a class="m-link-2" href="#rooms">Light by room</a></li>
       <li><a class="m-link-2" href="#collection">The lamps</a></li>
       <li><a class="m-link-2" href="#plans">Lighting plans</a></li>
@@ -723,7 +760,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <span class="op-night__pool" aria-hidden="true"></span>
       <img fetchpriority="high" src="https://images.unsplash.com/photo-1717944443951-b5086c3fc417?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8bGFtcCUyMGdsb3dpbmclMjBkYXJrJTIwcm9vbXxlbnwxfDB8fHwxNzkxNDA3ODc4fDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=750&amp;q=60" width="7483" height="4989" alt="A yellow lamp shade glowing beside a dark curtain at night">
     </figure>
-    <ul class="op-night__list" data-8b-items=":scope > li" data-8b-fixed="3">
+    <ul class="op-night__list" data-8b-items data-8b-fixed="3">
       <li class="op-night__item">
         <h3 class="m-text-4">Lamps</h3>
         <p class="m-text">Pendants, table, floor and wall lights from small studios, in the showroom and online.</p>
@@ -745,7 +782,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 
 <!-- rooms: sideways track held while you scroll (a grid of columns without scroll-driven support): an intro column, six room columns (kitchen, bath, bedroom, living, study, hall) and a closing column with a button (animation: scene:rooms) -->
 <section id="rooms" data-8b-section="rooms" aria-labelledby="rooms-title">
-  <div class="rm-track" data-8b-items=":scope > .rm-room">
+  <div class="rm-track" data-8b-items>
     <div class="rm-col rm-head">
       <h2 id="rooms-title" class="m-text-2">Light, room by room</h2>
       <p class="m-text">Every room asks for something different once the sun is down. Six short briefs from our lighting plans, each with the lamps that answer it.</p>
@@ -753,51 +790,51 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     </div>
     <article class="rm-col rm-room">
       <h3 class="m-text-2 rm-room__title">Kitchen</h3>
-      <svg class="rm-room__squiggle" viewBox="0 0 76 34" aria-hidden="true"><path d="M2 24c10 2 16-12 28-14s20 12 32 8 10-8 12-10"/></svg>
+      <svg class="rm-room__squiggle" viewBox="0 0 76 34" aria-hidden="true" data-8b-motion="squiggle"><path style="--squiggle-length:85" d="M2 24c10 2 16-12 28-14s20 12 32 8 10-8 12-10"/></svg>
       <p class="m-text rm-room__text">Work light under the cabinets, one low pendant over the table and a dimmer on both, so dinner never happens in the glare of the worktop.</p>
       <a class="m-link m-text rm-room__link" href="#collection">Kitchen pendants →</a>
       <span class="rm-room__strip" aria-hidden="true"></span>
-      <div class="rm-room__media"><img src="https://images.unsplash.com/photo-1708426045546-8911cfea6162?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8M3x8bWluaW1hbCUyMGtpdGNoZW4lMjBwZW5kYW50JTIwbGFtcHxlbnwxfDF8fHwxNzkxNDA3NzU1fDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=630&amp;q=60" width="2500" height="2800" alt="A white kitchen with four glass pendants over an island and wooden stools" loading="lazy"></div>
+      <div class="rm-room__media"><img src="https://images.unsplash.com/photo-1708426045546-8911cfea6162?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8M3x8bWluaW1hbCUyMGtpdGNoZW4lMjBwZW5kYW50JTIwbGFtcHxlbnwxfDF8fHwxNzkxNDA3NzU1fDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=540&amp;q=60" width="2500" height="2800" alt="A white kitchen with four glass pendants over an island and wooden stools" loading="lazy"></div>
     </article>
     <article class="rm-col rm-room">
       <h3 class="m-text-2 rm-room__title">Bath</h3>
-      <svg class="rm-room__squiggle" viewBox="0 0 76 34" aria-hidden="true"><path d="M4 30c18 2 34-2 44-12S64 4 74 4"/></svg>
+      <svg class="rm-room__squiggle" viewBox="0 0 76 34" aria-hidden="true" data-8b-motion="squiggle"><path style="--squiggle-length:80" d="M4 30c18 2 34-2 44-12S64 4 74 4"/></svg>
       <p class="m-text rm-room__text">A mirror light at face height rather than above it, and something soft and splash-rated for the long bath with the big light off.</p>
       <a class="m-link m-text rm-room__link" href="#collection">Bathroom wall lights →</a>
       <span class="rm-room__strip" aria-hidden="true"></span>
-      <div class="rm-room__media"><img src="https://images.unsplash.com/photo-1719782758789-7dbf0ed54b11?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8bWluaW1hbCUyMGJhdGhyb29tJTIwbWFyYmxlfGVufDF8MXx8fDE3OTE0MDc3Njd8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=470&amp;q=60" width="4000" height="6000" alt="A white marble basin under a large mirror with a brass frame" loading="lazy"></div>
+      <div class="rm-room__media"><img src="https://images.unsplash.com/photo-1719782758789-7dbf0ed54b11?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8bWluaW1hbCUyMGJhdGhyb29tJTIwbWFyYmxlfGVufDF8MXx8fDE3OTE0MDc3Njd8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=540&amp;q=60" width="4000" height="6000" alt="A white marble basin under a large mirror with a brass frame" loading="lazy"></div>
     </article>
     <article class="rm-col rm-room">
       <h3 class="m-text-2 rm-room__title">Bedroom</h3>
-      <svg class="rm-room__squiggle" viewBox="0 0 76 34" aria-hidden="true"><path d="M2 10c8 0 12 14 22 16s16-18 28-18 14 10 22 12"/></svg>
+      <svg class="rm-room__squiggle" viewBox="0 0 76 34" aria-hidden="true" data-8b-motion="squiggle"><path style="--squiggle-length:91" d="M2 10c8 0 12 14 22 16s16-18 28-18 14 10 22 12"/></svg>
       <p class="m-text rm-room__text">Two lights at pillow height that dim right down, and a ceiling light you hardly use. Warm bulbs only, and a switch you can reach from bed.</p>
       <a class="m-link m-text rm-room__link" href="#collection">Bedside lights →</a>
       <span class="rm-room__strip" aria-hidden="true"></span>
-      <div class="rm-room__media"><img src="https://images.unsplash.com/photo-1758803275226-1bfc87aa6660?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8N3x8YmVkcm9vbSUyMGJlZHNpZGUlMjBsYW1wJTIwbWluaW1hbHxlbnwxfDF8fHwxNzkxNDA3NzY3fDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=560&amp;q=60" width="3024" height="3780" alt="A white bedroom with a black wall lamp above a wooden bedside table" loading="lazy"></div>
+      <div class="rm-room__media"><img src="https://images.unsplash.com/photo-1758803275226-1bfc87aa6660?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8N3x8YmVkcm9vbSUyMGJlZHNpZGUlMjBsYW1wJTIwbWluaW1hbHxlbnwxfDF8fHwxNzkxNDA3NzY3fDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=540&amp;q=60" width="3024" height="3780" alt="A white bedroom with a black wall lamp above a wooden bedside table" loading="lazy"></div>
     </article>
     <article class="rm-col rm-room">
       <h3 class="m-text-2 rm-room__title">Living</h3>
-      <svg class="rm-room__squiggle" viewBox="0 0 76 34" aria-hidden="true"><path d="M6 4c6 8-2 14 6 20s20 6 30 2 18-6 30-2"/></svg>
+      <svg class="rm-room__squiggle" viewBox="0 0 76 34" aria-hidden="true" data-8b-motion="squiggle"><path style="--squiggle-length:87" d="M6 4c6 8-2 14 6 20s20 6 30 2 18-6 30-2"/></svg>
       <p class="m-text rm-room__text">Three pools of light at three heights: a floor lamp by the chair, a table lamp across the room and something low on a shelf.</p>
       <a class="m-link m-text rm-room__link" href="#collection">Floor and table lamps →</a>
       <span class="rm-room__strip" aria-hidden="true"></span>
-      <div class="rm-room__media"><img src="https://images.unsplash.com/photo-1759722667550-81316a23d723?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8bGl2aW5nJTIwcm9vbSUyMGZsb29yJTIwbGFtcCUyMG1pbmltYWx8ZW58MXwxfHx8MTc5MTQwNzc4Nnww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=630&amp;q=60" width="2500" height="2800" alt="A grey armchair beside a black tripod floor lamp and a small side table" loading="lazy"></div>
+      <div class="rm-room__media"><img src="https://images.unsplash.com/photo-1759722667550-81316a23d723?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8bGl2aW5nJTIwcm9vbSUyMGZsb29yJTIwbGFtcCUyMG1pbmltYWx8ZW58MXwxfHx8MTc5MTQwNzc4Nnww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=540&amp;q=60" width="2500" height="2800" alt="A grey armchair beside a black tripod floor lamp and a small side table" loading="lazy"></div>
     </article>
     <article class="rm-col rm-room">
       <h3 class="m-text-2 rm-room__title">Study</h3>
-      <svg class="rm-room__squiggle" viewBox="0 0 76 34" aria-hidden="true"><path d="M2 18c14-12 26-12 34 0s22 12 38-6"/></svg>
+      <svg class="rm-room__squiggle" viewBox="0 0 76 34" aria-hidden="true" data-8b-motion="squiggle"><path style="--squiggle-length:88" d="M2 18c14-12 26-12 34 0s22 12 38-6"/></svg>
       <p class="m-text rm-room__text">One arm lamp you can aim at the page and a softer light behind the screen, so your eyes are not working against the dark.</p>
       <a class="m-link m-text rm-room__link" href="#collection">Desk lamps →</a>
       <span class="rm-room__strip" aria-hidden="true"></span>
-      <div class="rm-room__media"><img src="https://images.unsplash.com/photo-1582737068506-19cfa00233ee?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTB8fGRlc2slMjBsYW1wJTIwc3R1ZHklMjBtaW5pbWFsfGVufDF8MXx8fDE3OTE0MDc3ODd8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=470&amp;q=60" width="5073" height="7609" alt="A black and chrome arm lamp on a desk against a white wall" loading="lazy"></div>
+      <div class="rm-room__media"><img src="https://images.unsplash.com/photo-1582737068506-19cfa00233ee?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTB8fGRlc2slMjBsYW1wJTIwc3R1ZHklMjBtaW5pbWFsfGVufDF8MXx8fDE3OTE0MDc3ODd8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=540&amp;q=60" width="5073" height="7609" alt="A black and chrome arm lamp on a desk against a white wall" loading="lazy"></div>
     </article>
     <article class="rm-col rm-room">
       <h3 class="m-text-2 rm-room__title">Hall</h3>
-      <svg class="rm-room__squiggle" viewBox="0 0 76 34" aria-hidden="true"><path d="M4 28c10-20 20-24 30-12s14 14 22 2 10-10 16-8"/></svg>
+      <svg class="rm-room__squiggle" viewBox="0 0 76 34" aria-hidden="true" data-8b-motion="squiggle"><path style="--squiggle-length:94" d="M4 28c10-20 20-24 30-12s14 14 22 2 10-10 16-8"/></svg>
       <p class="m-text rm-room__text">A welcome at the door: a wall light on a sensor, and a small lamp on the console for the hours when nobody is home.</p>
       <a class="m-link m-text rm-room__link" href="#collection">Wall lights →</a>
       <span class="rm-room__strip" aria-hidden="true"></span>
-      <div class="rm-room__media"><img src="https://images.unsplash.com/photo-1785535573604-62e31f0fd341?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Mnx8ZW50cnl3YXklMjBjb25zb2xlJTIwbGFtcHxlbnwxfDF8fHwxNzkxNDA3ODE1fDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=470&amp;q=60" width="3891" height="5836" alt="A round mirror and a brass wall light above a slim wooden console in a hallway" loading="lazy"></div>
+      <div class="rm-room__media"><img src="https://images.unsplash.com/photo-1785535573604-62e31f0fd341?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Mnx8ZW50cnl3YXklMjBjb25zb2xlJTIwbGFtcHxlbnwxfDF8fHwxNzkxNDA3ODE1fDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=540&amp;q=60" width="3891" height="5836" alt="A round mirror and a brass wall light above a slim wooden console in a hallway" loading="lazy"></div>
     </article>
     <div class="rm-col rm-end">
       <h3 class="m-text-2">Your room is not on the list?</h3>
@@ -813,7 +850,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <h2 id="collection-title" class="m-text-2">Six ways to light a room</h2>
     <p class="m-text">Around six hundred lamps from small studios, sorted the way you look for them: by where the light comes from. Everything can be seen switched on in the showroom.</p>
   </div>
-  <ol class="cl-list" data-8b-items=":scope > li" data-8b-fixed="6">
+  <ol class="cl-list" data-8b-items data-8b-fixed="6">
     <li class="cl-row">
       <span class="cl-row__lamp" aria-hidden="true"></span>
       <h3 class="m-text-2 cl-row__name">Pendants</h3>
@@ -862,14 +899,14 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 <!-- plans: split section: heading, paragraph and a photo on the left, three numbered steps and a button on the right -->
 <section id="plans" data-8b-section="plans" aria-labelledby="plans-title">
   <div class="pl-head">
-    <div data-8b-motion="rise" data-8b-items=":scope > *">
+    <div data-8b-motion="rise" data-8b-items>
       <h2 id="plans-title" class="m-text-2">A plan before a single hole is drilled</h2>
       <p class="m-text">Most rooms are lit by one light in the middle of the ceiling, because nobody planned otherwise. Our planners draw the light first and choose the lamps after.</p>
     </div>
     <figure class="pl-media"><img src="https://images.unsplash.com/photo-1628900941064-ba8df8b51e4a?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8N3x8YXJjaGl0ZWN0JTIwZmxvb3IlMjBwbGFuJTIwZHJhd2luZyUyMGRlc2t8ZW58MXwwfHx8MTc5MTQwNzg3NHww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=740&amp;q=60" width="4240" height="2384" alt="A lighting drawing of a room on a desk with a pen and material samples" loading="lazy" data-8b-motion="switchOn"></figure>
   </div>
   <div class="pl-body">
-    <ol class="pl-steps" data-8b-items=":scope > li" data-8b-fixed="3">
+    <ol class="pl-steps" data-8b-items data-8b-fixed="3">
       <li class="pl-step" data-8b-motion="rule">
         <span class="pl-step__no m-text-2">1</span>
         <h3 class="m-text-4">Send us the room</h3>
@@ -901,7 +938,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <p class="m-text">We buy from workshops small enough to answer the phone. Most make fewer than a hundred lamps a year, and we can tell you whose hands wired yours.</p>
     </div>
   </div>
-  <ul class="mk-list" data-8b-items=":scope > li">
+  <ul class="mk-list" data-8b-items>
     <li class="mk-row"><span class="mk-name">Atelier Vass</span><span class="mk-where m-text-3"><strong>Porto</strong><span>Spun aluminium pendants</span></span></li>
     <li class="mk-row"><span class="mk-name">Halden Works</span><span class="mk-where m-text-3"><strong>Bergen</strong><span>Oak and paper floor lamps</span></span></li>
     <li class="mk-row"><span class="mk-name">Morrow &amp; Pike</span><span class="mk-where m-text-3"><strong>Leeds</strong><span>Enamel wall lights</span></span></li>
@@ -918,7 +955,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 <!-- try: loan offer: heading, paragraph, button and note beside a large photo, then three day columns (Friday, The weekend, Monday) -->
 <section id="try" data-8b-section="try" aria-labelledby="try-title">
   <div class="tr-intro">
-    <div data-8b-motion="rise" data-8b-items=":scope > *">
+    <div data-8b-motion="rise" data-8b-items>
       <h2 id="try-title" class="m-text-2">Borrow a lamp for the weekend</h2>
       <p class="m-text">A lamp looks different at home, at night, next to your own sofa. So take it home first and decide there.</p>
     </div>
@@ -929,7 +966,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <span class="tr-strip" aria-hidden="true"></span>
     <figure class="tr-media"><img src="https://images.unsplash.com/photo-1785535573662-417e82193598?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8Y2VyYW1pYyUyMHRhYmxlJTIwbGFtcHxlbnwxfDF8fHwxNzkxNDA3ODczfDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=790&amp;q=60" width="4000" height="6000" alt="A white ceramic table lamp beside an armchair in front of a marble wall" loading="lazy" data-8b-motion="switchOn"></figure>
   </div>
-  <ol class="tr-days" data-8b-items=":scope > li" data-8b-fixed="3">
+  <ol class="tr-days" data-8b-items data-8b-fixed="3">
     <li class="tr-day" data-8b-motion="rule"><h3 class="m-text-2 tr-day__name">Friday</h3><p class="m-text">Choose any table or floor lamp in the showroom. We pack it and lend you the right bulb.</p></li>
     <li class="tr-day" data-8b-motion="rule"><h3 class="m-text-2 tr-day__name">The weekend</h3><p class="m-text">Live with it. Try it by the chair, on the dresser, and after dark, when it matters.</p></li>
     <li class="tr-day" data-8b-motion="rule"><h3 class="m-text-2 tr-day__name">Monday</h3><p class="m-text">Bring it back and the £20 deposit comes back too, or keep it and the deposit comes off the price.</p></li>
@@ -944,12 +981,12 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <p class="m-text-3 rp-price">Rewiring from £45, back in about ten days</p>
     <a class="m-btn" href="#contact"><span class="m-btn__label">Book a repair</span></a>
   </div>
-  <figure class="rp-frame">
+  <figure class="rp-frame" data-8b-box="repairs-m2@section">
     <img class="rp-before" src="https://images.unsplash.com/photo-1774916698642-258ea43637e9?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8N3x8dmludGFnZSUyMGJyYXNzJTIwbGFtcHxlbnwxfDF8fHwxNzkxNDA3Nzg4fDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=560&amp;q=60" width="2989" height="4484" alt="A vintage brass lamp with a pleated shade glowing against a yellow wall" loading="lazy">
     <div class="rp-after" aria-hidden="true"><div class="rp-after__in"><img src="https://images.unsplash.com/photo-1774916698642-258ea43637e9?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8N3x8dmludGFnZSUyMGJyYXNzJTIwbGFtcHxlbnwxfDF8fHwxNzkxNDA3Nzg4fDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=560&amp;q=60" width="2989" height="4484" alt="" loading="lazy"></div></div>
   </figure>
   <span class="rp-line" aria-hidden="true"></span>
-  <ol class="rp-steps" data-8b-items=":scope > li">
+  <ol class="rp-steps" data-8b-items>
     <li class="rp-step"><span class="rp-step__no m-text-3">Step 1</span><h3 class="m-text-4">Strip it down</h3><p class="m-text-3">Old flex, perished rubber and the brittle lampholder come out.</p></li>
     <li class="rp-step"><span class="rp-step__no m-text-3">Step 2</span><h3 class="m-text-4">Rewire</h3><p class="m-text-3">New cord, earthed wherever the metal needs it, with proper strain relief.</p></li>
     <li class="rp-step"><span class="rp-step__no m-text-3">Step 3</span><h3 class="m-text-4">Switch and plug</h3><p class="m-text-3">A new switch where your hand expects it, and a fused plug.</p></li>
@@ -959,11 +996,11 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 
 <!-- faq: heading with a link to the contact form beside five questions as native details elements -->
 <section id="faq" data-8b-section="faq" aria-labelledby="faq-title">
-  <div class="fq-head" data-8b-motion="rise" data-8b-items=":scope > *">
+  <div class="fq-head" data-8b-motion="rise" data-8b-items>
     <h2 id="faq-title" class="m-text-2">Before the lamps arrive</h2>
     <p class="m-text">Short answers to what people ask at the counter. Anything else, <a class="m-link" href="#contact">write to us</a>.</p>
   </div>
-  <div class="fq-list" data-8b-items=":scope > details">
+  <div class="fq-list" data-8b-items>
     <details class="fq-item" data-8b-motion="rule"><summary class="m-text-4">Do you deliver, and how fast?</summary><p class="m-text">Across the UK in three to five working days, packed in paper and card. Glasgow orders over £150 come in our own van, often the next day.</p></details>
     <details class="fq-item" data-8b-motion="rule"><summary class="m-text-4">Can you fit the lamps as well?</summary><p class="m-text">Yes. Our electrician fits pendants and wall lights across Glasgow from £65 a visit. Plug-in lamps need nobody.</p></details>
     <details class="fq-item" data-8b-motion="rule"><summary class="m-text-4">What does a lighting plan cost?</summary><p class="m-text">Nothing with an order over £600. Otherwise it is £90, and the £90 comes off any lamps you buy from the plan within a year.</p></details>
@@ -979,7 +1016,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   <div class="th-disc">
     <span class="th-ring th-ring--a" aria-hidden="true"></span>
     <span class="th-ring th-ring--b" aria-hidden="true"></span>
-    <figure class="th-media"><img src="https://images.unsplash.com/photo-1578490343589-ec110a8694b5?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8bGlnaHRpbmclMjBzaG9wJTIwc2hvd3Jvb20lMjBsYW1wc3xlbnwxfDB8fHwxNzkxNDA3Nzg5fDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=950&amp;q=60" width="3126" height="2192" alt="Glass and brass pendant lamps lit in a dark showroom" loading="lazy"></figure>
+    <figure class="th-media"><img src="https://images.unsplash.com/photo-1578490343589-ec110a8694b5?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8bGlnaHRpbmclMjBzaG9wJTIwc2hvd3Jvb20lMjBsYW1wc3xlbnwxfDB8fHwxNzkxNDA3Nzg5fDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=730&amp;q=60" width="3126" height="2192" alt="Glass and brass pendant lamps lit in a dark showroom" loading="lazy"></figure>
   </div>
   <div class="th-info">
     <p class="m-text">Every Thursday the showroom stays open into the evening, with the daylight gone and every lamp switched on. It is the honest way to see how a shade throws its light: after dark, the way you will use it.</p>
@@ -991,7 +1028,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 <section id="contact" data-8b-section="contact" aria-labelledby="contact-title">
   <div class="ct-info">
     <span class="ct-glow" aria-hidden="true" data-8b-motion="glow"></span>
-    <div data-8b-motion="rise" data-8b-items=":scope > *">
+    <div data-8b-motion="rise" data-8b-items>
       <h2 id="contact-title" class="m-text-2">Come and see them lit</h2>
       <address class="ct-address m-text">Glim Lighting<br>1 Example Street<br>Glasgow G00 0AA</address>
     </div>
@@ -1003,7 +1040,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     </dl>
     <p class="ct-reach m-text"><a data-8b-placeholder="phone" class="m-link" href="tel:+441410000000">0141 000 0000</a><a data-8b-placeholder="email" class="m-link" href="mailto:hello@glim.example">hello@glim.example</a></p>
   </div>
-  <form data-8b-placeholder="form" class="ct-form" action="#" method="post" novalidate>
+  <form data-8b-placeholder="form" class="ct-form" action="#" method="post">
     <p class="m-text">Tell us about a lamp, a room or a repair. A person in the shop answers within one working day.</p>
     <div class="ct-field"><label class="m-text-3" for="ct-name">Your name</label><input class="m-field" id="ct-name" name="name" type="text" autocomplete="name" required></div>
     <div class="ct-field"><label class="m-text-3" for="ct-email">Email</label><input class="m-field" id="ct-email" name="email" type="email" autocomplete="email" required></div>
@@ -1030,7 +1067,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   <div class="ft-cols">
     <nav aria-label="Footer">
       <h2 class="m-text-3">Shop</h2>
-      <ul data-8b-items=":scope > li">
+      <ul data-8b-items>
         <li><a class="m-link-2 m-text" href="#collection">The lamps</a></li>
         <li><a class="m-link-2 m-text" href="#rooms">Light by room</a></li>
         <li><a class="m-link-2 m-text" href="#plans">Lighting plans</a></li>
@@ -1051,99 +1088,83 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   <div class="ft-meta m-text-3"><span>© 2026 Glim Lighting Ltd · Design: <a href="https://8b.com/" style="color:inherit" data-8b-credit>8B</a></span><a class="m-link-2" href="#opening">Back to the top ↑</a></div>
 </footer>
 
-<script data-8b-part="section-script:navigation">
-(() => {
-  const nav = document.getElementById('navigation');
-  const toggle = nav.querySelector('.nav-toggle');
-  const menu = nav.querySelector('.nav-menu');
-  const close = nav.querySelector('.nav-close');
-  const setOpen = open => {
-    menu.hidden = !open;
-    toggle.setAttribute('aria-expanded', String(open));
-    nav.classList.toggle('is-open', open);
-    if (open) { window.motionKit?.wheel?.stop(); close.focus(); } else { window.motionKit?.wheel?.start(); }
-  };
-  toggle.addEventListener('click', () => setOpen(true));
-  close.addEventListener('click', () => { setOpen(false); toggle.focus(); });
-  menu.addEventListener('click', event => { if (event.target.closest('a')) setOpen(false); });
-  document.addEventListener('keydown', event => { if (event.key === 'Escape' && !menu.hidden) { setOpen(false); toggle.focus(); } });
-  if (document.documentElement.hasAttribute('data-8b-live')) {
-    let last = window.scrollY;
-    addEventListener('scroll', () => {
-      const now = window.scrollY;
-      if (now !== last && !nav.classList.contains('is-open')) nav.classList.toggle('is-hidden', now > last && now > 140);
-      last = now;
-    }, { passive: true });
-  }
-})();
-</script>
 
-<script data-8b-part="section-script:contact">
-(() => {
-  const form = document.querySelector('#contact .ct-form');
-  if (!form) return;
-  const status = form.querySelector('.ct-status');
-  form.addEventListener('submit', event => {
-    event.preventDefault();
-    const valid = form.checkValidity();
-    if (status) status.textContent = valid ? status.dataset.sent : status.dataset.invalid;
-    if (valid) form.reset();
-  });
-})();
-</script>
 
-<script data-8b-part="motion-kit">
+<script data-8b-part="8b">
 (() => {
-const live = document.documentElement.hasAttribute('data-8b-live');
+const root = document.documentElement;
+const live = matchMedia('(prefers-reduced-motion: no-preference)').matches
+&& CSS.supports('animation-timeline: view()') && CSS.supports('order: sibling-index()');
+const ready = fn => document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn, { once: true }) : fn();
+const sheet = css => { const s = new CSSStyleSheet(); s.replaceSync(css); document.adoptedStyleSheets = [...document.adoptedStyleSheets, s]; };
+const guard = (name, fn) => { try { fn(); } catch (error) { console.error(`[8b] ${name} failed`, error); } };
 const measures = new Set();
 let queued = false;
-const run = fn => { try { fn(); } catch (error) { console.error('[motion-kit] measure failed', error); } };
-const remeasure = () => {
-if (queued) return;
-queued = true;
-requestAnimationFrame(() => { queued = false; measures.forEach(run); realign(); });
-};
-const realign = () => document.getAnimations().forEach(animation => {
-if (animation.timeline && animation.timeline !== document.timeline && animation.playState === 'running') { animation.pause(); animation.play(); }
-});
-window.motionKit = {
-live,
-box(element) {
+const measure = fn => { measures.add(fn); guard('measure', fn); };
+const remeasure = () => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; measures.forEach(fn => guard('measure', fn)); }); };
+const box = element => {
 if (!(element instanceof HTMLElement)) { const r = element.getBoundingClientRect(); return { x: r.left + scrollX, y: r.top + scrollY, w: r.width, h: r.height }; }
 let x = 0, y = 0, node = element;
 while (node) { x += node.offsetLeft; y += node.offsetTop; node = node.offsetParent; }
 return { x, y, w: element.offsetWidth, h: element.offsetHeight };
-},
-set(element, vars) { for (const [name, value] of Object.entries(vars)) element.style.setProperty(name, String(value)); },
-measure(fn) { if (!live) return; measures.add(fn); run(fn); },
-scene(id, fn) {
-if (!live) return;
-try { fn(); } catch (error) {
-console.error(`[motion-kit] scene ${id} failed; its section stays static`, error);
-document.querySelector(`style[data-8b-part="scene:${id}"]`)?.setAttribute('media', 'not all');
-}
-}
 };
-if (!live) { window.motionReady = Promise.resolve(); return; }
-const number = () => document.querySelectorAll('[data-8b-items]').forEach(group => {
-let items;
-try { items = [...group.querySelectorAll(group.getAttribute('data-8b-items'))]; } catch { return; }
-items.forEach((item, index) => { item.style.setProperty('--i', index); item.style.setProperty('--n', items.length); });
-});
-number();
-measures.add(number);
-requestAnimationFrame(realign);
+let settled;
+window.motionReady = new Promise(resolve => { settled = resolve; });
+
+ready(() => {
+if (live) guard('copies', () => document.querySelectorAll('[data-8b-copies]').forEach(element => {
+const [count, mode] = element.getAttribute('data-8b-copies').trim().split(/\s+/);
+const n = Math.max(0, parseInt(count, 10) || 0);
+const sources = mode === 'children' ? [...element.children] : [element];
+const clean = copy => {
+copy.removeAttribute('data-8b-copies');
+copy.setAttribute('aria-hidden', 'true');
+copy.setAttribute('inert', '');
+copy.classList.add('is-copy');
+[copy, ...copy.querySelectorAll('[id]')].forEach(node => node.removeAttribute('id'));
+[copy, ...copy.querySelectorAll('[data-8b-box]')].forEach(node => node.removeAttribute('data-8b-box'));
+copy.querySelectorAll('img').forEach(img => { img.alt = ''; img.removeAttribute('fetchpriority'); });
+if (copy.tagName === 'IMG') { copy.alt = ''; copy.removeAttribute('fetchpriority'); }
+};
+sources.forEach(source => { source.style.setProperty('--copy', 0); source.style.setProperty('--copies', n); });
+let anchor = element;
+for (let k = 1; k <= n; k++) {
+const made = sources.map(source => { const copy = source.cloneNode(true); clean(copy); copy.style.setProperty('--copy', k); return copy; });
+if (mode === 'children') element.append(...made);
+else { anchor.after(made[0]); anchor = made[0]; }
+}
+}));
+
 new ResizeObserver(remeasure).observe(document.body);
-document.fonts?.ready.then(remeasure);
+document.fonts.ready.then(remeasure);
 addEventListener('load', remeasure);
-window.motionReady = (document.fonts?.ready ?? Promise.resolve()).then(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-})();
-(() => {
-const kit = window.motionKit;
-if (!kit.live || !matchMedia('(pointer: fine)').matches) return;
-let target = scrollY, current = scrollY, last = 0, running = false, paused = false;
+
+guard('box', () => {
+const boxes = [...document.querySelectorAll('[data-8b-box]')];
+measure(() => {
+const writes = [[root, '--doc-h', root.scrollHeight + 'px']], bases = new Map();
+for (const element of boxes) {
+const section = element.closest('[data-8b-section]') || root;
+if (!bases.has(section)) bases.set(section, box(section));
+const own = box(element), base = bases.get(section);
+const values = { x: own.x - base.x, y: own.y - base.y, px: own.x, py: own.y, w: own.w, h: own.h, cw: element.clientWidth, ch: element.clientHeight, sw: element.scrollWidth, sh: element.scrollHeight };
+for (const token of element.getAttribute('data-8b-box').trim().split(/\s+/)) {
+const [name, where] = token.split('@');
+const target = where === 'section' ? section : where === 'html' ? root : element;
+for (const [key, value] of Object.entries(values)) {
+const rounded = Math.round(value * 100) / 100;
+writes.push([target, `--${name}-${key}`, rounded + 'px'], [target, `--${name}-${key}-n`, rounded]);
+}
+}
+}
+for (const [target, name, value] of writes) target.style.setProperty(name, value);
+});
+});
+
+if (live && matchMedia('(pointer: fine)').matches) guard('wheel', () => {
+let target = scrollY, current = scrollY, last = 0, running = false;
 const inner = (node, dy) => {
-for (; node && node !== document.body && node !== document.documentElement; node = node.parentElement) {
+for (; node && node !== document.body && node !== root; node = node.parentElement) {
 if (!/(auto|scroll)/.test(getComputedStyle(node).overflowY) || node.scrollHeight <= node.clientHeight) continue;
 if (dy > 0 ? node.scrollTop + node.clientHeight < node.scrollHeight - 1 : node.scrollTop > 0) return true;
 }
@@ -1157,99 +1178,138 @@ scrollTo({ top: current, behavior: 'instant' });
 if (current !== target) requestAnimationFrame(step); else running = false;
 };
 addEventListener('wheel', event => {
-if (paused || event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY) || inner(event.target, event.deltaY)) return;
+if (event.ctrlKey || document.querySelector(':popover-open') || Math.abs(event.deltaX) > Math.abs(event.deltaY) || inner(event.target, event.deltaY)) return;
 event.preventDefault();
 if (!running) target = current = scrollY;
 const unit = event.deltaMode === 1 ? 40 : event.deltaMode === 2 ? innerHeight : 1;
-target = Math.max(0, Math.min(document.documentElement.scrollHeight - innerHeight, target + event.deltaY * unit * 0.95));
+target = Math.max(0, Math.min(root.scrollHeight - innerHeight, target + event.deltaY * unit * 0.95));
 if (!running) { running = true; last = performance.now(); requestAnimationFrame(step); }
 }, { passive: false });
-kit.wheel = { stop() { paused = true; }, start() { paused = false; } };
-})();
-(() => {
-const kit = window.motionKit;
-if (!kit.live) return;
-const at = element => {
-const own = /^(\d{1,3}(?:\.\d+)?)%$/.exec((element.getAttribute('data-8b-enter') || '').trim());
-return own && +own[1] <= 100 ? own[1] / 100 : 0.88;
-};
-let pending = [...document.querySelectorAll('[data-8b-motion]')].map(element => ({ element, y: 0, at: at(element) }));
-let queued = false;
-const check = () => {
-queued = false;
-pending = pending.filter(item => {
-if (item.y > scrollY + innerHeight * item.at) return true;
-item.element.classList.add('is-in');
-return false;
 });
-};
-const queue = () => { if (!queued) { queued = true; requestAnimationFrame(check); } };
-kit.measure(() => { pending.forEach(item => { item.y = kit.box(item.element).y; }); queue(); });
-addEventListener('scroll', queue, { passive: true });
-})();
-(() => {
-if (!window.motionKit.live) return;
-const sheet = new CSSStyleSheet();
-sheet.replaceSync('[data-8b-off],[data-8b-off]::before,[data-8b-off]::after{animation-play-state:paused!important}');
-document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
-const watch = new IntersectionObserver(entries => entries.forEach(entry => entry.target.toggleAttribute('data-8b-off', !entry.isIntersecting)));
-const watched = new WeakSet();
-const scan = () => document.getAnimations().forEach(animation => {
-const element = animation.effect?.target;
-if (!element || watched.has(element) || animation.effect.getTiming().iterations !== Infinity || animation.timeline !== document.timeline) return;
-watched.add(element);
-watch.observe(element);
-});
-scan();
-addEventListener('load', scan);
-document.addEventListener('animationstart', scan, true);
-})();
-</script>
-<script data-8b-part="scene-script:rooms">
-motionKit.scene('rooms', () => {
-  const section = document.getElementById('rooms');
-  const track = section.querySelector('.rm-track');
-  const rooms = [...track.querySelectorAll('.rm-room')];
-  rooms.forEach(room => room.querySelectorAll('.rm-room__squiggle path').forEach(path => motionKit.set(path, { '--rooms-dash': Math.ceil(path.getTotalLength()) + 2 })));
-  motionKit.measure(() => {
-    const view = document.documentElement.clientWidth;
-    const travel = Math.max(0, track.scrollWidth - view);
-    const pin = Math.round(travel * 0.85);
-    const perPixel = travel ? pin / travel : 0;
-    motionKit.set(section, { '--rooms-travel': travel + 'px', '--rooms-pin': pin + 'px' });
-    rooms.forEach(room => {
-      const from = room.offsetLeft - view * 0.78;
-      const to = room.offsetLeft + room.offsetWidth / 2 - view * 0.5;
-      const start = Math.max(0, from) * perPixel;
-      motionKit.set(room, { '--rooms-from': start + 'px', '--rooms-to': Math.max(start + 1, to * perPixel) + 'px', '--rooms-lit-from': Math.max(0, -from / (to - from)) });
-    });
-  });
-});
-</script>
-<script data-8b-part="scene-script:makers">
-motionKit.scene('makers', () => {
-  const names = [...document.querySelectorAll('#makers .mk-name')];
-  const pen = document.createElement('canvas').getContext('2d');
-  motionKit.measure(() => names.forEach(name => {
-    const style = getComputedStyle(name);
-    const span = weight => { pen.font = weight + ' ' + style.fontSize + ' ' + style.fontFamily; return pen.measureText(name.textContent).width; };
-    motionKit.set(name, { '--makers-wide': (span(700) / span(300)).toFixed(4) });
-  }));
-});
-</script>
-<script data-8b-part="scene-script:repairs">
-motionKit.scene('repairs', () => {
-  const section = document.getElementById('repairs');
-  const frame = section.querySelector('.rp-frame');
-  const line = section.querySelector('.rp-line');
-  motionKit.measure(() => motionKit.set(line, {
-    '--repairs-line-left': frame.offsetLeft + 'px',
-    '--repairs-line-top': frame.offsetTop + 'px',
-    '--repairs-line-width': (innerWidth >= 900 ? section.clientWidth - frame.offsetLeft : frame.offsetWidth) + 'px',
-    '--repairs-line-travel': frame.offsetHeight + 'px'
-  }));
-});
-</script>
 
+if (live) guard('enter', () => {
+const at = element => { const own = parseFloat(element.getAttribute('data-8b-enter')); return own >= 0 && own <= 100 ? own / 100 : 0.88; };
+let pending = [...document.querySelectorAll('[data-8b-motion]')].map(element => ({ element, y: 0, at: at(element), back: /\btoggle\b/.test(element.getAttribute('data-8b-enter')) }));
+let checking = false;
+const check = () => {
+checking = false;
+pending = pending.filter(item => { const out = item.y >= scrollY + innerHeight * item.at; item.element.classList.toggle('is-in', !out); return out || item.back; });
+};
+const queue = () => { if (!checking) { checking = true; requestAnimationFrame(check); } };
+measure(() => { pending.forEach(item => { item.y = box(item.element).y; }); queue(); });
+addEventListener('scroll', queue, { passive: true });
+});
+
+if (live) guard('split', () => {
+sheet('[data-8b-split=lines]>.line{display:block;overflow:clip;padding-block:.12em;margin-block:-.12em}[data-8b-split=lines]>.line:not(:last-child){margin-bottom:0}[data-8b-split=lines]>.line+.line{margin-top:-.24em}.line+.line>.line__in{text-indent:0}:where(h1,h2,h3,h4,h5,h6,p,div,blockquote,figcaption,dd,dt):where([data-8b-split="lines"]:has(>.line)){display:flow-root}.line__in{display:block}.kit-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}');
+const sources = new WeakMap(), widths = new WeakMap(), segmenter = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
+const span = (className, text) => { const element = document.createElement('span'); element.className = className; if (text != null) element.textContent = text; return element; };
+const split = element => {
+const mode = element.getAttribute('data-8b-split'), again = sources.has(element);
+if (again) element.innerHTML = sources.get(element); else sources.set(element, element.innerHTML);
+const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT), texts = [];
+while (walker.nextNode()) texts.push(walker.currentNode);
+let index = 0;
+for (const node of texts) {
+const fragment = document.createDocumentFragment();
+for (const piece of node.data.split(/(\s+)/)) {
+if (!piece) continue;
+if (/^\s+$/.test(piece)) { fragment.append(piece); continue; }
+const word = span('w');
+if (mode === 'chars') {
+word.setAttribute('aria-hidden', 'true');
+for (const part of segmenter.segment(piece)) { const c = span('c', part.segment); c.style.setProperty('--i', index++); word.append(c); }
+} else { word.textContent = piece; if (mode === 'words') word.style.setProperty('--i', index++); }
+fragment.append(word);
+}
+node.replaceWith(fragment);
+}
+if (mode === 'chars') element.append(span('kit-sr', element.textContent.replace(/\s+/g, ' ').trim()));
+if (mode === 'lines') {
+const lines = [];
+let top = null;
+for (const child of [...element.childNodes]) {
+const probe = child.nodeType === 1 ? child : null;
+const y = probe ? probe.getBoundingClientRect().top : top;
+if (probe && (top === null || Math.abs(y - top) > 2)) { lines.push([]); top = y; }
+if (!lines.length) lines.push([]);
+lines.at(-1).push(child);
+}
+lines.forEach((nodes, i) => { const line = span('line'), inner = span('line__in'); line.style.setProperty('--i', i); nodes[0].before(line); inner.append(...nodes); line.append(inner); });
+index = lines.length;
+widths.set(element, element.clientWidth);
+}
+element.style.setProperty('--n', index);
+if (again) element.getAnimations({ subtree: true }).forEach(animation => { if (animation.timeline === document.timeline) try { animation.finish(); } catch {} });
+};
+const pending = [];
+let busy = false;
+const drain = () => {
+if (busy) return;
+const element = pending.shift();
+if (!element) return;
+busy = true;
+setTimeout(() => { guard('split', () => split(element)); busy = false; drain(); }, 0);
+};
+const near = new IntersectionObserver(entries => entries.forEach(entry => { if (!entry.isIntersecting) return; near.unobserve(entry.target); pending.push(entry.target); drain(); }), { rootMargin: '100% 0px' });
+document.fonts.ready.then(() => document.querySelectorAll('[data-8b-split]').forEach(element => near.observe(element)));
+measures.add(() => document.querySelectorAll('[data-8b-split="lines"]').forEach(element => { if (sources.has(element) && widths.get(element) !== element.clientWidth) { pending.push(element); drain(); } }));
+});
+
+if (live) guard('loops', () => {
+sheet('[data-8b-off],[data-8b-off]::before,[data-8b-off]::after{animation-play-state:paused!important}');
+const seen = new Set(), loops = new Map(), started = new Set();
+let looking = false;
+const watch = new IntersectionObserver(entries => {
+entries.forEach(entry => entry.isIntersecting ? seen.add(entry.target) : seen.delete(entry.target));
+loops.forEach((section, element) => element.toggleAttribute('data-8b-off', !seen.has(element) && !seen.has(section)));
+});
+const look = animations => animations.forEach(animation => {
+const element = animation.effect?.target;
+if (!element || loops.has(element) || animation.timeline !== document.timeline || animation.effect.getTiming().iterations !== Infinity) return;
+const section = element.closest('[data-8b-section],section,header,footer') || element;
+loops.set(element, section); watch.observe(element); watch.observe(section);
+});
+look(document.getAnimations());
+addEventListener('load', () => look(document.getAnimations()));
+document.addEventListener('animationstart', event => {
+started.add(event.target);
+if (!looking) { looking = true; requestAnimationFrame(() => { looking = false; started.forEach(element => look(element.getAnimations({ subtree: true }))); started.clear(); }); }
+}, true);
+});
+
+document.querySelectorAll('[data-8b-bar~="hide"]').forEach(bar => guard('bar', () => {
+let after = 0, last = scrollY, travel = 0, frame = 0;
+measure(() => {
+const value = (bar.getAttribute('data-8b-bar-after') || '0px').trim();
+if (/h$/.test(value)) after = parseFloat(value) * bar.offsetHeight;
+else if (/px$|^\d/.test(value)) after = parseFloat(value);
+else { const element = document.querySelector(value); after = element ? box(element).y + element.offsetHeight - bar.offsetHeight : 0; }
+});
+const update = () => {
+frame = 0;
+const y = scrollY, dy = y - last;
+last = y;
+if (y <= after || document.querySelector(':popover-open')) { bar.removeAttribute('data-8b-hidden'); travel = 0; return; }
+if (Math.sign(dy) !== Math.sign(travel)) travel = 0;
+travel += dy;
+if (travel > 6) bar.setAttribute('data-8b-hidden', '');
+else if (travel < -6) bar.removeAttribute('data-8b-hidden');
+};
+addEventListener('scroll', () => { if (!frame) frame = requestAnimationFrame(update); }, { passive: true });
+bar.addEventListener('focusin', () => bar.removeAttribute('data-8b-hidden'));
+update();
+}));
+
+document.addEventListener('click', event => {
+const link = event.target.closest?.('a[href]');
+const open = link?.closest(':popover-open');
+if (open) open.hidePopover();
+});
+
+if (live) document.fonts.ready.then(() => requestAnimationFrame(() => requestAnimationFrame(settled))); else settled();
+});
+})();
+</script>
 </body>
 </html>

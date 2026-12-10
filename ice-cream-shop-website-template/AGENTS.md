@@ -14,13 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The motion parts `motion-gate` (head: sets `data-8b-live` on `<html>` only with scroll-driven animation support and no reduced motion), `motion-kit` and `motion`, and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
-- Selectors the scripts use:
-  - `section-script:navigation`: `.nav__menu` `.nav__overlay` `.nav__close`
-  - `section-script:visit`: `.visit__form` `.visit__status` `data-sent`
-  - `scene-script:cross`: `.reviews__band--a` `.reviews__track` `.reviews__band--b` `.reviews__band`
-  - `scene-script:peel`: `.q` `.q__card` `.q__phrase`
-  - `scene-script:fan`: `.plan`
+- The parts `tokens`, `base`, `system`, `layers`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `melty.` is 6.
 - The footer wordmark gets its size from style="--len:6", the number of characters in melty. including the period: update it when the name changes. The inline kit splits the wordmark into letters (data-8b-split="chars") for the melt.
 - The stickers, the ink outlines, hard shadows and highlight boxes are CSS: recolour them through the colour variables in :root.
@@ -35,7 +29,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 - Book a Saturday button in the churn school: now #visit; owner's target: your workshop booking page.
 - Cups, cones and pints link in the flavours section, and the birthday booking link in the questions: now #prices and #visit; owner's target: keep them, or point the birthday link at your booking page.
 - Instagram and TikTok icons and the email icon in the footer: now the Instagram and TikTok home pages, and a mailto link; owner's target: your own profiles and email.
-- The form in `#visit` (fields `name`, `email`, `topic`, `date`, `guests`, `note`) sends nothing; `section-script:visit` handles its submit in the page (read it before you connect a service). Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it and the script.
+- The form in `#visit` (fields `name`, `email`, `topic`, `date`, `guests`, `note`) sends nothing. Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it.
 - The name Melty (any letter case); the favicon letter and colours in `<link rel="icon">`.
 - Photos (18, Unsplash: opening 1, flavours 5, morning 3, questions 3, prices 1, neighbours 2, school 1, club 1, visit 1): `src`, no `srcset`/`sizes`, `width`/`height` to the ratio, `alt`, CREDITS.md.
 - `<title>`, meta description, og tags.

@@ -14,13 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The motion parts `motion-gate` (head: sets `data-8b-live` on `<html>` only with scroll-driven animation support and no reduced motion), `motion-kit` and `motion`, and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
-- Selectors the scripts use:
-  - `section-script:site-nav`: `.nav__menu` `.nav__close`
-  - `section-script:visit`: `.visit__form` `.visit__status`
-  - `scene-script:programme`: `.programme__days` `.programme__day` `.programme__still` `.programme__pane`
-  - `scene-script:picks`: `.picks__notes` `.picks__note`
-  - `scene-script:seasons`: `.seasons__pin` `.seasons__track` `.m-window__pane`
+- The parts `tokens`, `base`, `system`, `layers`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `Halide` is 6.
 - The programme scene pairs the six day tiles with the six stills by position; add or remove a day and a still together.
 - The booth gate is written for four frames (data-8b-fixed="4"): the keyframes of scene:booth step the strip, the sprocket columns and the shutter in three moves. A fifth frame needs new keyframes.
@@ -37,7 +31,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 - Join Halide button in the membership ticket: now #visit; owner's target: your membership sign-up page.
 - Open the map link in the visit section: now an OpenStreetMap search for Leith Edinburgh; owner's target: a map link to your venue.
 - Newsletter link in the footer pill row, and the Send me the monthly programme checkbox in the form: now #visit (the link); the checkbox is sent with the form, which sends nothing yet; owner's target: your mailing-list sign-up page, and a form service for the checkbox.
-- The form in `#visit` (fields `name`, `email`, `message`, `newsletter`) sends nothing; `section-script:visit` handles its submit in the page (read it before you connect a service). Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it and the script.
+- The form in `#visit` (fields `name`, `email`, `message`, `newsletter`) sends nothing. Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it.
 - The name Halide (any letter case); the favicon letter and colours in `<link rel="icon">`.
 - Photos (22, Unsplash: opening 1, programme 6, booth 4, rooms 2, picks 2, bar 2, seasons 4, visit 1): `src`, no `srcset`/`sizes`, `width`/`height` to the ratio, `alt`, CREDITS.md.
 - `<title>`, meta description, og tags.

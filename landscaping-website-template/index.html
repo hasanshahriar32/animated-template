@@ -93,6 +93,11 @@ button, input, select, textarea { font: inherit; color: inherit; }
 @media (max-width: 700px) { body { font-size: 16px; } }
 }
 </style>
+<style data-8b-part="8b-style">
+@property --i { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --n { syntax: '<number>'; inherits: true; initial-value: 0; }
+@layer base { [data-8b-items] > * { --i: calc(sibling-index() - 1); --n: sibling-count(); } }
+</style>
 <style data-8b-part="system">
 @layer atoms {
 @property --plot-x { syntax: '<length>'; inherits: false; initial-value: 0px; }
@@ -293,8 +298,8 @@ textarea.m-field__input { min-height: 120px; resize: vertical; }
   display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 64px; padding: 0 18px 0 0;
   border-radius: var(--radius-1); transition: transform .5s cubic-bezier(.6, 0, .2, 1), background-color .3s ease;
 }
-#navigation[data-state="float"] { background: var(--color-1); outline: 1px solid var(--color-6); outline-offset: -1px; }
-#navigation[data-state="hidden"] { transform: translateY(calc(-100% - var(--space-1) - 4px)); }
+#navigation:not([data-8b-hidden]) { background: var(--color-1); outline: 1px solid var(--color-6); outline-offset: -1px; }
+:root #navigation:where(#navigation[data-8b-hidden]) { transform: translateY(calc(-100% - var(--space-1) - 4px)); }
 #navigation .nav__logo {
   justify-self: start; display: flex; align-items: center; height: 64px; padding: 0 24px;
   font-size: 31px; font-weight: 750; letter-spacing: -0.05em; line-height: 1; text-decoration: none;
@@ -319,8 +324,11 @@ textarea.m-field__input { min-height: 120px; resize: vertical; }
   #navigation .nav__links, #navigation .nav__cta { display: none; }
   #navigation .nav__menu { display: inline-flex; }
 }
-#navigation[data-state="top"] { background: var(--color-1); outline: 1px solid var(--color-6); outline-offset: -1px; }
 }
+@layer sections {
+#navigation #menu[popover]:not(:popover-open) { display: none; }
+}
+@layer base { #navigation :where(#menu[popover]) { position: static; inset: auto; margin: 0; border: 0; padding: 0; width: auto; height: auto; max-width: none; max-height: none; overflow: visible; color: inherit; background-color: transparent; } }
 </style>
 <style data-8b-part="section:opening">
 @layer sections {
@@ -368,13 +376,13 @@ textarea.m-field__input { min-height: 120px; resize: vertical; }
 #opening .op__never li { display: flex; align-items: center; gap: 10px; }
 #opening .op__never li::before { content: ""; width: 14px; height: 1.5px; background: currentColor; }
 @media (prefers-reduced-motion: no-preference) {
-  #opening .op__title { animation: op-rise 1s cubic-bezier(.2, .7, .1, 1) backwards; }
-  #opening .op__plot { animation: op-lift 1.1s cubic-bezier(.2, .7, .1, 1) backwards; }
-  #opening .op__field { animation: op-tab .9s .15s cubic-bezier(.5, 0, .1, 1) backwards; }
+  #opening .op__sprout svg { transform-origin: 50% 90%; }
 }
 @keyframes op-rise { from { transform: translateY(0.45em); } }
 @keyframes op-lift { from { transform: translateY(56px); } }
 @keyframes op-tab { from { --plot-tlw: 40px; --plot-tlh: 20px; } }
+@keyframes op-pan { from { transform: translate3d(-44px, 10px, 0) scale(1.02); } to { transform: translate3d(44px, -14px, 0) scale(1.06); } }
+@keyframes op-sway { from { transform: rotate(-12deg); } to { transform: rotate(12deg); } }
 @media (max-width: 700px) {
   #opening .op__field-wrap { height: max(56svh, 400px); }
   #opening .op__field { --plot-tlw: 118px; --plot-tlh: 56px; padding: 0 20px 26px; }
@@ -398,11 +406,6 @@ textarea.m-field__input { min-height: 120px; resize: vertical; }
 @media (max-width: 700px) {
   #opening .op__foot { gap: 16px; }
   #opening .op__cta { gap: 10px 20px; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  #opening .op__sline { animation: op-rise 1s cubic-bezier(.2, .7, .1, 1) backwards; }
-  #opening .op__sline:nth-child(2) { animation-delay: .08s; }
-  #opening .op__sline:nth-child(3) { animation-delay: .16s; }
 }
 }
 </style>
@@ -446,8 +449,7 @@ textarea.m-field__input { min-height: 120px; resize: vertical; }
 @layer sections {
 #services { padding: calc(var(--space-2) * .6) 0 var(--space-2); }
 #services .sv__board {
-  --sv-board-h: max(min(80svh, 740px), 520px);
-  position: relative; height: var(--sv-board-h); margin: 0 calc(var(--space-1) - 5px); container-type: size;
+  position: relative; height: min(80svh, 740px); min-height: 520px; margin: 0 calc(var(--space-1) - 5px); container-type: size;
 }
 #services .sv__bed {
   position: absolute; inset: 0;
@@ -476,7 +478,7 @@ textarea.m-field__input { min-height: 120px; resize: vertical; }
 }
 #services .sv__text { padding: 12px 16px; border-radius: calc(var(--radius-1) * .75); background: var(--color-1); }
 @media (max-width: 700px) {
-  #services .sv__board { --sv-board-h: max(78svh, 560px); }
+  #services .sv__board { height: 78svh; min-height: 560px; }
   #services .sv__img { left: 0; width: 100%; height: 52%; }
   #services .sv__bed--1 .sv__img { top: 0; }
   #services .sv__bed--2 .sv__img { left: 0; top: 16%; }
@@ -523,8 +525,8 @@ textarea.m-field__input { min-height: 120px; resize: vertical; }
 <style data-8b-part="section:gardens">
 @layer sections {
 #gardens { padding: var(--space-2) 0 calc(var(--space-2) * .5); }
-#gardens .gd__list { --gd-gap: max(22svh, 150px); --gd-height: max(min(70svh, 640px), 460px); display: grid; gap: var(--gd-gap); padding: 0 var(--space-1); }
-#gardens .gd__item { position: relative; height: var(--gd-height); container-type: inline-size; }
+#gardens .gd__list { --gd-gap: max(22svh, 150px); display: grid; gap: var(--gd-gap); padding: 0 var(--space-1); }
+#gardens .gd__item { --gd-h: max(min(70svh, 640px), 460px); position: relative; height: var(--gd-h); container-type: inline-size; }
 #gardens .gd__inner { position: absolute; inset: 0; transform-origin: 50% 0; }
 #gardens .gd__frame {
   --plot-tlw: min(46cqw, 470px); --plot-tlh: 104px; --plot-brw: min(60cqw, 660px); --plot-brh: 104px;
@@ -543,7 +545,7 @@ textarea.m-field__input { min-height: 120px; resize: vertical; }
 #gardens .gd__facts dt { color: var(--color-4); }
 #gardens .gd__facts dd { font-size: 17px; line-height: 1.35; }
 @media (max-width: 700px) {
-  #gardens .gd__list { --gd-height: max(64svh, 500px); }
+  #gardens .gd__item { --gd-h: max(64svh, 500px); }
   #gardens .gd__frame { --plot-tlw: 78cqw; --plot-tlh: 90px; --plot-brw: 92cqw; --plot-brh: 150px; }
   #gardens .gd__name { width: 78cqw; height: 90px; padding-right: 12px; }
   #gardens .gd__facts { width: 92cqw; height: 150px; grid-template-columns: 1fr 1fr; gap: 10px 16px; padding: 0 4px 6px 20px; }
@@ -561,7 +563,7 @@ textarea.m-field__input { min-height: 120px; resize: vertical; }
   padding: 18px 0; border-top: 1.5px dashed var(--color-2);
 }
 #materials .mt__row:last-child { border-bottom: 1.5px dashed var(--color-2); }
-#materials .mt__thumb { position: relative; aspect-ratio: 16 / 10; border-radius: calc(var(--radius-1) * .8); overflow: hidden; background: var(--color-6); }
+#materials .mt__thumb { position: relative; aspect-ratio: 16 / 10; border-radius: var(--motion-plot-radius); overflow: hidden; background: var(--color-6); }
 #materials .mt__thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 #materials .mt__from { justify-self: end; text-align: right; color: var(--color-4); }
 @media (max-width: 860px) {
@@ -597,6 +599,9 @@ textarea.m-field__input { min-height: 120px; resize: vertical; }
   #seasons .ss__photo { min-height: 0; aspect-ratio: 4 / 3; }
   #seasons .ss__body { padding: 0 6px 6px; }
 }
+}
+@layer sections {
+#seasons .ss-pin-room { display: contents; }
 }
 </style>
 <style data-8b-part="section:voices">
@@ -654,7 +659,7 @@ textarea.m-field__input { min-height: 120px; resize: vertical; }
 #contact { padding: 0 var(--space-1) var(--space-1); }
 #contact .ct__plot { position: relative; container-type: inline-size; }
 #contact .ct__panel {
-  --plot-trw: min(34cqw, 420px); --plot-trh: 248px;
+  --ct-trw: min(34cqw, 420px); --ct-trh: 248px; --plot-trw: var(--ct-trw); --plot-trh: var(--ct-trh);
   display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 40px 5vw; padding: clamp(40px, 5vw, 72px);
 }
 #contact .ct__intro { display: grid; align-content: start; gap: 24px; max-width: 34em; }
@@ -699,36 +704,31 @@ textarea.m-field__input { min-height: 120px; resize: vertical; }
 }
 }
 </style>
-
-<style data-8b-part="motion">
+<style data-8b-part="motion" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] { --ease-power3-out: linear(0, 0.0963, 0.1855, 0.2679, 0.3439, 0.4138, 0.478, 0.5367, 0.5904, 0.6392, 0.6836, 0.7237, 0.7599, 0.7924, 0.8215, 0.8474, 0.8704, 0.8907, 0.9085, 0.924, 0.9375, 0.9491, 0.959, 0.9674, 0.9744, 0.9802, 0.985, 0.9888, 0.9919, 0.9943, 0.9961, 0.9974, 0.9984, 0.9991, 0.9995, 0.9998, 0.9999, 1, 1, 1, 1); }
-[data-8b-live] [data-8b-motion~="rise"] .line__in { animation-name: motion-rise-line-in-translate; animation-duration: 0.9s; animation-delay: calc(0s + 0.09s * var(--i)); animation-timing-function: var(--ease-power3-out); animation-fill-mode: both; animation-play-state: paused; transform: none; }
-[data-8b-live] [data-8b-motion~="rise"].is-in .line__in { animation-play-state: running; }
+html { --ease-power3-out: linear(0, 0.0776 2%, 0.1542 4.1%, 0.2259 6.2%, 0.2929 8.3%, 0.3555 10.4%, 0.4165 12.6%, 0.4731 14.8%, 0.5277 17.1%, 0.578 19.4%, 0.626 21.8%, 0.6699 24.2%, 0.7097 26.6%, 0.7473 29.1%, 0.7824 31.7%, 0.8137 34.3%, 0.8425 37%, 0.8669 39.6%, 0.8884 42.2%, 0.9085 45%, 0.9258 47.8%, 0.9409 50.7%, 0.9544 53.8%, 0.9658 57%, 0.9752 60.3%, 0.9883 67.1%, 0.9961 75%, 0.9994 84.3%, 1); }
+[data-8b-motion~="rise"] .line__in { animation-name: motion-rise-line-in-translate; animation-duration: 0.9s; animation-delay: calc(0s + 0.09s * var(--i)); animation-timing-function: var(--ease-power3-out); animation-fill-mode: both; animation-play-state: paused; transform: none; }
+[data-8b-motion~="rise"].is-in .line__in { animation-play-state: running; }
 @keyframes motion-rise-line-in-translate { 0% { translate: 0px calc(105% + 0.126em); } 100% { translate: 0px 0px; } }
-[data-8b-live] [data-8b-motion~="plot"] { --motion-plot-radius: calc(var(--radius-1) * .8); --motion-plot-ease: linear(0, 0, 0.0001, 0.0003, 0.0008, 0.002, 0.004, 0.0075, 0.0128, 0.0205, 0.0313, 0.0458, 0.0648, 0.0893, 0.12, 0.1582, 0.2048, 0.261, 0.3281, 0.4073, 0.5, 0.5927, 0.672, 0.739, 0.7952, 0.8418, 0.88, 0.9107, 0.9352, 0.9542, 0.9688, 0.9795, 0.9872, 0.9925, 0.996, 0.998, 0.9992, 0.9997, 1, 1, 1); animation-name: motion-plot-open; animation-duration: 1.1s; animation-timing-function: var(--motion-plot-ease); animation-fill-mode: backwards; animation-play-state: paused; }
-[data-8b-live] [data-8b-motion~="plot"].is-in { animation-play-state: running; }
-@keyframes motion-plot-open { from { clip-path: inset(0% 100% 100% 0% round var(--motion-plot-radius)); } to { clip-path: inset(0% 0% 0% 0% round var(--motion-plot-radius)); } }
+html { --ease-power3-inout: linear(0, 0 2.5%, 0.0001 5%, 0.0003 7.5%, 0.0008 10%, 0.002 12.5%, 0.004 15%, 0.0075 17.5%, 0.0128 20%, 0.0205 22.5%, 0.0313 25%, 0.0458 27.5%, 0.0648 30%, 0.0893 32.5%, 0.12 35%, 0.1582 37.5%, 0.2048 40%, 0.261 42.5%, 0.3281 45%, 0.4073 47.5%, 0.5 50%, 0.5927 52.5%, 0.672 55%, 0.739 57.5%, 0.7952 60%, 0.8418 62.5%, 0.88 65%, 0.9107 67.5%, 0.9352 70%, 0.9542 72.5%, 0.9688 75%, 0.9795 77.5%, 0.9872 80%, 0.9925 82.5%, 0.996 85%, 0.998 87.5%, 0.9992 90%, 0.9997 92.5%, 1 95%, 1 97.5%, 1); }
+[data-8b-motion~="plot"] { animation-name: motion-plot; animation-duration: 1.1s; animation-timing-function: var(--ease-power3-inout); animation-fill-mode: backwards; animation-play-state: paused; }
+[data-8b-motion~="plot"].is-in { animation-play-state: running; }
+@keyframes motion-plot { 0% { clip-path: inset(0% 100% 100% 0% round var(--motion-plot-radius, 0px)); } 100% { clip-path: inset(0% 0% 0% 0% round var(--motion-plot-radius, 0px)); } }
+[data-8b-motion~="mark"] { display: block; position: absolute; inset-inline-start: 0; width: 0; height: 0; pointer-events: none; }
+}
 }
 </style>
-<style data-8b-part="scene:opening">
+<style data-8b-part="scene:principles" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] #opening .op__pan { animation: opening-pan 9s ease-in-out infinite alternate; }
-[data-8b-live] #opening .op__sprout svg { animation: opening-sway 2.6s ease-in-out infinite alternate; transform-origin: 50% 90%; }
-[data-8b-live] #opening[data-loops="off"] .op__pan, [data-8b-live] #opening[data-loops="off"] .op__sprout svg { animation-play-state: paused; }
-@keyframes opening-pan { from { transform: translate3d(-44px, 10px, 0) scale(1.02); } to { transform: translate3d(44px, -14px, 0) scale(1.06); } }
-@keyframes opening-sway { from { transform: rotate(-12deg); } to { transform: rotate(12deg); } }
-}
-</style>
-<style data-8b-part="scene:principles">
-@layer scenes {
-[data-8b-live] #principles .pr__bands > li:nth-of-type(2) { view-timeline: --principles-t1 block; view-timeline-inset: 0; }
-[data-8b-live] #principles .pr__bands > li:nth-of-type(3) { view-timeline: --principles-t2 block; view-timeline-inset: 0; }
-[data-8b-live] #principles .pr__bands > li:nth-of-type(4) { view-timeline: --principles-t3 block; view-timeline-inset: 0; }
-[data-8b-live] #principles .pr__bands > li:is(:nth-of-type(2), :nth-of-type(3), :nth-of-type(4)) > .pr__inner { animation-range: cover 0% cover 50vh; animation-timing-function: linear; animation-fill-mode: both; transform: none; }
-[data-8b-live] #principles .pr__bands > li:nth-of-type(2) > .pr__inner { animation-timeline: --principles-t1; }
-[data-8b-live] #principles .pr__bands > li:nth-of-type(3) > .pr__inner { animation-timeline: --principles-t2; }
-[data-8b-live] #principles .pr__bands > li:nth-of-type(4) > .pr__inner { animation-timeline: --principles-t3; }
+#principles .pr__bands > li:nth-of-type(2) { view-timeline: --principles-t1 block; view-timeline-inset: 0; }
+#principles .pr__bands > li:nth-of-type(3) { view-timeline: --principles-t2 block; view-timeline-inset: 0; }
+#principles .pr__bands > li:nth-of-type(4) { view-timeline: --principles-t3 block; view-timeline-inset: 0; }
+#principles .pr__bands > li:is(:nth-of-type(2), :nth-of-type(3), :nth-of-type(4)) > .pr__inner { animation-range: cover 0% cover 50vh; animation-timing-function: linear; animation-fill-mode: both; transform: none; }
+#principles .pr__bands > li:nth-of-type(2) > .pr__inner { animation-timeline: --principles-t1; }
+#principles .pr__bands > li:nth-of-type(3) > .pr__inner { animation-timeline: --principles-t2; }
+#principles .pr__bands > li:nth-of-type(4) > .pr__inner { animation-timeline: --principles-t3; }
 @keyframes principles-div-pr-inner-translate-d { 0% { translate: 0px -50%; } 100% { translate: 0px 0px; } }
 @keyframes principles-div-pr-inner-translate-m { 0% { translate: 0px -42.048%; } 100% { translate: 0px 0px; } }
 @keyframes principles-div-pr-inner-rotate { 0% { rotate: 1.6deg; } 100% { rotate: 0deg; } }
@@ -736,111 +736,170 @@ textarea.m-field__input { min-height: 120px; resize: vertical; }
 @keyframes principles-div-pr-inner-translate-2 { 0% { translate: 0px -41.961%; } 100% { translate: 0px 0px; } }
 @keyframes principles-div-pr-inner-translate-3 { 0% { translate: 0px -41.948%; } 100% { translate: 0px 0px; } }
 @media (min-width: 701px) {
-  [data-8b-live] #principles .pr__bands > li:nth-of-type(2) > .pr__inner { animation-name: principles-div-pr-inner-translate-d, principles-div-pr-inner-rotate; }
-  [data-8b-live] #principles .pr__bands > li:nth-of-type(3) > .pr__inner { animation-name: principles-div-pr-inner-translate-d, principles-div-pr-inner-rotate-2; }
-  [data-8b-live] #principles .pr__bands > li:nth-of-type(4) > .pr__inner { animation-name: principles-div-pr-inner-translate-d, principles-div-pr-inner-rotate; }
+  #principles .pr__bands > li:nth-of-type(2) > .pr__inner { animation-name: principles-div-pr-inner-translate-d, principles-div-pr-inner-rotate; }
+  #principles .pr__bands > li:nth-of-type(3) > .pr__inner { animation-name: principles-div-pr-inner-translate-d, principles-div-pr-inner-rotate-2; }
+  #principles .pr__bands > li:nth-of-type(4) > .pr__inner { animation-name: principles-div-pr-inner-translate-d, principles-div-pr-inner-rotate; }
 }
 @media (max-width: 700px) {
-  [data-8b-live] #principles .pr__bands > li:nth-of-type(2) > .pr__inner { animation-name: principles-div-pr-inner-translate-m, principles-div-pr-inner-rotate; }
-  [data-8b-live] #principles .pr__bands > li:nth-of-type(3) > .pr__inner { animation-name: principles-div-pr-inner-translate-2, principles-div-pr-inner-rotate-2; }
-  [data-8b-live] #principles .pr__bands > li:nth-of-type(4) > .pr__inner { animation-name: principles-div-pr-inner-translate-3, principles-div-pr-inner-rotate; }
+  #principles .pr__bands > li:nth-of-type(2) > .pr__inner { animation-name: principles-div-pr-inner-translate-m, principles-div-pr-inner-rotate; }
+  #principles .pr__bands > li:nth-of-type(3) > .pr__inner { animation-name: principles-div-pr-inner-translate-2, principles-div-pr-inner-rotate-2; }
+  #principles .pr__bands > li:nth-of-type(4) > .pr__inner { animation-name: principles-div-pr-inner-translate-3, principles-div-pr-inner-rotate; }
+}
 }
 }
 </style>
-<style data-8b-part="scene:services">
+<style data-8b-part="scene:services" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
 @property --services-x { syntax: '<number>'; inherits: true; initial-value: 50; }
 @property --services-yl { syntax: '<number>'; inherits: true; initial-value: 50; }
 @property --services-yr { syntax: '<number>'; inherits: true; initial-value: 50; }
 @property --services-a { syntax: '<number>'; inherits: true; initial-value: 25; }
 @property --services-b { syntax: '<number>'; inherits: true; initial-value: 50; }
 @property --services-c { syntax: '<number>'; inherits: true; initial-value: 75; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] #services .sv__stage { --services-top: calc(50svh - min(40svh, 370px) + 34px); height: 430svh; view-timeline: --services-stage block; view-timeline-inset: 0; }
-[data-8b-live] #services .sv__board { position: sticky; top: var(--services-top); }
-[data-8b-live] #services .sv__board, [data-8b-live] #services .sv__text { --services-ease: linear(0, 0.0001, 0.0005, 0.0017, 0.004, 0.0078, 0.0135, 0.0214, 0.032, 0.0456, 0.0625, 0.0832, 0.108, 0.1373, 0.1715, 0.2109, 0.256, 0.3071, 0.3645, 0.4287, 0.5, 0.5713, 0.6355, 0.6929, 0.744, 0.7891, 0.8285, 0.8627, 0.892, 0.9168, 0.9375, 0.9544, 0.968, 0.9786, 0.9865, 0.9922, 0.996, 0.9983, 0.9995, 0.9999, 1); animation-timeline: --services-stage; animation-range: cover calc(100vh - var(--services-top)) cover calc(100% - var(--services-top) - var(--sv-board-h)); animation-timing-function: var(--services-ease); animation-fill-mode: both; }
-@keyframes services-seams-wide { 0% { --services-x: 50; --services-yl: 50; --services-yr: 50; } 4.321% { --services-x: 50; --services-yl: 50; --services-yr: 50; } 16.6667% { --services-x: 68; --services-yl: 74; --services-yr: 50; } 24.0741% { --services-x: 68; --services-yl: 74; --services-yr: 50; } 36.4198% { --services-x: 32; --services-yl: 50; --services-yr: 74; } 43.8272% { --services-x: 32; --services-yl: 50; --services-yr: 74; } 56.1728% { --services-x: 68; --services-yl: 26; --services-yr: 50; } 63.5802% { --services-x: 68; --services-yl: 26; --services-yr: 50; } 75.9259% { --services-x: 32; --services-yl: 50; --services-yr: 26; } 83.3333% { --services-x: 32; --services-yl: 50; --services-yr: 26; } 95.679% { --services-x: 50; --services-yl: 50; --services-yr: 50; } 100% { --services-x: 50; --services-yl: 50; --services-yr: 50; } }
-@keyframes services-seams-phone { 0% { --services-a: 25; --services-b: 50; --services-c: 75; } 4.321% { --services-a: 25; --services-b: 50; --services-c: 75; } 16.6667% { --services-a: 52; --services-b: 68; --services-c: 84; } 24.0741% { --services-a: 52; --services-b: 68; --services-c: 84; } 36.4198% { --services-a: 16; --services-b: 68; --services-c: 84; } 43.8272% { --services-a: 16; --services-b: 68; --services-c: 84; } 56.1728% { --services-a: 16; --services-b: 32; --services-c: 84; } 63.5802% { --services-a: 16; --services-b: 32; --services-c: 84; } 75.9259% { --services-a: 16; --services-b: 32; --services-c: 48; } 83.3333% { --services-a: 16; --services-b: 32; --services-c: 48; } 95.679% { --services-a: 25; --services-b: 50; --services-c: 75; } 100% { --services-a: 25; --services-b: 50; --services-c: 75; } }
-@keyframes services-text-1 { 0% { opacity: 1; visibility: visible; } 24.0741% { opacity: 1; visibility: visible; } 30.2469% { opacity: 0; visibility: hidden; } 88.8889% { opacity: 0; visibility: hidden; } 95.0617% { opacity: 1; visibility: visible; } 100% { opacity: 1; visibility: visible; } }
-@keyframes services-text-2 { 0% { opacity: 1; visibility: visible; } 4.321% { opacity: 1; visibility: visible; } 10.4938% { opacity: 0; visibility: hidden; } 29.6296% { opacity: 0; visibility: hidden; } 35.8025% { opacity: 1; visibility: visible; } 43.8272% { opacity: 1; visibility: visible; } 50% { opacity: 0; visibility: hidden; } 88.8889% { opacity: 0; visibility: hidden; } 95.0617% { opacity: 1; visibility: visible; } 100% { opacity: 1; visibility: visible; } }
-@keyframes services-text-3 { 0% { opacity: 1; visibility: visible; } 4.321% { opacity: 1; visibility: visible; } 10.4938% { opacity: 0; visibility: hidden; } 49.3827% { opacity: 0; visibility: hidden; } 55.5556% { opacity: 1; visibility: visible; } 63.5802% { opacity: 1; visibility: visible; } 69.7531% { opacity: 0; visibility: hidden; } 88.8889% { opacity: 0; visibility: hidden; } 95.0617% { opacity: 1; visibility: visible; } 100% { opacity: 1; visibility: visible; } }
-@keyframes services-text-4 { 0% { opacity: 1; visibility: visible; } 4.321% { opacity: 1; visibility: visible; } 10.4938% { opacity: 0; visibility: hidden; } 69.1358% { opacity: 0; visibility: hidden; } 75.3086% { opacity: 1; visibility: visible; } 100% { opacity: 1; visibility: visible; } }
+  #services .sv__stage { height: 430svh; }
+  #services .sv__board { position: sticky; top: calc(50svh - min(40svh, 370px) + 34px); }
+@media (prefers-reduced-motion: no-preference) and (max-width: 700px) {
+  #services .sv__stage { height: 400svh; }
+  #services .sv__board { top: calc(11svh + 30px); }
+}
+}
+@layer scenes {
+#services .sv__bed--1 { --sv-t: 0; --sv-l: 0; }
+#services .sv__bed--2 { --sv-r: 0; }
+#services .sv__bed--3 { --sv-l: 0; }
+#services .sv__bed--4 { --sv-r: 0; --sv-b: 0; }
+html { --ease-power2-inout: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); }
+#services .sv__stage { view-timeline: --services-t1 block; view-timeline-inset: 0; }
+#services .sv__board { --services-top: calc(50svh - min(40svh, 370px) + 34px); --services-h: max(min(80svh, 740px), 520px); }
+@media (max-width: 700px) { #services .sv__board { --services-top: calc(11svh + 30px); --services-h: max(78svh, 560px); } }
+/* The seams (as the original's proxy: x and the left and right y on wide screens, a, b and c on phones) run on the board, one element; each bed's --sv-* reads them. */
+#services .sv__board { animation-timeline: --services-t1; animation-fill-mode: both; animation-range: cover calc(100vh - var(--services-top)) cover calc(100% - var(--services-h) - var(--services-top)); }
+@keyframes services-seams-d { 0% { --services-x: 50; --services-yl: 50; --services-yr: 50; animation-timing-function: linear; } 4.321% { --services-x: 50; --services-yl: 50; --services-yr: 50; animation-timing-function: linear(0, 0.0001 2.5%, 0.0005 5%, 0.0017 7.5%, 0.004 10%, 0.0078 12.5%, 0.0135 15%, 0.0214 17.5%, 0.032 20%, 0.0456 22.5%, 0.0625 25%, 0.0832 27.5%, 0.108 30%, 0.1373 32.5%, 0.1715 35%, 0.2109 37.5%, 0.256 40%, 0.3071 42.5%, 0.3645 45%, 0.4287 47.5%, 0.5 50%, 0.5713 52.5%, 0.6355 55%, 0.6929 57.5%, 0.744 60%, 0.7891 62.5%, 0.8285 65%, 0.8627 67.5%, 0.892 70%, 0.9168 72.5%, 0.9375 75%, 0.9544 77.5%, 0.968 80%, 0.9786 82.5%, 0.9865 85%, 0.9922 87.5%, 0.996 90%, 0.9983 92.5%, 0.9995 95%, 0.9999 97.5%, 1); } 16.6667% { --services-x: 68; --services-yl: 74; --services-yr: 50; animation-timing-function: linear; } 24.0741% { --services-x: 68; --services-yl: 74; --services-yr: 50; animation-timing-function: linear(0, 0.0001 2.5%, 0.0005 5%, 0.0017 7.5%, 0.004 10%, 0.0078 12.5%, 0.0135 15%, 0.0214 17.5%, 0.032 20%, 0.0456 22.5%, 0.0625 25%, 0.0832 27.5%, 0.108 30%, 0.1373 32.5%, 0.1715 35%, 0.2109 37.5%, 0.256 40%, 0.3071 42.5%, 0.3645 45%, 0.4287 47.5%, 0.5 50%, 0.5713 52.5%, 0.6355 55%, 0.6929 57.5%, 0.744 60%, 0.7891 62.5%, 0.8285 65%, 0.8627 67.5%, 0.892 70%, 0.9168 72.5%, 0.9375 75%, 0.9544 77.5%, 0.968 80%, 0.9786 82.5%, 0.9865 85%, 0.9922 87.5%, 0.996 90%, 0.9983 92.5%, 0.9995 95%, 0.9999 97.5%, 1); } 36.4198% { --services-x: 32; --services-yl: 50; --services-yr: 74; animation-timing-function: linear; } 43.8272% { --services-x: 32; --services-yl: 50; --services-yr: 74; animation-timing-function: linear(0, 0.0001 2.5%, 0.0005 5%, 0.0017 7.5%, 0.004 10%, 0.0078 12.5%, 0.0135 15%, 0.0214 17.5%, 0.032 20%, 0.0456 22.5%, 0.0625 25%, 0.0832 27.5%, 0.108 30%, 0.1373 32.5%, 0.1715 35%, 0.2109 37.5%, 0.256 40%, 0.3071 42.5%, 0.3645 45%, 0.4287 47.5%, 0.5 50%, 0.5713 52.5%, 0.6355 55%, 0.6929 57.5%, 0.744 60%, 0.7891 62.5%, 0.8285 65%, 0.8627 67.5%, 0.892 70%, 0.9168 72.5%, 0.9375 75%, 0.9544 77.5%, 0.968 80%, 0.9786 82.5%, 0.9865 85%, 0.9922 87.5%, 0.996 90%, 0.9983 92.5%, 0.9995 95%, 0.9999 97.5%, 1); } 56.1728% { --services-x: 68; --services-yl: 26; --services-yr: 50; animation-timing-function: linear; } 63.5802% { --services-x: 68; --services-yl: 26; --services-yr: 50; animation-timing-function: linear(0, 0.0001 2.5%, 0.0005 5%, 0.0017 7.5%, 0.004 10%, 0.0078 12.5%, 0.0135 15%, 0.0214 17.5%, 0.032 20%, 0.0456 22.5%, 0.0625 25%, 0.0832 27.5%, 0.108 30%, 0.1373 32.5%, 0.1715 35%, 0.2109 37.5%, 0.256 40%, 0.3071 42.5%, 0.3645 45%, 0.4287 47.5%, 0.5 50%, 0.5713 52.5%, 0.6355 55%, 0.6929 57.5%, 0.744 60%, 0.7891 62.5%, 0.8285 65%, 0.8627 67.5%, 0.892 70%, 0.9168 72.5%, 0.9375 75%, 0.9544 77.5%, 0.968 80%, 0.9786 82.5%, 0.9865 85%, 0.9922 87.5%, 0.996 90%, 0.9983 92.5%, 0.9995 95%, 0.9999 97.5%, 1); } 75.9259% { --services-x: 32; --services-yl: 50; --services-yr: 26; animation-timing-function: linear; } 83.3333% { --services-x: 32; --services-yl: 50; --services-yr: 26; animation-timing-function: linear(0, 0.0001 2.5%, 0.0005 5%, 0.0017 7.5%, 0.004 10%, 0.0078 12.5%, 0.0135 15%, 0.0214 17.5%, 0.032 20%, 0.0456 22.5%, 0.0625 25%, 0.0832 27.5%, 0.108 30%, 0.1373 32.5%, 0.1715 35%, 0.2109 37.5%, 0.256 40%, 0.3071 42.5%, 0.3645 45%, 0.4287 47.5%, 0.5 50%, 0.5713 52.5%, 0.6355 55%, 0.6929 57.5%, 0.744 60%, 0.7891 62.5%, 0.8285 65%, 0.8627 67.5%, 0.892 70%, 0.9168 72.5%, 0.9375 75%, 0.9544 77.5%, 0.968 80%, 0.9786 82.5%, 0.9865 85%, 0.9922 87.5%, 0.996 90%, 0.9983 92.5%, 0.9995 95%, 0.9999 97.5%, 1); } 95.679% { --services-x: 50; --services-yl: 50; --services-yr: 50; animation-timing-function: linear; } 100% { --services-x: 50; --services-yl: 50; --services-yr: 50; } }
+@keyframes services-seams-m { 0% { --services-a: 25; --services-b: 50; --services-c: 75; animation-timing-function: linear; } 4.321% { --services-a: 25; --services-b: 50; --services-c: 75; animation-timing-function: linear(0, 0.0001 2.5%, 0.0005 5%, 0.0017 7.5%, 0.004 10%, 0.0078 12.5%, 0.0135 15%, 0.0214 17.5%, 0.032 20%, 0.0456 22.5%, 0.0625 25%, 0.0832 27.5%, 0.108 30%, 0.1373 32.5%, 0.1715 35%, 0.2109 37.5%, 0.256 40%, 0.3071 42.5%, 0.3645 45%, 0.4287 47.5%, 0.5 50%, 0.5713 52.5%, 0.6355 55%, 0.6929 57.5%, 0.744 60%, 0.7891 62.5%, 0.8285 65%, 0.8627 67.5%, 0.892 70%, 0.9168 72.5%, 0.9375 75%, 0.9544 77.5%, 0.968 80%, 0.9786 82.5%, 0.9865 85%, 0.9922 87.5%, 0.996 90%, 0.9983 92.5%, 0.9995 95%, 0.9999 97.5%, 1); } 16.6667% { --services-a: 52; --services-b: 68; --services-c: 84; animation-timing-function: linear; } 24.0741% { --services-a: 52; --services-b: 68; --services-c: 84; animation-timing-function: linear(0, 0.0001 2.5%, 0.0005 5%, 0.0017 7.5%, 0.004 10%, 0.0078 12.5%, 0.0135 15%, 0.0214 17.5%, 0.032 20%, 0.0456 22.5%, 0.0625 25%, 0.0832 27.5%, 0.108 30%, 0.1373 32.5%, 0.1715 35%, 0.2109 37.5%, 0.256 40%, 0.3071 42.5%, 0.3645 45%, 0.4287 47.5%, 0.5 50%, 0.5713 52.5%, 0.6355 55%, 0.6929 57.5%, 0.744 60%, 0.7891 62.5%, 0.8285 65%, 0.8627 67.5%, 0.892 70%, 0.9168 72.5%, 0.9375 75%, 0.9544 77.5%, 0.968 80%, 0.9786 82.5%, 0.9865 85%, 0.9922 87.5%, 0.996 90%, 0.9983 92.5%, 0.9995 95%, 0.9999 97.5%, 1); } 36.4198% { --services-a: 16; --services-b: 68; --services-c: 84; animation-timing-function: linear; } 43.8272% { --services-a: 16; --services-b: 68; --services-c: 84; animation-timing-function: linear(0, 0.0001 2.5%, 0.0005 5%, 0.0017 7.5%, 0.004 10%, 0.0078 12.5%, 0.0135 15%, 0.0214 17.5%, 0.032 20%, 0.0456 22.5%, 0.0625 25%, 0.0832 27.5%, 0.108 30%, 0.1373 32.5%, 0.1715 35%, 0.2109 37.5%, 0.256 40%, 0.3071 42.5%, 0.3645 45%, 0.4287 47.5%, 0.5 50%, 0.5713 52.5%, 0.6355 55%, 0.6929 57.5%, 0.744 60%, 0.7891 62.5%, 0.8285 65%, 0.8627 67.5%, 0.892 70%, 0.9168 72.5%, 0.9375 75%, 0.9544 77.5%, 0.968 80%, 0.9786 82.5%, 0.9865 85%, 0.9922 87.5%, 0.996 90%, 0.9983 92.5%, 0.9995 95%, 0.9999 97.5%, 1); } 56.1728% { --services-a: 16; --services-b: 32; --services-c: 84; animation-timing-function: linear; } 63.5802% { --services-a: 16; --services-b: 32; --services-c: 84; animation-timing-function: linear(0, 0.0001 2.5%, 0.0005 5%, 0.0017 7.5%, 0.004 10%, 0.0078 12.5%, 0.0135 15%, 0.0214 17.5%, 0.032 20%, 0.0456 22.5%, 0.0625 25%, 0.0832 27.5%, 0.108 30%, 0.1373 32.5%, 0.1715 35%, 0.2109 37.5%, 0.256 40%, 0.3071 42.5%, 0.3645 45%, 0.4287 47.5%, 0.5 50%, 0.5713 52.5%, 0.6355 55%, 0.6929 57.5%, 0.744 60%, 0.7891 62.5%, 0.8285 65%, 0.8627 67.5%, 0.892 70%, 0.9168 72.5%, 0.9375 75%, 0.9544 77.5%, 0.968 80%, 0.9786 82.5%, 0.9865 85%, 0.9922 87.5%, 0.996 90%, 0.9983 92.5%, 0.9995 95%, 0.9999 97.5%, 1); } 75.9259% { --services-a: 16; --services-b: 32; --services-c: 48; animation-timing-function: linear; } 83.3333% { --services-a: 16; --services-b: 32; --services-c: 48; animation-timing-function: linear(0, 0.0001 2.5%, 0.0005 5%, 0.0017 7.5%, 0.004 10%, 0.0078 12.5%, 0.0135 15%, 0.0214 17.5%, 0.032 20%, 0.0456 22.5%, 0.0625 25%, 0.0832 27.5%, 0.108 30%, 0.1373 32.5%, 0.1715 35%, 0.2109 37.5%, 0.256 40%, 0.3071 42.5%, 0.3645 45%, 0.4287 47.5%, 0.5 50%, 0.5713 52.5%, 0.6355 55%, 0.6929 57.5%, 0.744 60%, 0.7891 62.5%, 0.8285 65%, 0.8627 67.5%, 0.892 70%, 0.9168 72.5%, 0.9375 75%, 0.9544 77.5%, 0.968 80%, 0.9786 82.5%, 0.9865 85%, 0.9922 87.5%, 0.996 90%, 0.9983 92.5%, 0.9995 95%, 0.9999 97.5%, 1); } 95.679% { --services-a: 25; --services-b: 50; --services-c: 75; animation-timing-function: linear; } 100% { --services-a: 25; --services-b: 50; --services-c: 75; } }
 @media (min-width: 701px) {
-  [data-8b-live] #services .sv__board { animation-name: services-seams-wide; }
-  [data-8b-live] #services .sv__bed--1 { --sv-r: calc(100 - var(--services-x)); --sv-b: calc(100 - var(--services-yl)); }
-  [data-8b-live] #services .sv__bed--2 { --sv-b: calc(100 - var(--services-yr)); --sv-l: var(--services-x); }
-  [data-8b-live] #services .sv__bed--3 { --sv-t: var(--services-yl); --sv-r: calc(100 - var(--services-x)); }
-  [data-8b-live] #services .sv__bed--4 { --sv-t: var(--services-yr); --sv-l: var(--services-x); }
+  #services .sv__board { animation-name: services-seams-d; }
+  #services .sv__bed--1 { --sv-r: calc(100 - var(--services-x)); --sv-b: calc(100 - var(--services-yl)); }
+  #services .sv__bed--2 { --sv-b: calc(100 - var(--services-yr)); --sv-l: var(--services-x); }
+  #services .sv__bed--3 { --sv-t: var(--services-yl); --sv-r: calc(100 - var(--services-x)); }
+  #services .sv__bed--4 { --sv-t: var(--services-yr); --sv-l: var(--services-x); }
 }
 @media (max-width: 700px) {
-  [data-8b-live] #services .sv__stage { --services-top: calc(11svh + 30px); height: 400svh; }
-  [data-8b-live] #services .sv__board { animation-name: services-seams-phone; }
-  [data-8b-live] #services .sv__bed--1 { --sv-b: calc(100 - var(--services-a)); }
-  [data-8b-live] #services .sv__bed--2 { --sv-t: var(--services-a); --sv-b: calc(100 - var(--services-b)); }
-  [data-8b-live] #services .sv__bed--3 { --sv-t: var(--services-b); --sv-b: calc(100 - var(--services-c)); }
-  [data-8b-live] #services .sv__bed--4 { --sv-t: var(--services-c); }
-  [data-8b-live] #services .sv__bed--1 .sv__text { animation-name: services-text-1; }
-  [data-8b-live] #services .sv__bed--2 .sv__text { animation-name: services-text-2; }
-  [data-8b-live] #services .sv__bed--3 .sv__text { animation-name: services-text-3; }
-  [data-8b-live] #services .sv__bed--4 .sv__text { animation-name: services-text-4; }
+  #services .sv__board { animation-name: services-seams-m; }
+  #services .sv__bed--1 { --sv-b: calc(100 - var(--services-a)); }
+  #services .sv__bed--2 { --sv-t: var(--services-a); --sv-b: calc(100 - var(--services-b)); }
+  #services .sv__bed--3 { --sv-t: var(--services-b); --sv-b: calc(100 - var(--services-c)); }
+  #services .sv__bed--4 { --sv-t: var(--services-c); }
 }
-}
-</style>
-<style data-8b-part="scene:wildlife">
-@layer scenes {
-[data-8b-live] #wildlife .wl__sentence { view-timeline: --wildlife-sentence block; view-timeline-inset: 0; }
-[data-8b-live] #wildlife .wl__word, [data-8b-live] #wildlife .wl__pill, [data-8b-live] #wildlife .wl__pill img { animation-timeline: --wildlife-sentence; animation-fill-mode: both; animation-range: cover calc(16vh + (100% - 80vh) * var(--i) / var(--wildlife-steps)) cover calc(16vh + (100% - 80vh) * (var(--i) + var(--wildlife-span)) / var(--wildlife-steps)); }
-[data-8b-live] #wildlife .wl__word { --wildlife-span: 2.5; animation-name: wildlife-word; animation-timing-function: linear; }
-[data-8b-live] #wildlife .wl__pill { --wildlife-span: 4; animation-name: wildlife-pill; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); }
-[data-8b-live] #wildlife .wl__pill img { --wildlife-span: 6; animation-name: wildlife-photo; animation-timing-function: linear; }
-@keyframes wildlife-word { from { opacity: 0.2; } to { opacity: 1; } }
-@keyframes wildlife-pill { from { clip-path: inset(0% 50% 0% 50% round 999px); } to { clip-path: inset(0% 0% 0% 0% round 999px); } }
-@keyframes wildlife-photo { from { scale: 1.6; } to { scale: 1; } }
-}
-</style>
-<style data-8b-part="scene:gardens">
-@layer scenes {
-[data-8b-live] #gardens .gd__list { --gardens-first: 92px; --gardens-step: 20px; display: flex; flex-direction: column; gap: 0; view-timeline: --gardens-list block; view-timeline-inset: 0; }
-[data-8b-live] #gardens .gd__inner { --plot-lift: 24px; }
-[data-8b-live] #gardens .gd__item { --gardens-place: calc(var(--i) * (var(--gd-height) + var(--gd-gap))); --gardens-held: calc(var(--gardens-first) + var(--i) * var(--gardens-step)); margin-bottom: calc((var(--n) - 1 - var(--i)) * var(--gardens-step)); }
-[data-8b-live] #gardens .gd__item:not(:last-child) { position: sticky; top: var(--gardens-held); }
-[data-8b-live] #gardens .gd__item + .gd__item { margin-top: calc(var(--gd-gap) - (var(--n) - var(--i)) * var(--gardens-step)); }
-[data-8b-live] #gardens .gd__img, [data-8b-live] #gardens .gd__inner, [data-8b-live] #gardens .gd__shade { animation-timeline: --gardens-list; animation-timing-function: linear; animation-fill-mode: both; }
-[data-8b-live] #gardens .gd__img { animation-name: gardens-drift; animation-range: cover var(--gardens-place) cover calc(var(--gardens-place) + 100vh - var(--gardens-held)); transform: none; }
-[data-8b-live] #gardens .gd__item:not(:last-child) .gd__inner, [data-8b-live] #gardens .gd__item:not(:last-child) .gd__shade { animation-range: cover calc(var(--gardens-place) + var(--gd-height) + var(--gd-gap)) cover calc(var(--gardens-place) + var(--gd-height) + var(--gd-gap) + 100vh - var(--gardens-held) - var(--gardens-step)); }
-[data-8b-live] #gardens .gd__item:not(:last-child) .gd__inner { animation-name: gardens-settle; transform: none; }
-[data-8b-live] #gardens .gd__item:not(:last-child) .gd__shade { animation-name: gardens-shade; }
-@keyframes gardens-drift { from { translate: 0px -4%; } to { translate: 0px 4%; } }
-@keyframes gardens-settle { from { scale: 1; } to { scale: 0.93; } }
-@keyframes gardens-shade { from { opacity: 0; } to { opacity: 0.45; } }
+@keyframes services-p-sv-text-opacity { 0% { opacity: 1; } 6.8027% { opacity: 0; } 27.8912% { opacity: 0; } 34.6939% { opacity: 1; } 43.5374% { opacity: 1; } 50.3401% { opacity: 0; } 65.3061% { opacity: 0; } 72.1088% { opacity: 0; } 93.1973% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes services-p-sv-text-visibility { 0% { visibility: visible; animation-timing-function: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); } 6.8027% { visibility: visible; } 6.8047% { visibility: hidden; } 27.8912% { visibility: hidden; } 27.8932% { visibility: visible; animation-timing-function: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); } 34.6939% { visibility: visible; } 43.5374% { visibility: visible; animation-timing-function: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); } 50.3401% { visibility: visible; } 50.3421% { visibility: hidden; } 65.3061% { visibility: hidden; animation-timing-function: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); } 72.1088% { visibility: hidden; } 93.1973% { visibility: hidden; } 93.1993% { visibility: visible; animation-timing-function: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); } 100% { visibility: visible; } }
+@keyframes services-p-sv-text-opacity-2 { 0% { opacity: 1; } 6.8027% { opacity: 0; } 21.7687% { opacity: 0; } 28.5714% { opacity: 0; } 49.6599% { opacity: 0; } 56.4626% { opacity: 1; } 65.3061% { opacity: 1; } 72.1088% { opacity: 0; } 93.1973% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes services-p-sv-text-visibility-2 { 0% { visibility: visible; animation-timing-function: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); } 6.8027% { visibility: visible; } 6.8047% { visibility: hidden; } 21.7687% { visibility: hidden; animation-timing-function: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); } 28.5714% { visibility: hidden; } 49.6599% { visibility: hidden; } 49.6619% { visibility: visible; animation-timing-function: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); } 56.4626% { visibility: visible; } 65.3061% { visibility: visible; animation-timing-function: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); } 72.1088% { visibility: visible; } 72.1108% { visibility: hidden; } 93.1973% { visibility: hidden; } 93.1993% { visibility: visible; animation-timing-function: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); } 100% { visibility: visible; } }
+@keyframes services-p-sv-text-opacity-3 { 0% { opacity: 1; } 6.8027% { opacity: 0; } 21.7687% { opacity: 0; } 28.5714% { opacity: 0; } 43.5374% { opacity: 0; } 50.3401% { opacity: 0; } 71.4286% { opacity: 0; } 78.2313% { opacity: 1; } 93.1973% { opacity: 1; } 100% { opacity: 1; } }
+@keyframes services-p-sv-text-visibility-3 { 0% { visibility: visible; animation-timing-function: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); } 6.8027% { visibility: visible; } 6.8047% { visibility: hidden; } 21.7687% { visibility: hidden; animation-timing-function: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); } 28.5714% { visibility: hidden; } 43.5374% { visibility: hidden; animation-timing-function: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); } 50.3401% { visibility: hidden; } 71.4286% { visibility: hidden; } 71.4306% { visibility: visible; animation-timing-function: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); } 78.2313% { visibility: visible; } 93.1973% { visibility: visible; animation-timing-function: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); } 100% { visibility: visible; } }
+@keyframes services-p-sv-text-opacity-4 { 0% { opacity: 1; } 7.2464% { opacity: 1; } 16.6667% { opacity: 1; } 23.913% { opacity: 0; } 39.8551% { opacity: 0; } 47.1014% { opacity: 0; } 63.0435% { opacity: 0; } 70.2899% { opacity: 0; } 92.7536% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes services-p-sv-text-visibility-4 { 0% { visibility: visible; animation-timing-function: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); } 7.2464% { visibility: visible; } 16.6667% { visibility: visible; animation-timing-function: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); } 23.913% { visibility: visible; } 23.915% { visibility: hidden; } 39.8551% { visibility: hidden; animation-timing-function: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); } 47.1014% { visibility: hidden; } 63.0435% { visibility: hidden; animation-timing-function: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); } 70.2899% { visibility: hidden; } 92.7536% { visibility: hidden; } 92.7556% { visibility: visible; animation-timing-function: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); } 100% { visibility: visible; } }
 @media (max-width: 700px) {
-  [data-8b-live] #gardens .gd__list { --gardens-first: 70px; --gardens-step: 14px; }
-  [data-8b-live] #gardens .gd__inner { --plot-lift: 18px; }
+  #services .sv__bed--2 > .sv__card > .sv__text, #services .sv__bed--3 > .sv__card > .sv__text, #services .sv__bed--4 > .sv__card > .sv__text { animation-range: cover calc(0.95679 * (100vh - var(--services-top)) + 0.04321 * (100% - var(--services-h) - var(--services-top))) cover calc(0.049383 * (100vh - var(--services-top)) + 0.950617 * (100% - var(--services-h) - var(--services-top))); }
+  #services .sv__bed--2 > .sv__card > .sv__text { animation-name: services-p-sv-text-opacity, services-p-sv-text-visibility; }
+  #services .sv__bed--3 > .sv__card > .sv__text { animation-name: services-p-sv-text-opacity-2, services-p-sv-text-visibility-2; }
+  #services .sv__bed--4 > .sv__card > .sv__text { animation-name: services-p-sv-text-opacity-3, services-p-sv-text-visibility-3; }
+  #services .sv__board > .sv__bed > .sv__card > .sv__text { animation-timeline: --services-t1; animation-timing-function: var(--ease-power2-inout), linear; animation-fill-mode: both; }
+  #services .sv__bed--1 > .sv__card > .sv__text { animation-name: services-p-sv-text-opacity-4, services-p-sv-text-visibility-4; animation-range: cover calc(0.901235 * (100vh - var(--services-top)) + 0.098765 * (100% - var(--services-h) - var(--services-top))) cover calc(0.049383 * (100vh - var(--services-top)) + 0.950617 * (100% - var(--services-h) - var(--services-top))); }
+}
+}
+}
+</style>
+<style data-8b-part="scene:wildlife" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@property --wildlife-at { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --wildlife-span { syntax: '<number>'; inherits: true; initial-value: 1; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer scenes {
+  #wildlife .wl__sentence { view-timeline: --wildlife-read block; }
+  #wildlife .wl__sentence > * { --wildlife-at: calc(sibling-index() - 1); --wildlife-span: calc(sibling-count() + 1.5); animation-timeline: --wildlife-read; animation-fill-mode: both; }
+  #wildlife .wl__sentence > .w { animation-name: wildlife-light; animation-timing-function: linear;
+    animation-range: cover calc(16vh + (100% - 80vh) * var(--wildlife-at) / var(--wildlife-span)) cover calc(16vh + (100% - 80vh) * (var(--wildlife-at) + 2.5) / var(--wildlife-span)); }
+  #wildlife .wl__sentence > .wl__pill { animation-name: wildlife-open; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1);
+    animation-range: cover calc(16vh + (100% - 80vh) * var(--wildlife-at) / var(--wildlife-span)) cover calc(16vh + (100% - 80vh) * (var(--wildlife-at) + 4) / var(--wildlife-span)); }
+  #wildlife .wl__pill > img { animation-name: wildlife-settle; animation-timeline: --wildlife-read; animation-timing-function: linear; animation-fill-mode: both;
+    animation-range: cover calc(16vh + (100% - 80vh) * var(--wildlife-at) / var(--wildlife-span)) cover calc(16vh + (100% - 80vh) * (var(--wildlife-at) + 6) / var(--wildlife-span)); }
+  @keyframes wildlife-light { 0% { opacity: 0.2; } 100% { opacity: 1; } }
+  @keyframes wildlife-open { 0% { clip-path: inset(0% 50% 0% 50% round 999px); } 100% { clip-path: inset(0% 0% 0% 0% round 999px); } }
+  @keyframes wildlife-settle { 0% { scale: 1.6; } 100% { scale: 1; } }
 }
 }
 </style>
-<style data-8b-part="scene:seasons">
+<style data-8b-part="scene:gardens" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] #seasons .ss__pin { height: 100svh; display: flex; align-items: center; overflow: hidden; background: var(--color-3); color: var(--color-2); }
-[data-8b-live] #seasons .ss__track { display: flex; width: max-content; gap: 3vw; padding: 0 calc(var(--space-1) + 3.4vw); }
-[data-8b-live] #seasons .ss__panel { width: min(64vw, 900px); height: min(76svh, 660px); min-height: 0; background: transparent; color: inherit; padding: 0; }
-@media (max-width: 860px) {
-  [data-8b-live] #seasons .ss__track { gap: 16px; padding: 0 20px; }
-  [data-8b-live] #seasons .ss__panel { width: 84vw; height: auto; }
+  #gardens .gd__inner { --plot-lift: 24px; }
+  #gardens .gd__list { --gardens-top: 92px; --gardens-step: 20px; }
+@media (max-width: 700px) {
+  #gardens .gd__inner { --plot-lift: 18px; }
+  #gardens .gd__list { --gardens-top: 70px; --gardens-step: 14px; }
 }
-[data-8b-live] #seasons .ss-pin-room { view-timeline: --seasons-room block; view-timeline-inset: 0; }
-[data-8b-live] #seasons .ss-pin-room-space { height: var(--seasons-travel); }
-[data-8b-live] #seasons .ss__pin, [data-8b-live] #seasons .ss__track { animation-timeline: --seasons-room; animation-range: cover 100vh cover calc(100vh + var(--seasons-travel)); animation-timing-function: linear; animation-fill-mode: both; }
-[data-8b-live] #seasons .ss__pin { position: sticky; top: 0; animation-name: seasons-ground, seasons-ink; }
-[data-8b-live] #seasons .ss__track { animation-name: seasons-track; transform: none; }
-@keyframes seasons-track { from { translate: 0px 0px; } to { translate: calc(-1 * var(--seasons-travel)) 0px; } }
-@keyframes seasons-ground { 0% { background-color: var(--color-3); } 12.654% { background-color: var(--color-3); } 22.644% { background-color: var(--color-5); } 45.954% { background-color: var(--color-5); } 55.9441% { background-color: var(--color-7); } 79.2541% { background-color: var(--color-7); } 89.2441% { background-color: var(--color-8); } 100% { background-color: var(--color-8); } }
-@keyframes seasons-ink { 0% { color: var(--color-2); } 18.8478% { color: var(--color-2); } 18.9477% { color: var(--color-1); } 52.1479% { color: var(--color-1); } 52.2478% { color: var(--color-2); } 100% { color: var(--color-2); } }
+  /* Every item runs on its own view timeline, its top inset stretched past the whole list so ranges that end after the item left the screen still resolve. --gardens-at: the line the item is held at; --gardens-next: the distance to the next item's top (layout, so pins and scales do not move it). */
+  #gardens .gd__item {
+    --gardens-at: calc(var(--gardens-top) + var(--i) * var(--gardens-step));
+    --gardens-next: calc(var(--gd-h) + var(--gd-gap));
+    view-timeline: --gardens-item block; view-timeline-inset: calc(-1 * var(--n) * var(--gardens-next) - 100vh) 0;
+  }
+  /* The hold: each item but the last stays at its line until the last item reaches its own; the held one then leaves with it (GSAP's pin without spacing). */
+  #gardens .gd__item:not(:last-child) {
+    --gardens-hold: calc((var(--n) - 1 - var(--i)) * (var(--gardens-next) - var(--gardens-step)));
+    animation-name: gardens-hold; animation-timeline: --gardens-item; animation-timing-function: linear; animation-fill-mode: both;
+    animation-range: cover calc(100vh - var(--gardens-at)) cover calc(100vh - var(--gardens-at) + var(--gardens-hold));
+  }
+  /* The incoming photo drifts while its item rises to its line. */
+  #gardens .gd__img {
+    animation-name: gardens-drift; animation-timeline: --gardens-item; animation-timing-function: linear; animation-fill-mode: both;
+    animation-range: cover 0% cover calc(100vh - var(--gardens-at));
+  }
+  /* The covered panel settles back smaller and darker while the next item rises to its line. */
+  #gardens .gd__item:not(:last-child) > .gd__inner, #gardens .gd__item:not(:last-child) > .gd__inner > .gd__frame > .gd__shade {
+    animation-timeline: --gardens-item; animation-timing-function: linear; animation-fill-mode: both;
+    animation-range: cover var(--gardens-next) cover calc(var(--gardens-next) + 100vh - var(--gardens-at) - var(--gardens-step));
+  }
+  #gardens .gd__item:not(:last-child) > .gd__inner { animation-name: gardens-cover; }
+  #gardens .gd__item:not(:last-child) > .gd__inner > .gd__frame > .gd__shade { animation-name: gardens-shade; }
+  @keyframes gardens-hold { 0% { translate: 0 0; } 100% { translate: 0 var(--gardens-hold); } }
+  @keyframes gardens-drift { 0% { translate: 0 -4%; } 100% { translate: 0 4%; } }
+  @keyframes gardens-cover { 0% { scale: 1; } 100% { scale: 0.93; } }
+  @keyframes gardens-shade { 0% { opacity: 0; } 100% { opacity: 0.45; } }
+}
 }
 </style>
-<style data-8b-part="scene:voices">
+<style data-8b-part="scene:seasons" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] #voices .vc__list { view-timeline: --voices-t1 block; view-timeline-inset: 0; }
-[data-8b-live] #voices .vc__list > .vc__card { animation-timeline: --voices-t1; animation-range: cover 18vh cover 70vh; animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); animation-fill-mode: both; transform: none; }
+  #seasons .ss__pin { height: 100svh; display: flex; align-items: center; overflow: hidden; background: var(--color-3); color: var(--color-2); }
+  #seasons .ss__track { display: flex; width: max-content; gap: 3vw; padding: 0 calc(var(--space-1) + 3.4vw); }
+  #seasons .ss__panel { width: min(64vw, 900px); height: min(76svh, 660px); min-height: 0; background: transparent; color: inherit; padding: 0; }
+@media (prefers-reduced-motion: no-preference) and (max-width: 860px) {
+  #seasons .ss__track { gap: 16px; padding: 0 20px; }
+  #seasons .ss__panel { width: 84vw; height: auto; }
+}
+}
+@layer scenes {
+/* The pin room holds the stuck pin for the track's travel: the track's width less the pin's (8b.js measures both); the track moves by its own width less the pin's (cqw of the pin). */
+#seasons { --seasons-travel: max(1px, calc(var(--seasons-track-w, 0px) - var(--seasons-pin-cw, 0px))); }
+#seasons .ss-pin-room { display: block; view-timeline: --seasons-t1 block; view-timeline-inset: 0; }
+#seasons .ss__pin { container-type: inline-size; position: sticky; top: 0; }
+#seasons .ss-pin-room > .ss-pin-room-space { display: block; height: var(--seasons-travel); }
+#seasons .ss__pin, #seasons .ss__track { animation-timeline: --seasons-t1; animation-timing-function: linear; animation-fill-mode: both; animation-range: cover 100vh cover calc(100vh + var(--seasons-travel)); }
+#seasons .ss__pin { animation-name: seasons-ground, seasons-ink; }
+#seasons .ss__track { animation-name: seasons-walk; }
+@keyframes seasons-walk { 0% { translate: 0 0; } 100% { translate: calc(100cqw - 100%) 0; } }
+@keyframes seasons-ground { 0% { background-color: var(--color-3); } 12.654% { background-color: var(--color-3); } 22.644% { background-color: var(--color-5); } 45.954% { background-color: var(--color-5); } 55.944% { background-color: var(--color-7); } 79.254% { background-color: var(--color-7); } 89.244% { background-color: var(--color-8); } 100% { background-color: var(--color-8); } }
+@keyframes seasons-ink { 0% { color: var(--color-2); } 18.848% { color: var(--color-2); } 18.948% { color: var(--color-1); } 52.148% { color: var(--color-1); } 52.248% { color: var(--color-2); } 100% { color: var(--color-2); } }
+}
+}
+</style>
+<style data-8b-part="scene:voices" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer scenes {
+#voices .vc__list { view-timeline: --voices-t1 block; view-timeline-inset: 0; }
+#voices .vc__list > .vc__card { animation-timeline: --voices-t1; animation-range: cover 18vh cover 70vh; animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); animation-fill-mode: both; transform: none; }
 @keyframes voices-li-vc-card-translate-d { 0% { translate: 103.956% 60px; } 100% { translate: 0px 0px; } }
 @keyframes voices-li-vc-card-translate-m { 0% { translate: 0px 60px; } 100% { translate: 0px 0px; } }
 @keyframes voices-li-vc-card-rotate { 0% { rotate: var(--voices-li-vc-card-rotate-from, -7deg); } 100% { rotate: 0deg; } }
@@ -849,43 +908,59 @@ textarea.m-field__input { min-height: 120px; resize: vertical; }
 @keyframes voices-li-vc-card-translate-3-d { 0% { translate: -32.93vw 60px; } 100% { translate: 0px 0px; } }
 @keyframes voices-li-vc-card-translate-3-m { 0% { translate: 0px -680px; } 100% { translate: 0px 0px; } }
 @media (min-width: 861px) {
-  [data-8b-live] #voices .vc__list > li:nth-of-type(1) { animation-name: voices-li-vc-card-translate-d, voices-li-vc-card-rotate; }
-  [data-8b-live] #voices .vc__list > li:nth-of-type(2) { animation-name: voices-li-vc-card-translate-2-d, voices-li-vc-card-rotate; }
-  [data-8b-live] #voices .vc__list > li:nth-of-type(3) { animation-name: voices-li-vc-card-translate-3-d, voices-li-vc-card-rotate; }
+  #voices .vc__list > li:nth-of-type(1) { animation-name: voices-li-vc-card-translate-d, voices-li-vc-card-rotate; }
+  #voices .vc__list > li:nth-of-type(2) { animation-name: voices-li-vc-card-translate-2-d, voices-li-vc-card-rotate; }
+  #voices .vc__list > li:nth-of-type(3) { animation-name: voices-li-vc-card-translate-3-d, voices-li-vc-card-rotate; }
 }
 @media (max-width: 860px) {
-  [data-8b-live] #voices .vc__list > li:nth-of-type(1) { animation-name: voices-li-vc-card-translate-m, voices-li-vc-card-rotate; }
-  [data-8b-live] #voices .vc__list > li:nth-of-type(2) { animation-name: voices-li-vc-card-translate-2-m, voices-li-vc-card-rotate; }
-  [data-8b-live] #voices .vc__list > li:nth-of-type(3) { animation-name: voices-li-vc-card-translate-3-m, voices-li-vc-card-rotate; }
+  #voices .vc__list > li:nth-of-type(1) { animation-name: voices-li-vc-card-translate-m, voices-li-vc-card-rotate; }
+  #voices .vc__list > li:nth-of-type(2) { animation-name: voices-li-vc-card-translate-2-m, voices-li-vc-card-rotate; }
+  #voices .vc__list > li:nth-of-type(3) { animation-name: voices-li-vc-card-translate-3-m, voices-li-vc-card-rotate; }
+}
 }
 }
 </style>
-<style data-8b-part="scene:contact">
-@property --contact-plot-trw { syntax: '<length>'; inherits: true; initial-value: 0px; }
-@property --contact-plot-trh { syntax: '<length>'; inherits: true; initial-value: 0px; }
+<style data-8b-part="scene:contact" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@property --contact-p { syntax: '<number>'; inherits: true; initial-value: 1; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] { --ease-power2-inout: linear(0, 0.0001, 0.0005, 0.0017, 0.004, 0.0078, 0.0135, 0.0214, 0.032, 0.0456, 0.0625, 0.0832, 0.108, 0.1373, 0.1715, 0.2109, 0.256, 0.3071, 0.3645, 0.4287, 0.5, 0.5713, 0.6355, 0.6929, 0.744, 0.7891, 0.8285, 0.8627, 0.892, 0.9168, 0.9375, 0.9544, 0.968, 0.9786, 0.9865, 0.9922, 0.996, 0.9983, 0.9995, 0.9999, 1); }
-[data-8b-live] #contact { view-timeline: --contact-t1 block; view-timeline-inset: 0; }
-[data-8b-live] #contact-title { transition: font-weight 0.6s ease-out; }
-[data-8b-live] #contact:not([data-settled]) #contact-title { font-weight: 720; }
-@keyframes contact-notch-w { from { --contact-plot-trw: 0px; } to { --contact-plot-trw: min(34cqw, 420px); } }
-@keyframes contact-notch-h { from { --contact-plot-trh: 0px; } to { --contact-plot-trh: 248px; } }
-@keyframes contact-tab { from { translate: -35% 0px; } to { translate: 0px 0px; } }
+html { --ease-power2-inout: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); }
+#contact .ct__title { font-weight: 720; transition: font-weight .45s linear; }
+#contact .ct__plot:has(> .contact-mark-1.is-in) .ct__title { font-weight: 656; }
+#contact .ct__plot:has(> .contact-mark-2.is-in) .ct__title { font-weight: 592; }
+#contact .ct__plot:has(> .contact-mark-3.is-in) .ct__title { font-weight: 528; }
+#contact .ct__plot:has(> .contact-mark-4.is-in) .ct__title { font-weight: 464; }
+#contact .ct__plot:has(> .contact-mark-5.is-in) .ct__title { font-weight: 400; }
+#contact { view-timeline: --contact-t1 block; view-timeline-inset: 0; }
+@keyframes contact-notch { 0% { --contact-p: 0; } 100% { --contact-p: 1; } }
+@keyframes contact-slide { 0% { translate: -35% 0; } 100% { translate: 0 0; } }
 @media (min-width: 861px) {
-  [data-8b-live] #contact .ct__panel, [data-8b-live] #contact .ct__tab { animation-timeline: --contact-t1; animation-range: cover 10vh cover 80vh; animation-fill-mode: both; }
-  [data-8b-live] #contact .ct__panel { animation-name: contact-notch-w, contact-notch-h; animation-timing-function: var(--ease-power2-inout); --plot-trw: var(--contact-plot-trw); --plot-trh: var(--contact-plot-trh); }
-  [data-8b-live] #contact .ct__tab { animation-name: contact-tab; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); transform: none; }
+  #contact .ct__panel, #contact .ct__tab { animation-timeline: --contact-t1; animation-range: cover 10vh cover 80vh; animation-fill-mode: both; }
+  #contact .ct__panel { animation-name: contact-notch; animation-timing-function: var(--ease-power2-inout); --plot-trw: calc(var(--contact-p) * var(--ct-trw)); --plot-trh: calc(var(--contact-p) * var(--ct-trh)); }
+  #contact .ct__tab { animation-name: contact-slide; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); }
+}
 }
 }
 </style>
-<script data-8b-part="motion-gate">
-if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.supports('animation-timeline: view()')) document.documentElement.setAttribute('data-8b-live', '');
-</script>
+<style data-8b-part="scene:opening" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer sections {
+  #opening .op__title { animation: op-rise 1s cubic-bezier(.2, .7, .1, 1) backwards; }
+  #opening .op__plot { animation: op-lift 1.1s cubic-bezier(.2, .7, .1, 1) backwards; }
+  #opening .op__field { animation: op-tab .9s .15s cubic-bezier(.5, 0, .1, 1) backwards; }
+  #opening .op__pan { animation: op-pan 9s ease-in-out infinite alternate; }
+  #opening .op__sprout svg { animation: op-sway 2.6s ease-in-out infinite alternate; }
+  #opening .op__sline { animation: op-rise 1s cubic-bezier(.2, .7, .1, 1) backwards; }
+  #opening .op__sline:nth-child(2) { animation-delay: .08s; }
+  #opening .op__sline:nth-child(3) { animation-delay: .16s; }
+}
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <!-- navigation: wordmark, three links and a Book a site visit button; a Menu button and full-screen overlay on phones -->
-<header id="navigation" data-8b-section="navigation" data-state="top">
+<header id="navigation" data-8b-section="navigation" data-8b-bar="hide" data-8b-bar-after="96px">
   <a class="nav__logo" href="#opening" aria-label="loam, back to the top">loam</a>
   <nav class="nav__links" aria-label="Main">
     <a class="m-link-2" href="#services">How we work <span class="nav__chev" aria-hidden="true"></span></a>
@@ -893,11 +968,11 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <a class="m-link-2" href="#seasons">Aftercare</a>
   </nav>
   <a class="m-btn-2 nav__cta" href="#contact"><span class="m-btn-2__icon" aria-hidden="true"></span><span class="m-btn-2__label">Book a site visit</span></a>
-  <button class="m-btn-2 nav__menu" type="button" aria-expanded="false" aria-controls="menu"><span class="m-btn-2__label">Menu</span></button>
-<div id="menu" class="menu" hidden>
+  <button class="m-btn-2 nav__menu" type="button" popovertarget="menu"><span class="m-btn-2__label">Menu</span></button>
+<div id="menu" class="menu" popover>
   <div class="menu__top">
     <span class="menu__logo">loam</span>
-    <button class="m-round menu__close" type="button" data-icon="close" aria-label="Close the menu"><span class="m-round__icon" aria-hidden="true"></span></button>
+    <button class="m-round menu__close" type="button" data-icon="close" aria-label="Close the menu" popovertarget="menu" popovertargetaction="hide" autofocus><span class="m-round__icon" aria-hidden="true"></span></button>
   </div>
   <nav class="menu__links" aria-label="Menu">
     <a href="#services">How we work</a>
@@ -942,7 +1017,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <h2 class="m-text-3" id="principles-title" data-8b-motion="rise" data-8b-split="lines">Soil first. Everything else follows.</h2>
     <p class="m-text-5">Four rules every loam garden is built on, whether it is a courtyard behind a terrace or three acres on the edge of the Downs.</p>
   </div>
-  <ol class="pr__bands" data-8b-items=":scope > .pr__band" data-8b-fixed="4">
+  <ol class="pr__bands" data-8b-items data-8b-fixed="4">
     <li class="pr__band">
       <div class="pr__inner m-plot__ground">
       <div class="pr__panel m-plot m-surface">
@@ -988,7 +1063,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <p class="m-text-5">Four stages and one team. The people who draw your plan are the people who lay the path, set out the plants and come back to cut the meadow in August.</p>
   </div>
   <div class="sv__stage">
-    <div class="sv__board" data-8b-items=":scope > .sv__bed" data-8b-fixed="4">
+    <div class="sv__board" data-8b-items data-8b-fixed="4">
       <article class="sv__bed sv__bed--1">
         <img class="sv__img" src="https://images.unsplash.com/photo-1599110906632-28d25094470f?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8Z2FyZGVuJTIwZGVzaWduJTIwcGxhbiUyMHNrZXRjaHxlbnwxfDB8fHwxNzkxNDEwNjY1fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=860&q=60" alt="A hand-coloured garden plan with round beds, trees and winding paths" width="4896" height="3264" loading="lazy">
         <div class="sv__card">
@@ -1025,7 +1100,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   <div class="wl__plot">
     <h2 class="wl__label m-plot__tab m-plot__tab--tl m-text-6" id="wildlife-title">Room for wildlife</h2>
     <div class="wl__panel m-plot m-surface-2">
-      <p class="m-text-7 wl__sentence">Every garden we make keeps a gap under the fence <span class="wl__pill"><img src="https://images.unsplash.com/photo-1637088433741-cd2dc5626dc8?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8N3x8aGVkZ2Vob2d8ZW58MXwwfHx8MTc5MTQxMDY3NXww&ixlib=rb-4.1.0&auto=format&fit=crop&w=190&q=60" alt="" width="4032" height="3024" loading="lazy"></span> for hedgehogs, open water <span class="wl__pill"><img src="https://images.unsplash.com/photo-1556010117-29c6a0a69e0f?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8M3x8Z2FyZGVuJTIwcG9uZHxlbnwxfDB8fHwxNzkxNDEwNjc2fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=190&q=60" alt="" width="4928" height="3264" loading="lazy"></span> for frogs and newts, flowers from March to November <span class="wl__pill"><img src="https://images.unsplash.com/photo-1685563183278-865d96363e6b?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTB8fGJlZSUyMG9uJTIwZmxvd2VyfGVufDF8MHx8fDE3OTE0MTA2Nzd8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=190&q=60" alt="" width="5020" height="2937" loading="lazy"></span> for the bees, and seedheads <span class="wl__pill"><img src="https://images.unsplash.com/photo-1610025094613-eb1464690db6?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8N3x8c2VlZGhlYWRzJTIwd2ludGVyfGVufDF8MHx8fDE3OTE0MTA2Nzh8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=190&q=60" alt="" width="5184" height="3456" loading="lazy"></span> left standing for the winter finches.</p>
+      <p class="m-text-7 wl__sentence" data-8b-split="words">Every garden we make keeps a gap under the fence <span class="wl__pill"><img src="https://images.unsplash.com/photo-1637088433741-cd2dc5626dc8?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8N3x8aGVkZ2Vob2d8ZW58MXwwfHx8MTc5MTQxMDY3NXww&ixlib=rb-4.1.0&auto=format&fit=crop&w=120&q=60" alt="" width="4032" height="3024" loading="lazy"></span> for hedgehogs, open water <span class="wl__pill"><img src="https://images.unsplash.com/photo-1556010117-29c6a0a69e0f?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8M3x8Z2FyZGVuJTIwcG9uZHxlbnwxfDB8fHwxNzkxNDEwNjc2fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=120&q=60" alt="" width="4928" height="3264" loading="lazy"></span> for frogs and newts, flowers from March to November <span class="wl__pill"><img src="https://images.unsplash.com/photo-1685563183278-865d96363e6b?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTB8fGJlZSUyMG9uJTIwZmxvd2VyfGVufDF8MHx8fDE3OTE0MTA2Nzd8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=120&q=60" alt="" width="5020" height="2937" loading="lazy"></span> for the bees, and seedheads <span class="wl__pill"><img src="https://images.unsplash.com/photo-1610025094613-eb1464690db6?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8N3x8c2VlZGhlYWRzJTIwd2ludGVyfGVufDF8MHx8fDE3OTE0MTA2Nzh8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=120&q=60" alt="" width="5184" height="3456" loading="lazy"></span> left standing for the winter finches.</p>
     </div>
     <div class="wl__foot m-plot__tab m-plot__tab--br">
       <p class="m-text">Last year our camera traps caught hedgehogs in 23 of the 41 gardens we look after.</p>
@@ -1039,7 +1114,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <h2 class="m-text-3" id="gardens-title" data-8b-motion="rise" data-8b-split="lines">Gardens we have made</h2>
     <p class="m-text-5">Three of the forty-one gardens we built and still look after. Each one is visited at least four times a year by the team that planted it.</p>
   </div>
-  <div class="gd__list" data-8b-items=":scope > .gd__item">
+  <div class="gd__list" data-8b-items>
     <article class="gd__item">
       <div class="gd__inner m-plot__ground">
       <div class="gd__frame m-plot">
@@ -1099,33 +1174,33 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <h2 class="m-text-3" id="materials-title" data-8b-motion="rise" data-8b-split="lines">What we build with</h2>
     <p class="m-text-5">Nothing travels further than it has to. Most of what goes into a loam garden comes from within thirty miles of it.</p>
   </div>
-  <ul class="mt__list" data-8b-items=":scope > .mt__row">
+  <ul class="mt__list" data-8b-items>
     <li class="mt__row">
-      <div class="mt__thumb" data-8b-motion="plot"><img src="https://images.unsplash.com/photo-1725473777564-101b802f8b42?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8ZmxpbnQlMjB3YWxsfGVufDF8MHx8fDE3OTE0MTA2ODZ8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=190&q=60" alt="A wall of knapped flints set in lime mortar" width="6240" height="4160" loading="lazy"></div>
+      <div class="mt__thumb" data-8b-motion="plot" style="--motion-plot-radius: calc(var(--radius-1) * .8)"><img src="https://images.unsplash.com/photo-1725473777564-101b802f8b42?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8ZmxpbnQlMjB3YWxsfGVufDF8MHx8fDE3OTE0MTA2ODZ8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=190&q=60" alt="A wall of knapped flints set in lime mortar" width="6240" height="4160" loading="lazy"></div>
       <h3 class="m-text-6">Knapped flint</h3>
       <p class="m-text">For walls and edging, from Downland farms and the rubble of old barns.</p>
       <p class="m-text-4 mt__from">Within 8 miles</p>
     </li>
     <li class="mt__row">
-      <div class="mt__thumb" data-8b-motion="plot"><img src="https://images.unsplash.com/photo-1599004082088-dd8261d80bdc?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8b2FrJTIwdGltYmVyfGVufDF8MHx8fDE3OTE0MTA2ODd8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=190&q=60" alt="Sawn oak beams stacked side by side" width="6000" height="4000" loading="lazy"></div>
+      <div class="mt__thumb" data-8b-motion="plot" style="--motion-plot-radius: calc(var(--radius-1) * .8)"><img src="https://images.unsplash.com/photo-1599004082088-dd8261d80bdc?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8b2FrJTIwdGltYmVyfGVufDF8MHx8fDE3OTE0MTA2ODd8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=190&q=60" alt="Sawn oak beams stacked side by side" width="6000" height="4000" loading="lazy"></div>
       <h3 class="m-text-6">Sussex oak</h3>
       <p class="m-text">Green oak for raised beds, benches and pergolas, left to silver with age.</p>
       <p class="m-text-4 mt__from">Within 22 miles</p>
     </li>
     <li class="mt__row">
-      <div class="mt__thumb" data-8b-motion="plot"><img src="https://images.unsplash.com/photo-1646385916686-9952380523d2?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTJ8fHJlY2xhaW1lZCUyMGJyaWNrfGVufDF8MHx8fDE3OTE0MTA2ODh8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=190&q=60" alt="Weathered red bricks in an old wall" width="3023" height="2268" loading="lazy"></div>
+      <div class="mt__thumb" data-8b-motion="plot" style="--motion-plot-radius: calc(var(--radius-1) * .8)"><img src="https://images.unsplash.com/photo-1646385916686-9952380523d2?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTJ8fHJlY2xhaW1lZCUyMGJyaWNrfGVufDF8MHx8fDE3OTE0MTA2ODh8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=190&q=60" alt="Weathered red bricks in an old wall" width="3023" height="2268" loading="lazy"></div>
       <h3 class="m-text-6">Reclaimed brick</h3>
       <p class="m-text">Paths and low walls in bricks saved from local demolitions, cleaned by hand.</p>
       <p class="m-text-4 mt__from">Within 30 miles</p>
     </li>
     <li class="mt__row">
-      <div class="mt__thumb" data-8b-motion="plot"><img src="https://images.unsplash.com/photo-1716903282677-3a1b5c936b41?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8Y29tcG9zdHxlbnwxfDB8fHwxNzkxNDEwNjg5fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=210&q=60" alt="Wooden compost bays filled with garden clippings" width="4000" height="2252" loading="lazy"></div>
+      <div class="mt__thumb" data-8b-motion="plot" style="--motion-plot-radius: calc(var(--radius-1) * .8)"><img src="https://images.unsplash.com/photo-1716903282677-3a1b5c936b41?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8Y29tcG9zdHxlbnwxfDB8fHwxNzkxNDEwNjg5fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=210&q=60" alt="Wooden compost bays filled with garden clippings" width="4000" height="2252" loading="lazy"></div>
       <h3 class="m-text-6">Our own compost</h3>
       <p class="m-text">Three bays at the yard turn every clipping we take away into next year's mulch.</p>
       <p class="m-text-4 mt__from">At our yard</p>
     </li>
     <li class="mt__row">
-      <div class="mt__thumb" data-8b-motion="plot"><img src="https://images.unsplash.com/photo-1776757979931-73fc57866fed?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8Z3JhdmVsJTIwcGF0aCUyMGdhcmRlbnxlbnwxfDB8fHwxNzkxNDEwNjg5fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=190&q=60" alt="A pale gravel path curving between low planting and a tall hedge" width="6000" height="4500" loading="lazy"></div>
+      <div class="mt__thumb" data-8b-motion="plot" style="--motion-plot-radius: calc(var(--radius-1) * .8)"><img src="https://images.unsplash.com/photo-1776757979931-73fc57866fed?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8Z3JhdmVsJTIwcGF0aCUyMGdhcmRlbnxlbnwxfDB8fHwxNzkxNDEwNjg5fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=190&q=60" alt="A pale gravel path curving between low planting and a tall hedge" width="6000" height="4500" loading="lazy"></div>
       <h3 class="m-text-6">Hoggin and gravel</h3>
       <p class="m-text">Paths that let rain through, bound with clay instead of cement.</p>
       <p class="m-text-4 mt__from">Within 25 miles</p>
@@ -1138,10 +1213,10 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <h2 class="m-text-3" id="seasons-title" data-8b-motion="rise" data-8b-split="lines">Aftercare, all year round</h2>
     <p class="m-text-5">Most new gardens fail in their third year, when nobody is looking. Ours are visited every season by the people who planted them.</p>
   </div>
-  <div class="ss__pin">
-    <div class="ss__track" data-8b-items=":scope > .ss__panel" data-8b-fixed="4">
+  <div class="ss-pin-room"><div class="ss__pin" data-8b-box="seasons-pin@section">
+    <div class="ss__track" data-8b-items data-8b-fixed="4" data-8b-box="seasons-track@section">
       <article class="ss__panel ss__panel--spring" data-ground="spring">
-        <div class="ss__photo m-plot"><img src="https://images.unsplash.com/photo-1685113351753-762cc0852bd4?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8c3ByaW5nJTIwZ2FyZGVuJTIwdHVsaXBzfGVufDF8MXx8fDE3OTE0MTA2OTB8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=550&q=60" alt="Red and yellow tulips under young trees in spring sunshine" width="3865" height="5848" loading="lazy"></div>
+        <div class="ss__photo m-plot"><img src="https://images.unsplash.com/photo-1685113351753-762cc0852bd4?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8c3ByaW5nJTIwZ2FyZGVuJTIwdHVsaXBzfGVufDF8MXx8fDE3OTE0MTA2OTB8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=540&q=60" alt="Red and yellow tulips under young trees in spring sunshine" width="3865" height="5848" loading="lazy"></div>
         <div class="ss__body">
           <div>
             <h3 class="m-text-2 ss__name">Spring</h3>
@@ -1155,7 +1230,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
         </div>
       </article>
       <article class="ss__panel ss__panel--summer" data-ground="summer">
-        <div class="ss__photo m-plot"><img src="https://images.unsplash.com/photo-1752776132465-39ff6d6d7132?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NXx8c3VtbWVyJTIwZ2FyZGVuJTIwbWVhZG93JTIwZmxvd2Vyc3xlbnwxfDF8fHwxNzkxNDEwNjkxfDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=520&q=60" alt="A summer border of pink gaura, purple salvia and grasses in full flower" width="4284" height="5641" loading="lazy"></div>
+        <div class="ss__photo m-plot"><img src="https://images.unsplash.com/photo-1752776132465-39ff6d6d7132?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NXx8c3VtbWVyJTIwZ2FyZGVuJTIwbWVhZG93JTIwZmxvd2Vyc3xlbnwxfDF8fHwxNzkxNDEwNjkxfDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=540&q=60" alt="A summer border of pink gaura, purple salvia and grasses in full flower" width="4284" height="5641" loading="lazy"></div>
         <div class="ss__body">
           <div>
             <h3 class="m-text-2 ss__name">Summer</h3>
@@ -1169,7 +1244,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
         </div>
       </article>
       <article class="ss__panel ss__panel--autumn" data-ground="autumn">
-        <div class="ss__photo m-plot"><img src="https://images.unsplash.com/photo-1636428974444-61ef698d8f33?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTJ8fGF1dHVtbiUyMGdhcmRlbiUyMGxlYXZlc3xlbnwxfDF8fHwxNzkxNDEwNjkyfDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=520&q=60" alt="Orange maple leaves lit by low autumn sun" width="3264" height="4896" loading="lazy"></div>
+        <div class="ss__photo m-plot"><img src="https://images.unsplash.com/photo-1636428974444-61ef698d8f33?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTJ8fGF1dHVtbiUyMGdhcmRlbiUyMGxlYXZlc3xlbnwxfDF8fHwxNzkxNDEwNjkyfDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=540&q=60" alt="Orange maple leaves lit by low autumn sun" width="3264" height="4896" loading="lazy"></div>
         <div class="ss__body">
           <div>
             <h3 class="m-text-2 ss__name">Autumn</h3>
@@ -1183,7 +1258,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
         </div>
       </article>
       <article class="ss__panel ss__panel--winter" data-ground="winter">
-        <div class="ss__photo m-plot"><img src="https://images.unsplash.com/photo-1579847198181-412a0d0487d0?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8N3x8ZnJvc3QlMjBnYXJkZW4lMjB3aW50ZXJ8ZW58MXwxfHx8MTc5MTQxMDY5M3ww&ixlib=rb-4.1.0&auto=format&fit=crop&w=520&q=60" alt="Frost on grasses and clipped shrubs along a stone path in a winter garden" width="5504" height="8256" loading="lazy"></div>
+        <div class="ss__photo m-plot"><img src="https://images.unsplash.com/photo-1579847198181-412a0d0487d0?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8N3x8ZnJvc3QlMjBnYXJkZW4lMjB3aW50ZXJ8ZW58MXwxfHx8MTc5MTQxMDY5M3ww&ixlib=rb-4.1.0&auto=format&fit=crop&w=540&q=60" alt="Frost on grasses and clipped shrubs along a stone path in a winter garden" width="5504" height="8256" loading="lazy"></div>
         <div class="ss__body">
           <div>
             <h3 class="m-text-2 ss__name">Winter</h3>
@@ -1197,7 +1272,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
         </div>
       </article>
     </div>
-  </div>
+  </div><div class="ss-pin-room-space" aria-hidden="true" hidden></div></div>
 </section>
 <!-- voices: three client quotes on panels with a small photo, dealt out from one pile (animation: scene:voices) -->
 <section id="voices" data-8b-section="voices" aria-labelledby="voices-title">
@@ -1205,27 +1280,27 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <h2 class="m-text-3" id="voices-title" data-8b-motion="rise" data-8b-split="lines">What it is like to have us around</h2>
     <p class="m-text-5">From people whose gardens we made, and still look after.</p>
   </div>
-  <ul class="vc__list" data-8b-items=":scope > .vc__card" data-8b-fixed="3">
+  <ul class="vc__list" data-8b-items data-8b-fixed="3">
     <li class="vc__card" style="--voices-li-vc-card-rotate-from: -7deg">
       <figure class="vc__panel vc__panel--1 m-plot">
         <blockquote><p class="m-text-5">“They talked us out of a lawn we did not need and into a meadow we now cannot stop walking through.”</p></blockquote>
         <figcaption class="vc__who"><span class="m-text-6">Priya and Tom Hale</span><span class="m-text-4 vc__place">Kingston near Lewes</span></figcaption>
       </figure>
-      <div class="vc__thumb"><img src="https://images.unsplash.com/photo-1654073324856-3bd171d1f5fe?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Mnx8Z2FyZGVuJTIwYmVuY2glMjBwbGFudGluZ3xlbnwxfDB8fHwxNzkxNDEwNjk0fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=270&q=60" alt="A white bench under a rose arch in a summer garden" width="4000" height="3000" loading="lazy"></div>
+      <div class="vc__thumb"><img src="https://images.unsplash.com/photo-1654073324856-3bd171d1f5fe?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Mnx8Z2FyZGVuJTIwYmVuY2glMjBwbGFudGluZ3xlbnwxfDB8fHwxNzkxNDEwNjk0fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=260&q=60" alt="A white bench under a rose arch in a summer garden" width="4000" height="3000" loading="lazy"></div>
     </li>
     <li class="vc__card" style="--voices-li-vc-card-rotate-from: 4deg">
       <figure class="vc__panel vc__panel--2 m-plot">
         <blockquote><p class="m-text-5">“Four years on, the same two gardeners still come every month. The garden is better each spring than the last.”</p></blockquote>
         <figcaption class="vc__who"><span class="m-text-6">Margaret Ellison</span><span class="m-text-4 vc__place">Ditchling</span></figcaption>
       </figure>
-      <div class="vc__thumb"><img src="https://images.unsplash.com/photo-1723049492083-de2b02c48e81?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8Y290dGFnZSUyMGdhcmRlbiUyMGZsb3dlcnN8ZW58MXwwfHx8MTc5MTQxMDY3NHww&ixlib=rb-4.1.0&auto=format&fit=crop&w=270&q=60" alt="A cottage garden path between full borders of pale flowers" width="5979" height="4271" loading="lazy"></div>
+      <div class="vc__thumb"><img src="https://images.unsplash.com/photo-1723049492083-de2b02c48e81?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8Y290dGFnZSUyMGdhcmRlbiUyMGZsb3dlcnN8ZW58MXwwfHx8MTc5MTQxMDY3NHww&ixlib=rb-4.1.0&auto=format&fit=crop&w=260&q=60" alt="A cottage garden path between full borders of pale flowers" width="5979" height="4271" loading="lazy"></div>
     </li>
     <li class="vc__card" style="--voices-li-vc-card-rotate-from: 9deg">
       <figure class="vc__panel vc__panel--3 m-plot">
         <blockquote><p class="m-text-5">“We expected a building site for three months. They were gone in seven weeks and left the hedge full of nests.”</p></blockquote>
         <figcaption class="vc__who"><span class="m-text-6">Owen Ward</span><span class="m-text-4 vc__place">Seaford</span></figcaption>
       </figure>
-      <div class="vc__thumb"><img src="https://images.unsplash.com/photo-1615478494918-1a49c8ecd568?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8Y291cnR5YXJkJTIwZ2FyZGVufGVufDF8MHx8fDE3OTE0MTA2Nzl8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=280&q=60" alt="A narrow back garden with a stone path, low hedges and a blue shed" width="3872" height="2592" loading="lazy"></div>
+      <div class="vc__thumb"><img src="https://images.unsplash.com/photo-1615478494918-1a49c8ecd568?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8Y291cnR5YXJkJTIwZ2FyZGVufGVufDF8MHx8fDE3OTE0MTA2Nzl8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=260&q=60" alt="A narrow back garden with a stone path, low hedges and a blue shed" width="3872" height="2592" loading="lazy"></div>
     </li>
   </ul>
 </section>
@@ -1235,7 +1310,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <h2 class="m-text-3" id="faq-title" data-8b-motion="rise" data-8b-split="lines">Questions we are asked</h2>
     <p class="m-text">Anything else, ask us on the walk round. The first visit is free within twenty miles of Lewes.</p>
   </div>
-  <div class="fq__list" data-8b-items=":scope > .fq__item">
+  <div class="fq__list" data-8b-items>
     <details class="fq__item">
       <summary><span class="m-text-6">How much does a new garden cost?</span><span class="fq__mark" aria-hidden="true"></span></summary>
       <p class="m-text">Most of our builds fall between £18,000 and £90,000. Design on its own starts at £1,400 for a small garden, and the fee comes off the build if we make it.</p>
@@ -1266,7 +1341,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
         <h2 class="m-text-2 ct__title" id="contact-title">Let’s walk your garden</h2>
         <p class="m-text-5">Tell us a little about the space. One of our designers will call within two working days to arrange a site visit.</p>
       </div>
-      <form data-8b-placeholder="form" class="ct__form" action="#" method="post" novalidate>
+      <form data-8b-placeholder="form" class="ct__form" action="#" method="post">
         <label class="m-field"><span class="m-field__label">Your name</span><input class="m-field__input" name="name" type="text" autocomplete="name" required></label>
         <label class="m-field"><span class="m-field__label">Email</span><input class="m-field__input" name="email" type="email" autocomplete="email" required></label>
         <label class="m-field"><span class="m-field__label">Phone (optional)</span><input class="m-field__input" name="phone" type="tel" autocomplete="tel"></label>
@@ -1292,7 +1367,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <div><dt class="m-text-4">Yard</dt><dd>1 Example Street, Lewes BN7 0ZZ</dd></div>
       <div><dt class="m-text-4">Hours</dt><dd>Monday to Friday, 8 to 5</dd></div>
     </dl>
-  </div>
+  <span class="mark contact-mark-1" data-8b-motion="mark" data-8b-enter="83% toggle" style="top: 0" aria-hidden="true" hidden></span><span class="mark contact-mark-2" data-8b-motion="mark" data-8b-enter="69% toggle" style="top: 0" aria-hidden="true" hidden></span><span class="mark contact-mark-3" data-8b-motion="mark" data-8b-enter="55% toggle" style="top: 0" aria-hidden="true" hidden></span><span class="mark contact-mark-4" data-8b-motion="mark" data-8b-enter="41% toggle" style="top: 0" aria-hidden="true" hidden></span><span class="mark contact-mark-5" data-8b-motion="mark" data-8b-enter="27% toggle" style="top: 0" aria-hidden="true" hidden></span></div>
 </section>
 </main>
 <!-- footer: a near-black panel with the about line, a button, five links, the address and the large wordmark -->
@@ -1320,109 +1395,82 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <div class="ft__small m-text-4"><span>© 2026 loam garden makers Ltd · Registered in England and Wales no. 00000000 · Design: <a href="https://8b.com/" style="color:inherit" data-8b-credit>8B</a></span><a class="m-link-2" href="#opening">Back to the top</a></div>
   </div>
 </footer>
-<script data-8b-part="section-script:navigation">
-(() => {
-  const nav = document.getElementById('navigation');
-  const menu = document.getElementById('menu');
-  const toggle = nav.querySelector('.nav__menu');
-  const close = menu.querySelector('.menu__close');
-  let last = window.scrollY, travel = 0;
-  const update = () => {
-    const y = window.scrollY, delta = y - last;
-    last = y;
-    if (y < 80) { nav.dataset.state = 'top'; travel = 0; return; }
-    if (Math.sign(delta) !== Math.sign(travel)) travel = 0;
-    travel += delta;
-    if (travel > 24) nav.dataset.state = 'hidden';
-    else if (travel < -24) nav.dataset.state = 'float';
-    else if (nav.dataset.state === 'top') nav.dataset.state = 'float';
-  };
-  window.addEventListener('scroll', update, { passive: true });
-  update();
-  nav.addEventListener('focusin', () => { if (nav.dataset.state === 'hidden') nav.dataset.state = 'float'; });
-  const setMenu = open => {
-    menu.hidden = !open;
-    toggle.setAttribute('aria-expanded', String(open));
-    if (open) { window.motionKit?.wheel?.stop(); close.focus(); } else { window.motionKit?.wheel?.start(); toggle.focus(); }
-  };
-  toggle.addEventListener('click', () => setMenu(true));
-  close.addEventListener('click', () => setMenu(false));
-  menu.addEventListener('click', event => { if (event.target.closest('a')) { menu.hidden = true; toggle.setAttribute('aria-expanded', 'false'); window.motionKit?.wheel?.start(); } });
-  document.addEventListener('keydown', event => { if (event.key === 'Escape' && !menu.hidden) setMenu(false); });
-})();
-</script>
-<script data-8b-part="section-script:opening">
-(() => {
-  const opening = document.getElementById('opening');
-  if (!('IntersectionObserver' in window)) return;
-  new IntersectionObserver(([entry]) => { opening.dataset.loops = entry.isIntersecting ? 'on' : 'off'; }).observe(opening);
-})();
-</script>
 
-<script data-8b-part="section-script:contact">
+<script data-8b-part="8b">
 (() => {
-  const form = document.querySelector('#contact .ct__form');
-  const status = form.querySelector('.ct__status');
-  form.addEventListener('submit', event => {
-    event.preventDefault();
-    const missing = [...form.querySelectorAll('[required]')].some(field => !field.value.trim());
-    status.textContent = missing ? status.dataset.missing : status.dataset.sent;
-    if (!missing) form.reset();
-  });
-})();
-</script>
-<script data-8b-part="motion-kit">
-(() => {
-const live = document.documentElement.hasAttribute('data-8b-live');
+const root = document.documentElement;
+const live = matchMedia('(prefers-reduced-motion: no-preference)').matches
+&& CSS.supports('animation-timeline: view()') && CSS.supports('order: sibling-index()');
+const ready = fn => document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn, { once: true }) : fn();
+const sheet = css => { const s = new CSSStyleSheet(); s.replaceSync(css); document.adoptedStyleSheets = [...document.adoptedStyleSheets, s]; };
+const guard = (name, fn) => { try { fn(); } catch (error) { console.error(`[8b] ${name} failed`, error); } };
 const measures = new Set();
 let queued = false;
-const run = fn => { try { fn(); } catch (error) { console.error('[motion-kit] measure failed', error); } };
-const remeasure = () => {
-if (queued) return;
-queued = true;
-requestAnimationFrame(() => { queued = false; measures.forEach(run); realign(); });
-};
-const realign = () => document.getAnimations().forEach(animation => {
-if (animation.timeline && animation.timeline !== document.timeline && animation.playState === 'running') { animation.pause(); animation.play(); }
-});
-window.motionKit = {
-live,
-box(element) {
+const measure = fn => { measures.add(fn); guard('measure', fn); };
+const remeasure = () => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; measures.forEach(fn => guard('measure', fn)); }); };
+const box = element => {
 if (!(element instanceof HTMLElement)) { const r = element.getBoundingClientRect(); return { x: r.left + scrollX, y: r.top + scrollY, w: r.width, h: r.height }; }
 let x = 0, y = 0, node = element;
 while (node) { x += node.offsetLeft; y += node.offsetTop; node = node.offsetParent; }
 return { x, y, w: element.offsetWidth, h: element.offsetHeight };
-},
-set(element, vars) { for (const [name, value] of Object.entries(vars)) element.style.setProperty(name, String(value)); },
-measure(fn) { if (!live) return; measures.add(fn); run(fn); },
-scene(id, fn) {
-if (!live) return;
-try { fn(); } catch (error) {
-console.error(`[motion-kit] scene ${id} failed; its section stays static`, error);
-document.querySelector(`style[data-8b-part="scene:${id}"]`)?.setAttribute('media', 'not all');
-}
-}
 };
-if (!live) { window.motionReady = Promise.resolve(); return; }
-const number = () => document.querySelectorAll('[data-8b-items]').forEach(group => {
-let items;
-try { items = [...group.querySelectorAll(group.getAttribute('data-8b-items'))]; } catch { return; }
-items.forEach((item, index) => { item.style.setProperty('--i', index); item.style.setProperty('--n', items.length); });
-});
-number();
-measures.add(number);
-requestAnimationFrame(realign);
+let settled;
+window.motionReady = new Promise(resolve => { settled = resolve; });
+
+ready(() => {
+if (live) guard('copies', () => document.querySelectorAll('[data-8b-copies]').forEach(element => {
+const [count, mode] = element.getAttribute('data-8b-copies').trim().split(/\s+/);
+const n = Math.max(0, parseInt(count, 10) || 0);
+const sources = mode === 'children' ? [...element.children] : [element];
+const clean = copy => {
+copy.removeAttribute('data-8b-copies');
+copy.setAttribute('aria-hidden', 'true');
+copy.setAttribute('inert', '');
+copy.classList.add('is-copy');
+[copy, ...copy.querySelectorAll('[id]')].forEach(node => node.removeAttribute('id'));
+[copy, ...copy.querySelectorAll('[data-8b-box]')].forEach(node => node.removeAttribute('data-8b-box'));
+copy.querySelectorAll('img').forEach(img => { img.alt = ''; img.removeAttribute('fetchpriority'); });
+if (copy.tagName === 'IMG') { copy.alt = ''; copy.removeAttribute('fetchpriority'); }
+};
+sources.forEach(source => { source.style.setProperty('--copy', 0); source.style.setProperty('--copies', n); });
+let anchor = element;
+for (let k = 1; k <= n; k++) {
+const made = sources.map(source => { const copy = source.cloneNode(true); clean(copy); copy.style.setProperty('--copy', k); return copy; });
+if (mode === 'children') element.append(...made);
+else { anchor.after(made[0]); anchor = made[0]; }
+}
+}));
+
 new ResizeObserver(remeasure).observe(document.body);
 document.fonts.ready.then(remeasure);
 addEventListener('load', remeasure);
-window.motionReady = document.fonts.ready.then(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-})();
-(() => {
-const kit = window.motionKit;
-if (!kit.live || !matchMedia('(pointer: fine)').matches) return;
-let target = scrollY, current = scrollY, last = 0, running = false, paused = false;
+
+guard('box', () => {
+const boxes = [...document.querySelectorAll('[data-8b-box]')];
+measure(() => {
+const writes = [[root, '--doc-h', root.scrollHeight + 'px']], bases = new Map();
+for (const element of boxes) {
+const section = element.closest('[data-8b-section]') || root;
+if (!bases.has(section)) bases.set(section, box(section));
+const own = box(element), base = bases.get(section);
+const values = { x: own.x - base.x, y: own.y - base.y, px: own.x, py: own.y, w: own.w, h: own.h, cw: element.clientWidth, ch: element.clientHeight, sw: element.scrollWidth, sh: element.scrollHeight };
+for (const token of element.getAttribute('data-8b-box').trim().split(/\s+/)) {
+const [name, where] = token.split('@');
+const target = where === 'section' ? section : where === 'html' ? root : element;
+for (const [key, value] of Object.entries(values)) {
+const rounded = Math.round(value * 100) / 100;
+writes.push([target, `--${name}-${key}`, rounded + 'px'], [target, `--${name}-${key}-n`, rounded]);
+}
+}
+}
+for (const [target, name, value] of writes) target.style.setProperty(name, value);
+});
+});
+
+if (live && matchMedia('(pointer: fine)').matches) guard('wheel', () => {
+let target = scrollY, current = scrollY, last = 0, running = false;
 const inner = (node, dy) => {
-for (; node && node !== document.body && node !== document.documentElement; node = node.parentElement) {
+for (; node && node !== document.body && node !== root; node = node.parentElement) {
 if (!/(auto|scroll)/.test(getComputedStyle(node).overflowY) || node.scrollHeight <= node.clientHeight) continue;
 if (dy > 0 ? node.scrollTop + node.clientHeight < node.scrollHeight - 1 : node.scrollTop > 0) return true;
 }
@@ -1436,44 +1484,31 @@ scrollTo({ top: current, behavior: 'instant' });
 if (current !== target) requestAnimationFrame(step); else running = false;
 };
 addEventListener('wheel', event => {
-if (paused || event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY) || inner(event.target, event.deltaY)) return;
+if (event.ctrlKey || document.querySelector(':popover-open') || Math.abs(event.deltaX) > Math.abs(event.deltaY) || inner(event.target, event.deltaY)) return;
 event.preventDefault();
 if (!running) target = current = scrollY;
 const unit = event.deltaMode === 1 ? 40 : event.deltaMode === 2 ? innerHeight : 1;
-target = Math.max(0, Math.min(document.documentElement.scrollHeight - innerHeight, target + event.deltaY * unit * 0.95));
+target = Math.max(0, Math.min(root.scrollHeight - innerHeight, target + event.deltaY * unit * 0.95));
 if (!running) { running = true; last = performance.now(); requestAnimationFrame(step); }
 }, { passive: false });
-kit.wheel = { stop() { paused = true; }, start() { paused = false; } };
-})();
-(() => {
-const kit = window.motionKit;
-if (!kit.live) return;
-const at = element => {
-const own = parseFloat(element.getAttribute('data-8b-enter'));
-return own >= 0 && own <= 100 ? own / 100 : 0.88;
-};
-let pending = [...document.querySelectorAll('[data-8b-motion]')].map(element => ({ element, y: 0, at: at(element) }));
-let queued = false;
-const check = () => {
-queued = false;
-pending = pending.filter(item => {
-if (item.y > scrollY + innerHeight * item.at) return true;
-item.element.classList.add('is-in');
-return false;
 });
+
+if (live) guard('enter', () => {
+const at = element => { const own = parseFloat(element.getAttribute('data-8b-enter')); return own >= 0 && own <= 100 ? own / 100 : 0.88; };
+let pending = [...document.querySelectorAll('[data-8b-motion]')].map(element => ({ element, y: 0, at: at(element), back: /\btoggle\b/.test(element.getAttribute('data-8b-enter')) }));
+let checking = false;
+const check = () => {
+checking = false;
+pending = pending.filter(item => { const out = item.y >= scrollY + innerHeight * item.at; item.element.classList.toggle('is-in', !out); return out || item.back; });
 };
-const queue = () => { if (!queued) { queued = true; requestAnimationFrame(check); } };
-kit.measure(() => { pending.forEach(item => { item.y = kit.box(item.element).y; }); queue(); });
+const queue = () => { if (!checking) { checking = true; requestAnimationFrame(check); } };
+measure(() => { pending.forEach(item => { item.y = box(item.element).y; }); queue(); });
 addEventListener('scroll', queue, { passive: true });
-})();
-(() => {
-const kit = window.motionKit;
-if (!kit.live) return;
-const sheet = new CSSStyleSheet();
-sheet.replaceSync('[data-8b-split=lines]>.line{display:block;overflow:clip;padding-block:.12em;margin-block:-.12em}[data-8b-split=lines]>.line:not(:last-child){margin-bottom:0}[data-8b-split=lines]>.line+.line{margin-top:-.24em}.line+.line>.line__in{text-indent:0}:where(h1,h2,h3,h4,h5,h6,p,div,blockquote,figcaption,dd,dt):where([data-8b-split="lines"]:has(>.line)){display:flow-root}.line__in{display:block}.kit-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}');
-document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
-const sources = new WeakMap(), widths = new WeakMap();
-const graphemes = text => [...new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(text)].map(part => part.segment);
+});
+
+if (live) guard('split', () => {
+sheet('[data-8b-split=lines]>.line{display:block;overflow:clip;padding-block:.12em;margin-block:-.12em}[data-8b-split=lines]>.line:not(:last-child){margin-bottom:0}[data-8b-split=lines]>.line+.line{margin-top:-.24em}.line+.line>.line__in{text-indent:0}:where(h1,h2,h3,h4,h5,h6,p,div,blockquote,figcaption,dd,dt):where([data-8b-split="lines"]:has(>.line)){display:flow-root}.line__in{display:block}.kit-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}');
+const sources = new WeakMap(), widths = new WeakMap(), segmenter = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
 const span = (className, text) => { const element = document.createElement('span'); element.className = className; if (text != null) element.textContent = text; return element; };
 const split = element => {
 const mode = element.getAttribute('data-8b-split'), again = sources.has(element);
@@ -1489,11 +1524,8 @@ if (/^\s+$/.test(piece)) { fragment.append(piece); continue; }
 const word = span('w');
 if (mode === 'chars') {
 word.setAttribute('aria-hidden', 'true');
-for (const character of graphemes(piece)) { const c = span('c', character); c.style.setProperty('--i', index++); word.append(c); }
-} else {
-word.textContent = piece;
-if (mode === 'words') word.style.setProperty('--i', index++);
-}
+for (const part of segmenter.segment(piece)) { const c = span('c', part.segment); c.style.setProperty('--i', index++); word.append(c); }
+} else { word.textContent = piece; if (mode === 'words') word.style.setProperty('--i', index++); }
 fragment.append(word);
 }
 node.replaceWith(fragment);
@@ -1504,18 +1536,12 @@ const lines = [];
 let top = null;
 for (const child of [...element.childNodes]) {
 const probe = child.nodeType === 1 ? child : null;
-const at = probe ? probe.getBoundingClientRect().top : top;
-if (probe && (top === null || Math.abs(at - top) > 2)) { lines.push([]); top = at; }
+const y = probe ? probe.getBoundingClientRect().top : top;
+if (probe && (top === null || Math.abs(y - top) > 2)) { lines.push([]); top = y; }
 if (!lines.length) lines.push([]);
 lines.at(-1).push(child);
 }
-lines.forEach((nodes, i) => {
-const line = span('line'), inner = span('line__in');
-line.style.setProperty('--i', i);
-nodes[0].before(line);
-inner.append(...nodes);
-line.append(inner);
-});
+lines.forEach((nodes, i) => { const line = span('line'), inner = span('line__in'); line.style.setProperty('--i', i); nodes[0].before(line); inner.append(...nodes); line.append(inner); });
 index = lines.length;
 widths.set(element, element.clientWidth);
 }
@@ -1529,99 +1555,67 @@ if (busy) return;
 const element = pending.shift();
 if (!element) return;
 busy = true;
-setTimeout(() => { try { split(element); } catch (error) { console.error('[motion-kit] split failed', error); } busy = false; drain(); }, 0);
+setTimeout(() => { guard('split', () => split(element)); busy = false; drain(); }, 0);
 };
-const near = new IntersectionObserver(entries => entries.forEach(entry => {
-if (!entry.isIntersecting) return;
-near.unobserve(entry.target);
-pending.push(entry.target);
-drain();
-}), { rootMargin: '100% 0px' });
+const near = new IntersectionObserver(entries => entries.forEach(entry => { if (!entry.isIntersecting) return; near.unobserve(entry.target); pending.push(entry.target); drain(); }), { rootMargin: '100% 0px' });
 document.fonts.ready.then(() => document.querySelectorAll('[data-8b-split]').forEach(element => near.observe(element)));
-kit.measure(() => document.querySelectorAll('[data-8b-split="lines"]').forEach(element => {
-if (sources.has(element) && widths.get(element) !== element.clientWidth) { pending.push(element); drain(); }
-}));
-})();
-(() => {
-if (!window.motionKit.live) return;
-const sheet = new CSSStyleSheet();
-sheet.replaceSync('[data-8b-off],[data-8b-off]::before,[data-8b-off]::after{animation-play-state:paused!important}');
-document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
-const seen = new Set(), loops = new Map();
+measures.add(() => document.querySelectorAll('[data-8b-split="lines"]').forEach(element => { if (sources.has(element) && widths.get(element) !== element.clientWidth) { pending.push(element); drain(); } }));
+});
+
+if (live) guard('loops', () => {
+sheet('[data-8b-off],[data-8b-off]::before,[data-8b-off]::after{animation-play-state:paused!important}');
+const seen = new Set(), loops = new Map(), started = new Set();
+let looking = false;
 const watch = new IntersectionObserver(entries => {
 entries.forEach(entry => entry.isIntersecting ? seen.add(entry.target) : seen.delete(entry.target));
 loops.forEach((section, element) => element.toggleAttribute('data-8b-off', !seen.has(element) && !seen.has(section)));
 });
-const scan = () => document.getAnimations().forEach(animation => {
+const look = animations => animations.forEach(animation => {
 const element = animation.effect?.target;
-if (!element || loops.has(element) || animation.effect.getTiming().iterations !== Infinity || animation.timeline !== document.timeline) return;
-const section = element.closest('section,header,footer') || element;
-loops.set(element, section);
-watch.observe(element);
-watch.observe(section);
+if (!element || loops.has(element) || animation.timeline !== document.timeline || animation.effect.getTiming().iterations !== Infinity) return;
+const section = element.closest('[data-8b-section],section,header,footer') || element;
+loops.set(element, section); watch.observe(element); watch.observe(section);
 });
-scan();
-addEventListener('load', scan);
-document.addEventListener('animationstart', scan, true);
-})();
-(() => {
-const kit = window.motionKit;
-kit.track = () => {};
-if (!kit.live) return;
-const named = { top: 0, center: 0.5, bottom: 1 };
-const point = text => text.trim().split(/\s+/).map(word => named[word] ?? parseFloat(word) / 100);
-kit.track = (element, start, end, fn) => {
-const [s0, v0] = point(start), [s1, v1] = point(end);
-let queued = false;
-const run = () => {
-queued = false;
-const box = element.getBoundingClientRect(), vh = innerHeight;
-const d0 = box.top + box.height * s0 - vh * v0, d1 = box.top + box.height * s1 - vh * v1;
-fn(d1 === d0 ? (d0 <= 0 ? 1 : 0) : Math.min(1, Math.max(0, -d0 / (d1 - d0))));
+look(document.getAnimations());
+addEventListener('load', () => look(document.getAnimations()));
+document.addEventListener('animationstart', event => {
+started.add(event.target);
+if (!looking) { looking = true; requestAnimationFrame(() => { looking = false; started.forEach(element => look(element.getAnimations({ subtree: true }))); started.clear(); }); }
+}, true);
+});
+
+document.querySelectorAll('[data-8b-bar~="hide"]').forEach(bar => guard('bar', () => {
+let after = 0, last = scrollY, travel = 0, frame = 0;
+measure(() => {
+const value = (bar.getAttribute('data-8b-bar-after') || '0px').trim();
+if (/h$/.test(value)) after = parseFloat(value) * bar.offsetHeight;
+else if (/px$|^\d/.test(value)) after = parseFloat(value);
+else { const element = document.querySelector(value); after = element ? box(element).y + element.offsetHeight - bar.offsetHeight : 0; }
+});
+const update = () => {
+frame = 0;
+const y = scrollY, dy = y - last;
+last = y;
+if (y <= after || document.querySelector(':popover-open')) { bar.removeAttribute('data-8b-hidden'); travel = 0; return; }
+if (Math.sign(dy) !== Math.sign(travel)) travel = 0;
+travel += dy;
+if (travel > 6) bar.setAttribute('data-8b-hidden', '');
+else if (travel < -6) bar.removeAttribute('data-8b-hidden');
 };
-addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(run); } }, { passive: true });
-kit.measure(run);
-};
+addEventListener('scroll', () => { if (!frame) frame = requestAnimationFrame(update); }, { passive: true });
+bar.addEventListener('focusin', () => bar.removeAttribute('data-8b-hidden'));
+update();
+}));
+
+document.addEventListener('click', event => {
+const link = event.target.closest?.('a[href]');
+const open = link?.closest(':popover-open');
+if (open) open.hidePopover();
+});
+
+if (live) document.fonts.ready.then(() => requestAnimationFrame(() => requestAnimationFrame(settled))); else settled();
+});
 })();
-</script>
-<script data-8b-part="scene-script:wildlife">
-motionKit.scene("wildlife", () => {
-const sentence = document.querySelector('#wildlife .wl__sentence');
-  for (const node of [...sentence.childNodes]) {
-    if (node.nodeType !== Node.TEXT_NODE) continue;
-    const words = document.createDocumentFragment();
-    for (const piece of node.data.split(/(\s+)/)) {
-      if (!piece) continue;
-      if (/^\s+$/.test(piece)) { words.append(piece); continue; }
-      const word = document.createElement('span');
-      word.className = 'wl__word';
-      word.textContent = piece;
-      words.append(word);
-    }
-    node.replaceWith(words);
-  }
-  let steps = 0;
-  sentence.querySelectorAll('.wl__word, .wl__pill').forEach((item, index) => {
-    motionKit.set(item, { '--i': index });
-    steps = Math.max(steps, index + (item.classList.contains('wl__pill') ? 6 : 2.5));
-  });
-  motionKit.set(sentence, { '--wildlife-steps': steps });
-});
-</script>
-<script data-8b-part="scene-script:seasons">
-motionKit.scene("seasons", () => {
-const stage = document.querySelector('#seasons .ss__pin'), track = stage.querySelector('.ss__track');
-  const room = document.createElement('div'), space = document.createElement('div');
-  room.className = 'ss-pin-room'; space.className = 'ss-pin-room-space'; space.setAttribute('aria-hidden', 'true');
-  stage.before(room); room.append(stage, space);
-  motionKit.measure(() => motionKit.set(room, { '--seasons-travel': `${Math.max(0, track.scrollWidth - stage.clientWidth)}px` }));
-});
-</script>
-<script data-8b-part="scene-script:contact">
-motionKit.scene("contact", () => {
-const section = document.getElementById('contact');
-  motionKit.track(section, 'top 90%', 'top 20%', progress => section.toggleAttribute('data-settled', progress >= 0.5));
-});
 </script>
 </body>
 </html>

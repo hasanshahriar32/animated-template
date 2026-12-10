@@ -14,13 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The motion parts `motion-gate` (head: sets `data-8b-live` on `<html>` only with scroll-driven animation support and no reduced motion), `motion-kit` and `motion`, and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits.
-- Selectors the scripts use:
-  - `section-script:nav`: `.nav__sheet` `.nav__menu` `.nav__close`
-  - `section-script:contact`: `.co-form` `.co-status`
-  - `scene-script:classes`: `.cl-wrap` `.cl-carriage` `.cl-rail`
-  - `scene-script:fifty`: `.fi-stage` `.fi-track` `.fi-block` `.fi-rail` `data-from` `data-to`
-  - `scene-script:bodies`: `.bo-list` `.bo-item` `.bo-frame`
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits.
 - "Hundred" is both the brand and a real Pilates warm-up exercise: the h1 "Every class opens with the Hundred.", its lead paragraph and the first block of the fifty track ("The Hundred") name the exercise. When you rename the studio, change the title, meta description, wordmarks, the logo's aria-label, the email and the copyright, and keep or rewrite the exercise lines on purpose.
 - Each block of the fifty track carries data-from and data-to minutes: the fifty script reads them to fill the block under the rail's dot, and the largest data-to is the length of the rail. The tick labels (0 to 50 min) are plain text: keep them, the ranges and the "Minutes ... to ..." lines in step.
 - The classes script sizes its one carriage (.cl-carriage) from the first rail and relies on all rails sharing one height (grid-auto-rows: 1fr); the first rail carries .is-on in the HTML as the filled state when the scroll motion is off. Any number of rails works, but the longest text sets the height of all.
@@ -35,7 +29,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 - Book your first class button in the opening: now #contact; owner's target: the booking page for a first class or a one-to-one intro.
 - Book a place button in the timetable: now #contact; owner's target: your live timetable or class booking page.
 - Book a first class, Buy ten classes and Go unlimited buttons on the three price cards: now #contact; owner's target: the checkout or booking link of each plan (a first class, a class pass, a monthly membership).
-- The form in `#contact` (fields `name`, `email`, `class`, `message`) sends nothing; `section-script:contact` handles its submit in the page (read it before you connect a service). Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it and the script.
+- The form in `#contact` (fields `name`, `email`, `class`, `message`) sends nothing. Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it.
 - The name Hundred (any letter case); the favicon letter and colours in `<link rel="icon">`.
 - Photos (21, Unsplash: opening 1, classes 4, fifty 4, teachers 4, bodies 4, studio 4): `src`, no `srcset`/`sizes`, `width`/`height` to the ratio, `alt`, CREDITS.md.
 - `<title>`, meta description, og tags.

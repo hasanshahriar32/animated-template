@@ -1,6 +1,6 @@
 # Free HTML korean restaurant website template with scroll animations and no libraries
 
-Korean restaurant website template: a free page for a table-grill barbecue with a menu in four grill groups, four rooms, one night in nine photos, a grilling guide, eight banchan, three set menus and a table request form. Column rules cross white, grey and black grounds with one red accent. Its scroll motion runs on CSS, with no libraries.
+Korean restaurant website template: a free page for a table-grill barbecue with a menu in four grill groups, four rooms, one night in nine photos, a grilling guide, eight banchan, three set menus and a table request form. Column rules cross white, grey and black grounds with one red accent. The scroll motion is plain CSS, no library.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE) ![one HTML file: no build](https://img.shields.io/badge/one%20HTML%20file-no%20build-orange) ![dependencies: none](https://img.shields.io/badge/dependencies-none-brightgreen)
 
@@ -33,7 +33,7 @@ No agent? Click **[Use this template](https://github.com/new?template_name=korea
 
 ## Sections and motion
 
-- **Navigation**: white top bar: logo mark and wordmark, a red badge, five links and a menu button; full-screen black menu with Hangul names, phone, address and hours. The white bar slides out of sight once you scroll down past 160 px and returns on the first scroll up; the menu button opens a full-screen black overlay.
+- **Navigation**: white top bar: logo mark and wordmark, a red badge, five links and a menu button; full-screen black menu with Hangul names, phone, address and hours. The white bar slides out of sight after you scroll down past 160 px and comes back with the first scroll up; the menu button brings in a black overlay that fills the screen.
 - **We are a charcoal house in Ancoats: one grill sunk into every table, cuts aged behind the counter, and nobody rushing you off the coals.**: the opening statement as the h1 on the light grid, with a covers label, a black-and-white photo, the head of grill's note with a booking button, and a second photo. On load the covers label, statement and text column lift and fade in and the statement's words burn once from ash grey through red to ink; each photo opens upward from its foot as it arrives, settling from a zoom, and the mouse wheel scrolls smoothly page-wide.
 - **What we fire 불판**: the menu as four fires: a sticky side column with an index, and four rows each with a Hangul label, two photos, a text, a starting price and cut tags. As each row scrolls up, its right photo slides out from over the left one into its own column while the left picture settles from a zoom, and a red marker in the sticky index moves to the group in view.
 - **The rooms.**: four rooms as wide photos over a blurred glow of the same photo, with seats, opening time, a caption and two notes; a title filling the width. The title drifts sideways into place as it rises, and each room photo opens from a slot the width of the middle column to the full grid by mid-screen, settling from a zoom while the glow behind brightens.
@@ -62,17 +62,17 @@ No agent? Click **[Use this template](https://github.com/new?template_name=korea
 ## Questions
 
 **Does the table request form send bookings?**  
-Not as shipped. A script checks the required name, phone and date, shows a thank-you line and sends nothing; without JavaScript the form posts back to the page. Connect Formspree or Netlify Forms, or point the Book a table links at OpenTable. The Next free table line is fixed and the confirmation promises a text within the hour: rewrite both.
+Not as shipped. A script checks required name, phone and date, replies with a thank-you line, sending nothing; without JavaScript the form posts back to the page. Connect Netlify Forms or Formspree, or point the Book a table links at OpenTable. The Next free table line is fixed and the confirmation promises a text within the hour: rewrite both.
 
-**Can it work as a restaurant website template with online ordering?**  
+**Restaurant website template with online ordering: does this one take orders?**  
 No. Nothing here takes an order or a payment: the grill rows and set cards show prices only, and every booking button jumps to the form. For takeaway, add a link from the menu overlay to the ordering service you already use, and keep this page for the dining room.
 
-**What has to stay the same, and what shows in Firefox or with reduced motion?**  
-Every id, the gate script and the attributes and classes AGENTS.md lists; nine night frames with the 21:00 cell in the middle, four grilling steps, three set cards with one red. Without CSS scroll-driven animations (Firefox today) or with reduced motion, words stay ink, nothing is held and night and history are plain grids. Firefox still plays the load-in.
+**Can I get a barbecue restaurant site like this without touching code?**  
+Yes. Your grill in one sentence is all it takes: [8B's AI website builder](https://8b.com/) draws a site of its own, not this template. Restyling and designing cost nothing; Pro (billed yearly, $9 a month) adds AI edits in chat and full HTML export, plus publishing with hosting and SSL. Through the 8B connector it runs inside Claude and ChatGPT.
 
 ## Is it the right base?
 
-Choose this restaurant site template when the grill is the point: a menu split by what goes on the fire, a grilling guide and rooms with different seating. A kitchen serving courses from lunch until late fits the [brasserie](https://8b.com/templates/ombrelle/) template better. This build runs its scroll scenes on CSS with no library: 45 KB of code gzipped, against 89 KB for the GSAP version. The weak spot is legibility: quotes and the banchan line stay ash grey until they burn to ink.
+Choose this restaurant site template when the grill is the point: a menu split by what goes on the fire, a grilling guide and rooms with different seating. A kitchen serving courses from lunch until late fits the [brasserie](https://8b.com/templates/ombrelle/) template better. Here the scroll effects run on CSS with no library: 45 KB of code gzipped, against 89 KB for the GSAP version. It falls short on legibility: guest quotes and the banchan line stay ash grey until they burn to ink.
 
 ## Before you publish
 
@@ -81,7 +81,7 @@ Choose this restaurant site template when the grill is the point: a menu split b
 
 ## Tech
 
-No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 181 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 113+ (it uses color-mix(), container query units, cascade layers, small/dynamic viewport units). Without scroll-driven animations (Firefox today) the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
+No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 188 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 121+ (it uses color-mix(), container queries, container query units, :has(), cascade layers, small/dynamic viewport units). Without scroll-driven animations (Firefox today) the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
 
 A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, Lenis 1.3.4 from jsDelivr, 172 KB; its scroll motion also plays in Firefox. Use one of the two files.
 

@@ -14,13 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The motion parts `motion-gate` (head: sets `data-8b-live` on `<html>` only with scroll-driven animation support and no reduced motion), `motion-kit` and `motion`, and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
-- Selectors the scripts use:
-  - `section-script:navigation`: `.nav-toggle` `.nav-menu` `.nav-close`
-  - `section-script:contact`: `.ct-form` `.ct-status` `data-sent` `data-invalid`
-  - `scene-script:rooms`: `.rm-track` `.rm-room` `.rm-room__squiggle`
-  - `scene-script:makers`: `.mk-name`
-  - `scene-script:repairs`: `.rp-frame` `.rp-line`
+- The parts `tokens`, `base`, `system`, `layers`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `Glim.` is 5.
 - The wordmark in the footer takes its size from style="--len:5", the number of characters in "Glim." (the full stop counts); change it with the name. The wordmark in the nav bar is plain text.
 - The yellow glows, strips, rings, squiggles and rules are CSS and SVG, not images: recolour them through --color-4 and the other colour variables in :root. The first screen's rules and the glow are drawn by CSS only.
@@ -41,7 +35,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 - Book a repair button in the repairs section: now #contact; owner's target: your repair booking page, or keep #contact.
 - Plan a Thursday visit link in the late opening section: now #contact; owner's target: your visit booking page, or keep #contact.
 - Send button of the contact form: now the form has action="#" and method="post"; the script only checks the required fields and shows the thank-you line, nothing is sent; owner's target: your form handler (Formspree, Netlify Forms or your own endpoint), or remove the form and keep the phone and email.
-- The form in `#contact` (fields `name`, `email`, `topic`, `message`) sends nothing; `section-script:contact` handles its submit in the page (read it before you connect a service). Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it and the script.
+- The form in `#contact` (fields `name`, `email`, `topic`, `message`) sends nothing. Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it.
 - The name Glim (any letter case); the favicon letter and colours in `<link rel="icon">`.
 - Photos (17, Unsplash: opening 1, rooms 6, collection 6, plans 1, try 1, repairs 1, thursdays 1): `src`, no `srcset`/`sizes`, `width`/`height` to the ratio, `alt`, CREDITS.md.
 - `<title>`, meta description, og tags.

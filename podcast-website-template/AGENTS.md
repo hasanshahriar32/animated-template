@@ -14,14 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The motion parts `motion-gate` (head: sets `data-8b-live` on `<html>` only with scroll-driven animation support and no reduced motion), `motion-kit` and `motion`, and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
-- Selectors the scripts use:
-  - `section-script:nav`: `.nav-menu` `.nav-close` `.nav-links` `.nav-panel__foot`
-  - `scene-script:episode`: `.ep-script`
-  - `scene-script:shows`: `.sh-stage` `.sh-track` `.sh-cell` `.sh-tile`
-  - `scene-script:authors`: `.au-grid` `.au-face`
-  - `scene-script:submit`: `.sb-path` `.sb-line` `.sb-rail` `.sb-marker` `.sb-step` `.sb-fill` `.sb-text`
-  - `scene-script:letters`: `.lt-grid` `.lt-window` `.lt-thread`
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `gabble` is 6.
 - The footer wordmark is sized by style="--len:6", the number of characters of "gabble": update it when the name changes length.
 - The submit scene has three fixed anchor points on the loop line (x 200, 600 and 1000 in its SVG), one per step: keep three steps or edit the scene and the line. Each contact band carries its own slide direction in inline variables (--contact-li-ct-band-translate-from and --contact-span-m-text-7-translate-from, minus for the left, plus for the right): copy them with a band you add. The letters scene picks each message's side from the lt-msg--out class (the first message is shown from the start).

@@ -14,14 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The motion parts `motion-gate` (head: sets `data-8b-live` on `<html>` only with scroll-driven animation support and no reduced motion), `motion-kit` and `motion`, and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
-- Selectors the scripts use:
-  - `section-script:nav`: `.nav__menu` `.nav__close`
-  - `section-script:report`: `.report__form` `.report__status` `data-error` `data-ok`
-  - `section-script:contact`: `.contact__form` `.contact__status` `data-error` `data-ok`
-  - `scene-script:signals`: `.signals__dial` `.signals__list`
-  - `scene-script:field`: `.field__head` `.field__stage` `.field__shard`
-  - `scene-script:voices`: `.voices__pin` `.voices__track` `.voices__card`
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `Halyard` is 7.
 - The wordmark in the footer is sized from style="--len:7", the number of characters in the name: change it when you rename.
 - There are exactly six signals. The big arrow's six bearings are written into the signals keyframes in the motion CSS and the six dial ticks into scene-script:signals, both by position; each item's style="--signals-bearing:N" only turns its small glyph arrow. A new bearing, or a seventh signal, needs the keyframes, the tick list and the tracked items edited to match.
@@ -40,8 +33,8 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 - Save a seat buttons on the four session strips: now #contact; owner's target: your event booking or ticket page for each session.
 - Send me the forecast button and the report form: now no request is sent: section-script:report checks the email and shows a thank-you line (the form action is #report); owner's target: your form handler, mailing-list service or a download link.
 - Send button and the contact form: now no request is sent: section-script:contact checks the required fields and shows a thank-you line (the form action is #contact); owner's target: your form handler (Formspree, Netlify Forms or your own endpoint).
-- The form in `#report` (fields `email`, `role`) sends nothing; `section-script:report` handles its submit in the page (read it before you connect a service). Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it and the script.
-- The form in `#contact` (fields `name`, `email`, `message`) sends nothing; `section-script:contact` handles its submit in the page (read it before you connect a service). Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it and the script.
+- The form in `#report` (fields `email`, `role`) sends nothing. Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it.
+- The form in `#contact` (fields `name`, `email`, `message`) sends nothing. Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it.
 - The name Halyard (any letter case); the favicon letter and colours in `<link rel="icon">`.
 - Photos (9, Unsplash: field 5, voices 4): `src`, no `srcset`/`sizes`, `width`/`height` to the ratio, `alt`, CREDITS.md.
 - `<title>`, meta description, og tags.

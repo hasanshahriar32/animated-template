@@ -1,6 +1,6 @@
 # Free HTML burger restaurant website template with scroll animations and no libraries
 
-Burger restaurant website template: one free HTML file for a burger bar or casual diner, with a six-burger menu board, a five-step method section, house pickles, weekly nights and a booth booking form. Lime, deep green and check paper give it a loud look; the scroll motion is CSS with no libraries, and AGENTS.md lets Claude Code adapt it.
+Burger restaurant website template for a burger bar or casual diner, free as a single HTML file: a six-burger menu board, a five-step method section, house pickles, weekly nights and a booth booking form. Lime, deep green and check paper make it loud, the scroll motion is CSS without libraries, and Claude Code can adapt the page by following AGENTS.md.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE) ![one HTML file: no build](https://img.shields.io/badge/one%20HTML%20file-no%20build-orange) ![dependencies: none](https://img.shields.io/badge/dependencies-none-brightgreen)
 
@@ -27,16 +27,16 @@ Then fill in the angle brackets and give your agent this prompt:
 Read AGENTS.md, then edit index.html. Make this the site for <my burger bar or diner: name, address, opening hours, the burgers and sides with prices, allergen and gluten-free policy, weekly nights, how groups book, phone, email, social links>. Replace first the wordmark, the six burgers, the method steps, the pickle list, the quotes and the photos. Keep the section ids, the classes AGENTS.md lists, the gate script in the head and three room stories; add no animation library. Never invent prices, hours, sourcing claims, reviews or contacts; ask me.
 ```
 
-As a burger restaurant website template for Claude Code, Cursor or Codex, it goes fastest when you vibe code it and the agent has the facts only the bar can give: menu and prices, hours, address, allergens, weekly nights and group booking rules. The demo's hours, prices, sourcing claims and quotes are invented. Replace the wordmark, the six menu cells, the five method steps, the pickle list and the quotes first, and leave the section ids and the classes AGENTS.md lists for each script alone.
+Giving a burger restaurant website template over to Claude Code, Cursor or Codex goes smoothly with vibe coding, once the agent has what only the bar knows: menu and prices, hours, address, allergens, weekly nights and group booking rules. Hours, prices, sourcing claims and quotes in the demo are made up. Start by swapping the wordmark, the six menu cells, the five method steps, the pickle list and the quotes, and keep your hands off the section ids and off every class AGENTS.md names for a script.
 
 No agent? Click **[Use this template](https://github.com/new?template_name=burger-restaurant-website-template&template_owner=8bsite)**, edit `index.html` on GitHub and turn on **Settings > Pages**.
 
 ## Sections and motion
 
-- **Navigation**: lime top bar with four links, the wordmark, a map pin, a phone button and a booking link; full-screen phone menu. The navigation bar slides away after a short downward scroll and comes back on the way up; on phones its links fold into a full-screen menu sheet.
+- **Navigation**: lime top bar with four links, the wordmark, a map pin, a phone button and a booking link; full-screen phone menu. Scrolling down a little sends the navigation bar up out of sight, and scrolling back up returns it; on phones its links fold into a full-screen menu sheet.
 - **Ninety seconds on the griddle. Not one more.**: one screen split in two: a photo of hands holding burgers on the left, a deep green panel with the h1 and the griddle claim on the right. On load the photo zooms in and the heading, text, facts and buttons rise in turn, then the photo drifts slowly in a CSS loop that pauses when it leaves the screen.
 - **Six burgers. That's the menu.**: a checkerboard of six burgers, each a copy cell and a photo cell, plus a list of sides and drinks. Each burger cell slides in from the side as it climbs to mid-screen, alternating by row, while its photo settles from a zoom; the heading drops in with a squash.
-- **Five moves, one griddle.**: dark griddle section: a full-bleed photo squeezed into a strip and the five cooking moves. On wide, tall screens the section is held for about one and a half screens while the photo flattens from a tall squeeze into a strip, the heading drops in and the five moves rise in turn.
+- **Five moves, one griddle.**: dark griddle section: a full-bleed photo squeezed into a strip and the five cooking moves. On wide, tall screens the smash section stays pinned for roughly one and a half screens of scrolling as the photo flattens from a tall squeeze into a strip, the heading drops in and the five moves rise in turn.
 - **Pickled upstairs before we open.**: photo of pickle jars with a price sticker beside a list of five house pickles. The photo arrives through a check pattern, the sticker stamps in with a small twist, the heading drops in with a squash, and the photo column stays in view beside the list on desktop.
 - **A room built for elbows.**: a photo half and three short stories about the counter, the booths and the back bar. On desktop the photo column is held while the three stories pass, each new photo replacing the last through the check pattern as you scroll, and a centre seam draws down.
 - **Every night has a thing.**: four weekly nights as rows with big day names, beside a photo and a sticker. The heading drops in, the photo arrives through the check pattern and the sticker stamps in, each once.
@@ -63,14 +63,14 @@ No agent? Click **[Use this template](https://github.com/new?template_name=burge
 No. It shows the menu, not a basket: six burgers and six sides and drinks with prices, and no cart, payment or order form. The See the menu button can point to an ordering page you already use, and the demo's collection and booking lines are for you to replace.
 
 **Where does the booth booking form send its requests?**  
-Nowhere yet. It checks name, mobile, date, time and party size, shows a thank-you line that promises a text within the hour, and clears the fields. Connect Formspree or Netlify Forms using the steps in AGENTS.md, or link to OpenTable, SevenRooms or Resy, and edit that promise.
+Nowhere yet. On submit it validates name, mobile, date, time and party size, then displays a thank-you line promising a text within the hour and empties the fields. Set up Formspree or Netlify Forms using AGENTS.md's steps, or link out to OpenTable, SevenRooms or Resy; either way, rewrite that promise.
 
-**Can I get a site like this without editing code?**  
-Yes, with a different tool. [8B's AI website builder](https://8b.com/) designs a new site from a one-sentence description, not this template. Designing and restyling are free; publishing with hosting and SSL, full HTML export and AI edits in chat are on Pro at $9 a month billed yearly. It also runs inside Claude and ChatGPT through the 8B connector.
+**Is there a way to get a burger site like this without touching code?**  
+Yes, but not here. Hand [8B's AI website builder](https://8b.com/) one sentence on your burger bar and it returns a fresh design. Designing and restyling are free; the $9 a month Pro plan, billed yearly, adds AI chat edits, full HTML export and SSL hosting for publishing. Inside Claude and ChatGPT it runs via the 8B connector too.
 
 ## Is it the right base?
 
-Pick this for a counter-service bar that wants noise and colour; a sit-down table-grill place with set menus fits the [Korean barbecue](https://8b.com/templates/hwaro/) template better. This build loads no JavaScript library and no script from a CDN: the same look and motion in about 38 KB of gzipped code, against about 84 KB and three more requests for the GSAP version. The weak spot is booking: the form sends nothing until a service is connected, and there is no ordering or delivery.
+Choose it for a counter-service bar that wants noise and colour; a sit-down table-grill place with set menus suits the [Korean barbecue](https://8b.com/templates/hwaro/) template better. Nothing here pulls in a JavaScript library or a script from a CDN, yet the look and motion cost about 38 KB of gzipped code, where the GSAP version takes about 84 KB plus three extra requests. The booking form is the soft spot, since it sends nothing till a service is connected, and ordering or delivery are absent.
 
 ## Before you publish
 
@@ -79,7 +79,7 @@ Pick this for a counter-service bar that wants noise and colour; a sit-down tabl
 
 ## Tech
 
-No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 153 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 113+ (it uses color-mix(), cascade layers, small/dynamic viewport units). Without scroll-driven animations (Firefox today) the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
+No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 163 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 113+ (it uses color-mix(), cascade layers, small/dynamic viewport units). Without scroll-driven animations (Firefox today) the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
 
 A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, Lenis 1.3.27 from jsDelivr, 144 KB; its scroll motion also plays in Firefox. Use one of the two files.
 

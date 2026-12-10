@@ -1,6 +1,6 @@
 # Free HTML pharmacy website template with scroll animations and no libraries
 
-Pharmacy website template: one free HTML file for an independent chemist, with weekly packs, a walk-in clinic, a vaccination table, a four-shelf shop, a bike delivery round and a repeat form. Each part is a pastel paper folder on a grey ground. The motion is CSS with no JavaScript libraries, about 24 KB gzipped, ready for Claude Code or Cursor.
+Pharmacy website template for the independent chemist, free in a lone HTML file: weekly packs, a walk-in clinic, a vaccination table, a shop of four shelves, a bike delivery round and a repeat form. Each part is a pastel paper folder on grey. Motion is plain CSS, no JavaScript libraries, about 24 KB gzipped, ready for Claude Code or Cursor.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE) ![one HTML file: no build](https://img.shields.io/badge/one%20HTML%20file-no%20build-orange) ![dependencies: none](https://img.shields.io/badge/dependencies-none-brightgreen)
 
@@ -61,17 +61,17 @@ No agent? Click **[Use this template](https://github.com/new?template_name=pharm
 ## Questions
 
 **Does the repeat form send anything?**  
-No. The script checks the fields, shows a thank-you line and clears the form; nothing leaves the page. Connect Formspree, Netlify Forms or your own secure endpoint and add a privacy notice, because the form asks for name, date of birth, phone and medicines, which is health data.
+No. A small script validates the fields, then shows a thank-you message and wipes the entries; nothing leaves the page. Connect Formspree, Netlify Forms or your own secure endpoint and add a privacy notice, because the form asks for name, date of birth, phone and medicines, which is health data.
 
-**Does this version need GSAP, and what do Firefox and reduced motion show?**  
-No. The motion is CSS scroll-driven animation and a small inline script: 24 KB gzipped against 70 KB and three more requests for the GSAP build. In Firefox today and with reduced motion, each folder shows its finished layout: the clinic shows its first photo, the delivery stops form a grid. The load-in still plays in Firefox.
+**Is GSAP needed for the CSS version, and how do Firefox and reduced motion treat the folders?**  
+No. Each folder moves through scroll-driven CSS and one short inline script: 24 KB gzipped, where the GSAP build costs 70 KB and three more requests. Firefox at present, and visitors who ask for reduced motion, get every folder finished: the clinic shows its first photo and the delivery stops sit together. The opening animation still runs in Firefox.
 
 **How to create a pharmacy website like this without editing code?**  
-Use [8B's AI website builder](https://8b.com/). You describe the site in a sentence and it designs a new one, not this template. Designing and restyling are free; publishing with hosting and SSL, full HTML export and AI edits in chat are on Pro at $9 a month billed yearly. It also runs inside Claude and ChatGPT.
+Open [8B's AI website builder](https://8b.com/) and write one sentence about your counter: it designs a brand new site instead of using this template. Restyling and designing cost nothing. The Pro plan, $9 a month billed yearly, holds publishing on hosting with SSL, exporting the full HTML, and AI edits made through chat. It runs inside Claude and ChatGPT.
 
 ## Is it the right base?
 
-If you are comparing templates for pharmacy sites, this suits one counter that offers several services, each filed as its own part of a single page. It is the light build: the same look and scroll behaviour without an animation library, 24 KB gzipped against 70 KB for the GSAP version. A business selling timed classes, like a [class studio](https://8b.com/templates/hundred/), needs another shape. The weak spot is health data: the form sends nothing and asks for a date of birth. 8B's builder needs no code.
+If you are comparing templates for pharmacy sites, this suits one counter that offers several services, each filed as its own part of a single page. This is the lighter version: an identical look and scrolling feel with no animation library, 24 KB gzipped where the GSAP version needs 70 KB. A business selling timed classes, like a [class studio](https://8b.com/templates/hundred/), needs another shape. The weak spot is health data: the form sends nothing and asks for a date of birth. 8B's builder needs no code.
 
 ## Before you publish
 
@@ -80,7 +80,7 @@ If you are comparing templates for pharmacy sites, this suits one counter that o
 
 ## Tech
 
-No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 92 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 113+ (it uses color-mix(), cascade layers, small/dynamic viewport units). Without scroll-driven animations (Firefox today) the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
+No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 102 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 121+ (it uses color-mix(), :has(), cascade layers, small/dynamic viewport units). Without scroll-driven animations (Firefox today) the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
 
 A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, Lenis 1.3.27 from jsDelivr, 84 KB; its scroll motion also plays in Firefox. Use one of the two files.
 

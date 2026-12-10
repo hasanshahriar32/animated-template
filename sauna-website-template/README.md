@@ -1,6 +1,6 @@
 # Free HTML sauna website template with scroll animations and no libraries
 
-Sauna website template: one free HTML file for a bathhouse or lakeside day spa, with a three-step round, four rooms with temperatures, three timed passes and a request form. The look is near-black with copper and lake blue in a light serif, and fog rises over the first photo, in CSS with no libraries. AGENTS.md guides Claude Code or Codex.
+Sauna website template in a single free HTML file, made for a bathhouse or lakeside day spa: a three-step round, four rooms with temperatures, three timed passes and a request form. Near-black ground, copper and lake blue, a light serif, and fog rising over the first photo, all in CSS, no libraries. Claude Code or Codex can follow AGENTS.md.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE) ![one HTML file: no build](https://img.shields.io/badge/one%20HTML%20file-no%20build-orange) ![dependencies: none](https://img.shields.io/badge/dependencies-none-brightgreen)
 
@@ -27,13 +27,13 @@ Then fill in the angle brackets and give your agent this prompt:
 Read AGENTS.md, then edit index.html. Make this the site for <my bathhouse: name, place, water, rooms with temperatures and seats, passes with hours and prices, menu, opening days, rules, contacts>. Replace the name, readings, passes and room facts. Motion is CSS scroll-driven animation plus the inline kit: keep the gate script, section ids, the classes AGENTS.md lists, pass hours between 8 and 22, each temperature value with its line end; set each --len; add no animation library. Never invent prices, hours, health advice or contacts; ask me.
 ```
 
-Used as a sauna website template for Claude Code, Cursor or Codex, vibe coding goes fastest when you give the agent the facts only the venue has: room temperatures and seats, pass hours and prices, menu, opening days, rules and address. The demo invents all of them, along with the lake and the village. The agent should swap the name in every letter case, rewrite the five statement lines and reset each --len. Pass hours must stay inside the 08 to 22 axis.
+A sauna website template aimed at Claude Code, Cursor or Codex gets built quickest by vibe coding once the agent has been handed what only the bathhouse knows, namely room temperatures and seats, pass hours and prices, menu, opening days, rules and address. The demo made up every one of them, the lake and the village included. The agent should swap the name in every letter case, rewrite the five statement lines and reset each --len. Pass hours must stay inside the 08 to 22 axis.
 
 No agent? Click **[Use this template](https://github.com/new?template_name=sauna-website-template&template_owner=8bsite)**, edit `index.html` on GitHub and turn on **Settings > Pages**.
 
 ## Sections and motion
 
-- **Navigation**: fixed bar with a three-bar mark and wordmark, five section links, a Book a day button and a menu button with an overlay. The bar turns solid after 80px of scroll, slides away when you scroll down past 160px and returns when you scroll up; under 1024px wide a menu button opens a full-screen overlay.
+- **Navigation**: fixed bar with a three-bar mark and wordmark, five section links, a Book a day button and a menu button with an overlay. The bar turns solid after 80px of scroll, hides itself once you pass 160px of downward scrolling and reappears with any upward move; on screens narrower than 1024px, the menu button covers the page with a full-screen overlay.
 - **Heat, cold, and the quiet after.**: two screens: a lake under fog with the headline, intro, two actions and live-looking readings; then a warm rest room, a three-line heading and three floating photos. On load the lake photo settles from a slight zoom, three fog patches drift sideways in a loop and the headline rises in. On scroll the lake photo holds still while the text leaves, a fog veil climbs over it and a rest-room photo comes up from the dark, then the three small photos rise at different speeds.
 - **One round, three temperatures**: three steps of one round (heat, cold, rest) beside a held photo frame that opens into each in turn. A frame of three photos in thirds stays beside the steps: the heat photo widens over the others under a copper tint, wipes away to the cold photo under a blue tint, which wipes away to the rest photo, and the thirds return.
 - **Four rooms, coldest to hottest**: four rooms coldest to hottest as rows, each with a temperature, a line that runs out to it, text, facts and a photo. Each row's temperature line draws out to its value as the row arrives, and the section ground shifts from blue-black to brown-black across the four rooms.
@@ -64,17 +64,17 @@ No agent? Click **[Use this template](https://github.com/new?template_name=sauna
 ## Questions
 
 **How do I turn the request form into real bookings?**  
-As shipped it sends nothing. It needs a date, a name and an email, then shows a thank-you line and clears itself. Connect Formspree or Netlify Forms with the steps in AGENTS.md, or link the Book buttons to your booking system. Edit the thank-you line too: it promises confirmation by email within a few hours.
+Out of the box nothing is sent. The form asks for a date, a name and an email, then displays a thank-you line and empties itself. AGENTS.md has the steps for connecting Formspree or Netlify Forms; or send the Book buttons to the system holding your calendar. Reword the thank-you line too: it promises emailed confirmation within hours.
 
-**Can I get a site like this without editing code?**  
-Yes, with [8B's AI website builder](https://8b.com/). You describe the site in a sentence and its engine designs a new one, not this template. Designing and restyling are free. Publishing with hosting and SSL, full HTML export and AI edits in chat are on Pro at $9 a month billed yearly. It also runs inside Claude and ChatGPT.
+**Could a bathhouse owner have a sauna site of this kind and never open the code?**  
+Yes, through [8B's AI website builder](https://8b.com/). Type one sentence about the sauna and its engine designs an entirely different site, never a copy of this one. Designing and restyling are free. Pro costs $9 a month billed yearly and covers hosted publishing with SSL, AI edits in chat and the full HTML export. It runs inside Claude and ChatGPT too.
 
-**What happens with reduced motion, in Firefox or with scripts off?**  
-Without CSS scroll-driven animations (Firefox today) or with reduced motion, each section shows its finished layout: the round as three photos side by side, the morning lake behind the hours, the name whole. Firefox still plays the opening fog. Without JavaScript the menu fails, the temperature lines stay empty and every pass band fills the axis.
+**What in index.html stops working if I edit it?**  
+Leave alone the section ids, the gate script, every class named in AGENTS.md, and the attributes data-8b-section and data-8b-motion. Pass data-from and data-to stay between 8 and 22. A room's temperature value sets its line at rest, and its inline line end, 100 minus the value in percent, sets it while the motion runs: change both.
 
 ## Is it the right base?
 
-As a sauna website template it fits one venue with water nearby, a few rooms of different character and entry sold by the hour. A coach selling a course or a studio with a teacher fits the [studio and course](https://8b.com/templates/senti/) template better. This light build has no animation library: about 27 KB gzipped against 75 KB and four extra requests for the GSAP version. Booking is the thin part: the form is a request, with no calendar of free slots.
+As a sauna website template it fits one venue with water nearby, a few rooms of different character and entry sold by the hour. A coach selling a course or a studio with a teacher fits the [studio and course](https://8b.com/templates/senti/) template better. This light build carries no animation library; the GSAP version weighs 75 KB gzipped to this one's 27 KB, and adds four more requests. Booking is the thin part: the form is a request, with no calendar of free slots.
 
 ## Before you publish
 
@@ -83,9 +83,9 @@ As a sauna website template it fits one venue with water nearby, a few rooms of 
 
 ## Tech
 
-No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 107 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 113+ (it uses color-mix(), cascade layers). Without scroll-driven animations (Firefox today) the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
+No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 110 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 121+ (it uses color-mix(), container query units, :has(), cascade layers). Without scroll-driven animations (Firefox today) the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
 
-A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, SplitText, Lenis 1.3.27 from jsDelivr, 92 KB; its scroll motion also plays in Firefox. Use one of the two files.
+A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, SplitText, Lenis 1.3.27 from jsDelivr, 91 KB; its scroll motion also plays in Firefox. Use one of the two files.
 
 ## License
 

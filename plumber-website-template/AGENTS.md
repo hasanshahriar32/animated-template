@@ -14,14 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The motion parts `motion-gate` (head: sets `data-8b-live` on `<html>` only with scroll-driven animation support and no reduced motion), `motion-kit` and `motion`, and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
-- Selectors the scripts use:
-  - `section-script:navigation`: `.nav__menu` `.nav__overlay` `.nav__close` `data-area-select` `data-area-text`
-  - `section-script:opening`: `.nav__bar` `.op__first`
-  - `section-script:contact`: `.ct__form` `.ct__status` `data-invalid` `data-done`
-  - `scene-script:opening`: `.op__first` `.op__frame` `.op__img`
-  - `scene-script:visit`: `.vi__track` `.vi__step` `.vi__num`
-  - `scene-script:reviews`: `data-loop-row` `data-8b-items`
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `Plumbing and heating` is 20, `engineers for` is 13, `Sheffield` is 9, `Everything between` is 18, `the stopcock and` is 16, `the flue.` is 9, `What we fix` is 11, `and fit` is 7, `Boilers` is 7, `Radiators` is 9, `Underfloor` is 10, `Leaks` is 5, `Bathrooms` is 9, `Cylinders` is 9, `Heat pumps` is 10, `Prices we` is 9, `put in writing` is 14, `How a visit` is 11, `goes` is 4, `Recent` is 6, `jobs` is 4, `Who turns` is 9, `up` is 2, `Boiler or` is 9, `heat pump?` is 10, `What the` is 8, `neighbours say` is 14, `0114 000 0000` is 13, `Before` is 6, `you ask` is 7, `Tell us what's` is 14, `leaking, banging` is 16, `or cold` is 7, `Ferrule` is 7.
 - Every giant line carries style="--len:N", the number of characters in that line, which sizes it to fill its box: the h1 and the second screen's statement, each section heading's two lines, the seven service words, the emergency phone number, the contact heading and the footer wordmark. Set N to the new length whenever a line's text changes (a real phone number of another length needs a new --len on the emergency link).
 - The nav's area select writes the chosen option's value into the one [data-area-text] span in the first screen (section-script:navigation). Keep that attribute on the span, or remove the select together with it.
@@ -36,7 +29,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 - `data-8b-placeholder` (og-image, favicon, phone, email, form): real value in, attribute out; no value, remove the row (no image: drop `og:image`, set `twitter:card` to `summary`).
 - Book a visit buttons in the nav bar, the phone menu, the first screen and the footer: now #contact; owner's target: your online booking page, or keep #contact once the form is connected.
 - Send request button of the call-back form in contact: now nothing is sent: a script checks name and phone and shows a thank-you line; owner's target: your form endpoint (Formspree, Netlify Forms) or the form of your booking system.
-- The form in `#contact` (fields `name`, `phone`, `postcode`, `job`, `message`) sends nothing; `section-script:contact` handles its submit in the page (read it before you connect a service). Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it and the script.
+- The form in `#contact` (fields `name`, `phone`, `postcode`, `job`, `message`) sends nothing. Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it.
 - The name Ferrule (any letter case); the favicon letter and colours in `<link rel="icon">`.
 - Photos (19, Unsplash: opening 1, services 7, work 4, team 4, heat 1, emergency 1, contact 1): `src`, no `srcset`/`sizes`, `width`/`height` to the ratio, `alt`, CREDITS.md.
 - `<title>`, meta description, og tags.

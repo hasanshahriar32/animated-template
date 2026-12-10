@@ -14,14 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The motion parts `motion-gate` (head: sets `data-8b-live` on `<html>` only with scroll-driven animation support and no reduced motion), `motion-kit` and `motion`, and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
-- Selectors the scripts use:
-  - `section-script:nav`: `.nav__menu-btn` `.menu` `.menu__close`
-  - `scene-script:opening`: `.opening__word` `.opening__word-text` `data-8b-section` `.nav__logo`
-  - `scene-script:zones`: `.zones__water`
-  - `scene-script:band`: `.band__run` `.band__track`
-  - `scene-script:lessons`: `.lessons__lane` `.lessons__swimmer` `.lessons__num`
-  - `scene-script:crew`: `.crew__row` `.crew__photo`
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `what's in the water` is 19.
 - The wordmark strap in the opening lands exactly on the nav logo tab: the scene script measures the logo's box and writes --opening-x, --opening-y, --opening-scale and --opening-inset. Keep the nav logo and the opening wordmark the same text, and update the inline --len (the character count of the word, 11 for Cannonball) on the opening and footer wordmarks when you rename the brand. The zones heading carries --len:19 for "what's in the water", and scene-script:zones writes the same --len:19 on its copy of the heading: change both if the heading changes.
 - Three scenes build their moving parts in a scene script, not in the HTML: zones adds a dry copy of the heading, crew adds the walking frame, and band, lessons and opening write measured values into custom properties. Edit text in the HTML, not the scripts, and keep the heading, strap, lane and portrait structure the scenes select.

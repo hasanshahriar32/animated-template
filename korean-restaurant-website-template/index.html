@@ -813,6 +813,11 @@
   .u-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 </style>
+<style data-8b-part="8b-style">
+@property --i { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --n { syntax: '<number>'; inherits: true; initial-value: 0; }
+@layer base { [data-8b-items] > * { --i: calc(sibling-index() - 1); --n: sibling-count(); } }
+</style>
 <style data-8b-part="system">
 @layer atoms {
 .m-text { font-family: var(--font-1); font-size: 16px; font-weight: 400; line-height: 1.5; letter-spacing: -0.01em; text-transform: none; font-style: normal; }
@@ -868,7 +873,7 @@ textarea.m-field__input { resize: vertical; }
 <style data-8b-part="section:nav">
 @layer sections {
   #nav .nv { position: fixed; inset: 0 0 auto; z-index: 50; background: var(--color-1); color: var(--color-2); border-bottom: 1px solid color-mix(in srgb, var(--color-2) 8%, transparent); transition: transform .5s cubic-bezier(.6, 0, .2, 1); }
-  #nav .nv.is-hidden { transform: translateY(-101%); }
+  :root #nav .nv:where(#nav .nv[data-8b-hidden]) { transform: translateY(-101%); }
   #nav .nv-bar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: center; height: 48px; }
   #nav .nv-brand { display: flex; align-items: center; gap: 14px; }
   #nav .nv-logo { display: inline-flex; align-items: center; gap: 9px; }
@@ -895,6 +900,10 @@ textarea.m-field__input { resize: vertical; }
     #nav .nv-links, #nav .nv-badge { display: none; }
   }
 }
+@layer sections {
+#nav #menu[popover]:not(:popover-open) { display: none; }
+}
+@layer base { #nav :where(#menu[popover]) { position: static; inset: auto; margin: 0; border: 0; padding: 0; width: auto; height: auto; max-width: none; max-height: none; overflow: visible; color: inherit; background-color: transparent; } }
 </style>
 <style data-8b-part="section:opening">
 @layer sections {
@@ -959,12 +968,6 @@ textarea.m-field__input { resize: vertical; }
     #opening .op-script { font-size: clamp(20px, 7.2vw, 26px); }
   }
   @media (prefers-reduced-motion: no-preference) {
-    #opening .op-word__title { animation: op-rise 1s cubic-bezier(.2, .7, .1, 1) backwards; }
-    #opening .op-script { animation: op-slash 1.1s .1s cubic-bezier(.2, .7, .1, 1) backwards; }
-    #opening .op-labels, #opening .op-lead, #opening .op-rating { animation: op-lift .9s .1s cubic-bezier(.2, .7, .1, 1) backwards; }
-    #opening .op-photo__img { animation: op-heat 9s ease-in-out infinite alternate; }
-    #opening .op-glow { animation: op-breathe 6s ease-in-out infinite alternate; }
-    #opening [data-paused] { animation-play-state: paused; }
     @keyframes op-rise { from { transform: translateY(7%) scale(1.04); } }
     @keyframes op-slash { from { transform: translate(-7%, 22%) rotate(-12deg); } }
     @keyframes op-lift { from { transform: translateY(14px); } }
@@ -977,12 +980,6 @@ textarea.m-field__input { resize: vertical; }
     #opening .op-text { grid-row: 3; margin-top: 32px; gap: 22px; }
     #opening .op-ph--a, #opening .op-ph--b { grid-row: 4; }
   }
-  @media (prefers-reduced-motion: no-preference) {
-    #opening .op-note, #opening .op-statement, #opening .op-text { animation: rw-in .9s cubic-bezier(.2, .7, .1, 1) backwards; }
-    #opening .op-statement { animation-delay: .05s; }
-    #opening .op-text { animation-delay: .35s; }
-  }
-  @keyframes rw-in { from { transform: translateY(18px); opacity: 0; } }
 }
 </style>
 
@@ -995,14 +992,14 @@ textarea.m-field__input { resize: vertical; }
   #grill .gr-nav { position: relative; padding-left: 16px; }
   #grill .gr-index { display: grid; gap: 12px; }
   #grill .gr-index a { transition: color .3s; }
-  #grill .gr-nav[data-on] a { color: var(--color-6); }
-  #grill .gr-nav[data-on] .is-on a { color: var(--color-2); }
   #grill .gr-index__mark { position: absolute; left: 0; top: 0; width: 3px; height: 16px; background: var(--color-5); }
   #grill .gr-note { color: var(--color-6); }
   #grill .gr-note strong { display: block; color: var(--color-2); font-weight: 600; }
   #grill .gr-list { grid-column: 2 / 4; }
   #grill .gr-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 52px 0 60px; border-top: 1px solid color-mix(in srgb, var(--color-2) 9%, transparent); }
   #grill .gr-row:first-child { border-top: 0; padding-top: 0; }
+  #grill .gr-row { position: relative; }
+  #grill .gr-mark { position: absolute; left: 0; top: 0; width: 1px; height: 1px; pointer-events: none; }
   #grill .gr-kind { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 10px; padding-left: 16px; }
   #grill .gr-row h3 { grid-column: 1 / -1; margin-top: 12px; padding-left: 16px; }
   #grill .gr-photos { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 28px; }
@@ -1089,7 +1086,8 @@ textarea.m-field__input { resize: vertical; }
   #table .tb-quote p { font-size: clamp(20px, 1.8vw, 26px); }
   #table .tb-quote footer strong { display: block; font-weight: 600; }
   #table .tb-quote footer span { color: var(--color-6); }
-  #table .tb-stage { grid-column: 2 / 4; }
+  #table .tb-stage { grid-column: 2 / 4; position: relative; }
+  #table .tb-mark { position: absolute; left: 0; top: 0; width: 1px; height: 1px; pointer-events: none; }
   #table .tb-sticky { position: sticky; top: calc(var(--nv-h, 48px) + 40px); }
   #table .tb-steps { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); min-height: min(640px, 74svh); border-block: 1px solid color-mix(in srgb, var(--color-2) 9%, transparent); }
   #table .tb-step { display: grid; align-content: start; gap: 12px; padding: 24px 28px 32px; color: var(--color-2); transition: color .35s; }
@@ -1301,173 +1299,274 @@ textarea.m-field__input { resize: vertical; }
   }
 }
 </style>
-<style data-8b-part="motion">
+<style data-8b-part="motion" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@property --motion-ember-a { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --motion-ember-b { syntax: '<number>'; inherits: false; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] [data-8b-motion~="drift"] { animation-name: motion-drift-translate; view-timeline: --motion-drift block; view-timeline-inset: 0; animation-timeline: --motion-drift; animation-range: cover 0% cover 55vh; animation-timing-function: linear; animation-fill-mode: both; transform: none; }
-[data-8b-live] [data-8b-motion~="rise"] { animation-name: motion-rise-clippath; animation-duration: 1.1s; animation-delay: 0s; animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1); animation-fill-mode: both; animation-play-state: paused; }
-[data-8b-live] [data-8b-motion~="rise"].is-in { animation-play-state: running; }
-[data-8b-live] [data-8b-motion~="rise"] img { animation-name: motion-rise-img-scale; animation-duration: 1.4s; animation-delay: 0s; animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); animation-fill-mode: both; animation-play-state: paused; transform: none; }
-[data-8b-live] [data-8b-motion~="rise"].is-in img { animation-play-state: running; }
+html { --ease-power3-inout: linear(0, 0.002 12.5%, 0.0058 16.4%, 0.0123 19.8%, 0.0228 23.1%, 0.0371 26.1%, 0.0558 28.9%, 0.0788 31.5%, 0.0949 33%, 0.112 34.4%, 0.1314 35.8%, 0.1516 37.1%, 0.1739 38.4%, 0.1987 39.7%, 0.2239 40.9%, 0.2513 42.1%, 0.2812 43.3%, 0.3109 44.4%, 0.3429 45.5%, 0.3773 46.6%, 0.4426 48.5%, 0.5426 51.1%, 0.5927 52.5%, 0.648 54.2%, 0.7002 56%, 0.729 57.1%, 0.7558 58.2%, 0.8033 60.4%, 0.8451 62.7%, 0.8827 65.2%, 0.9004 66.6%, 0.9172 68.1%, 0.9317 69.6%, 0.945 71.2%, 0.9662 74.5%, 0.9816 78.1%, 0.9912 81.8%, 0.9971 86.2%, 0.9995 91.3%, 1); --ease-power3-out: linear(0, 0.0776 2%, 0.1542 4.1%, 0.2259 6.2%, 0.2929 8.3%, 0.3555 10.4%, 0.4165 12.6%, 0.4731 14.8%, 0.5277 17.1%, 0.578 19.4%, 0.626 21.8%, 0.6699 24.2%, 0.7097 26.6%, 0.7473 29.1%, 0.7824 31.7%, 0.8137 34.3%, 0.8425 37%, 0.8669 39.6%, 0.8884 42.2%, 0.9085 45%, 0.9258 47.8%, 0.9409 50.7%, 0.9544 53.8%, 0.9658 57%, 0.9752 60.3%, 0.9883 67.1%, 0.9961 75%, 0.9994 84.3%, 1); }
+[data-8b-motion~="drift"] { view-timeline: --motion-drift block; view-timeline-inset: 0; animation-timeline: --motion-drift; animation-range: cover 0% cover 55vh; animation-timing-function: linear; animation-fill-mode: both; transform: none; }
+[data-8b-motion~="rise"] { animation-name: motion-rise-clippath; animation-duration: 1.1s; animation-delay: 0s; animation-timing-function: var(--ease-power3-inout); animation-fill-mode: both; animation-play-state: paused; }
+[data-8b-motion~="rise"].is-in { animation-play-state: running; }
+[data-8b-motion~="rise"] img { animation-name: motion-rise-img-scale; animation-duration: 1.4s; animation-delay: 0s; animation-timing-function: var(--ease-power3-out); animation-fill-mode: both; animation-play-state: paused; transform: none; }
+[data-8b-motion~="rise"].is-in img { animation-play-state: running; }
 @keyframes motion-drift-translate { 0% { translate: min(22vw, 320px) 0px; } 100% { translate: 0px 0px; } }
 @keyframes motion-rise-clippath { 0% { clip-path: inset(100% 0% 0%); } 99.998% { clip-path: inset(0%); } 100% { clip-path: none; } }
 @keyframes motion-rise-img-scale { 0% { scale: 1.2; } 100% { scale: 1; } }
-@property --motion-ember-a { syntax: "<number>"; inherits: false; initial-value: 0; }
-@property --motion-ember-b { syntax: "<number>"; inherits: false; initial-value: 0; }
-[data-8b-live] [data-8b-motion~="ember"] { view-timeline: --motion-ember block; view-timeline-inset: 0; }
-[data-8b-live] [data-8b-motion~="ember"] .w { color: color-mix(in srgb, var(--ember-ink, currentColor) calc(var(--motion-ember-b) * 100%), color-mix(in srgb, var(--ember-hot, var(--color-5)) calc(var(--motion-ember-a) * 100%), var(--ember-ash, color-mix(in srgb, currentColor 16%, transparent)))); animation-name: motion-ember; animation-timeline: --motion-ember; animation-range: cover calc(8vh + (100% - 70vh) * .7 * var(--i) / (var(--n) - .7)) cover calc(8vh + (100% - 70vh) * (.7 * var(--i) + .3 * var(--n)) / (var(--n) - .7)); animation-timing-function: linear; animation-fill-mode: both; }
+[data-8b-motion~="drift"] { animation-name: motion-drift-translate; }
+[data-8b-motion~="mark"] { pointer-events: none; }
+[data-8b-motion~="ember"] { view-timeline: --motion-ember block; view-timeline-inset: 0; }
+[data-8b-motion~="ember"] .w { --motion-ember-t: calc(0.7 * (var(--n) - 1) / var(--n) + 0.3); --motion-ember-f: calc(0.7 * var(--i) / var(--n) / var(--motion-ember-t)); color: color-mix(in srgb, var(--ember-ink, currentColor) calc(var(--motion-ember-b) * 100%), color-mix(in srgb, var(--ember-hot, var(--color-5)) calc(var(--motion-ember-a) * 100%), var(--ember-ash, color-mix(in srgb, currentColor 16%, transparent)))); animation-name: motion-ember; animation-duration: auto; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --motion-ember; animation-range: entry-crossing calc(8vh + var(--motion-ember-f) * (100% + 30vh)) entry-crossing calc(8vh + (var(--motion-ember-f) + 0.3 / var(--motion-ember-t)) * (100% + 30vh)); }
 @keyframes motion-ember { 0% { --motion-ember-a: 0; --motion-ember-b: 0; } 50% { --motion-ember-a: 1; --motion-ember-b: 0; } 100% { --motion-ember-a: 1; --motion-ember-b: 1; } }
 }
-</style>
-<style data-8b-part="scene:opening">
-@layer scenes {
-[data-8b-live] #opening .op-statement .w { color: color-mix(in srgb, var(--ember-ink) calc(var(--motion-ember-b) * 100%), color-mix(in srgb, var(--ember-hot) calc(var(--motion-ember-a) * 100%), var(--ember-ash))); animation-name: motion-ember; animation-duration: calc(.3s / .55); animation-delay: calc(.7s * var(--i) / var(--n) / .55); animation-timing-function: linear; animation-fill-mode: both; }
 }
 </style>
-<style data-8b-part="scene:grill">
+<style data-8b-part="scene:grill" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] #grill .gr-index__mark { transition: translate .55s cubic-bezier(0.25, 1, 0.5, 1), height .55s cubic-bezier(0.25, 1, 0.5, 1); }
-[data-8b-live] { --ease-power2-inout: linear(0, 0.0001, 0.0005, 0.0017, 0.004, 0.0078, 0.0135, 0.0214, 0.032, 0.0456, 0.0625, 0.0832, 0.108, 0.1373, 0.1715, 0.2109, 0.256, 0.3071, 0.3645, 0.4287, 0.5, 0.5713, 0.6355, 0.6929, 0.744, 0.7891, 0.8285, 0.8627, 0.892, 0.9168, 0.9375, 0.9544, 0.968, 0.9786, 0.9865, 0.9922, 0.996, 0.9983, 0.9995, 0.9999, 1); }
-[data-8b-live] #grill .gr-list > .gr-row > .gr-photos { view-timeline-inset: 0; }
-[data-8b-live] #grill-beef > .gr-photos { view-timeline: --grill-t1 block; }
-[data-8b-live] #grill-pork > .gr-photos { view-timeline: --grill-t2 block; }
-[data-8b-live] #grill-ssam > .gr-photos { view-timeline: --grill-t3 block; }
-[data-8b-live] #grill-stew > .gr-photos { view-timeline: --grill-t4 block; }
-[data-8b-live] #grill .gr-list > .gr-row > .gr-photos > .gr-ph--b { animation-name: grill-figure-gr-ph-translate; animation-range: cover 10vh cover 60vh; animation-timing-function: var(--ease-power2-inout); animation-fill-mode: both; transform: none; }
-[data-8b-live] #grill-beef > .gr-photos > .gr-ph--b, [data-8b-live] #grill-beef > .gr-photos > .gr-ph--a > img { animation-timeline: --grill-t1; }
-[data-8b-live] #grill .gr-list > .gr-row > .gr-photos > .gr-ph--a > img { animation-name: grill-figure-gr-ph-img-scale; animation-range: cover 10vh cover 60vh; animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); animation-fill-mode: both; transform: none; }
-[data-8b-live] #grill-pork > .gr-photos > .gr-ph--b, [data-8b-live] #grill-pork > .gr-photos > .gr-ph--a > img { animation-timeline: --grill-t2; }
-[data-8b-live] #grill-ssam > .gr-photos > .gr-ph--b, [data-8b-live] #grill-ssam > .gr-photos > .gr-ph--a > img { animation-timeline: --grill-t3; }
-[data-8b-live] #grill-stew > .gr-photos > .gr-ph--b, [data-8b-live] #grill-stew > .gr-photos > .gr-ph--a > img { animation-timeline: --grill-t4; }
+#grill .gr-nav a { color: var(--color-6); }
+#grill:not(:has(.gr-list > :nth-child(2) > .gr-mark.is-in)) .gr-index > li:nth-child(1),
+#grill:has(.gr-list > :nth-child(2) > .gr-mark.is-in):not(:has(.gr-list > :nth-child(3) > .gr-mark.is-in)) .gr-index > li:nth-child(2),
+#grill:has(.gr-list > :nth-child(3) > .gr-mark.is-in):not(:has(.gr-list > :nth-child(4) > .gr-mark.is-in)) .gr-index > li:nth-child(3),
+#grill:has(.gr-list > :nth-child(4) > .gr-mark.is-in) .gr-index > li:nth-child(4) { anchor-name: --grill-on; }
+#grill:not(:has(.gr-list > :nth-child(2) > .gr-mark.is-in)) .gr-index > li:nth-child(1) a,
+#grill:has(.gr-list > :nth-child(2) > .gr-mark.is-in):not(:has(.gr-list > :nth-child(3) > .gr-mark.is-in)) .gr-index > li:nth-child(2) a,
+#grill:has(.gr-list > :nth-child(3) > .gr-mark.is-in):not(:has(.gr-list > :nth-child(4) > .gr-mark.is-in)) .gr-index > li:nth-child(3) a,
+#grill:has(.gr-list > :nth-child(4) > .gr-mark.is-in) .gr-index > li:nth-child(4) a { color: var(--color-2); }
+#grill .gr-index__mark { position-anchor: --grill-on; top: anchor(top); height: anchor-size(height); transition: top .55s linear(0, 0.0776 2%, 0.1542 4.1%, 0.2259 6.2%, 0.2929 8.3%, 0.3555 10.4%, 0.4165 12.6%, 0.4731 14.8%, 0.5277 17.1%, 0.578 19.4%, 0.626 21.8%, 0.6699 24.2%, 0.7097 26.6%, 0.7473 29.1%, 0.7824 31.7%, 0.8137 34.3%, 0.8425 37%, 0.8669 39.6%, 0.8884 42.2%, 0.9085 45%, 0.9258 47.8%, 0.9409 50.7%, 0.9544 53.8%, 0.9658 57%, 0.9752 60.3%, 0.9883 67.1%, 0.9961 75%, 0.9994 84.3%, 1), height .55s linear(0, 0.0776 2%, 0.1542 4.1%, 0.2259 6.2%, 0.2929 8.3%, 0.3555 10.4%, 0.4165 12.6%, 0.4731 14.8%, 0.5277 17.1%, 0.578 19.4%, 0.626 21.8%, 0.6699 24.2%, 0.7097 26.6%, 0.7473 29.1%, 0.7824 31.7%, 0.8137 34.3%, 0.8425 37%, 0.8669 39.6%, 0.8884 42.2%, 0.9085 45%, 0.9258 47.8%, 0.9409 50.7%, 0.9544 53.8%, 0.9658 57%, 0.9752 60.3%, 0.9883 67.1%, 0.9961 75%, 0.9994 84.3%, 1); }
+html { --ease-power2-inout: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); }
+#grill .gr-list > .gr-row > .gr-photos { view-timeline-inset: 0; }
+#grill-beef > .gr-photos { view-timeline: --grill-t1 block; }
+#grill-pork > .gr-photos { view-timeline: --grill-t2 block; }
+#grill-ssam > .gr-photos { view-timeline: --grill-t3 block; }
+#grill-stew > .gr-photos { view-timeline: --grill-t4 block; }
+#grill .gr-list > .gr-row > .gr-photos > .gr-ph--b { animation-name: grill-figure-gr-ph-translate; animation-range: cover 10vh cover 60vh; animation-timing-function: var(--ease-power2-inout); animation-fill-mode: both; transform: none; }
+#grill-beef > .gr-photos > .gr-ph--b, #grill-beef > .gr-photos > .gr-ph--a > img { animation-timeline: --grill-t1; }
+#grill .gr-list > .gr-row > .gr-photos > .gr-ph--a > img { animation-name: grill-figure-gr-ph-img-scale; animation-range: cover 10vh cover 60vh; animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); animation-fill-mode: both; transform: none; }
+#grill-pork > .gr-photos > .gr-ph--b, #grill-pork > .gr-photos > .gr-ph--a > img { animation-timeline: --grill-t2; }
+#grill-ssam > .gr-photos > .gr-ph--b, #grill-ssam > .gr-photos > .gr-ph--a > img { animation-timeline: --grill-t3; }
+#grill-stew > .gr-photos > .gr-ph--b, #grill-stew > .gr-photos > .gr-ph--a > img { animation-timeline: --grill-t4; }
 @keyframes grill-figure-gr-ph-translate { 0% { translate: -100% 0px; } 100% { translate: 0px 0px; } }
 @keyframes grill-figure-gr-ph-img-scale { 0% { scale: 1.2; } 100% { scale: 1; } }
 }
+}
 </style>
-<style data-8b-part="scene:rooms">
+<style data-8b-part="scene:rooms" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] #rooms .rm-list > .rm-item > .rm-frame { view-timeline-inset: 0; }
-[data-8b-live] #rooms .rm-list > article:nth-of-type(1) > .rm-frame { view-timeline: --rooms-t1 block; }
-[data-8b-live] #rooms .rm-list > article:nth-of-type(2) > .rm-frame { view-timeline: --rooms-t2 block; }
-[data-8b-live] #rooms .rm-list > article:nth-of-type(3) > .rm-frame { view-timeline: --rooms-t3 block; }
-[data-8b-live] #rooms .rm-list > article:nth-of-type(4) > .rm-frame { view-timeline: --rooms-t4 block; }
-[data-8b-live] #rooms .rm-list > .rm-item > .rm-frame > .l-wrap { animation-name: rooms-figure-l-wrap-clippath; animation-range: cover 5vh cover calc(50% - 5vh); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); animation-fill-mode: both; }
-[data-8b-live] #rooms .rm-list > article:nth-of-type(1) > .rm-frame > .l-wrap, [data-8b-live] #rooms .rm-list > article:nth-of-type(1) > .rm-frame > .l-wrap > img, [data-8b-live] #rooms .rm-list > article:nth-of-type(1) > .rm-frame > .rm-glow { animation-timeline: --rooms-t1; }
-[data-8b-live] #rooms .rm-list > .rm-item > .rm-frame > .l-wrap > img { animation-name: rooms-figure-l-wrap-img-scale; animation-range: cover 5vh cover calc(50% - 5vh); animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; transform: none; }
-[data-8b-live] #rooms .rm-list > .rm-item > .rm-frame > .rm-glow { animation-name: rooms-img-rm-glow-opacity; animation-range: cover 5vh cover calc(50% - 5vh); animation-timing-function: linear; animation-fill-mode: both; }
-[data-8b-live] #rooms .rm-list > article:nth-of-type(2) > .rm-frame > .l-wrap, [data-8b-live] #rooms .rm-list > article:nth-of-type(2) > .rm-frame > .l-wrap > img, [data-8b-live] #rooms .rm-list > article:nth-of-type(2) > .rm-frame > .rm-glow { animation-timeline: --rooms-t2; }
-[data-8b-live] #rooms .rm-list > article:nth-of-type(3) > .rm-frame > .l-wrap, [data-8b-live] #rooms .rm-list > article:nth-of-type(3) > .rm-frame > .l-wrap > img, [data-8b-live] #rooms .rm-list > article:nth-of-type(3) > .rm-frame > .rm-glow { animation-timeline: --rooms-t3; }
-[data-8b-live] #rooms .rm-list > article:nth-of-type(4) > .rm-frame > .l-wrap, [data-8b-live] #rooms .rm-list > article:nth-of-type(4) > .rm-frame > .l-wrap > img, [data-8b-live] #rooms .rm-list > article:nth-of-type(4) > .rm-frame > .rm-glow { animation-timeline: --rooms-t4; }
+html { --ease-power2-inout: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); }
+#rooms .rm-list > .rm-item > .rm-frame { view-timeline-inset: 0; }
+#rooms .rm-list > article:nth-of-type(1) > .rm-frame { view-timeline: --rooms-t1 block; }
+#rooms .rm-list > article:nth-of-type(2) > .rm-frame { view-timeline: --rooms-t2 block; }
+#rooms .rm-list > article:nth-of-type(3) > .rm-frame { view-timeline: --rooms-t3 block; }
+#rooms .rm-list > article:nth-of-type(4) > .rm-frame { view-timeline: --rooms-t4 block; }
+#rooms .rm-list > .rm-item > .rm-frame > .l-wrap { animation-name: rooms-figure-l-wrap-clippath; animation-range: cover 5vh cover calc(50% - 5vh); animation-timing-function: var(--ease-power2-inout); animation-fill-mode: both; }
+#rooms .rm-list > article:nth-of-type(1) > .rm-frame > .l-wrap, #rooms .rm-list > article:nth-of-type(1) > .rm-frame > .l-wrap > img, #rooms .rm-list > article:nth-of-type(1) > .rm-frame > .rm-glow { animation-timeline: --rooms-t1; }
+#rooms .rm-list > .rm-item > .rm-frame > .l-wrap > img { animation-name: rooms-figure-l-wrap-img-scale; animation-range: cover 5vh cover calc(50% - 5vh); animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; transform: none; }
+#rooms .rm-list > .rm-item > .rm-frame > .rm-glow { animation-name: rooms-img-rm-glow-opacity; animation-range: cover 5vh cover calc(50% - 5vh); animation-timing-function: linear; animation-fill-mode: both; }
+#rooms .rm-list > article:nth-of-type(2) > .rm-frame > .l-wrap, #rooms .rm-list > article:nth-of-type(2) > .rm-frame > .l-wrap > img, #rooms .rm-list > article:nth-of-type(2) > .rm-frame > .rm-glow { animation-timeline: --rooms-t2; }
+#rooms .rm-list > article:nth-of-type(3) > .rm-frame > .l-wrap, #rooms .rm-list > article:nth-of-type(3) > .rm-frame > .l-wrap > img, #rooms .rm-list > article:nth-of-type(3) > .rm-frame > .rm-glow { animation-timeline: --rooms-t3; }
+#rooms .rm-list > article:nth-of-type(4) > .rm-frame > .l-wrap, #rooms .rm-list > article:nth-of-type(4) > .rm-frame > .l-wrap > img, #rooms .rm-list > article:nth-of-type(4) > .rm-frame > .rm-glow { animation-timeline: --rooms-t4; }
 @keyframes rooms-figure-l-wrap-clippath { 0% { clip-path: inset(0% 33.333%); } 99.998% { clip-path: inset(0%); } 100% { clip-path: none; } }
 @keyframes rooms-figure-l-wrap-img-scale { 0% { scale: 1.32; } 100% { scale: 1; } }
 @keyframes rooms-img-rm-glow-opacity { 0% { opacity: 0.12; } 100% { opacity: 0.5; } }
 }
-</style>
-<style data-8b-part="scene:night">
-@layer scenes {
-  @media (prefers-reduced-motion: no-preference) {
-    [data-8b-live] #night .nt-stage { height: 240svh; }
-    [data-8b-live] #night .nt-cell--main { z-index: 2; }
-  }
-}
-@layer scenes {
-[data-8b-live] { --ease-power2-inout: linear(0, 0.0001, 0.0005, 0.0017, 0.004, 0.0078, 0.0135, 0.0214, 0.032, 0.0456, 0.0625, 0.0832, 0.108, 0.1373, 0.1715, 0.2109, 0.256, 0.3071, 0.3645, 0.4287, 0.5, 0.5713, 0.6355, 0.6929, 0.744, 0.7891, 0.8285, 0.8627, 0.892, 0.9168, 0.9375, 0.9544, 0.968, 0.9786, 0.9865, 0.9922, 0.996, 0.9983, 0.9995, 0.9999, 1); }
-[data-8b-live] #night .nt-stage { view-timeline: --night-t1 block; view-timeline-inset: 0; }
-[data-8b-live] #night .nt-cell { animation-name: night-cell-translate, night-cell-scale; animation-timeline: --night-t1; animation-range: cover 100vh cover calc(74% - 48vh); animation-timing-function: var(--ease-power2-inout); animation-fill-mode: both; transform: none; }
-[data-8b-live] #night .nt-cell--main { animation-name: night-cell-cover; }
-@keyframes night-cell-cover { 0% { scale: var(--night-cover); } 100% { scale: 1; } }
-@keyframes night-cell-translate { 0% { translate: var(--night-x) var(--night-y); } 100% { translate: 0px 0px; } }
-@keyframes night-cell-scale { 0% { scale: 1.12; } 100% { scale: 1; } }
 }
 </style>
-<style data-8b-part="scene:table">
+<style data-8b-part="scene:night" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-  @media (prefers-reduced-motion: no-preference) {
-    [data-8b-live] #table .tb-stage::after { content: ""; display: block; height: 140svh; }
-  }
+    #night .nt-stage { height: 240svh; }
+    #night .nt-cell--main { z-index: 2; }
 }
 @layer scenes {
-[data-8b-live] #table .tb-stage { view-timeline: --table-t1 block; view-timeline-inset: 0; }
-[data-8b-live] #table .tb-heat { animation-name: table-div-tb-heat-translate; animation-timeline: --table-t1; animation-timing-function: linear; animation-fill-mode: both; transform: none; }
-@keyframes table-div-tb-heat-translate { 0% { translate: 0px 0px; } 3.3333% { translate: 0.4% 0px; } 5% { translate: 1.35% 0px; } 6.6667% { translate: 3.2% 0px; } 8.3333% { translate: 6.25% 0px; } 10% { translate: 10.8% 0px; } 11.6667% { translate: 17.15% 0px; } 13.3333% { translate: 25.6% 0px; } 15% { translate: 36.45% 0px; } 18.3333% { translate: 63.55% 0px; } 20% { translate: 74.4% 0px; } 21.6667% { translate: 82.85% 0px; } 23.3333% { translate: 89.2% 0px; } 25% { translate: 93.75% 0px; } 26.6667% { translate: 96.8% 0px; } 28.3333% { translate: 98.65% 0px; } 30% { translate: 99.6% 0px; } 31.6667% { translate: 99.95% 0px; } 35% { translate: 100% 0.05%; } 36.6667% { translate: 100% 0.4%; } 38.3333% { translate: 100% 1.35%; } 40% { translate: 100% 3.2%; } 41.6667% { translate: 100% 6.25%; } 43.3333% { translate: 100% 10.8%; } 45% { translate: 100% 17.15%; } 46.6667% { translate: 100% 25.6%; } 48.3333% { translate: 100% 36.45%; } 51.6667% { translate: 100% 63.55%; } 53.3333% { translate: 100% 74.4%; } 55% { translate: 100% 82.85%; } 56.6667% { translate: 100% 89.2%; } 58.3333% { translate: 100% 93.75%; } 60% { translate: 100% 96.8%; } 61.6667% { translate: 100% 98.65%; } 63.3333% { translate: 100% 99.6%; } 65% { translate: 100% 99.95%; } 68.3333% { translate: 99.95% 100%; } 70% { translate: 99.6% 100%; } 71.6667% { translate: 98.65% 100%; } 73.3333% { translate: 96.8% 100%; } 75% { translate: 93.75% 100%; } 76.6667% { translate: 89.2% 100%; } 78.3333% { translate: 82.85% 100%; } 80% { translate: 74.4% 100%; } 81.6667% { translate: 63.55% 100%; } 85% { translate: 36.45% 100%; } 86.6667% { translate: 25.6% 100%; } 88.3333% { translate: 17.15% 100%; } 90% { translate: 10.8% 100%; } 91.6667% { translate: 6.25% 100%; } 93.3333% { translate: 3.2% 100%; } 95% { translate: 1.35% 100%; } 96.6667% { translate: 0.4% 100%; } 98.3333% { translate: 0.05% 100%; } 100% { translate: 0px 100%; } }
-[data-8b-live] #table .tb-heat { --table-top: calc(var(--nv-h, 48px) + 40px); animation-range: cover calc(100vh - var(--table-top)) cover calc(240vh - var(--table-top)); }
-@media (max-width: 860px) {
-  [data-8b-live] #table .tb-heat { --table-top: calc(var(--nv-h, 48px) + 12px); }
+html { --ease-power2-inout: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); }
+#night .nt-stage { view-timeline: --night-t1 block; view-timeline-inset: 0; }
+#night .nt-grid > li { animation-timeline: --night-t1; animation-range: cover 100vh cover calc(74% - 48vh); animation-timing-function: var(--ease-power2-inout); animation-fill-mode: both; transform: none; }
+#night .nt-grid > li:nth-of-type(8) { animation-name: night-li-nt-cell-translate-7, night-li-nt-cell-scale-2; }
+@keyframes night-li-nt-cell-scale-d { 0% { scale: calc(1.04 * max(100vw / ((min(100vw - 2 * var(--space-1), 1600px) - 8px) / 3), max(560px, 100svh) / ((max(560px, 100svh) - 2 * var(--space-1) - 8px) / 3))); } 100% { scale: 1; } }
+@keyframes night-li-nt-cell-scale-m { 0% { scale: calc(1.04 * max(100vw / ((min(100vw - 2 * var(--space-1), 1600px) - 6px) / 3), max(560px, 100svh) / ((max(560px, 100svh) - 2 * var(--space-1) - 6px) / 3))); } 100% { scale: 1; } }
+@keyframes night-li-nt-cell-translate-d { 0% { translate: -90.832% -91.392%; } 100% { translate: 0px 0px; } }
+@keyframes night-li-nt-cell-translate-m { 0% { translate: -92.744% -90.942%; } 100% { translate: 0px 0px; } }
+@keyframes night-li-nt-cell-scale-2 { 0% { scale: 1.12; } 100% { scale: 1; } }
+@keyframes night-li-nt-cell-translate-2-d { 0% { translate: 0px -91.392%; } 100% { translate: 0px 0px; } }
+@keyframes night-li-nt-cell-translate-2-m { 0% { translate: 0px -90.942%; } 100% { translate: 0px 0px; } }
+@keyframes night-li-nt-cell-translate-3-d { 0% { translate: 91.055% -91.392%; } 100% { translate: 0px 0px; } }
+@keyframes night-li-nt-cell-translate-3-m { 0% { translate: 26.88vw -90.942%; } 100% { translate: 0px 0px; } }
+@keyframes night-li-nt-cell-translate-4-d { 0% { translate: -90.832% 0px; } 100% { translate: 0px 0px; } }
+@keyframes night-li-nt-cell-translate-4-m { 0% { translate: -92.744% 0px; } 100% { translate: 0px 0px; } }
+@keyframes night-li-nt-cell-translate-5-d { 0% { translate: 91.055% 0px; } 100% { translate: 0px 0px; } }
+@keyframes night-li-nt-cell-translate-5-m { 0% { translate: 26.88vw 0px; } 100% { translate: 0px 0px; } }
+@keyframes night-li-nt-cell-translate-6-d { 0% { translate: -90.832% calc(81.846% + 2.87vh); } 100% { translate: 0px 0px; } }
+@keyframes night-li-nt-cell-translate-6-m { 0% { translate: -92.744% calc(81.846% + 2.87vh); } 100% { translate: 0px 0px; } }
+@keyframes night-li-nt-cell-translate-7 { 0% { translate: 0px calc(81.846% + 2.87vh); } 100% { translate: 0px 0px; } }
+@keyframes night-li-nt-cell-translate-8-d { 0% { translate: 91.055% calc(81.846% + 2.87vh); } 100% { translate: 0px 0px; } }
+@keyframes night-li-nt-cell-translate-8-m { 0% { translate: 26.88vw calc(81.846% + 2.87vh); } 100% { translate: 0px 0px; } }
+@media (min-width: 761px) {
+  #night .nt-cell--main { animation-name: night-li-nt-cell-scale-d; }
+  #night .nt-grid > li:nth-of-type(1) { animation-name: night-li-nt-cell-translate-d, night-li-nt-cell-scale-2; }
+  #night .nt-grid > li:nth-of-type(2) { animation-name: night-li-nt-cell-translate-2-d, night-li-nt-cell-scale-2; }
+  #night .nt-grid > li:nth-of-type(3) { animation-name: night-li-nt-cell-translate-3-d, night-li-nt-cell-scale-2; }
+  #night .nt-grid > li:nth-of-type(4) { animation-name: night-li-nt-cell-translate-4-d, night-li-nt-cell-scale-2; }
+  #night .nt-grid > li:nth-of-type(6) { animation-name: night-li-nt-cell-translate-5-d, night-li-nt-cell-scale-2; }
+  #night .nt-grid > li:nth-of-type(7) { animation-name: night-li-nt-cell-translate-6-d, night-li-nt-cell-scale-2; }
+  #night .nt-grid > li:nth-of-type(9) { animation-name: night-li-nt-cell-translate-8-d, night-li-nt-cell-scale-2; }
+}
+@media (max-width: 760px) {
+  #night .nt-cell--main { animation-name: night-li-nt-cell-scale-m; }
+  #night .nt-grid > li:nth-of-type(1) { animation-name: night-li-nt-cell-translate-m, night-li-nt-cell-scale-2; }
+  #night .nt-grid > li:nth-of-type(2) { animation-name: night-li-nt-cell-translate-2-m, night-li-nt-cell-scale-2; }
+  #night .nt-grid > li:nth-of-type(3) { animation-name: night-li-nt-cell-translate-3-m, night-li-nt-cell-scale-2; }
+  #night .nt-grid > li:nth-of-type(4) { animation-name: night-li-nt-cell-translate-4-m, night-li-nt-cell-scale-2; }
+  #night .nt-grid > li:nth-of-type(6) { animation-name: night-li-nt-cell-translate-5-m, night-li-nt-cell-scale-2; }
+  #night .nt-grid > li:nth-of-type(7) { animation-name: night-li-nt-cell-translate-6-m, night-li-nt-cell-scale-2; }
+  #night .nt-grid > li:nth-of-type(9) { animation-name: night-li-nt-cell-translate-8-m, night-li-nt-cell-scale-2; }
+}
 }
 }
 </style>
-<style data-8b-part="scene:stories">
+<style data-8b-part="scene:stories" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] #stories { timeline-scope: --stories-t1, --stories-t2; }
-[data-8b-live] #stories .st-quotes > figure:nth-of-type(2) { view-timeline: --stories-t1 block; view-timeline-inset: 0; }
-[data-8b-live] #stories .st-quotes > figure:nth-of-type(3) { view-timeline: --stories-t2 block; view-timeline-inset: 0; }
-[data-8b-live] #stories .st-strip > img:is(:nth-of-type(2), :nth-of-type(3)) { animation-name: stories-img-st-face-clippath, stories-img-st-face-scale; animation-range: cover 20vh cover 55vh; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); animation-fill-mode: both; transform: none; }
-[data-8b-live] #stories .st-strip > img:nth-of-type(2) { animation-timeline: --stories-t1; }
-[data-8b-live] #stories .st-strip > img:nth-of-type(3) { animation-timeline: --stories-t2; }
+html { --ease-power2-inout: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); }
+#stories { timeline-scope: --stories-t1, --stories-t2; }
+#stories .st-quotes > figure:nth-of-type(2) { view-timeline: --stories-t1 block; view-timeline-inset: 0; }
+#stories .st-quotes > figure:nth-of-type(3) { view-timeline: --stories-t2 block; view-timeline-inset: 0; }
+#stories .st-strip > img:is(:nth-of-type(2), :nth-of-type(3)) { animation-name: stories-img-st-face-clippath, stories-img-st-face-scale; animation-range: cover 20vh cover 55vh; animation-timing-function: var(--ease-power2-inout); animation-fill-mode: both; transform: none; }
+#stories .st-strip > img:nth-of-type(2) { animation-timeline: --stories-t1; }
+#stories .st-strip > img:nth-of-type(3) { animation-timeline: --stories-t2; }
 @keyframes stories-img-st-face-clippath { 0% { clip-path: inset(100% 0% 0%); } 99.998% { clip-path: inset(0%); } 100% { clip-path: none; } }
 @keyframes stories-img-st-face-scale { 0% { scale: 1.16; } 100% { scale: 1; } }
 }
-</style>
-<style data-8b-part="scene:journey">
-@layer scenes {
-[data-8b-live] #journey .jr-stage { height: calc(100vh + var(--journey-distance, 0px)); view-timeline: --journey-stage block; view-timeline-inset: 0; }
-[data-8b-live] #journey .jr-sticky { position: sticky; top: 0; height: 100svh; min-height: 560px; display: flex; flex-direction: column; justify-content: center; padding: 0; }
-[data-8b-live] #journey .jr-track { display: flex; width: max-content; margin-inline: max(var(--space-1), (100% - 1600px) / 2) 0; }
-[data-8b-live] #journey .jr-year { width: clamp(280px, 38vw, 560px); padding: 0 32px 0 16px; }
-[data-8b-live] #journey .jr-ph { aspect-ratio: 16 / 10; }
-@media (max-width: 760px) {
-  [data-8b-live] #journey .jr-year { width: 78vw; padding: 0 20px 0 0; }
-  [data-8b-live] #journey .jr-ph { aspect-ratio: 4 / 3; }
-}
-[data-8b-live] #journey .jr-track, [data-8b-live] #journey .jr-rail__fill { animation-timeline: --journey-stage; animation-range: cover 100vh cover calc(100vh + var(--journey-distance, 0px)); animation-timing-function: linear; animation-fill-mode: both; }
-[data-8b-live] #journey .jr-track { animation-name: journey-slide; }
-[data-8b-live] #journey .jr-rail__fill { animation-name: journey-fill; }
-[data-8b-live] #journey .jr-sticky { animation-name: journey-progress; animation-timeline: --journey-stage; animation-range: cover 100vh cover calc(100vh + var(--journey-distance, 0px)); animation-timing-function: linear; animation-fill-mode: both; }
-[data-8b-live] #journey .jr-year:not(:first-child) .jr-ph { --journey-q: clamp(0, (var(--journey-p) - var(--journey-from)) / (var(--journey-to) - var(--journey-from)), 1); --journey-e: calc(1 - pow(1 - var(--journey-q), 3)); clip-path: inset(0% calc((1 - var(--journey-e)) * 100%) 0% 0%); }
-[data-8b-live] #journey .jr-year:not(:first-child) .jr-ph img { scale: calc(1.25 - .25 * var(--journey-e)); }
-@property --journey-p { syntax: "<number>"; inherits: true; initial-value: 0; }
-@keyframes journey-progress { 0% { --journey-p: 0; } 100% { --journey-p: 1; } }
-@keyframes journey-slide { 0% { translate: 0px 0px; } 100% { translate: calc(-1 * var(--journey-distance, 0px)) 0px; } }
-@keyframes journey-fill { 0% { scale: .1 1; } 100% { scale: 1 1; } }
 }
 </style>
-<style data-8b-part="scene:sets">
+<style data-8b-part="scene:sets" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
 @property --sets-lit { syntax: '<number>'; inherits: true; initial-value: 1; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] { --ease-power2-inout: linear(0, 0.0001, 0.0005, 0.0017, 0.004, 0.0078, 0.0135, 0.0214, 0.032, 0.0456, 0.0625, 0.0832, 0.108, 0.1373, 0.1715, 0.2109, 0.256, 0.3071, 0.3645, 0.4287, 0.5, 0.5713, 0.6355, 0.6929, 0.744, 0.7891, 0.8285, 0.8627, 0.892, 0.9168, 0.9375, 0.9544, 0.968, 0.9786, 0.9865, 0.9922, 0.996, 0.9983, 0.9995, 0.9999, 1); }
-[data-8b-live] #sets .ss-card--hot { view-timeline: --sets-t1 block; view-timeline-inset: 0; }
-[data-8b-live] #sets .ss-fire, [data-8b-live] #sets .ss-card--hot > ul:nth-of-type(-n+2) > li { animation-timeline: --sets-t1; animation-fill-mode: both; }
-[data-8b-live] #sets .ss-fire { animation-name: sets-span-ss-fire-scale; animation-range: cover 12vh cover 70vh; animation-timing-function: var(--ease-power2-inout); transform: none; }
-[data-8b-live] #sets .ss-card--hot > ul:nth-of-type(-n+2) > li { animation-name: sets-ul-ss-items-li---lit; animation-timing-function: linear; --lit: var(--sets-lit); }
-[data-8b-live] #sets .ss-card--hot > ul:nth-of-type(1) > li { animation-range: cover calc(29.4vh + 4.06vh * var(--i)) cover calc(36.36vh + 4.06vh * var(--i)); }
-[data-8b-live] #sets .ss-card--hot > ul:nth-of-type(2) > li { animation-range: cover calc(49.7vh + 4.06vh * var(--i)) cover calc(56.66vh + 4.06vh * var(--i)); }
+html { --ease-power2-inout: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); }
+#sets .ss-card--hot { view-timeline: --sets-t1 block; view-timeline-inset: 0; }
+#sets .ss-fire, #sets .ss-card--hot > ul:nth-of-type(-n+2) > li { animation-timeline: --sets-t1; animation-fill-mode: both; }
+#sets .ss-fire { animation-name: sets-span-ss-fire-scale; animation-range: cover 12vh cover 70vh; animation-timing-function: var(--ease-power2-inout); transform: none; }
+#sets .ss-card--hot > ul:nth-of-type(-n+2) > li { animation-name: sets-ul-ss-items-li---lit; animation-timing-function: linear; --lit: var(--sets-lit); }
+#sets .ss-card--hot > ul:nth-of-type(1) > li { animation-range: cover calc(29.4vh + 4.06vh * var(--i)) cover calc(36.36vh + 4.06vh * var(--i)); }
+#sets .ss-card--hot > ul:nth-of-type(2) > li { animation-range: cover calc(49.7vh + 4.06vh * var(--i)) cover calc(56.66vh + 4.06vh * var(--i)); }
 @keyframes sets-span-ss-fire-scale { 0% { scale: 1 0; } 100% { scale: 1; } }
 @keyframes sets-ul-ss-items-li---lit { 0% { --sets-lit: 0; } 0.002% { --sets-lit: 0.000833; } 100% { --sets-lit: 1; } }
 }
-</style>
-<style data-8b-part="scene:contact">
-@layer scenes {
-[data-8b-live] #contact .ct-titlebox { view-timeline: --contact-box block; view-timeline-inset: 0; }
-[data-8b-live] #contact .ct-title { --contact-y: 55%; --contact-at: 0; --contact-clip: inset(0% 66.6667% 0% 0%); --contact-rest: visible; animation-name: contact-join, contact-cut; animation-timeline: --contact-box, --contact-box; animation-range: cover calc(4vh + 54vh * var(--contact-at) * .08 / 1.16) cover calc(4vh + 54vh * (1 + var(--contact-at) * .08) / 1.16), cover 4vh cover 58vh; animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1), linear; animation-fill-mode: both; }
-[data-8b-live] #contact .ct-title.is-slice { position: absolute; inset: 0 0 auto; --contact-y: -50%; --contact-at: 1; --contact-clip: inset(0% 33.3333% 0% 33.3333%); --contact-rest: hidden; }
-[data-8b-live] #contact .ct-title.is-slice + .is-slice { --contact-y: 100%; --contact-at: 2; --contact-clip: inset(0% 0% 0% 66.6667%); }
-@keyframes contact-join { 0% { translate: 0px var(--contact-y); } 100% { translate: 0px 0px; } }
-@keyframes contact-cut { 0%, 99.5% { clip-path: var(--contact-clip); visibility: visible; } 99.502%, 100% { clip-path: none; visibility: var(--contact-rest); } }
 }
 </style>
-<script data-8b-part="motion-gate">
-if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.supports('animation-timeline: view()')) document.documentElement.setAttribute('data-8b-live', '');
-</script>
+<style data-8b-part="scene:table" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer scenes {
+#table { --table-s: calc(var(--nv-h, 48px) + 40px); }
+@media (max-width: 860px) { #table { --table-s: calc(var(--nv-h, 48px) + 12px); } }
+#table .tb-stage::after { content: ""; display: block; height: 140svh; }
+#table .tb-stage { view-timeline: --table-stage block; view-timeline-inset: 0; }
+#table .tb-mark--2 { top: calc(0.17 * 140vh - var(--table-s)); }
+#table .tb-mark--3 { top: calc(0.5 * 140vh - var(--table-s)); }
+#table .tb-mark--4 { top: calc(0.83 * 140vh - var(--table-s)); }
+#table .tb-heat { animation-name: table-heat; animation-duration: auto; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --table-stage; animation-range: cover calc(100vh - var(--table-s)) cover calc(240vh - var(--table-s)); }
+#table .tb-step { color: var(--color-2); }
+#table .tb-step p { color: var(--color-6); }
+#table .tb-step .tb-num { background: var(--color-1); color: var(--color-2); }
+#table .tb-stage:not(:has(.tb-mark--2.is-in)) .tb-step:nth-child(1),
+#table .tb-stage:has(.tb-mark--2.is-in):not(:has(.tb-mark--3.is-in)) .tb-step:nth-child(2),
+#table .tb-stage:has(.tb-mark--3.is-in):not(:has(.tb-mark--4.is-in)) .tb-step:nth-child(3),
+#table .tb-stage:has(.tb-mark--4.is-in) .tb-step:nth-child(4) { color: var(--color-1); }
+#table .tb-stage:not(:has(.tb-mark--2.is-in)) .tb-step:nth-child(1) p,
+#table .tb-stage:has(.tb-mark--2.is-in):not(:has(.tb-mark--3.is-in)) .tb-step:nth-child(2) p,
+#table .tb-stage:has(.tb-mark--3.is-in):not(:has(.tb-mark--4.is-in)) .tb-step:nth-child(3) p,
+#table .tb-stage:has(.tb-mark--4.is-in) .tb-step:nth-child(4) p { color: var(--color-7); }
+#table .tb-stage:not(:has(.tb-mark--2.is-in)) .tb-step:nth-child(1) .tb-num,
+#table .tb-stage:has(.tb-mark--2.is-in):not(:has(.tb-mark--3.is-in)) .tb-step:nth-child(2) .tb-num,
+#table .tb-stage:has(.tb-mark--3.is-in):not(:has(.tb-mark--4.is-in)) .tb-step:nth-child(3) .tb-num,
+#table .tb-stage:has(.tb-mark--4.is-in) .tb-step:nth-child(4) .tb-num { background: var(--color-5); color: var(--color-2); }
+@keyframes table-heat {
+  0% { translate: 0 0; animation-timing-function: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); }
+  33.3333% { translate: 100% 0; animation-timing-function: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); }
+  66.6667% { translate: 100% 100%; animation-timing-function: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); }
+  100% { translate: 0 100%; }
+}
+}
+}
+</style>
+<style data-8b-part="scene:journey" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@property --journey-p { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --journey-t { syntax: '<number>'; inherits: true; initial-value: 1; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer scenes {
+#journey { --jr-year-w: clamp(280px, 38vw, 560px); --jr-pad: 16px; --jr-d: max(0px, var(--jr-track-w, 0px) - var(--jr-rail-w, 0px)); }
+#journey .jr-stage { height: calc(100svh + var(--jr-d)); view-timeline: --journey-stage block; view-timeline-inset: 0; }
+#journey .jr-sticky { position: sticky; top: 0; height: 100svh; min-height: 560px; display: flex; flex-direction: column; justify-content: center; padding: 0; }
+#journey .jr-track { display: flex; width: max-content; margin-inline: max(var(--space-1), (100% - 1600px) / 2) 0; translate: calc(var(--journey-p) * -1 * var(--jr-d)) 0; }
+#journey .jr-year { width: var(--jr-year-w); padding: 0 32px 0 var(--jr-pad); }
+#journey .jr-ph { aspect-ratio: 16 / 10; }
+@media (max-width: 760px) {
+  #journey { --jr-year-w: 78vw; --jr-pad: 0px; }
+  #journey .jr-year { padding: 0 20px 0 0; }
+  #journey .jr-ph { aspect-ratio: 4 / 3; }
+}
+#journey .jr-track, #journey .jr-year + .jr-year { animation-name: journey-p; animation-duration: auto; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --journey-stage; animation-range: contain 0% contain 100%; }
+#journey .jr-rail__fill { animation-name: journey-fill; animation-duration: auto; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --journey-stage; animation-range: contain 0% contain 100%; }
+#journey .jr-year + .jr-year { --journey-t: clamp(0, (var(--journey-p) * var(--jr-d) - (max(var(--space-1), (100vw - 1600px) / 2) + var(--i) * var(--jr-year-w) + var(--jr-pad) - 0.96 * 100vw)) / (0.26 * 100vw), 1); }
+#journey .jr-year + .jr-year .jr-ph { clip-path: inset(0 calc(pow(1 - var(--journey-t), 3) * 100%) 0 0); }
+#journey .jr-year + .jr-year .jr-ph img { scale: calc(1 + 0.25 * pow(1 - var(--journey-t), 3)); }
+@container style(--journey-t: 1) { #journey .jr-year + .jr-year .jr-ph { clip-path: none; } }
+@keyframes journey-p { from { --journey-p: 0; } to { --journey-p: 1; } }
+@keyframes journey-fill { from { scale: 0.1 1; } to { scale: 1 1; } }
+}
+}
+</style>
+<style data-8b-part="scene:contact" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer scenes {
+#contact .ct-titlebox { view-timeline: --contact-box block; view-timeline-inset: 0; }
+#contact .ct-title.is-copy { position: absolute; inset: 0 0 auto; }
+#contact .ct-title { animation-duration: auto, auto; animation-timing-function: linear(0, 0.0776 2%, 0.1542 4.1%, 0.2259 6.2%, 0.2929 8.3%, 0.3555 10.4%, 0.4165 12.6%, 0.4731 14.8%, 0.5277 17.1%, 0.578 19.4%, 0.626 21.8%, 0.6699 24.2%, 0.7097 26.6%, 0.7473 29.1%, 0.7824 31.7%, 0.8137 34.3%, 0.8425 37%, 0.8669 39.6%, 0.8884 42.2%, 0.9085 45%, 0.9258 47.8%, 0.9409 50.7%, 0.9544 53.8%, 0.9658 57%, 0.9752 60.3%, 0.9883 67.1%, 0.9961 75%, 0.9994 84.3%, 1), linear; animation-fill-mode: both, both; }
+#contact .ct-title:not(.is-copy) { animation-name: contact-left, contact-open-left; animation-timeline: --contact-box, --contact-box; animation-range: cover calc(4vh + 54vh * 0) cover calc(4vh + 54vh * 0.862069), cover 4vh cover 58vh; }
+#contact .ct-title.is-copy { animation-name: contact-middle, contact-open-middle; animation-timeline: --contact-box, --contact-box; animation-range: cover calc(4vh + 54vh * 0.068966) cover calc(4vh + 54vh * 0.931034), cover 4vh cover 58vh; }
+#contact .ct-title.is-copy ~ .is-copy { animation-name: contact-right, contact-open-right; animation-range: cover calc(4vh + 54vh * 0.137931) cover calc(4vh + 54vh * 1), cover 4vh cover 58vh; }
+@keyframes contact-left { from { translate: 0 55%; } to { translate: 0 0; } }
+@keyframes contact-middle { from { translate: 0 -50%; } to { translate: 0 0; } }
+@keyframes contact-right { from { translate: 0 100%; } to { translate: 0 0; } }
+@keyframes contact-open-left { 0%, 99.49% { clip-path: inset(0 66.6667% 0 0); } 99.5%, 100% { clip-path: none; } }
+@keyframes contact-open-middle { 0%, 99.49% { clip-path: inset(0 33.3333% 0 33.3333%); visibility: visible; } 99.5%, 100% { clip-path: none; visibility: hidden; } }
+@keyframes contact-open-right { 0%, 99.49% { clip-path: inset(0 0 0 66.6667%); visibility: visible; } 99.5%, 100% { clip-path: none; visibility: hidden; } }
+}
+}
+</style>
+<style data-8b-part="scene:opening" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer sections {
+    #opening .op-word__title { animation: op-rise 1s cubic-bezier(.2, .7, .1, 1) backwards; }
+    #opening .op-script { animation: op-slash 1.1s .1s cubic-bezier(.2, .7, .1, 1) backwards; }
+    #opening .op-labels, #opening .op-lead, #opening .op-rating { animation: op-lift .9s .1s cubic-bezier(.2, .7, .1, 1) backwards; }
+    #opening .op-photo__img { animation: op-heat 9s ease-in-out infinite alternate; }
+    #opening .op-glow { animation: op-breathe 6s ease-in-out infinite alternate; }
+    #opening [data-paused] { animation-play-state: paused; }
+}
+@layer scenes {
+  @keyframes opening-rw-in { from { transform: translateY(18px); opacity: 0; } }
+  #opening .op-note, #opening .op-statement, #opening .op-text { animation: opening-rw-in .9s cubic-bezier(.2, .7, .1, 1) backwards; }
+  #opening .op-statement { animation-delay: .05s; }
+  #opening .op-text { animation-delay: .35s; }
+  #opening .op-statement .w { color: color-mix(in srgb, var(--ember-ink, currentColor) calc(var(--motion-ember-b) * 100%), color-mix(in srgb, var(--ember-hot, var(--color-5)) calc(var(--motion-ember-a) * 100%), var(--ember-ash, color-mix(in srgb, currentColor 16%, transparent)))); animation: motion-ember calc(0.3s / 0.55) linear both; animation-delay: calc(0.7s * var(--i) / var(--n) / 0.55); }
+}
+}
+</style>
 </head>
 <body class="m-text">
 <!-- navigation: white top bar: logo mark and wordmark, a red badge, five links and a menu button; full-screen black menu with Hangul names, phone, address and hours -->
 <div id="nav" data-8b-section="navigation">
-  <header class="nv">
+  <header class="nv" data-8b-box="nv@html" data-8b-bar="hide" data-8b-bar-after="160px">
     <div class="l-wrap nv-bar">
       <div class="nv-brand">
         <a class="nv-logo" href="#opening" aria-label="Hwaro, back to the top"><span class="nv-mark" aria-hidden="true"></span><span class="nv-word">hwaro<sup>®</sup></span></a>
         <span class="nv-badge m-text-4">Charcoal since 2016</span>
       </div>
       <nav class="nv-links m-text-4" aria-label="Main">
-        <ul data-8b-items=":scope > li">
+        <ul data-8b-items>
           <li><a class="m-link" href="#grill">The grill</a></li>
           <li><a class="m-link" href="#rooms">Rooms</a></li>
           <li><a class="m-link" href="#sets">Set menus</a></li>
@@ -1475,16 +1574,16 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
           <li class="nv-last"><a class="m-link" href="#contact">Book a table</a></li>
         </ul>
       </nav>
-      <button class="m-icon nv-toggle" type="button" aria-expanded="false" aria-controls="menu"><span class="u-sr">Open the menu</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8.5h18M8 15.5h13"/></svg></button>
+      <button class="m-icon nv-toggle" type="button" popovertarget="menu"><span class="u-sr">Open the menu</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8.5h18M8 15.5h13"/></svg></button>
     </div>
   </header>
-  <div id="menu" class="nv-menu" hidden>
+  <div id="menu" class="nv-menu" popover>
     <div class="l-wrap">
       <div class="nv-menu__bar">
         <span class="nv-word">hwaro<sup>®</sup></span>
-        <button class="m-icon nv-close" type="button"><span class="u-sr">Close the menu</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+        <button class="m-icon nv-close" type="button" popovertarget="menu" popovertargetaction="hide" autofocus><span class="u-sr">Close the menu</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
       </div>
-      <ul class="nv-menu__list" data-8b-items=":scope > li">
+      <ul class="nv-menu__list" data-8b-items>
         <li><a href="#grill">What we fire <span class="m-ko" lang="ko">불판</span></a></li>
         <li><a href="#rooms">The rooms <span class="m-ko" lang="ko">방</span></a></li>
         <li><a href="#night">One night <span class="m-ko" lang="ko">하룻밤</span></a></li>
@@ -1514,7 +1613,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
         <p class="op-sign m-text-7"><strong>Min-ji Seo</strong><span>Head of grill, at the coals since the car-park days</span></p>
         <a class="m-btn op-go" href="#contact"><span class="m-btn__label">Book a table</span><span class="m-btn__plus" aria-hidden="true"></span><span class="m-btn__heat" aria-hidden="true"><i></i><i></i><i></i></span></a>
       </div>
-      <figure class="op-ph op-ph--b" data-8b-motion="rise" data-8b-enter="90%"><img srcset="https://images.unsplash.com/photo-1614119068601-483274e9dcb7?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8dG9uZ3MlMjBncmlsbGluZyUyMG1lYXQlMjBjbG9zZXVwfGVufDF8MXx8fDE3OTE0NzExMzN8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=230&amp;q=60 230w, https://images.unsplash.com/photo-1614119068601-483274e9dcb7?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8dG9uZ3MlMjBncmlsbGluZyUyMG1lYXQlMjBjbG9zZXVwfGVufDF8MXx8fDE3OTE0NzExMzN8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=340&amp;q=60 340w" sizes="(max-width: 767px) 76px, 27vw" src="https://images.unsplash.com/photo-1614119068601-483274e9dcb7?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8dG9uZ3MlMjBncmlsbGluZyUyMG1lYXQlMjBjbG9zZXVwfGVufDF8MXx8fDE3OTE0NzExMzN8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=340&amp;q=60" alt="Tongs lifting a seared steak over open flame on a charcoal grill" width="1600" height="2286" loading="lazy"></figure>
+      <figure class="op-ph op-ph--b" data-8b-motion="rise" data-8b-enter="90%"><img srcset="https://images.unsplash.com/photo-1614119068601-483274e9dcb7?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8dG9uZ3MlMjBncmlsbGluZyUyMG1lYXQlMjBjbG9zZXVwfGVufDF8MXx8fDE3OTE0NzExMzN8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=190&amp;q=60 190w, https://images.unsplash.com/photo-1614119068601-483274e9dcb7?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8dG9uZ3MlMjBncmlsbGluZyUyMG1lYXQlMjBjbG9zZXVwfGVufDF8MXx8fDE3OTE0NzExMzN8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=340&amp;q=60 340w" sizes="(max-width: 767px) 63px, 27vw" src="https://images.unsplash.com/photo-1614119068601-483274e9dcb7?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8dG9uZ3MlMjBncmlsbGluZyUyMG1lYXQlMjBjbG9zZXVwfGVufDF8MXx8fDE3OTE0NzExMzN8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=340&amp;q=60" alt="Tongs lifting a seared steak over open flame on a charcoal grill" width="1600" height="2286" loading="lazy"></figure>
     </div>
   </div>
 </section>
@@ -1526,7 +1625,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <h2 id="grill-title" class="m-text-2">What we fire <span class="m-ko" lang="ko">불판</span></h2>
       <p class="m-text">Four fires on one charcoal. Everything is cut to order at the counter and reaches your table raw, so the first sear is always yours.</p>
       <nav class="gr-nav" aria-label="The four fires">
-        <ol class="gr-index m-text-4" data-8b-items=":scope > li">
+        <ol class="gr-index m-text-4" data-8b-items data-8b-fixed="4">
           <li><a class="m-link" href="#grill-beef">Beef</a></li>
           <li><a class="m-link" href="#grill-pork">Pork</a></li>
           <li><a class="m-link" href="#grill-ssam">Ssam and greens</a></li>
@@ -1537,17 +1636,18 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <p class="gr-note m-text-7"><strong>Whole-animal Fridays</strong>Off-menu cuts from the week's carcass, until they run out.</p>
       <a class="m-btn" href="#sets"><span class="m-btn__label">See the set menus</span><span class="m-btn__plus" aria-hidden="true"></span><span class="m-btn__heat" aria-hidden="true"><i></i><i></i><i></i></span></a>
     </div>
-    <div class="gr-list" data-8b-items=":scope > .gr-row" data-8b-fixed="4">
+    <div class="gr-list" data-8b-items data-8b-fixed="4">
       <article class="gr-row" id="grill-beef">
+        <span class="gr-mark" data-8b-motion="mark" data-8b-enter="55% toggle" aria-hidden="true"></span>
         <p class="gr-kind m-text-4">Beef <span class="m-ko" lang="ko">소고기</span></p>
         <h3 class="m-text-3">Aged behind the counter</h3>
         <div class="gr-photos">
-          <figure class="gr-ph gr-ph--a"><img src="https://images.unsplash.com/photo-1723893905879-0e309c2a8e06?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8bWFyYmxlZCUyMHJhdyUyMGJlZWZ8ZW58MXwwfHx8MTc5MTQ3MTA3MHww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=480&amp;q=60" alt="Two thick marbled beef steaks on dark slate" width="1600" height="1067" loading="lazy"></figure>
+          <figure class="gr-ph gr-ph--a"><img src="https://images.unsplash.com/photo-1723893905879-0e309c2a8e06?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8bWFyYmxlZCUyMHJhdyUyMGJlZWZ8ZW58MXwwfHx8MTc5MTQ3MTA3MHww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=400&amp;q=60" alt="Two thick marbled beef steaks on dark slate" width="1600" height="1067" loading="lazy"></figure>
           <figure class="gr-ph gr-ph--b"><img src="https://images.unsplash.com/photo-1708388064672-6536507fdf6e?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8M3x8a29yZWFuJTIwYmJxJTIwZ3JpbGx8ZW58MXwwfHx8MTc5MTQ3MTAyOHww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=400&amp;q=60" alt="Beef searing on a copper table grill among small bowls of side dishes" width="1600" height="1068" loading="lazy"></figure>
         </div>
         <p class="gr-text m-text">Galbi marinated for two days, brisket shaved paper-thin, sirloin dry-aged for 28 days in the glass room behind the bar. Sear it hard, cut it with scissors, eat it hot.</p>
         <p class="gr-price m-text-4">From £19 a plate</p>
-        <ul class="gr-cuts" data-8b-items=":scope > li">
+        <ul class="gr-cuts" data-8b-items>
           <li class="m-tag">Galbi short rib</li>
           <li class="m-tag">Chadol brisket</li>
           <li class="m-tag">Aged sirloin</li>
@@ -1557,15 +1657,16 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
         </ul>
       </article>
       <article class="gr-row" id="grill-pork">
+        <span class="gr-mark" data-8b-motion="mark" data-8b-enter="55% toggle" aria-hidden="true"></span>
         <p class="gr-kind m-text-4">Pork <span class="m-ko" lang="ko">돼지고기</span></p>
         <h3 class="m-text-3">Cut thick, salted twice</h3>
         <div class="gr-photos">
-          <figure class="gr-ph gr-ph--a"><img src="https://images.unsplash.com/photo-1678269367584-975ae35c3b16?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OHx8a29yZWFuJTIwYmJxJTIwZ3JpbGx8ZW58MXwwfHx8MTc5MTQ3MTAyOHww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=480&amp;q=60" alt="Strips of pork belly and mushrooms on a round charcoal grill" width="1600" height="1067" loading="lazy"></figure>
+          <figure class="gr-ph gr-ph--a"><img src="https://images.unsplash.com/photo-1678269367584-975ae35c3b16?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OHx8a29yZWFuJTIwYmJxJTIwZ3JpbGx8ZW58MXwwfHx8MTc5MTQ3MTAyOHww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=400&amp;q=60" alt="Strips of pork belly and mushrooms on a round charcoal grill" width="1600" height="1067" loading="lazy"></figure>
           <figure class="gr-ph gr-ph--b"><img src="https://images.unsplash.com/photo-1708388464743-80126e9cdecf?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OXx8dG9uZ3MlMjBncmlsbGluZyUyMG1lYXQlMjBjbG9zZXVwfGVufDF8MXx8fDE3OTE0NzExMzN8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=400&amp;q=60" alt="Tongs turning chunks of pork over flames on a grill" width="1600" height="2398" loading="lazy"></figure>
         </div>
         <p class="gr-text m-text">Belly in finger-thick slabs, neck with its marbling left on, jowl that crackles at the edge. Salted at the counter, salted again on the coals, dipped in sesame oil.</p>
         <p class="gr-price m-text-4">From £15 a plate</p>
-        <ul class="gr-cuts" data-8b-items=":scope > li">
+        <ul class="gr-cuts" data-8b-items>
           <li class="m-tag">Samgyeopsal belly</li>
           <li class="m-tag">Moksal neck</li>
           <li class="m-tag">Jowl</li>
@@ -1574,15 +1675,16 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
         </ul>
       </article>
       <article class="gr-row" id="grill-ssam">
+        <span class="gr-mark" data-8b-motion="mark" data-8b-enter="55% toggle" aria-hidden="true"></span>
         <p class="gr-kind m-text-4">Ssam and greens <span class="m-ko" lang="ko">쌈</span></p>
         <h3 class="m-text-3">The leaf is the plate</h3>
         <div class="gr-photos">
-          <figure class="gr-ph gr-ph--a"><img src="https://images.unsplash.com/photo-1575396459069-9d188287fed2?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8bGV0dHVjZSUyMHdyYXAlMjBtZWF0fGVufDF8MHx8fDE3OTE0NzEzNzF8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=480&amp;q=60" alt="A hand folding grilled meat into a lettuce leaf beside bowls of dipping sauce" width="1600" height="1067" loading="lazy"></figure>
+          <figure class="gr-ph gr-ph--a"><img src="https://images.unsplash.com/photo-1575396459069-9d188287fed2?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8bGV0dHVjZSUyMHdyYXAlMjBtZWF0fGVufDF8MHx8fDE3OTE0NzEzNzF8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=400&amp;q=60" alt="A hand folding grilled meat into a lettuce leaf beside bowls of dipping sauce" width="1600" height="1067" loading="lazy"></figure>
           <figure class="gr-ph gr-ph--b"><img src="https://images.unsplash.com/photo-1695606452994-744d28349d71?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NXx8bGV0dHVjZSUyMHdyYXAlMjBtZWF0fGVufDF8MHx8fDE3OTE0NzEzNzF8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=400&amp;q=60" alt="A tray of lettuce, radish and a pot of braised meat on a wooden table" width="1600" height="1067" loading="lazy"></figure>
         </div>
         <p class="gr-text m-text">A basket at every grill: lettuce, perilla, raw garlic, green chilli and our own ssamjang. Wrap, fold, one bite. Refilled until you stop asking.</p>
         <p class="gr-price m-text-4">From £6 a basket</p>
-        <ul class="gr-cuts" data-8b-items=":scope > li">
+        <ul class="gr-cuts" data-8b-items>
           <li class="m-tag">Perilla leaf</li>
           <li class="m-tag">Ssamjang</li>
           <li class="m-tag">Pickled radish</li>
@@ -1591,15 +1693,16 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
         </ul>
       </article>
       <article class="gr-row" id="grill-stew">
+        <span class="gr-mark" data-8b-motion="mark" data-8b-enter="55% toggle" aria-hidden="true"></span>
         <p class="gr-kind m-text-4">Stews and rice <span class="m-ko" lang="ko">찌개와 밥</span></p>
         <h3 class="m-text-3">The last of the fire</h3>
         <div class="gr-photos">
-          <figure class="gr-ph gr-ph--a"><img src="https://images.unsplash.com/photo-1760228865341-675704c22a5b?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8a2ltY2hpJTIwc3Rld3xlbnwxfDB8fHwxNzkxNDcxMzczfDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=480&amp;q=60" alt="Bubbling kimchi stew with tofu and spring onion" width="1600" height="1067" loading="lazy"></figure>
+          <figure class="gr-ph gr-ph--a"><img src="https://images.unsplash.com/photo-1760228865341-675704c22a5b?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8a2ltY2hpJTIwc3Rld3xlbnwxfDB8fHwxNzkxNDcxMzczfDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=400&amp;q=60" alt="Bubbling kimchi stew with tofu and spring onion" width="1600" height="1067" loading="lazy"></figure>
           <figure class="gr-ph gr-ph--b"><img src="https://images.unsplash.com/photo-1584278858536-52532423b9ea?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8YnVsZ29naXxlbnwxfDB8fHwxNzkxNDcxMzcwfDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=400&amp;q=60" alt="A stone bowl of rice and vegetables topped with a fried egg" width="1600" height="1067" loading="lazy"></figure>
         </div>
         <p class="gr-text m-text">When the meat is gone, the grill is not. We fry rice in what is left on the plate, or set a stew over the coals: kimchi, soybean, or cold noodles in summer.</p>
         <p class="gr-price m-text-4">From £9 a pot</p>
-        <ul class="gr-cuts" data-8b-items=":scope > li">
+        <ul class="gr-cuts" data-8b-items>
           <li class="m-tag">Kimchi jjigae</li>
           <li class="m-tag">Doenjang jjigae</li>
           <li class="m-tag">Fried rice</li>
@@ -1617,53 +1720,53 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <p class="rm-note m-text-4">Walk-ins at the bar · Tables by booking</p>
   </div>
   <div class="l-wrap rm-titlebox"><h2 id="rooms-title" class="rm-title" data-8b-motion="drift" style="--len:10">The rooms.</h2></div>
-  <div class="rm-list" data-8b-items=":scope > .rm-item" data-8b-fixed="4">
+  <div class="rm-list" data-8b-items data-8b-fixed="4">
     <article class="rm-item">
       <div class="l-wrap rm-meta m-text-4"><span>Ground floor</span><span><b>Seats</b>56 at 14 tables</span><span><b>From</b>17:00</span></div>
       <div class="rm-frame">
         <img class="rm-glow" src="https://images.unsplash.com/photo-1790427147937-50705ef373ec?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OHx8ZnJpZW5kcyUyMGVhdGluZyUyMGtvcmVhbiUyMGJhcmJlY3VlfGVufDF8MHx8fDE3OTE0NzExMDJ8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=320&amp;q=60" alt="" aria-hidden="true" width="320" height="213" loading="lazy">
-        <figure class="l-wrap rm-photo"><img src="https://images.unsplash.com/photo-1790427147937-50705ef373ec?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OHx8ZnJpZW5kcyUyMGVhdGluZyUyMGtvcmVhbiUyMGJhcmJlY3VlfGVufDF8MHx8fDE3OTE0NzExMDJ8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=1590&amp;q=60" alt="Diners around small round tables in a busy restaurant at night, seen from the street" width="1600" height="1063" loading="lazy"></figure>
+        <figure class="l-wrap rm-photo"><img src="https://images.unsplash.com/photo-1790427147937-50705ef373ec?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OHx8ZnJpZW5kcyUyMGVhdGluZyUyMGtvcmVhbiUyMGJhcmJlY3VlfGVufDF8MHx8fDE3OTE0NzExMDJ8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=1200&amp;q=60" alt="Diners around small round tables in a busy restaurant at night, seen from the street" width="1600" height="1063" loading="lazy"></figure>
       </div>
       <div class="l-wrap rm-cap">
         <h3 class="m-text-3">The coal room</h3>
         <p class="m-text">Fourteen tables, each with a grill sunk into its middle. Loud, warm and full by eight; the room most people mean when they say Hwaro.</p>
-        <ul class="rm-tags m-text-4" data-8b-items=":scope > li"><li>Tables of two to six</li><li>Booking advised</li></ul>
+        <ul class="rm-tags m-text-4" data-8b-items><li>Tables of two to six</li><li>Booking advised</li></ul>
       </div>
     </article>
     <article class="rm-item">
       <div class="l-wrap rm-meta m-text-4"><span>Counter</span><span><b>Seats</b>10 stools</span><span><b>From</b>17:00</span></div>
       <div class="rm-frame">
         <img class="rm-glow" src="https://images.unsplash.com/photo-1661177866127-6b0c0d9e42e9?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8M3x8a29yZWFuJTIwcmVzdGF1cmFudCUyMGludGVyaW9yJTIwbmlnaHR8ZW58MXwwfHx8MTc5MTQ3MTA5Mnww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=320&amp;q=60" alt="" aria-hidden="true" width="320" height="213" loading="lazy">
-        <figure class="l-wrap rm-photo"><img src="https://images.unsplash.com/photo-1661177866127-6b0c0d9e42e9?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8M3x8a29yZWFuJTIwcmVzdGF1cmFudCUyMGludGVyaW9yJTIwbmlnaHR8ZW58MXwwfHx8MTc5MTQ3MTA5Mnww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=1590&amp;q=60" alt="A lit glass counter of aged meat under a red neon sign" width="1600" height="1067" loading="lazy"></figure>
+        <figure class="l-wrap rm-photo"><img src="https://images.unsplash.com/photo-1661177866127-6b0c0d9e42e9?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8M3x8a29yZWFuJTIwcmVzdGF1cmFudCUyMGludGVyaW9yJTIwbmlnaHR8ZW58MXwwfHx8MTc5MTQ3MTA5Mnww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=1200&amp;q=60" alt="A lit glass counter of aged meat under a red neon sign" width="1600" height="1067" loading="lazy"></figure>
       </div>
       <div class="l-wrap rm-cap">
         <h3 class="m-text-3">The ageing counter</h3>
         <p class="m-text">Ten stools facing the glass room where the beef hangs. The butcher cuts in front of you and tells you which side of the loin to start with.</p>
-        <ul class="rm-tags m-text-4" data-8b-items=":scope > li"><li>Walk-in only</li><li>Best for two</li></ul>
+        <ul class="rm-tags m-text-4" data-8b-items><li>Walk-in only</li><li>Best for two</li></ul>
       </div>
     </article>
     <article class="rm-item">
       <div class="l-wrap rm-meta m-text-4"><span>Back bar</span><span><b>Seats</b>24 standing</span><span><b>From</b>19:00</span></div>
       <div class="rm-frame">
         <img class="rm-glow" src="https://images.unsplash.com/photo-1590189182193-1fd44f2b4048?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8c29qdSUyMGdsYXNzZXN8ZW58MXwwfHx8MTc5MTQ3MTA3NHww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=320&amp;q=60" alt="" aria-hidden="true" width="320" height="213" loading="lazy">
-        <figure class="l-wrap rm-photo"><img src="https://images.unsplash.com/photo-1590189182193-1fd44f2b4048?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8c29qdSUyMGdsYXNzZXN8ZW58MXwwfHx8MTc5MTQ3MTA3NHww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=1590&amp;q=60" alt="Two hands clinking small glasses of soju over a table of food" width="1600" height="1067" loading="lazy"></figure>
+        <figure class="l-wrap rm-photo"><img src="https://images.unsplash.com/photo-1590189182193-1fd44f2b4048?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8c29qdSUyMGdsYXNzZXN8ZW58MXwwfHx8MTc5MTQ3MTA3NHww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=1200&amp;q=60" alt="Two hands clinking small glasses of soju over a table of food" width="1600" height="1067" loading="lazy"></figure>
       </div>
       <div class="l-wrap rm-cap">
         <h3 class="m-text-3">The soju bar</h3>
         <p class="m-text">Twelve soju, three makgeolli on tap and a short list of bar plates from the grill. The last orders of the night are always taken here.</p>
-        <ul class="rm-tags m-text-4" data-8b-items=":scope > li"><li>Until 01:00</li><li>No booking</li></ul>
+        <ul class="rm-tags m-text-4" data-8b-items><li>Until 01:00</li><li>No booking</li></ul>
       </div>
     </article>
     <article class="rm-item">
       <div class="l-wrap rm-meta m-text-4"><span>Upstairs</span><span><b>Seats</b>up to 20</span><span><b>From</b>12:00 at weekends</span></div>
       <div class="rm-frame">
         <img class="rm-glow" src="https://images.unsplash.com/photo-1624639644241-fb03ff7b30ce?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8ZnJpZW5kcyUyMGVhdGluZyUyMGtvcmVhbiUyMGJhcmJlY3VlfGVufDF8MHx8fDE3OTE0NzExMDJ8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=320&amp;q=60" alt="" aria-hidden="true" width="320" height="213" loading="lazy">
-        <figure class="l-wrap rm-photo"><img src="https://images.unsplash.com/photo-1624639644241-fb03ff7b30ce?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8ZnJpZW5kcyUyMGVhdGluZyUyMGtvcmVhbiUyMGJhcmJlY3VlfGVufDF8MHx8fDE3OTE0NzExMDJ8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=1590&amp;q=60" alt="Friends laughing at a dinner table against a brick wall" width="1600" height="1069" loading="lazy"></figure>
+        <figure class="l-wrap rm-photo"><img src="https://images.unsplash.com/photo-1624639644241-fb03ff7b30ce?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8ZnJpZW5kcyUyMGVhdGluZyUyMGtvcmVhbiUyMGJhcmJlY3VlfGVufDF8MHx8fDE3OTE0NzExMDJ8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=1200&amp;q=60" alt="Friends laughing at a dinner table against a brick wall" width="1600" height="1069" loading="lazy"></figure>
       </div>
       <div class="l-wrap rm-cap">
         <h3 class="m-text-3">The back room</h3>
         <p class="m-text">One long table, four grills and a door that closes. Birthdays, leaving dos and teams who have earned it; the long table set feeds everyone.</p>
-        <ul class="rm-tags m-text-4" data-8b-items=":scope > li"><li>Private hire</li><li>Deposit £10 a head</li></ul>
+        <ul class="rm-tags m-text-4" data-8b-items><li>Private hire</li><li>Deposit £10 a head</li></ul>
       </div>
     </article>
   </div>
@@ -1680,16 +1783,16 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   </div>
   <div class="nt-stage">
     <div class="nt-sticky">
-      <ul class="l-wrap nt-grid" data-8b-items=":scope > li" data-8b-fixed="9">
-        <li class="nt-cell"><figure><img src="https://images.unsplash.com/photo-1589854880846-842b8fe2ba4b?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OXx8Z2xvd2luZyUyMGNoYXJjb2FsJTIwZW1iZXJzfGVufDF8MHx8fDE3OTE0NzEwNDR8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=710&amp;q=60" alt="Charcoal glowing orange in a grill pit" width="1600" height="1067" loading="lazy"><figcaption class="m-text-4"><time>17:00</time><span>Coals lit</span></figcaption></figure></li>
-        <li class="nt-cell"><figure><img src="https://images.unsplash.com/photo-1718458206458-e66f4b99ee1f?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8a29yZWFuJTIwcmVzdGF1cmFudCUyMGludGVyaW9yJTIwbmlnaHR8ZW58MXwwfHx8MTc5MTQ3MTA5Mnww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=760&amp;q=60" alt="A restaurant doorway glowing red under paper lanterns at dusk" width="1600" height="1000" loading="lazy"><figcaption class="m-text-4"><time>17:30</time><span>Doors open</span></figcaption></figure></li>
-        <li class="nt-cell"><figure><img src="https://images.unsplash.com/photo-1677029969065-c9f4003a9ad5?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8cG9yayUyMGJlbGx5JTIwc2FtZ3llb3BzYWx8ZW58MXwwfHx8MTc5MTQ3MTA3MXww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=630&amp;q=60" alt="Tongs laying meat across a mesh grill" width="1600" height="1200" loading="lazy"><figcaption class="m-text-4"><time>18:15</time><span>First round</span></figcaption></figure></li>
-        <li class="nt-cell"><figure><img src="https://images.unsplash.com/photo-1600657057535-86cb937b65df?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Mnx8ZnJpZW5kcyUyMGVhdGluZyUyMGtvcmVhbiUyMGJhcmJlY3VlfGVufDF8MHx8fDE3OTE0NzExMDJ8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=710&amp;q=60" alt="A woman laughing as glasses are raised over a table grill" width="1600" height="1067" loading="lazy"><figcaption class="m-text-4"><time>19:40</time><span>Another toast</span></figcaption></figure></li>
-        <li class="nt-cell nt-cell--main"><figure><img src="https://images.unsplash.com/photo-1590189599125-67138c6509ef?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTJ8fGtvcmVhbiUyMGJicSUyMGdyaWxsfGVufDF8MHx8fDE3OTE0NzEwMjh8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=1600&amp;q=60" alt="A cook turning beef on a table grill under a steel hood, a soju bottle in front" width="1600" height="1067" loading="lazy"><figcaption class="m-text-4"><time>21:00</time><span>Full house</span></figcaption></figure></li>
-        <li class="nt-cell"><figure><img src="https://images.unsplash.com/photo-1662141048633-b52c0f2174fd?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8Z3JpbGwlMjBzbW9rZSUyMGRhcmt8ZW58MXwwfHx8MTc5MTQ3MTEwNHww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=710&amp;q=60" alt="A cloud of white smoke against a dark background" width="1600" height="1067" loading="lazy"><figcaption class="m-text-4"><time>22:10</time><span>Hoods on full</span></figcaption></figure></li>
-        <li class="nt-cell"><figure><img src="https://images.unsplash.com/photo-1635363638580-c2809d049eee?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8a2ltY2hpJTIwc3Rld3xlbnwxfDB8fHwxNzkxNDcxMzczfDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=710&amp;q=60" alt="A dark bowl of spicy rice cakes seen from above" width="1600" height="1067" loading="lazy"><figcaption class="m-text-4"><time>23:30</time><span>Late plates</span></figcaption></figure></li>
-        <li class="nt-cell"><figure><img src="https://images.unsplash.com/photo-1765582870011-ff3cfdb06700?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8ZnJpZW5kcyUyMGVhdGluZyUyMGtvcmVhbiUyMGJhcmJlY3VlfGVufDF8MHx8fDE3OTE0NzExMDJ8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=710&amp;q=60" alt="A group of friends crowded round a table late at night" width="1600" height="1067" loading="lazy"><figcaption class="m-text-4"><time>00:20</time><span>Last orders</span></figcaption></figure></li>
-        <li class="nt-cell"><figure><img src="https://images.unsplash.com/photo-1791122933975-5e1347f1eead?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8c2VvdWwlMjBhbGxleSUyMG5lb24lMjBuaWdodHxlbnwxfDB8fHwxNzkxNDcxMDk0fDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=760&amp;q=60" alt="A narrow alley at night with a parked motorbike under awnings" width="1600" height="1000" loading="lazy"><figcaption class="m-text-4"><time>01:00</time><span>The alley again</span></figcaption></figure></li>
+      <ul class="l-wrap nt-grid" data-8b-items data-8b-fixed="9">
+        <li class="nt-cell"><figure><img src="https://images.unsplash.com/photo-1589854880846-842b8fe2ba4b?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OXx8Z2xvd2luZyUyMGNoYXJjb2FsJTIwZW1iZXJzfGVufDF8MHx8fDE3OTE0NzEwNDR8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=640&amp;q=60" alt="Charcoal glowing orange in a grill pit" width="1600" height="1067" loading="lazy"><figcaption class="m-text-4"><time>17:00</time><span>Coals lit</span></figcaption></figure></li>
+        <li class="nt-cell"><figure><img src="https://images.unsplash.com/photo-1718458206458-e66f4b99ee1f?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8a29yZWFuJTIwcmVzdGF1cmFudCUyMGludGVyaW9yJTIwbmlnaHR8ZW58MXwwfHx8MTc5MTQ3MTA5Mnww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=680&amp;q=60" alt="A restaurant doorway glowing red under paper lanterns at dusk" width="1600" height="1000" loading="lazy"><figcaption class="m-text-4"><time>17:30</time><span>Doors open</span></figcaption></figure></li>
+        <li class="nt-cell"><figure><img src="https://images.unsplash.com/photo-1677029969065-c9f4003a9ad5?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8cG9yayUyMGJlbGx5JTIwc2FtZ3llb3BzYWx8ZW58MXwwfHx8MTc5MTQ3MTA3MXww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=570&amp;q=60" alt="Tongs laying meat across a mesh grill" width="1600" height="1200" loading="lazy"><figcaption class="m-text-4"><time>18:15</time><span>First round</span></figcaption></figure></li>
+        <li class="nt-cell"><figure><img src="https://images.unsplash.com/photo-1600657057535-86cb937b65df?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Mnx8ZnJpZW5kcyUyMGVhdGluZyUyMGtvcmVhbiUyMGJhcmJlY3VlfGVufDF8MHx8fDE3OTE0NzExMDJ8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=640&amp;q=60" alt="A woman laughing as glasses are raised over a table grill" width="1600" height="1067" loading="lazy"><figcaption class="m-text-4"><time>19:40</time><span>Another toast</span></figcaption></figure></li>
+        <li class="nt-cell nt-cell--main"><figure><img src="https://images.unsplash.com/photo-1590189599125-67138c6509ef?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTJ8fGtvcmVhbiUyMGJicSUyMGdyaWxsfGVufDF8MHx8fDE3OTE0NzEwMjh8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=640&amp;q=60" alt="A cook turning beef on a table grill under a steel hood, a soju bottle in front" width="1600" height="1067" loading="lazy"><figcaption class="m-text-4"><time>21:00</time><span>Full house</span></figcaption></figure></li>
+        <li class="nt-cell"><figure><img src="https://images.unsplash.com/photo-1662141048633-b52c0f2174fd?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8Z3JpbGwlMjBzbW9rZSUyMGRhcmt8ZW58MXwwfHx8MTc5MTQ3MTEwNHww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=640&amp;q=60" alt="A cloud of white smoke against a dark background" width="1600" height="1067" loading="lazy"><figcaption class="m-text-4"><time>22:10</time><span>Hoods on full</span></figcaption></figure></li>
+        <li class="nt-cell"><figure><img src="https://images.unsplash.com/photo-1635363638580-c2809d049eee?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8a2ltY2hpJTIwc3Rld3xlbnwxfDB8fHwxNzkxNDcxMzczfDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=640&amp;q=60" alt="A dark bowl of spicy rice cakes seen from above" width="1600" height="1067" loading="lazy"><figcaption class="m-text-4"><time>23:30</time><span>Late plates</span></figcaption></figure></li>
+        <li class="nt-cell"><figure><img src="https://images.unsplash.com/photo-1765582870011-ff3cfdb06700?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8ZnJpZW5kcyUyMGVhdGluZyUyMGtvcmVhbiUyMGJhcmJlY3VlfGVufDF8MHx8fDE3OTE0NzExMDJ8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=640&amp;q=60" alt="A group of friends crowded round a table late at night" width="1600" height="1067" loading="lazy"><figcaption class="m-text-4"><time>00:20</time><span>Last orders</span></figcaption></figure></li>
+        <li class="nt-cell"><figure><img src="https://images.unsplash.com/photo-1791122933975-5e1347f1eead?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8c2VvdWwlMjBhbGxleSUyMG5lb24lMjBuaWdodHxlbnwxfDB8fHwxNzkxNDcxMDk0fDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=680&amp;q=60" alt="A narrow alley at night with a parked motorbike under awnings" width="1600" height="1000" loading="lazy"><figcaption class="m-text-4"><time>01:00</time><span>The alley again</span></figcaption></figure></li>
       </ul>
     </div>
   </div>
@@ -1708,7 +1811,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     </div>
     <div class="tb-stage">
       <div class="tb-sticky">
-        <ol class="tb-steps" data-8b-items=":scope > .tb-step" data-8b-fixed="4">
+        <ol class="tb-steps" data-8b-items data-8b-fixed="4">
           <li class="tb-step">
             <div class="tb-top"><span class="tb-num m-text-4">01</span><span class="m-text-4">Choose</span></div>
             <h3 class="m-text-3">Pick your cuts at the counter</h3>
@@ -1732,6 +1835,9 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
         </ol>
         <div class="tb-heat" aria-hidden="true"></div>
       </div>
+      <span class="tb-mark tb-mark--2" data-8b-motion="mark" data-8b-enter="0% toggle" aria-hidden="true"></span>
+      <span class="tb-mark tb-mark--3" data-8b-motion="mark" data-8b-enter="0% toggle" aria-hidden="true"></span>
+      <span class="tb-mark tb-mark--4" data-8b-motion="mark" data-8b-enter="0% toggle" aria-hidden="true"></span>
     </div>
   </div>
 </section>
@@ -1748,10 +1854,10 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   <div class="l-wrap st-body">
     <div class="st-strip">
       <img class="st-face" src="https://images.unsplash.com/photo-1761026968170-de145510ca84?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Mnx8cG9ydHJhaXQlMjBzbWlsaW5nJTIwd29tYW4lMjBkYXJrJTIwYmFja2dyb3VuZHxlbnwxfDF8fHwxNzkxNDcxMzc0fDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=320&amp;q=60" alt="Hana Kim smiling, looking away" width="1600" height="2400" loading="lazy">
-      <img class="st-face" src="https://images.unsplash.com/photo-1655839916314-1f9d3a667b19?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTl8fHBvcnRyYWl0JTIwbWFuJTIwYmxhY2slMjBhbmQlMjB3aGl0ZXxlbnwxfDF8fHwxNzkxNDcxMzc2fDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=370&amp;q=60" alt="Tom Avery in glasses, lit from one side" width="1600" height="2400" loading="lazy">
-      <img class="st-face" src="https://images.unsplash.com/photo-1786300737350-6610e1ba3733?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTB8fHBvcnRyYWl0JTIwc21pbGluZyUyMHdvbWFuJTIwZGFyayUyMGJhY2tncm91bmR8ZW58MXwxfHx8MTc5MTQ3MTM3NHww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=370&amp;q=60" alt="Priya Shah looking up at night" width="1600" height="2400" loading="lazy">
+      <img class="st-face" src="https://images.unsplash.com/photo-1655839916314-1f9d3a667b19?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTl8fHBvcnRyYWl0JTIwbWFuJTIwYmxhY2slMjBhbmQlMjB3aGl0ZXxlbnwxfDF8fHwxNzkxNDcxMzc2fDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=320&amp;q=60" alt="Tom Avery in glasses, lit from one side" width="1600" height="2400" loading="lazy">
+      <img class="st-face" src="https://images.unsplash.com/photo-1786300737350-6610e1ba3733?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTB8fHBvcnRyYWl0JTIwc21pbGluZyUyMHdvbWFuJTIwZGFyayUyMGJhY2tncm91bmR8ZW58MXwxfHx8MTc5MTQ3MTM3NHww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=320&amp;q=60" alt="Priya Shah looking up at night" width="1600" height="2400" loading="lazy">
     </div>
-    <div class="st-quotes" data-8b-items=":scope > .st-quote" data-8b-fixed="3">
+    <div class="st-quotes" data-8b-items data-8b-fixed="3">
       <figure class="st-quote">
         <blockquote><p class="m-text-5" data-8b-motion="ember" data-8b-split="words">“We came for the galbi and stayed for the fried rice they make in the last of the fat. Best birthday dinner I have had in this city.”</p></blockquote>
         <figcaption class="m-text-7"><strong>Hana Kim</strong><span>Birthday, a table of eight in the coal room</span></figcaption>
@@ -1775,8 +1881,8 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <p class="bc-statement m-text-5" data-8b-motion="ember" data-8b-split="words">Made here every morning, changed with the season and refilled as often as you empty them.</p>
   </div>
   <div class="l-wrap bc-body">
-    <figure class="bc-ph bc-ph--a" data-8b-motion="rise"><img src="https://images.unsplash.com/photo-1783254995749-e00bc71b5d21?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NXx8a2ltY2hpJTIwYmFuY2hhbnxlbnwxfDB8fHwxNzkxNDcxMDc1fDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=890&amp;q=60" alt="Steel trays of kimchi, pickled vegetables and side dishes at a market stall" width="1600" height="1067" loading="lazy"></figure>
-    <ul class="bc-list" data-8b-items=":scope > li">
+    <figure class="bc-ph bc-ph--a" data-8b-motion="rise"><img src="https://images.unsplash.com/photo-1783254995749-e00bc71b5d21?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NXx8a2ltY2hpJTIwYmFuY2hhbnxlbnwxfDB8fHwxNzkxNDcxMDc1fDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=740&amp;q=60" alt="Steel trays of kimchi, pickled vegetables and side dishes at a market stall" width="1600" height="1067" loading="lazy"></figure>
+    <ul class="bc-list" data-8b-items>
       <li><p class="bc-name m-text-3">Baechu kimchi <span class="m-ko" lang="ko">배추김치</span></p><p class="m-text-7">Napa cabbage, three weeks in the crock.</p></li>
       <li><p class="bc-name m-text-3">Kkakdugi <span class="m-ko" lang="ko">깍두기</span></p><p class="m-text-7">Radish cubes, sharp and crunchy.</p></li>
       <li><p class="bc-name m-text-3">Kongnamul <span class="m-ko" lang="ko">콩나물</span></p><p class="m-text-7">Soybean sprouts with sesame and spring onion.</p></li>
@@ -1786,7 +1892,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <li><p class="bc-name m-text-3">Eomuk bokkeum <span class="m-ko" lang="ko">어묵볶음</span></p><p class="m-text-7">Fish cake stir-fried with onion.</p></li>
       <li><p class="bc-name m-text-3">Gyeran jjim <span class="m-ko" lang="ko">계란찜</span></p><p class="m-text-7">Steamed egg, served in its own clay pot.</p></li>
     </ul>
-    <figure class="bc-ph bc-ph--b" data-8b-motion="rise"><img src="https://images.unsplash.com/photo-1761303506087-9788d0a98e87?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8a2ltY2hpJTIwYmFuY2hhbnxlbnwxfDB8fHwxNzkxNDcxMDc1fDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=960&amp;q=60" alt="A wooden table covered with small brass bowls of side dishes around a grill" width="1600" height="1068" loading="lazy"></figure>
+    <figure class="bc-ph bc-ph--b" data-8b-motion="rise"><img src="https://images.unsplash.com/photo-1761303506087-9788d0a98e87?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8a2ltY2hpJTIwYmFuY2hhbnxlbnwxfDB8fHwxNzkxNDcxMDc1fDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=800&amp;q=60" alt="A wooden table covered with small brass bowls of side dishes around a grill" width="1600" height="1068" loading="lazy"></figure>
   </div>
 </section>
 
@@ -1798,31 +1904,31 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   </div>
   <div class="jr-stage">
     <div class="jr-sticky">
-      <div class="l-wrap jr-rail" aria-hidden="true"><span class="jr-rail__fill"></span></div>
-      <ol class="l-wrap jr-track" data-8b-items=":scope > .jr-year">
+      <div class="l-wrap jr-rail" aria-hidden="true" data-8b-box="jr-rail@section"><span class="jr-rail__fill"></span></div>
+      <ol class="l-wrap jr-track" data-8b-items data-8b-box="jr-track@section">
         <li class="jr-year">
           <p class="jr-when m-text-4">2016</p>
           <h3 class="m-text-3">A grill in a car park</h3>
           <p class="m-text-7">Saturday nights behind a tyre shop in Ancoats: one grill, two cuts and a queue that went round the block by the third week.</p>
-          <figure class="jr-ph"><img src="https://images.unsplash.com/photo-1674788851120-c32360e4168c?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NXx8Z3JpbGwlMjBzbW9rZSUyMGRhcmt8ZW58MXwwfHx8MTc5MTQ3MTEwNHww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=520&amp;q=60" alt="A cook standing in thick smoke over an outdoor grill" width="1600" height="1049" loading="lazy"></figure>
+          <figure class="jr-ph"><img src="https://images.unsplash.com/photo-1674788851120-c32360e4168c?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NXx8Z3JpbGwlMjBzbW9rZSUyMGRhcmt8ZW58MXwwfHx8MTc5MTQ3MTEwNHww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=640&amp;q=60" alt="A cook standing in thick smoke over an outdoor grill" width="1600" height="1049" loading="lazy"></figure>
         </li>
         <li class="jr-year">
           <p class="jr-when m-text-4">2018</p>
           <h3 class="m-text-3">Thirty covers on Blossom Street</h3>
           <p class="m-text-7">A former print shop, six tables with grills dropped into them, and extraction that took a whole winter to get right.</p>
-          <figure class="jr-ph"><img src="https://images.unsplash.com/photo-1639450430961-ab006ffcae87?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NXx8a29yZWFuJTIwcmVzdGF1cmFudCUyMGludGVyaW9yJTIwbmlnaHR8ZW58MXwwfHx8MTc5MTQ3MTA5Mnww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=530&amp;q=60" alt="A restaurant window glowing warm at night" width="1600" height="1067" loading="lazy"></figure>
+          <figure class="jr-ph"><img src="https://images.unsplash.com/photo-1639450430961-ab006ffcae87?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NXx8a29yZWFuJTIwcmVzdGF1cmFudCUyMGludGVyaW9yJTIwbmlnaHR8ZW58MXwwfHx8MTc5MTQ3MTA5Mnww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=630&amp;q=60" alt="A restaurant window glowing warm at night" width="1600" height="1067" loading="lazy"></figure>
         </li>
         <li class="jr-year">
           <p class="jr-when m-text-4">2021</p>
           <h3 class="m-text-3">The ageing room</h3>
           <p class="m-text-7">A glass room for whole loins behind the counter, and a butcher who came for a month and stayed.</p>
-          <figure class="jr-ph"><img src="https://images.unsplash.com/photo-1781934909002-e2df1f0caf76?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OHx8YnV0Y2hlciUyMGNvdW50ZXIlMjBtZWF0JTIwZGlzcGxheXxlbnwxfDB8fHwxNzkxNDcxMTAwfDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=570&amp;q=60" alt="Black-and-white photo of a butcher's display case full of cuts" width="1600" height="1305" loading="lazy"></figure>
+          <figure class="jr-ph"><img src="https://images.unsplash.com/photo-1781934909002-e2df1f0caf76?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OHx8YnV0Y2hlciUyMGNvdW50ZXIlMjBtZWF0JTIwZGlzcGxheXxlbnwxfDB8fHwxNzkxNDcxMTAwfDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=560&amp;q=60" alt="Black-and-white photo of a butcher's display case full of cuts" width="1600" height="1305" loading="lazy"></figure>
         </li>
         <li class="jr-year">
           <p class="jr-when m-text-4">2024</p>
           <h3 class="m-text-3">Upstairs and the soju bar</h3>
           <p class="m-text-7">The floor above became the back room, the old storeroom a bar, and the restaurant 62 covers on a busy night.</p>
-          <figure class="jr-ph"><img src="https://images.unsplash.com/photo-1566705474094-5bf047ce2754?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NXx8a29yZWFuJTIwYmJxJTIwZ3JpbGx8ZW58MXwwfHx8MTc5MTQ3MTAyOHww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=590&amp;q=60" alt="A table seen from above with two grills and many small dishes" width="1600" height="1152" loading="lazy"></figure>
+          <figure class="jr-ph"><img src="https://images.unsplash.com/photo-1566705474094-5bf047ce2754?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NXx8a29yZWFuJTIwYmJxJTIwZ3JpbGx8ZW58MXwwfHx8MTc5MTQ3MTAyOHww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=580&amp;q=60" alt="A table seen from above with two grills and many small dishes" width="1600" height="1152" loading="lazy"></figure>
         </li>
       </ol>
     </div>
@@ -1835,20 +1941,20 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <h2 id="sets-title" class="ss-title m-text-2" data-8b-motion="drift">Set menus <span class="m-ko" lang="ko">세트</span></h2>
     <p class="ss-lead m-text">Three ways in. Every set comes with the day's banchan, rice, a stew to finish and someone to light your coals.</p>
   </div>
-  <div class="l-wrap ss-grid" data-8b-items=":scope > .ss-card" data-8b-fixed="3">
+  <div class="l-wrap ss-grid" data-8b-items data-8b-fixed="3">
     <article class="ss-card">
       <div class="ss-top"><p class="ss-for m-text-4">For two</p></div>
       <h3 class="m-text-3">By the coals</h3>
       <p class="ss-price"><span class="m-text-3">£58</span><span class="m-text-4">for two</span></p>
       <p class="ss-group m-text-4">On the grill</p>
-      <ul class="ss-items m-text-7" data-8b-items=":scope > li">
+      <ul class="ss-items m-text-7" data-8b-items>
         <li>Pork belly, salted twice</li>
         <li>Galbi short rib</li>
         <li>Bulgogi</li>
         <li>A ssam basket</li>
       </ul>
       <p class="ss-group m-text-4">To finish</p>
-      <ul class="ss-items m-text-7" data-8b-items=":scope > li">
+      <ul class="ss-items m-text-7" data-8b-items>
         <li>Kimchi jjigae</li>
         <li>Fried rice in the last fat</li>
       </ul>
@@ -1861,7 +1967,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <h3 class="m-text-3">The butcher's table</h3>
       <p class="ss-price"><span class="m-text-3">£84</span><span class="m-text-4">for two</span></p>
       <p class="ss-group m-text-4">On the grill</p>
-      <ul class="ss-items m-text-7" data-8b-items=":scope > li">
+      <ul class="ss-items m-text-7" data-8b-items>
         <li>Sirloin aged 28 days</li>
         <li>Chadol brisket</li>
         <li>Hanger steak</li>
@@ -1869,7 +1975,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
         <li>Ox tongue with sesame salt</li>
       </ul>
       <p class="ss-group m-text-4">To finish</p>
-      <ul class="ss-items m-text-7" data-8b-items=":scope > li">
+      <ul class="ss-items m-text-7" data-8b-items>
         <li>Doenjang jjigae</li>
         <li>Cold naengmyeon</li>
       </ul>
@@ -1881,14 +1987,14 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <h3 class="m-text-3">The long table</h3>
       <p class="ss-price"><span class="m-text-3">£39</span><span class="m-text-4">a head</span></p>
       <p class="ss-group m-text-4">On the grill</p>
-      <ul class="ss-items m-text-7" data-8b-items=":scope > li">
+      <ul class="ss-items m-text-7" data-8b-items>
         <li>Whole pork shoulder, sliced at the table</li>
         <li>Galbi platter</li>
         <li>Gochujang pork</li>
         <li>Two ssam baskets</li>
       </ul>
       <p class="ss-group m-text-4">To finish</p>
-      <ul class="ss-items m-text-7" data-8b-items=":scope > li">
+      <ul class="ss-items m-text-7" data-8b-items>
         <li>Two stews for the table</li>
         <li>Fried rice for everyone</li>
       </ul>
@@ -1907,7 +2013,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <p class="m-text">Anything else, ring the restaurant from 15:00. Someone at the counter always picks up.</p>
       <a data-8b-placeholder="phone" class="m-link m-text-4" href="tel:+441610000000">Call +44 161 000 0000</a>
     </div>
-    <div class="fq-list" data-8b-items=":scope > details">
+    <div class="fq-list" data-8b-items>
       <details class="fq-item">
         <summary class="m-text-3">Do I need to book?</summary>
         <p class="m-text">For a table, yes; we hold it for fifteen minutes. The soju bar and the ageing counter are walk-in only, and there is usually a seat after ten.</p>
@@ -1939,7 +2045,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 <!-- contact: booking: the title filling the width, a next free table note, contacts and hours, and a table request form (placeholders) (animation: scene:contact) -->
 <section id="contact" data-8b-section="contact" class="l-rules l-rules--dark" aria-labelledby="contact-title">
   <div class="l-wrap ct-head">
-    <div class="ct-titlebox"><h2 id="contact-title" class="ct-title" style="--len:13">Book a grill.</h2></div>
+    <div class="ct-titlebox"><h2 id="contact-title" class="ct-title" style="--len:13" data-8b-copies="2">Book a grill.</h2></div>
     <p class="ct-next m-text-4">Next free table · tonight 21:30</p>
   </div>
   <div class="l-wrap ct-grid">
@@ -1974,7 +2080,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   <div class="l-wrap ft-grid">
     <nav class="ft-nav m-text-4" aria-label="Footer">
       <p class="ft-h">Navigation</p>
-      <ul data-8b-items=":scope > li">
+      <ul data-8b-items>
         <li><a class="m-link" href="#grill">What we fire</a></li>
         <li><a class="m-link" href="#rooms">The rooms</a></li>
         <li><a class="m-link" href="#sets">Set menus</a></li>
@@ -1993,7 +2099,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     </div>
     <div class="ft-legal m-text-7">
       <p>© 2016–2026 Hwaro Ltd. All rights reserved. · Design: <a href="https://8b.com/" style="color:inherit" data-8b-credit>8B</a></p>
-      <ul data-8b-items=":scope > li">
+      <ul data-8b-items>
         <li><a class="m-link" href="#faq">Allergens</a></li>
         <li><a class="m-link" href="#contact">Private hire</a></li>
       </ul>
@@ -2001,99 +2107,82 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   </div>
 </footer>
 
-<script data-8b-part="section-script:nav">
-(() => {
-  const root = document.getElementById('nav');
-  const bar = root.querySelector('.nv');
-  const toggle = root.querySelector('.nv-toggle');
-  const close = root.querySelector('.nv-close');
-  const menu = root.querySelector('#menu');
-  const setOffset = () => document.documentElement.style.setProperty('--nv-h', bar.offsetHeight + 'px');
-  setOffset();
-  addEventListener('resize', setOffset);
-  let lastY = scrollY;
-  addEventListener('scroll', () => {
-    const y = scrollY, delta = y - lastY;
-    if (Math.abs(delta) < 4) return;
-    bar.classList.toggle('is-hidden', delta > 0 && y > 160 && menu.hidden);
-    lastY = y;
-  }, { passive: true });
-  const setOpen = open => {
-    menu.hidden = !open;
-    toggle.setAttribute('aria-expanded', String(open));
-    if (open) { window.motionKit?.wheel?.stop(); close.focus(); } else { window.motionKit?.wheel?.start(); toggle.focus(); }
-  };
-  toggle.addEventListener('click', () => setOpen(menu.hidden));
-  close.addEventListener('click', () => setOpen(false));
-  menu.addEventListener('click', event => { if (event.target.closest('a')) { menu.hidden = true; toggle.setAttribute('aria-expanded', 'false'); window.motionKit?.wheel?.start(); } });
-  addEventListener('keydown', event => { if (event.key === 'Escape' && !menu.hidden) setOpen(false); });
-})();
-</script>
 
-<script data-8b-part="section-script:contact">
+<script data-8b-part="8b">
 (() => {
-  const form = document.querySelector('#contact .ct-form');
-  const status = form.querySelector('.ct-status');
-  form.addEventListener('submit', event => {
-    event.preventDefault();
-    if (!form.reportValidity()) return;
-    status.textContent = status.dataset.done;
-    form.reset();
-  });
-})();
-</script>
-<script data-8b-part="motion-kit">
-(() => {
-const live = document.documentElement.hasAttribute('data-8b-live');
+const root = document.documentElement;
+const live = matchMedia('(prefers-reduced-motion: no-preference)').matches
+&& CSS.supports('animation-timeline: view()') && CSS.supports('order: sibling-index()');
+const ready = fn => document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn, { once: true }) : fn();
+const sheet = css => { const s = new CSSStyleSheet(); s.replaceSync(css); document.adoptedStyleSheets = [...document.adoptedStyleSheets, s]; };
+const guard = (name, fn) => { try { fn(); } catch (error) { console.error(`[8b] ${name} failed`, error); } };
 const measures = new Set();
 let queued = false;
-const run = fn => { try { fn(); } catch (error) { console.error('[motion-kit] measure failed', error); } };
-const remeasure = () => {
-if (queued) return;
-queued = true;
-requestAnimationFrame(() => { queued = false; measures.forEach(run); realign(); });
-};
-const realign = () => document.getAnimations().forEach(animation => {
-if (animation.timeline && animation.timeline !== document.timeline && animation.playState === 'running') { animation.pause(); animation.play(); }
-});
-window.motionKit = {
-live,
-box(element) {
+const measure = fn => { measures.add(fn); guard('measure', fn); };
+const remeasure = () => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; measures.forEach(fn => guard('measure', fn)); }); };
+const box = element => {
 if (!(element instanceof HTMLElement)) { const r = element.getBoundingClientRect(); return { x: r.left + scrollX, y: r.top + scrollY, w: r.width, h: r.height }; }
 let x = 0, y = 0, node = element;
 while (node) { x += node.offsetLeft; y += node.offsetTop; node = node.offsetParent; }
 return { x, y, w: element.offsetWidth, h: element.offsetHeight };
-},
-set(element, vars) { for (const [name, value] of Object.entries(vars)) element.style.setProperty(name, String(value)); },
-measure(fn) { if (!live) return; measures.add(fn); run(fn); },
-scene(id, fn) {
-if (!live) return;
-try { fn(); } catch (error) {
-console.error(`[motion-kit] scene ${id} failed; its section stays static`, error);
-document.querySelector(`style[data-8b-part="scene:${id}"]`)?.setAttribute('media', 'not all');
-}
-}
 };
-if (!live) { window.motionReady = Promise.resolve(); return; }
-const number = () => document.querySelectorAll('[data-8b-items]').forEach(group => {
-let items;
-try { items = [...group.querySelectorAll(group.getAttribute('data-8b-items'))]; } catch { return; }
-items.forEach((item, index) => { item.style.setProperty('--i', index); item.style.setProperty('--n', items.length); });
-});
-number();
-measures.add(number);
-requestAnimationFrame(realign);
+let settled;
+window.motionReady = new Promise(resolve => { settled = resolve; });
+
+ready(() => {
+if (live) guard('copies', () => document.querySelectorAll('[data-8b-copies]').forEach(element => {
+const [count, mode] = element.getAttribute('data-8b-copies').trim().split(/\s+/);
+const n = Math.max(0, parseInt(count, 10) || 0);
+const sources = mode === 'children' ? [...element.children] : [element];
+const clean = copy => {
+copy.removeAttribute('data-8b-copies');
+copy.setAttribute('aria-hidden', 'true');
+copy.setAttribute('inert', '');
+copy.classList.add('is-copy');
+[copy, ...copy.querySelectorAll('[id]')].forEach(node => node.removeAttribute('id'));
+[copy, ...copy.querySelectorAll('[data-8b-box]')].forEach(node => node.removeAttribute('data-8b-box'));
+copy.querySelectorAll('img').forEach(img => { img.alt = ''; img.removeAttribute('fetchpriority'); });
+if (copy.tagName === 'IMG') { copy.alt = ''; copy.removeAttribute('fetchpriority'); }
+};
+sources.forEach(source => { source.style.setProperty('--copy', 0); source.style.setProperty('--copies', n); });
+let anchor = element;
+for (let k = 1; k <= n; k++) {
+const made = sources.map(source => { const copy = source.cloneNode(true); clean(copy); copy.style.setProperty('--copy', k); return copy; });
+if (mode === 'children') element.append(...made);
+else { anchor.after(made[0]); anchor = made[0]; }
+}
+}));
+
 new ResizeObserver(remeasure).observe(document.body);
 document.fonts.ready.then(remeasure);
 addEventListener('load', remeasure);
-window.motionReady = document.fonts.ready.then(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-})();
-(() => {
-const kit = window.motionKit;
-if (!kit.live || !matchMedia('(pointer: fine)').matches) return;
-let target = scrollY, current = scrollY, last = 0, running = false, paused = false;
+
+guard('box', () => {
+const boxes = [...document.querySelectorAll('[data-8b-box]')];
+measure(() => {
+const writes = [[root, '--doc-h', root.scrollHeight + 'px']], bases = new Map();
+for (const element of boxes) {
+const section = element.closest('[data-8b-section]') || root;
+if (!bases.has(section)) bases.set(section, box(section));
+const own = box(element), base = bases.get(section);
+const values = { x: own.x - base.x, y: own.y - base.y, px: own.x, py: own.y, w: own.w, h: own.h, cw: element.clientWidth, ch: element.clientHeight, sw: element.scrollWidth, sh: element.scrollHeight };
+for (const token of element.getAttribute('data-8b-box').trim().split(/\s+/)) {
+const [name, where] = token.split('@');
+const target = where === 'section' ? section : where === 'html' ? root : element;
+for (const [key, value] of Object.entries(values)) {
+const rounded = Math.round(value * 100) / 100;
+writes.push([target, `--${name}-${key}`, rounded + 'px'], [target, `--${name}-${key}-n`, rounded]);
+}
+}
+}
+for (const [target, name, value] of writes) target.style.setProperty(name, value);
+});
+});
+
+if (live && matchMedia('(pointer: fine)').matches) guard('wheel', () => {
+let target = scrollY, current = scrollY, last = 0, running = false;
 const inner = (node, dy) => {
-for (; node && node !== document.body && node !== document.documentElement; node = node.parentElement) {
+for (; node && node !== document.body && node !== root; node = node.parentElement) {
 if (!/(auto|scroll)/.test(getComputedStyle(node).overflowY) || node.scrollHeight <= node.clientHeight) continue;
 if (dy > 0 ? node.scrollTop + node.clientHeight < node.scrollHeight - 1 : node.scrollTop > 0) return true;
 }
@@ -2107,44 +2196,31 @@ scrollTo({ top: current, behavior: 'instant' });
 if (current !== target) requestAnimationFrame(step); else running = false;
 };
 addEventListener('wheel', event => {
-if (paused || event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY) || inner(event.target, event.deltaY)) return;
+if (event.ctrlKey || document.querySelector(':popover-open') || Math.abs(event.deltaX) > Math.abs(event.deltaY) || inner(event.target, event.deltaY)) return;
 event.preventDefault();
 if (!running) target = current = scrollY;
 const unit = event.deltaMode === 1 ? 40 : event.deltaMode === 2 ? innerHeight : 1;
-target = Math.max(0, Math.min(document.documentElement.scrollHeight - innerHeight, target + event.deltaY * unit * 0.95));
+target = Math.max(0, Math.min(root.scrollHeight - innerHeight, target + event.deltaY * unit * 0.95));
 if (!running) { running = true; last = performance.now(); requestAnimationFrame(step); }
 }, { passive: false });
-kit.wheel = { stop() { paused = true; }, start() { paused = false; } };
-})();
-(() => {
-const kit = window.motionKit;
-if (!kit.live) return;
-const at = element => {
-const own = parseFloat(element.getAttribute('data-8b-enter'));
-return own >= 0 && own <= 100 ? own / 100 : 0.88;
-};
-let pending = [...document.querySelectorAll('[data-8b-motion]')].map(element => ({ element, y: 0, at: at(element) }));
-let queued = false;
-const check = () => {
-queued = false;
-pending = pending.filter(item => {
-if (item.y > scrollY + innerHeight * item.at) return true;
-item.element.classList.add('is-in');
-return false;
 });
+
+if (live) guard('enter', () => {
+const at = element => { const own = parseFloat(element.getAttribute('data-8b-enter')); return own >= 0 && own <= 100 ? own / 100 : 0.88; };
+let pending = [...document.querySelectorAll('[data-8b-motion]')].map(element => ({ element, y: 0, at: at(element), back: /\btoggle\b/.test(element.getAttribute('data-8b-enter')) }));
+let checking = false;
+const check = () => {
+checking = false;
+pending = pending.filter(item => { const out = item.y >= scrollY + innerHeight * item.at; item.element.classList.toggle('is-in', !out); return out || item.back; });
 };
-const queue = () => { if (!queued) { queued = true; requestAnimationFrame(check); } };
-kit.measure(() => { pending.forEach(item => { item.y = kit.box(item.element).y; }); queue(); });
+const queue = () => { if (!checking) { checking = true; requestAnimationFrame(check); } };
+measure(() => { pending.forEach(item => { item.y = box(item.element).y; }); queue(); });
 addEventListener('scroll', queue, { passive: true });
-})();
-(() => {
-const kit = window.motionKit;
-if (!kit.live) return;
-const sheet = new CSSStyleSheet();
-sheet.replaceSync('[data-8b-split=lines]>.line{display:block;overflow:clip;padding-block:.12em;margin-block:-.12em}[data-8b-split=lines]>.line:not(:last-child){margin-bottom:0}[data-8b-split=lines]>.line+.line{margin-top:-.24em}.line+.line>.line__in{text-indent:0}:where(h1,h2,h3,h4,h5,h6,p,div,blockquote,figcaption,dd,dt):where([data-8b-split="lines"]:has(>.line)){display:flow-root}.line__in{display:block}.kit-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}');
-document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
-const sources = new WeakMap(), widths = new WeakMap();
-const graphemes = text => [...new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(text)].map(part => part.segment);
+});
+
+if (live) guard('split', () => {
+sheet('[data-8b-split=lines]>.line{display:block;overflow:clip;padding-block:.12em;margin-block:-.12em}[data-8b-split=lines]>.line:not(:last-child){margin-bottom:0}[data-8b-split=lines]>.line+.line{margin-top:-.24em}.line+.line>.line__in{text-indent:0}:where(h1,h2,h3,h4,h5,h6,p,div,blockquote,figcaption,dd,dt):where([data-8b-split="lines"]:has(>.line)){display:flow-root}.line__in{display:block}.kit-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}');
+const sources = new WeakMap(), widths = new WeakMap(), segmenter = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
 const span = (className, text) => { const element = document.createElement('span'); element.className = className; if (text != null) element.textContent = text; return element; };
 const split = element => {
 const mode = element.getAttribute('data-8b-split'), again = sources.has(element);
@@ -2160,11 +2236,8 @@ if (/^\s+$/.test(piece)) { fragment.append(piece); continue; }
 const word = span('w');
 if (mode === 'chars') {
 word.setAttribute('aria-hidden', 'true');
-for (const character of graphemes(piece)) { const c = span('c', character); c.style.setProperty('--i', index++); word.append(c); }
-} else {
-word.textContent = piece;
-if (mode === 'words') word.style.setProperty('--i', index++);
-}
+for (const part of segmenter.segment(piece)) { const c = span('c', part.segment); c.style.setProperty('--i', index++); word.append(c); }
+} else { word.textContent = piece; if (mode === 'words') word.style.setProperty('--i', index++); }
 fragment.append(word);
 }
 node.replaceWith(fragment);
@@ -2175,18 +2248,12 @@ const lines = [];
 let top = null;
 for (const child of [...element.childNodes]) {
 const probe = child.nodeType === 1 ? child : null;
-const at = probe ? probe.getBoundingClientRect().top : top;
-if (probe && (top === null || Math.abs(at - top) > 2)) { lines.push([]); top = at; }
+const y = probe ? probe.getBoundingClientRect().top : top;
+if (probe && (top === null || Math.abs(y - top) > 2)) { lines.push([]); top = y; }
 if (!lines.length) lines.push([]);
 lines.at(-1).push(child);
 }
-lines.forEach((nodes, i) => {
-const line = span('line'), inner = span('line__in');
-line.style.setProperty('--i', i);
-nodes[0].before(line);
-inner.append(...nodes);
-line.append(inner);
-});
+lines.forEach((nodes, i) => { const line = span('line'), inner = span('line__in'); line.style.setProperty('--i', i); nodes[0].before(line); inner.append(...nodes); line.append(inner); });
 index = lines.length;
 widths.set(element, element.clientWidth);
 }
@@ -2200,145 +2267,67 @@ if (busy) return;
 const element = pending.shift();
 if (!element) return;
 busy = true;
-setTimeout(() => { try { split(element); } catch (error) { console.error('[motion-kit] split failed', error); } busy = false; drain(); }, 0);
+setTimeout(() => { guard('split', () => split(element)); busy = false; drain(); }, 0);
 };
-const near = new IntersectionObserver(entries => entries.forEach(entry => {
-if (!entry.isIntersecting) return;
-near.unobserve(entry.target);
-pending.push(entry.target);
-drain();
-}), { rootMargin: '100% 0px' });
+const near = new IntersectionObserver(entries => entries.forEach(entry => { if (!entry.isIntersecting) return; near.unobserve(entry.target); pending.push(entry.target); drain(); }), { rootMargin: '100% 0px' });
 document.fonts.ready.then(() => document.querySelectorAll('[data-8b-split]').forEach(element => near.observe(element)));
-kit.measure(() => document.querySelectorAll('[data-8b-split="lines"]').forEach(element => {
-if (sources.has(element) && widths.get(element) !== element.clientWidth) { pending.push(element); drain(); }
-}));
-})();
-(() => {
-if (!window.motionKit.live) return;
-const sheet = new CSSStyleSheet();
-sheet.replaceSync('[data-8b-off],[data-8b-off]::before,[data-8b-off]::after{animation-play-state:paused!important}');
-document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
-const seen = new Set(), loops = new Map();
+measures.add(() => document.querySelectorAll('[data-8b-split="lines"]').forEach(element => { if (sources.has(element) && widths.get(element) !== element.clientWidth) { pending.push(element); drain(); } }));
+});
+
+if (live) guard('loops', () => {
+sheet('[data-8b-off],[data-8b-off]::before,[data-8b-off]::after{animation-play-state:paused!important}');
+const seen = new Set(), loops = new Map(), started = new Set();
+let looking = false;
 const watch = new IntersectionObserver(entries => {
 entries.forEach(entry => entry.isIntersecting ? seen.add(entry.target) : seen.delete(entry.target));
 loops.forEach((section, element) => element.toggleAttribute('data-8b-off', !seen.has(element) && !seen.has(section)));
 });
-const scan = () => document.getAnimations().forEach(animation => {
+const look = animations => animations.forEach(animation => {
 const element = animation.effect?.target;
-if (!element || loops.has(element) || animation.effect.getTiming().iterations !== Infinity || animation.timeline !== document.timeline) return;
-const section = element.closest('section,header,footer') || element;
-loops.set(element, section);
-watch.observe(element);
-watch.observe(section);
+if (!element || loops.has(element) || animation.timeline !== document.timeline || animation.effect.getTiming().iterations !== Infinity) return;
+const section = element.closest('[data-8b-section],section,header,footer') || element;
+loops.set(element, section); watch.observe(element); watch.observe(section);
 });
-scan();
-addEventListener('load', scan);
-document.addEventListener('animationstart', scan, true);
-})();
-(() => {
-const kit = window.motionKit;
-kit.track = () => {};
-if (!kit.live) return;
-const named = { top: 0, center: 0.5, bottom: 1 };
-const point = text => text.trim().split(/\s+/).map(word => named[word] ?? parseFloat(word) / 100);
-kit.track = (element, start, end, fn) => {
-const [s0, v0] = point(start), [s1, v1] = point(end);
-let queued = false;
-const run = () => {
-queued = false;
-const box = element.getBoundingClientRect(), vh = innerHeight;
-const d0 = box.top + box.height * s0 - vh * v0, d1 = box.top + box.height * s1 - vh * v1;
-fn(d1 === d0 ? (d0 <= 0 ? 1 : 0) : Math.min(1, Math.max(0, -d0 / (d1 - d0))));
+look(document.getAnimations());
+addEventListener('load', () => look(document.getAnimations()));
+document.addEventListener('animationstart', event => {
+started.add(event.target);
+if (!looking) { looking = true; requestAnimationFrame(() => { looking = false; started.forEach(element => look(element.getAnimations({ subtree: true }))); started.clear(); }); }
+}, true);
+});
+
+document.querySelectorAll('[data-8b-bar~="hide"]').forEach(bar => guard('bar', () => {
+let after = 0, last = scrollY, travel = 0, frame = 0;
+measure(() => {
+const value = (bar.getAttribute('data-8b-bar-after') || '0px').trim();
+if (/h$/.test(value)) after = parseFloat(value) * bar.offsetHeight;
+else if (/px$|^\d/.test(value)) after = parseFloat(value);
+else { const element = document.querySelector(value); after = element ? box(element).y + element.offsetHeight - bar.offsetHeight : 0; }
+});
+const update = () => {
+frame = 0;
+const y = scrollY, dy = y - last;
+last = y;
+if (y <= after || document.querySelector(':popover-open')) { bar.removeAttribute('data-8b-hidden'); travel = 0; return; }
+if (Math.sign(dy) !== Math.sign(travel)) travel = 0;
+travel += dy;
+if (travel > 6) bar.setAttribute('data-8b-hidden', '');
+else if (travel < -6) bar.removeAttribute('data-8b-hidden');
 };
-addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(run); } }, { passive: true });
-kit.measure(run);
-};
+addEventListener('scroll', () => { if (!frame) frame = requestAnimationFrame(update); }, { passive: true });
+bar.addEventListener('focusin', () => bar.removeAttribute('data-8b-hidden'));
+update();
+}));
+
+document.addEventListener('click', event => {
+const link = event.target.closest?.('a[href]');
+const open = link?.closest(':popover-open');
+if (open) open.hidePopover();
+});
+
+if (live) document.fonts.ready.then(() => requestAnimationFrame(() => requestAnimationFrame(settled))); else settled();
+});
 })();
-</script>
-<script data-8b-part="scene-script:grill">
-motionKit.scene('grill', () => {
-  const section = document.getElementById('grill');
-  const nav = section.querySelector('.gr-nav');
-  const items = [...nav.querySelectorAll('li')];
-  const mark = nav.querySelector('.gr-index__mark');
-  if (!mark || !items.length) throw new Error('grill: the index has no mark or no items');
-  let active = 0;
-  const place = () => {
-    items.forEach((item, index) => item.classList.toggle('is-on', index === active));
-    motionKit.set(mark, { translate: `0 ${items[active].offsetTop}px`, height: `${items[active].offsetHeight}px` });
-  };
-  nav.setAttribute('data-on', '');
-  motionKit.measure(place);
-  section.querySelectorAll('.gr-row').forEach((row, index) => {
-    motionKit.track(row, 'top 55%', 'bottom 55%', progress => {
-      if (progress > 0 && progress < 1 && active !== index) { active = index; place(); }
-    });
-  });
-});
-</script>
-<script data-8b-part="scene-script:night">
-motionKit.scene('night', () => {
-  const section = document.getElementById('night');
-  const sticky = section.querySelector('.nt-sticky');
-  const main = section.querySelector('.nt-cell--main');
-  const others = [...section.querySelectorAll('.nt-cell')].filter(cell => cell !== main);
-  if (!sticky || !main) throw new Error('night: no .nt-sticky or .nt-cell--main');
-  motionKit.measure(() => {
-    const x = main.offsetLeft + main.offsetWidth / 2, y = main.offsetTop + main.offsetHeight / 2;
-    motionKit.set(main, { '--night-cover': Math.max(sticky.clientWidth / main.offsetWidth, sticky.clientHeight / main.offsetHeight) * 1.04 });
-    others.forEach(cell => motionKit.set(cell, {
-      '--night-x': `${(cell.offsetLeft + cell.offsetWidth / 2 - x) * .9}px`,
-      '--night-y': `${(cell.offsetTop + cell.offsetHeight / 2 - y) * .9}px`
-    }));
-  });
-});
-</script>
-<script data-8b-part="scene-script:table">
-motionKit.scene('table', () => {
-  const section = document.getElementById('table');
-  const stage = section.querySelector('.tb-stage');
-  const sticky = section.querySelector('.tb-sticky');
-  const steps = section.querySelector('.tb-steps');
-  if (!stage || !sticky || !steps) throw new Error('table: no .tb-stage, .tb-sticky or .tb-steps');
-  let top = 0, length = 1;
-  motionKit.measure(() => { top = parseFloat(getComputedStyle(sticky).top); length = innerHeight * 1.4; });
-  motionKit.track(stage, 'top 100%', 'bottom 0%', () => {
-    const progress = (top - stage.getBoundingClientRect().top) / length;
-    if (progress > 0) steps.setAttribute('data-lit', progress < .17 ? '1' : progress < .5 ? '2' : progress < .83 ? '3' : '4');
-    else steps.removeAttribute('data-lit');
-  });
-});
-</script>
-<script data-8b-part="scene-script:journey">
-motionKit.scene('journey', () => {
-  const section = document.getElementById('journey');
-  const track = section.querySelector('.jr-track');
-  const rail = section.querySelector('.jr-rail');
-  const photos = [...section.querySelectorAll('.jr-ph')].slice(1);
-  if (!track || !rail) throw new Error('journey: no .jr-track or .jr-rail');
-  motionKit.measure(() => {
-    const distance = Math.max(1, track.offsetWidth - rail.offsetWidth);
-    motionKit.set(section, { '--journey-distance': `${distance}px` });
-    const moved = track.getBoundingClientRect().left - motionKit.box(track).x;
-    photos.forEach(photo => {
-      const left = photo.getBoundingClientRect().left - moved;
-      motionKit.set(photo, { '--journey-from': (left - innerWidth * .96) / distance, '--journey-to': (left - innerWidth * .7) / distance });
-    });
-  });
-});
-</script>
-<script data-8b-part="scene-script:contact">
-motionKit.scene('contact', () => {
-  const title = document.querySelector('#contact .ct-title');
-  for (let index = 0; index < 2; index++) {
-    const slice = title.cloneNode(true);
-    slice.removeAttribute('id');
-    slice.setAttribute('aria-hidden', 'true');
-    slice.inert = true;
-    slice.classList.add('is-slice');
-    title.parentNode.append(slice);
-  }
-});
 </script>
 </body>
 </html>

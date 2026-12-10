@@ -1,6 +1,6 @@
 # Free HTML graphic design studio website template with scroll animations and no libraries
 
-Graphic design studio website template: a free one-page site for a studio that also runs a risograph print room, with five jobs in a sideways row, a rates table, four team portraits and a contact form. The look is two inks on yellow paper under giant extruded words. Scroll motion is plain CSS, with no libraries, in one HTML file.
+Graphic design studio website template for a studio with its own risograph print room: a free single page holding five jobs in a sideways row, a rates table, four team portraits and a contact form. Two inks on yellow paper sit under giant extruded words, and the scroll motion is plain CSS inside one HTML file, no libraries.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE) ![one HTML file: no build](https://img.shields.io/badge/one%20HTML%20file-no%20build-orange) ![dependencies: none](https://img.shields.io/badge/dependencies-none-brightgreen)
 
@@ -27,7 +27,7 @@ Then fill in the angle brackets and give your agent this prompt:
 Read AGENTS.md, then edit index.html. Make it the site for <my design studio: name and city, year founded, services, recent jobs with years, how a project runs, print room rates and hours, team, clients and quotes, contacts>. Replace the demo facts first, then the photos, and set each --len to the character count of its text. Keep the gate script, the inline motion kit and the data-8b-motion attributes; add no animation library. Ask me for missing facts and never invent jobs, prices, hours, clients, quotes or contacts.
 ```
 
-In a vibe coding session, a graphic design studio website template for Claude Code, Cursor or Codex needs the facts only the studio has: jobs and years, how long an identity takes, print room rates, hours, team and clients. The demo invents all of them. The agent swaps the name in any letter case, retypes the giant words, which need a round letter at the data-focus position, and sets each --len to the new character count.
+Vibe coding a graphic design studio website template with Claude Code, Cursor or Codex means supplying what only the studio knows: jobs and years, identity project length, print room rates, hours, team and clients, all made up in the demo. The agent changes the name in any letter case, retypes the giant words, which need a round letter at the data-focus position, and resets each --len to the new character count. Studios that design boxes and labels can show them with [a packaging company site with a sample kit](https://8b.com/templates/low-relief/).
 
 No agent? Click **[Use this template](https://github.com/new?template_name=graphic-design-studio-website-template&template_owner=8bsite)**, edit `index.html` on GitHub and turn on **Settings > Pages**.
 
@@ -40,7 +40,7 @@ No agent? Click **[Use this template](https://github.com/new?template_name=graph
 - **what leaves the room**: five discipline words in a justified column, each with a one-line note. Each of the five discipline words starts off to the left or right, alternating, and slides into a justified column as its row rises, with its second ink closing up.
 - **how a job goes to print**: a held poster sheet that is printed in four passes beside four steps. A poster on a held sheet is drawn in four passes beside the four steps: sketch lines draw, the green plate drops in, the dark plate follows, crop marks are cut and the paper straightens.
 - **the print room is open**: print room for hire: intro, a photo and a rates table. The heading registers, the photo is printed in, and the five rate rows feed in one after another.
-- **seven people, one printer**: four portrait proofs dealt onto a table, with a hiring line. The four portrait proofs start piled in the middle of the table, each at its own angle, and spread to their places as the table rises.
+- **seven people, one printer**: four portrait proofs dealt onto a table, with a hiring line. The four portrait proofs begin stacked at the centre of the studio table, each tilted at its own angle, then fan out to their places while the table rises.
 - **said over the proofs**: three client quotes with name and business. Each of the three quotes registers its second ink, and the name and business pills feed in under it.
 - **questions we get a lot**: a giant question mark beside five questions (native details). The giant question mark rises into place and its depth swings from down-right to down-left while the section passes; the questions stay put.
 - **say something imperfect**: heading, email, phone, address and print room hours beside a three-field form. The heading registers, then the three contact lines and the form fields feed in one by one.
@@ -58,13 +58,13 @@ No agent? Click **[Use this template](https://github.com/new?template_name=graph
 ## Questions
 
 **Can I get a design studio website like this without editing code?**  
-Yes, with [8B's AI website builder](https://8b.com/). You describe the site in a sentence and it designs a new one, not this template. Designing and restyling are free; publishing with hosting and SSL, full HTML export and AI edits in chat are on Pro at $9 a month billed yearly. It also runs inside Claude and ChatGPT.
+Yes, through [8B's AI website builder](https://8b.com/): give it one sentence about your studio and what comes back is a fresh site, not this template. Designing and restyling cost nothing. On Pro, $9 a month billed yearly, come publishing with hosting and SSL, the complete HTML export, and AI edits made in chat. It works inside Claude and ChatGPT.
 
 **Does the contact form send anything?**  
-No. It checks the three required fields, shows the thank-you line and clears itself, but it sends nothing until you connect Formspree or Netlify Forms; AGENTS.md has both recipes. Without a service, delete the form with its script and keep the email link. Also reword the line that promises a reply within two working days.
+No. It validates the three mandatory enquiry fields, prints a thank-you line and clears, yet nothing leaves the page until Formspree or Netlify Forms is connected, and AGENTS.md carries a recipe for each. Using neither service means deleting the form together with its script, leaving the email link, and changing the sentence promising a reply within two working days.
 
-**What happens in Firefox, with reduced motion or with scripts off?**  
-Without scroll-driven animation support, as in Firefox today, or with reduced motion on, the page shows its static layout: the opening is two plain screens without the photo, the work row is a sideways-scrolling strip and scrolling is the browser's own. Firefox still plays the headline load-in. Without JavaScript the phone menu stays shut and the form sends nothing.
+**How does the studio page look in Firefox, under reduced motion, or without JavaScript?**  
+In Firefox today, which lacks scroll-driven animation, or with reduced motion on, the page reverts to its static layout: the opening becomes two plain screens with no photo, the work row is a sideways strip and scrolling is the browser's own. Firefox still plays the headline load-in. With JavaScript blocked, the phone menu stays closed; the form sends nothing.
 
 ## Is it the right base?
 
@@ -77,7 +77,7 @@ Choose this base when the studio wants its portfolio to look hand printed and se
 
 ## Tech
 
-No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 85 KB, no build step. Chrome and Edge 108+, Safari 16+, Firefox 110+ (it uses container query units, cascade layers, small/dynamic viewport units). Without scroll-driven animations (Firefox today) the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
+No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 91 KB, no build step. Chrome and Edge 108+, Safari 16+, Firefox 110+ (it uses container queries, container query units, cascade layers, small/dynamic viewport units). Without scroll-driven animations (Firefox today) the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
 
 A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, Lenis 1.3.27 from jsDelivr, 80 KB; its scroll motion also plays in Firefox. Use one of the two files.
 

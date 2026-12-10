@@ -14,13 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The motion parts `motion-gate` (head: sets `data-8b-live` on `<html>` only with scroll-driven animation support and no reduced motion), `motion-kit` and `motion`, and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
-- Selectors the scripts use:
-  - `section-script:nav`: `.nav__menu` `.menu__close`
-  - `section-script:battery`: `.bt-note`
-  - `section-script:contact`: `.cn-form` `.cn-status` `data-ok` `data-error`
-  - `scene-script:details`: `.dt-mosaic` `.dt-tile` `.dt-tile--text`
-  - `scene-script:reviews`: `.rv-wall` `.rv-card`
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `Lido` is 4, `Harbour` is 7, `Mustard` is 7, `Postbox` is 7, `Hush.` is 5.
 - The wordmarks and the giant colour names are sized from style="--len:N" (the number of characters): the footer word has --len:5 and each paint name its own length, so update them when you rename.
 - The counts the CSS motion fixes are marked with data-8b-fixed: three model cards and three frame photos, four paint fields, three service steps, six details tiles, two plan cards and six reviews. The model notch steps by card height and the paint track slides by quarters, so another count needs those scenes rewritten.
@@ -36,7 +30,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 - Order button in the top bar: now #ownership (the buy or subscribe plans); owner's target: your shop or checkout page.
 - How the battery works button on the first screen: now #battery; owner's target: keep, or a page about the battery.
 - Phone icon in the top bar, phone links in the menu, the questions, the contact section and the footer: now tel:+442000000000; owner's target: your showroom phone number.
-- The form in `#contact` (fields `name`, `email`, `model`, `day`) sends nothing; `section-script:contact` handles its submit in the page (read it before you connect a service). Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it and the script.
+- The form in `#contact` (fields `name`, `email`, `model`, `day`) sends nothing. Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it.
 - The name Hush (any letter case); the favicon letter and colours in `<link rel="icon">`.
 - Photos (29, Unsplash: models 3, battery 1, paint 4, details 5, city 8, service 1, reviews 6, contact 1): `src`, no `srcset`/`sizes`, `width`/`height` to the ratio, `alt`, CREDITS.md.
 - `<title>`, meta description, og tags.

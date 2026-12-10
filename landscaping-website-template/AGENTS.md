@@ -14,12 +14,9 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The motion parts `motion-gate` (head: sets `data-8b-live` on `<html>` only with scroll-driven animation support and no reduced motion), `motion-kit` and `motion`, and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - Selectors the scripts use:
-  - `section-script:navigation`: `.nav__menu` `.menu__close` `data-state`
-  - `section-script:contact`: `.ct__form` `.ct__status` `data-missing` `data-sent`
-  - `scene-script:wildlife`: `.wl__sentence` `.wl__word` `.wl__pill`
-  - `scene-script:seasons`: `.ss__pin` `.ss__track`
+  - `scene:seasons`: `.js`
 - `style="--len:N"` = characters in that display line, spaces included: `loam` is 4.
 - The services board holds exactly four beds (data-8b-fixed="4"): the CSS gives .sv__bed--1 to .sv__bed--4 their places and the scroll keyframes move the seams through five states made for four. Keep four beds, renamed to your services.
 - The principle bands and the season panels are fixed at four and the quotes at three (data-8b-fixed): the CSS motion picks each band's tilt, each quote's pile position and each season's colour by its position.
@@ -38,7 +35,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 - Phone links in the contact tab and the footer: now tel: links to a placeholder number; owner's target: your office phone in tel: form (+44...).
 - Email links in the contact tab and the footer: now mailto: links to a placeholder address; owner's target: your office email.
 - Request a visit button of the form: now a script that checks name, email and postcode and shows a thank-you line; nothing is sent; owner's target: your form endpoint (Formspree, Netlify Forms) or your CRM form, and drop the thank-you script.
-- The form in `#contact` (fields `name`, `email`, `phone`, `postcode`, `size`, `message`) sends nothing; `section-script:contact` handles its submit in the page (read it before you connect a service). Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it and the script.
+- The form in `#contact` (fields `name`, `email`, `phone`, `postcode`, `size`, `message`) sends nothing. Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it.
 - The name loam (any letter case); the favicon letter and colours in `<link rel="icon">`.
 - Photos (24, Unsplash: opening 1, services 4, wildlife 4, gardens 3, materials 5, seasons 4, voices 3): `src`, no `srcset`/`sizes`, `width`/`height` to the ratio, `alt`, CREDITS.md.
 - `<title>`, meta description, og tags.

@@ -14,14 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The motion parts `motion-gate` (head: sets `data-8b-live` on `<html>` only with scroll-driven animation support and no reduced motion), `motion-kit` and `motion`, and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
-- Selectors the scripts use:
-  - `section-script:nav`: `.nv-menu` `.nv-overlay` `.nv-close`
-  - `section-script:contact`: `.co-form` `.co-status` `.co-done`
-  - `scene-script:fittings-track`: `.ft-stage` `.ft-view` `.ft-track` `.ft-progress` `.ft-step` `.ft-photo` `.ft-dash`
-  - `scene-script:cut-ease`: `.ct-word`
-  - `scene-script:visits-stamp`: `.vs-list` `.vs-roller` `.vs-item`
-  - `scene-script:archive-bands`: `.m-pill`
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits.
 - `style="--len:N"` = characters in that display line, spaces included: `Soft shoulder` is 13, `High armhole` is 12, `Long roll` is 9, `Clean back` is 10, `Come in` is 7, `Haldane` is 7.
 - The text ring on the gold stamp is an SVG textPath with a fixed textLength="268" and the brand name in its text; when you rename, keep the ring about the same length or change textLength to fit.
 - Each trait word in the house cut and the headline "Come in" carry an inline style="--len:N" that sizes them; set N to the number of characters of your new text. The footer wordmark carries --len:7 the same way.
@@ -38,7 +31,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 - Order cuttings by post button in the cloth section: now #contact; owner's target: your cuttings request page or form.
 - Book a slot links in the trunk shows list (five cities): now #contact; owner's target: a booking link for each city and date, or the form.
 - Privacy and Terms links in the footer: now #privacy and #terms, which do not exist on the page, so the links go nowhere; owner's target: your privacy and terms pages.
-- The form in `#contact` (fields `name`, `email`, `where`, `phone`, `message`) sends nothing; `section-script:contact` handles its submit in the page (read it before you connect a service). Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it and the script.
+- The form in `#contact` (fields `name`, `email`, `where`, `phone`, `message`) sends nothing. Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it.
 - The name Haldane (any letter case); the favicon letter and colours in `<link rel="icon">`.
 - Photos (18, Unsplash: opening 2, cloth 6, fittings 4, cutters 3, cut 1, archive 1, contact 1): `src`, no `srcset`/`sizes`, `width`/`height` to the ratio, `alt`, CREDITS.md.
 - `<title>`, meta description, og tags.

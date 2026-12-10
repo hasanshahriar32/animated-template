@@ -14,12 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The motion parts `motion-gate` (head: sets `data-8b-live` on `<html>` only with scroll-driven animation support and no reduced motion), `motion-kit` and `motion`, and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
-- Selectors the scripts use:
-  - `section-script:nav`: `.nav__menu-btn` `.nav__menu-label` `.nav__rail` `.nav__list`
-  - `scene-script:beans`: `.beans__row`
-  - `scene-script:refills`: `.refills__tin` `.refills__lid`
-  - `scene-script:people`: `.people__photo`
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - The bean rows and photos are matched by position in the CSS (:nth-of-type rules for five of each): a sixth coffee gets no scroll timeline, and its photo would sit open over the others from the start. The roast-day ticket likewise has four cells for four steps, and the drinks board's fan-out has start offsets for seven rows.
 - Each heading is a lockup of three spans (small line, big line, small line) that the lockup effect animates line by line; the effect animates whatever lines it finds, but the ruled look is built for three, so keep three.
 - The round stamps are inline SVG with a word in a span; recolour them through the colour variables, and keep the word short so it stays inside the ring. The ring text is stretched to one full circle by textLength="490", so a much shorter or longer phrase looks spaced out or squeezed.

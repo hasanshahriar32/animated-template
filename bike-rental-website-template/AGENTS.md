@@ -14,13 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The motion parts `motion-gate` (head: sets `data-8b-live` on `<html>` only with scroll-driven animation support and no reduced motion), `motion-kit` and `motion`, and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
-- Selectors the scripts use:
-  - `section-script:contact`: `.contact__form` `.contact__status`
-  - `section-script:nav`: `.nav__bar` `.nav__menu` `.menu` `.menu__close` `.menu__list`
-  - `scene-script:fleet`: `.fleet__list` `.fleet__bike`
-  - `scene-script:routes`: `.routes__stage` `.routes__row` `.routes__rail` `.routes__wheel`
-  - `scene-script:rides`: `.rides__stage` `.rides__half`
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits.
 - The fleet scene builds its tab strip from the h3 of each bike, so keep each bike's h3 short because it becomes a tab. The scene CSS fixes four bikes (data-8b-fixed="4", --fleet-n: 4 and :nth-of-type rules for each photo wipe, text swap and tab): a fifth bike would sit on top of the held stage without its own wipe, so change the scene CSS too if the number of bikes changes.
 - The letters A to E on the stands photo and on the night photo at the end are plain static spans; if you change the number of stands, edit those letters by hand as well as the five stand rows and the collect-from options. The eight marks on the night photo (a dash, a bar, the letters and a dot) are animated by :nth-of-type rules: a ninth mark stays still.
 - The routes row is as wide as its panels: the kit reads the row's overflow, so add or remove panels freely, but keep them in one row inside .routes__row.
@@ -35,7 +29,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 - Instagram and Strava club links in the footer: now the root of each network (instagram.com, strava.com); owner's target: your own profile and club URLs.
 - Newsletter link in the footer: now #contact, the booking form (the page has no newsletter form); owner's target: your newsletter sign-up URL, or remove the link.
 - See the four bikes link in the first screen and the menu links: now anchors (#fleet, #stands, #routes, #hire, #rides, #prices, #contact); owner's target: keep them as anchors.
-- The form in `#contact` (fields `name`, `email`, `date`, `bike`, `stand`) sends nothing; `section-script:contact` handles its submit in the page (read it before you connect a service). Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it and the script.
+- The form in `#contact` (fields `name`, `email`, `date`, `bike`, `stand`) sends nothing. Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it.
 - The name Kickstand (any letter case); the favicon letter and colours in `<link rel="icon">`.
 - Photos (13, Unsplash: opening 1, fleet 4, stands 1, routes 4, kit 1, rides 1, contact 1): `src`, no `srcset`/`sizes`, `width`/`height` to the ratio, `alt`, CREDITS.md.
 - `<title>`, meta description, og tags.

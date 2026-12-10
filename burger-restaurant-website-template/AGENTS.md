@@ -14,13 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The motion parts `motion-gate` (head: sets `data-8b-live` on `<html>` only with scroll-driven animation support and no reduced motion), `motion-kit` and `motion`, and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
-- Selectors the scripts use:
-  - `section-script:nav`: `.nav__more` `.nav__close`
-  - `section-script:opening`: `.op-photo--b` `.op-photo__img`
-  - `section-script:visit`: `.vs-form__status` `data-error` `data-sent`
-  - `scene-script:smash`: `.sm-stage` `.sm-photo`
-  - `scene-script:rules`: `.ru-wrap` `.ru-list`
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - The scalloped stickers, the check strip in the footer and the check reveal are CSS shapes, gradients and masks, not images: recolour them through the colour variables.
 - The menu board is a two-column CSS grid of six cells with alternate rows reversed by :nth-child rules. Each cell carries its slide-in start in an inline style (-50% and 11% in rows that slide from the left, 50% and -11% in rows from the right), so add or remove burgers in pairs and copy the style of the row they join.
 - The griddle photo is set to 400% height inside a clipped frame and squeezed by CSS with a factor the inline motion kit measures, so keep the photo's wrapper and the image structure when you swap the picture.
@@ -38,7 +32,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 - Open in maps link in the visit section: now a Google Maps search for Glasgow; owner's target: the Google Maps link of your bar.
 - See the menu button in the opening: now #menu; owner's target: keep it, or link a PDF or online ordering page.
 - Request the booth button in the booking form: now submits the form to nothing; a script shows the thank-you line and resets the fields; owner's target: a form service (Formspree, Netlify Forms) or your booking system.
-- The form in `#visit` (fields `name`, `phone`, `date`, `time`, `party`, `note`) sends nothing; `section-script:visit` handles its submit in the page (read it before you connect a service). Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it and the script.
+- The form in `#visit` (fields `name`, `phone`, `date`, `time`, `party`, `note`) sends nothing. Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it.
 - The name Dilly's (any letter case); the favicon letter and colours in `<link rel="icon">`.
 - Photos (14, Unsplash: opening 1, menu 6, smash 1, pickles 1, room 3, nights 1, visit 1): `src`, no `srcset`/`sizes`, `width`/`height` to the ratio, `alt`, CREDITS.md.
 - `<title>`, meta description, og tags.

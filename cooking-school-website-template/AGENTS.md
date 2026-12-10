@@ -14,12 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The motion parts `motion-gate` (head: sets `data-8b-live` on `<html>` only with scroll-driven animation support and no reduced motion), `motion-kit` and `motion`, and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
-- Selectors the scripts use:
-  - `section-script:navigation`: `.nav__menu` `.m-btn-2__label` `.nav__links` `data-close`
-  - `section-script:footer`: `.footer__form` `.footer__status` `data-done`
-  - `scene-script:courses`: `.courses__row` `.courses__code`
-  - `scene-script:notebook`: `.notebook__pin` `.notebook__track` `.notebook__img` `.notebook__figure`
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `The Catalogue` is 13, `Who Teaches` is 11, `Autumn Term` is 11, `Find Us` is 7, `Grist` is 5.
 - The four display headings (The Catalogue, Who Teaches, Autumn Term, Find Us) are justified lines whose style carries --len, the number of characters including spaces; the spread effect splits them into words at run time. Update --len to the length of your heading.
 - The footer wordmark "Grist" and the year are laid out with --len:5 and four digit spans placed at fixed fractions of the width: keep four digits, and set --len to the length of your name.
@@ -40,7 +35,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 - Instagram and YouTube links in the footer: now the home pages of instagram.com and youtube.com; owner's target: your own profile and channel.
 - Privacy and Terms of booking links in the footer: now #footer; owner's target: your policy pages.
 - The timetable email form in the footer: now a script stops the submit and shows a thank-you line, nothing is sent; owner's target: a mailing-list form endpoint (Mailchimp, Buttondown, Formspree) and remove the preventDefault script.
-- The form in `#footer` (fields `email`) sends nothing; `section-script:footer` handles its submit in the page (read it before you connect a service). Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it and the script.
+- The form in `#footer` (fields `email`) sends nothing. Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it.
 - The name Grist (any letter case); the favicon letter and colours in `<link rel="icon">`.
 - Photos (23, Unsplash: opening 4, school 1, courses 7, doors 2, teachers 4, notebook 4, house 1): `src`, no `srcset`/`sizes`, `width`/`height` to the ratio, `alt`, CREDITS.md.
 - `<title>`, meta description, og tags.

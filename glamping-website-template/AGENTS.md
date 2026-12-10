@@ -14,15 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The motion parts `motion-gate` (head: sets `data-8b-live` on `<html>` only with scroll-driven animation support and no reduced motion), `motion-kit` and `motion`, and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
-- Selectors the scripts use:
-  - `section-script:navigation`: `.nav__bar` `.nav__menu` `.nav__overlay` `.nav__close`
-  - `section-script:opening`: `.op__search` `.op__stage`
-  - `section-script:contact`: `.contact__form` `.contact__status` `data-sent` `data-missing`
-  - `scene-script:opening`: `.op__fg` `.op__drift` `.op__title` `.op__title-wrap`
-  - `scene-script:ridges`: `.ridges__stage`
-  - `scene-script:stays`: `.stay` `.stay__card`
-  - `scene-script:night`: `.night__ground` `.moment`
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `Farlight` is 8.
 - The heading in the first screen sets behind a cut-out copy of the cabin photo: the polygon points in scene-script:opening (the shape array, fractions of the photo) outline the cabin and the snowfield, and both image copies share the same src and width and height attributes. A new hero photo needs its own points and both copies updated, or the heading sinks behind the wrong silhouette.
 - The footer wordmark is sized from style="--len:8", the number of characters of the name; set it to the length of the new name.
@@ -41,8 +33,8 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 - Book a seat button under the route in the getting-there section: now #contact; owner's target: your shuttle booking page, or keep it on the request form.
 - Send request button of the booking form: now a script checks name and email and shows a thank-you line; nothing is sent (the form has action="#"); owner's target: a form service (Formspree, Netlify Forms) or your booking system, or remove the form and keep the phone and email.
 - Phone links in the menu, the questions section, the contact section and the footer; email links in the contact section and the footer: now tel: links and mailto: links; owner's target: your own phone and email.
-- The form in `#opening` (fields `ridge`, `stay`, `nights`) sends nothing; `section-script:opening` handles its submit in the page (read it before you connect a service). Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it and the script.
-- The form in `#contact` (fields `name`, `email`, `ridge`, `stay`, `arrival`, `nights`, `message`) sends nothing; `section-script:contact` handles its submit in the page (read it before you connect a service). Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it and the script.
+- The form in `#opening` (fields `ridge`, `stay`, `nights`) sends nothing. Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it.
+- The form in `#contact` (fields `name`, `email`, `ridge`, `stay`, `arrival`, `nights`, `message`) sends nothing. Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it.
 - The name Farlight (any letter case); the favicon letter and colours in `<link rel="icon">`.
 - Photos (23, Unsplash: opening 6, hosts 4, faq 1, stays 4, ridges 4, night 5, table 3, arrival 1, notes 1): `src`, no `srcset`/`sizes`, `width`/`height` to the ratio, `alt`, CREDITS.md.
 - `<title>`, meta description, og tags.

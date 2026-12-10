@@ -127,6 +127,11 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 }
 </style>
+<style data-8b-part="8b-style">
+@property --i { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --n { syntax: '<number>'; inherits: true; initial-value: 0; }
+@layer base { [data-8b-items] > * { --i: calc(sibling-index() - 1); --n: sibling-count(); } }
+</style>
 <style data-8b-part="system">
 @layer atoms {
 .m-text { font-family: var(--font-2); font-size: 16px; font-weight: 400; line-height: 1.5; letter-spacing: 0; text-transform: none; font-style: normal; }
@@ -185,7 +190,7 @@ textarea.m-field { min-height: 120px; resize: vertical; }
 <style data-8b-part="section:navigation">
 @layer sections {
 #navigation { position: fixed; inset: 0 0 auto; z-index: 50; padding: 12px var(--space-1); transition: transform .5s cubic-bezier(.7, 0, .2, 1); }
-#navigation.is-hidden { transform: translateY(calc(-100% - 6px)); }
+:root #navigation:where(#navigation[data-8b-hidden]) { transform: translateY(calc(-100% - 6px)); }
 #navigation .nav__bar { display: flex; align-items: center; gap: 6px; }
 #navigation .nav__brand { font-size: 16px; font-weight: 500; padding: 0 14px; border-radius: 10px; }
 #navigation .nav__brand::before { border-radius: 10px; clip-path: inset(50% 0 50% 0 round 10px); }
@@ -211,6 +216,10 @@ textarea.m-field { min-height: 120px; resize: vertical; }
   #navigation .nav__brand:hover::before { clip-path: inset(0 0 0 0 round 10px); }
 }
 }
+@layer sections {
+#navigation #menu[popover]:not(:popover-open) { display: none; }
+}
+@layer base { #navigation :where(#menu[popover]) { position: static; inset: auto; margin: 0; border: 0; padding: 0; width: auto; height: auto; max-width: none; max-height: none; overflow: visible; color: inherit; background-color: transparent; } }
 </style>
 <style data-8b-part="section:opening">
 @layer sections {
@@ -246,17 +255,6 @@ textarea.m-field { min-height: 120px; resize: vertical; }
 #opening .op__sides { grid-column: 6 / -1; grid-row: 3; display: grid; grid-template-columns: 1fr 1fr auto; gap: 16px 24px; align-items: end; }
 #opening .op__side { display: grid; gap: 10px; justify-items: start; max-width: 28ch; }
 #opening .op__more { justify-self: end; white-space: nowrap; }
-
-@media (prefers-reduced-motion: no-preference) {
-  #opening .op__frame { animation: op-frame 1.1s cubic-bezier(.2, .7, .1, 1) backwards; }
-  #opening .op__line > span { animation: op-rise .9s cubic-bezier(.2, .7, .1, 1) backwards; }
-  #opening .op__l2 > span { animation-delay: .08s; }
-  #opening .op__l3 > span { animation-delay: .16s; }
-  #opening .op__tag > *, #opening .op__note > span, #opening .op__cta > span { animation: op-rise .8s .25s cubic-bezier(.2, .7, .1, 1) backwards; }
-  #opening .op__drift { animation: op-drift 7s ease-in-out infinite alternate; }
-  #opening .op__star .m-star { animation: op-spin 24s linear infinite; }
-  #opening.is-off .op__drift, #opening.is-off .op__star .m-star { animation-play-state: paused; }
-}
 @keyframes op-frame { from { clip-path: inset(6% 4% 6% 4% round var(--radius-1)); transform: translateY(18px); } to { clip-path: inset(0 0 0 0 round var(--radius-1)); transform: none; } }
 @keyframes op-rise { from { transform: translateY(.35em); } }
 @keyframes op-drift { from { transform: scale(1.08) translateX(-2.6%); } to { transform: scale(1.08) translateX(2.6%); } }
@@ -369,11 +367,7 @@ textarea.m-field { min-height: 120px; resize: vertical; }
 #visit .vi__step:nth-child(odd) .vi__body { grid-column: 1; justify-self: end; text-align: right; justify-items: end; }
 #visit .vi__step:nth-child(even) .vi__body { grid-column: 3; }
 #visit .vi__body .m-text { color: var(--color-8); }
-#visit .vi__step.is-done .vi__num { background: var(--color-2); color: var(--color-5); }
-@media (prefers-reduced-motion: no-preference) {
-  #visit .is-pending .vi__step:not(.is-done) .vi__body { color: var(--color-8); }
-  #visit .is-pending .vi__step:not(.is-done) .vi__num { border-color: var(--color-7); color: var(--color-8); }
-}
+#visit .vi__mark { position: absolute; top: 26px; left: 0; width: 1px; height: 1px; pointer-events: none; }
 @media (max-width: 760px) {
   #visit .vi__head { grid-template-columns: 1fr; row-gap: 18px; }
   #visit .vi__title, #visit .vi__lead { grid-column: 1 / -1; }
@@ -479,12 +473,6 @@ textarea.m-field { min-height: 120px; resize: vertical; }
 #reviews .rv__card { height: 100%; display: grid; align-content: space-between; gap: 28px; }
 #reviews .rv__card .m-text-4 { color: var(--color-8); }
 #reviews .rv__who { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
-@media (prefers-reduced-motion: no-preference) {
-  #reviews .rv__viewport.is-looping { overflow: hidden; padding: 0; }
-  #reviews .is-looping .rv__row { display: flex; gap: 0; width: max-content; animation: rv-loop 70s linear infinite; }
-  #reviews .is-looping .rv__item { width: clamp(280px, 30vw, 400px); padding-left: 14px; }
-  #reviews .is-looping:hover .rv__row, #reviews .is-looping:focus-within .rv__row, #reviews .is-looping.is-off .rv__row { animation-play-state: paused; }
-}
 @keyframes rv-loop { to { transform: translateX(-50%); } }
 @media (max-width: 760px) {
   #reviews .rv__head { grid-template-columns: 1fr; row-gap: 18px; }
@@ -574,164 +562,208 @@ textarea.m-field { min-height: 120px; resize: vertical; }
 }
 }
 </style>
-<style data-8b-part="motion">
+<style data-8b-part="motion" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] [data-8b-motion~="leader"] { animation-name: motion-leader-scale; animation-duration: 1s; animation-delay: 0s; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; animation-play-state: paused; transform: none; }
-[data-8b-live] [data-8b-motion~="leader"].is-in { animation-play-state: running; }
-[data-8b-live] [data-8b-motion~="strip"] { animation-name: motion-strip-clippath; animation-duration: 1.1s; animation-delay: 0s; animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1); animation-fill-mode: both; animation-play-state: paused; }
-[data-8b-live] [data-8b-motion~="strip"].is-in { animation-play-state: running; }
-[data-8b-live] [data-8b-motion~="strip"] img { animation-name: motion-strip-img-scale; animation-duration: 1.4s; animation-delay: 0s; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; animation-play-state: paused; transform: none; }
-[data-8b-live] [data-8b-motion~="strip"].is-in img { animation-play-state: running; }
-[data-8b-live] [data-8b-motion~="relay"] { view-timeline: --motion-relay block; view-timeline-inset: 0; }
-[data-8b-live] [data-8b-motion~="relay"] > * { display: block; --motion-relay-t: calc(.8 + (var(--n, 1) - 1) * .14); --motion-relay-x: -36%; animation: motion-relay auto cubic-bezier(0.25, 1, 0.5, 1) both; animation-timeline: --motion-relay; animation-range: cover calc(4vh + 38vh * var(--i, 0) * .14 / var(--motion-relay-t)) cover calc(4vh + 38vh * (var(--i, 0) * .14 + .8) / var(--motion-relay-t)); }
-[data-8b-live] [data-8b-motion~="relay"] > :nth-child(even) { --motion-relay-x: 36%; }
-@keyframes motion-relay { 0% { translate: var(--motion-relay-x) 0; opacity: 0; } 100% { translate: 0 0; opacity: 1; } }
+html { --ease-power3-inout: linear(0, 0.002 12.5%, 0.0058 16.4%, 0.0123 19.8%, 0.0228 23.1%, 0.0371 26.1%, 0.0558 28.9%, 0.0788 31.5%, 0.0949 33%, 0.112 34.4%, 0.1314 35.8%, 0.1516 37.1%, 0.1739 38.4%, 0.1987 39.7%, 0.2239 40.9%, 0.2513 42.1%, 0.2812 43.3%, 0.3109 44.4%, 0.3429 45.5%, 0.3773 46.6%, 0.4426 48.5%, 0.5426 51.1%, 0.5927 52.5%, 0.648 54.2%, 0.7002 56%, 0.729 57.1%, 0.7558 58.2%, 0.8033 60.4%, 0.8451 62.7%, 0.8827 65.2%, 0.9004 66.6%, 0.9172 68.1%, 0.9317 69.6%, 0.945 71.2%, 0.9662 74.5%, 0.9816 78.1%, 0.9912 81.8%, 0.9971 86.2%, 0.9995 91.3%, 1); }
+[data-8b-motion~="leader"] { animation-name: motion-leader-scale; animation-duration: 1s; animation-delay: 0s; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; animation-play-state: paused; transform: none; }
+[data-8b-motion~="leader"].is-in { animation-play-state: running; }
+[data-8b-motion~="strip"] { animation-name: motion-strip-clippath; animation-duration: 1.1s; animation-delay: 0s; animation-timing-function: var(--ease-power3-inout); animation-fill-mode: both; animation-play-state: paused; }
+[data-8b-motion~="strip"].is-in { animation-play-state: running; }
+[data-8b-motion~="strip"] img { animation-name: motion-strip-img-scale; animation-duration: 1.4s; animation-delay: 0s; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; animation-play-state: paused; transform: none; }
+[data-8b-motion~="strip"].is-in img { animation-play-state: running; }
+[data-8b-motion~="relay"] { view-timeline: --motion-relay block; }
+[data-8b-motion~="relay"] > * { --motion-relay-t: calc(0.66 + 0.14 * sibling-count()); --motion-relay-s: calc(0.14 * (sibling-index() - 1) / var(--motion-relay-t)); animation-name: motion-relay-left; animation-duration: auto; animation-timeline: --motion-relay; animation-range: cover calc(4vh + 38vh * var(--motion-relay-s)) cover calc(4vh + 38vh * (var(--motion-relay-s) + 0.8 / var(--motion-relay-t))); animation-timing-function: linear(0, 0.0963 2.5%, 0.1855 5%, 0.2679 7.5%, 0.3439 10%, 0.4138 12.5%, 0.478 15%, 0.5367 17.5%, 0.5904 20%, 0.6392 22.5%, 0.6836 25%, 0.7237 27.5%, 0.7599 30%, 0.7924 32.5%, 0.8215 35%, 0.8474 37.5%, 0.8704 40%, 0.8907 42.5%, 0.9085 45%, 0.924 47.5%, 0.9375 50%, 0.9491 52.5%, 0.959 55%, 0.9674 57.5%, 0.9744 60%, 0.9802 62.5%, 0.985 65%, 0.9888 67.5%, 0.9919 70%, 0.9943 72.5%, 0.9961 75%, 0.9974 77.5%, 0.9984 80%, 0.9991 82.5%, 0.9995 85%, 0.9998 87.5%, 0.9999 90%, 1 92.5%, 1); animation-fill-mode: both; }
+[data-8b-motion~="relay"] > :nth-child(even) { animation-name: motion-relay-right; }
+[data-8b-motion~="mark"] { pointer-events: none; }
+@keyframes motion-relay-left { 0% { translate: -36% 0; opacity: 0; } 100% { translate: 0 0; opacity: 1; } }
+@keyframes motion-relay-right { 0% { translate: 36% 0; opacity: 0; } 100% { translate: 0 0; opacity: 1; } }
 @keyframes motion-leader-scale { 0% { scale: 0 1; } 100% { scale: 1; } }
 @keyframes motion-strip-clippath { 0% { clip-path: inset(44% 0% round 999px); } 99.998% { clip-path: inset(0% round 999px); } 100% { clip-path: none; } }
 @keyframes motion-strip-img-scale { 0% { scale: 1.22; } 100% { scale: 1; } }
 }
-</style>
-<style data-8b-part="scene:opening">
-@layer scenes {
-@property --opening-q { syntax: "<number>"; inherits: true; initial-value: 0; }
-@property --opening-k { syntax: "<number>"; inherits: true; initial-value: 1; }
-[data-8b-live] #opening { --opening-h: 100svh; view-timeline: --opening-t block; view-timeline-inset: 0; }
-[data-8b-live] #opening .op__band, [data-8b-live] #opening .op__shade, [data-8b-live] #opening .op__star, [data-8b-live] #opening .op__line, [data-8b-live] #opening .op__tag, [data-8b-live] #opening .op__note, [data-8b-live] #opening .op__cta, [data-8b-live] #opening .op__tag2, [data-8b-live] #opening .op__sides { animation-timeline: --opening-t; animation-fill-mode: both; animation-duration: auto; }
-
-[data-8b-live] #opening.is-staged .op__band { overflow: visible; border-radius: 0; background: transparent; clip-path: inset(calc(var(--opening-q) * var(--opening-top) * -1) calc(var(--opening-q) * var(--opening-right) * -1) calc(var(--opening-q) * var(--opening-bottom) * -1) calc(var(--opening-q) * var(--opening-left) * -1) round calc(var(--opening-k) * var(--radius-1))); }
-[data-8b-live] #opening.is-staged .op__second { background: transparent; }
-[data-8b-live] #opening.is-staged .op__drift > img { inset: auto; max-width: none; object-fit: fill; width: var(--opening-w); height: var(--opening-ph); left: var(--opening-img-left); top: var(--opening-img-top); translate: calc(var(--opening-x0) * (1 - var(--opening-q))) calc(var(--opening-y0) * (1 - var(--opening-q))); scale: calc(var(--opening-s0) + (1 - var(--opening-s0)) * var(--opening-q)); }
-[data-8b-live] #opening.is-staged .op__shade { inset: auto; width: var(--opening-vw); height: var(--opening-vh); left: calc(var(--opening-left) * -1); top: calc(var(--opening-top) * -1); }
-
-[data-8b-live] #opening .op__band { animation-name: opening-q, opening-k; animation-timing-function: linear; animation-range: contain calc(var(--opening-h) * 0) contain calc(var(--opening-h) * 0.56075), contain calc(var(--opening-h) * 0.28037) contain calc(var(--opening-h) * 0.56075); }
-[data-8b-live] #opening .op__shade { animation-name: opening-shade; animation-timing-function: linear; animation-range: contain calc(var(--opening-h) * 0.23364) contain calc(var(--opening-h) * 0.65421); }
-[data-8b-live] #opening .op__star { animation-name: opening-star; animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0.3333); animation-range: contain calc(var(--opening-h) * 0) contain calc(var(--opening-h) * 0.42056); }
-[data-8b-live] #opening .op__title .op__line { animation-name: opening-out-left; animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0); }
-[data-8b-live] #opening .op__l1 { animation-range: contain calc(var(--opening-h) * 0) contain calc(var(--opening-h) * 0.37383); }
-[data-8b-live] #opening .op__title .op__l2 { animation-name: opening-out-right; animation-range: contain calc(var(--opening-h) * 0.03738) contain calc(var(--opening-h) * 0.41121); }
-[data-8b-live] #opening .op__l3 { animation-range: contain calc(var(--opening-h) * 0.07477) contain calc(var(--opening-h) * 0.4486); }
-[data-8b-live] #opening .op__tag, [data-8b-live] #opening .op__note, [data-8b-live] #opening .op__cta { animation-name: opening-aside; animation-timing-function: linear; }
-[data-8b-live] #opening .op__tag { animation-range: contain calc(var(--opening-h) * 0) contain calc(var(--opening-h) * 0.20561); }
-[data-8b-live] #opening .op__note { animation-range: contain calc(var(--opening-h) * 0.02804) contain calc(var(--opening-h) * 0.23364); }
-[data-8b-live] #opening .op__cta { animation-range: contain calc(var(--opening-h) * 0.05607) contain calc(var(--opening-h) * 0.26168); }
-[data-8b-live] #opening .op__title2 .op__line { animation-name: opening-in-left; animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); }
-[data-8b-live] #opening .op__m1 { animation-range: contain calc(var(--opening-h) * 0.51402) contain calc(var(--opening-h) * 0.88785); }
-[data-8b-live] #opening .op__title2 .op__m2 { animation-name: opening-in-right; animation-range: contain calc(var(--opening-h) * 0.57009) contain calc(var(--opening-h) * 0.94393); }
-[data-8b-live] #opening .op__m3 { animation-range: contain calc(var(--opening-h) * 0.62617) contain calc(var(--opening-h) * 1); }
-[data-8b-live] #opening .op__tag2, [data-8b-live] #opening .op__sides { animation-name: opening-rest; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); }
-[data-8b-live] #opening .op__tag2 { animation-range: contain calc(var(--opening-h) * 0.70093) contain calc(var(--opening-h) * 0.93458); }
-[data-8b-live] #opening .op__sides { animation-range: contain calc(var(--opening-h) * 0.74766) contain calc(var(--opening-h) * 0.98131); }
-
-@keyframes opening-q { 0% { --opening-q: 0; animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0); } 50% { --opening-q: .5; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); } 100% { --opening-q: 1; } }
-@keyframes opening-k { 0% { --opening-k: 1; } 100% { --opening-k: 0; } }
-@keyframes opening-shade { 0% { opacity: 0; } 100% { opacity: 1; } }
-@keyframes opening-star { 0% { rotate: 0deg; scale: 1; opacity: 1; } 100% { rotate: 150deg; scale: 2.6; opacity: 0; } }
-@keyframes opening-out-left { 0% { translate: 0 0; } 100% { translate: -115% 0; } }
-@keyframes opening-out-right { 0% { translate: 0 0; } 100% { translate: 115% 0; } }
-@keyframes opening-aside { 0% { translate: 0 0; opacity: 1; } 100% { translate: 0 50px; opacity: 0; } }
-@keyframes opening-in-left { 0% { translate: -70% 0; opacity: 0; } 100% { translate: 0 0; opacity: 1; } }
-@keyframes opening-in-right { 0% { translate: 70% 0; opacity: 0; } 100% { translate: 0 0; opacity: 1; } }
-@keyframes opening-rest { 0% { translate: 0 40px; opacity: 0; } 100% { translate: 0 0; opacity: 1; } }
 }
 </style>
-<style data-8b-part="scene:services">
+<style data-8b-part="scene:services" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] #services .sv__list > li { view-timeline: --services-item block; view-timeline-inset: 0; }
-[data-8b-live] #services .sv__list > li > .sv__pic, [data-8b-live] #services .sv__list > li > .sv__pic > img, [data-8b-live] #services .sv__list > li > .sv__word > span { animation-timeline: --services-item; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); animation-fill-mode: both; }
-[data-8b-live] #services .sv__list > li > .sv__pic { animation-name: services-figure-sv-pic-clippath; animation-range: cover 25% cover 78%; }
-[data-8b-live] #services .sv__list > li > .sv__pic > img { animation-name: services-figure-sv-pic-img-scale; animation-range: cover 25% cover 78%; transform: none; }
-[data-8b-live] #services .sv__list > li > .sv__word > span { animation-name: services-h3-sv-word-span-translate, services-h3-sv-word-span-color; animation-range: cover 25% cover 41%, cover 25% cover 78%; transform: none; }
+html { --ease-power2-inout: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); }
+#services .sv__list > li { view-timeline: --services-item block; view-timeline-inset: 0; }
+#services .sv__list > li > .sv__pic, #services .sv__list > li > .sv__pic > img, #services .sv__list > li > .sv__word > span { animation-timeline: --services-item; animation-timing-function: var(--ease-power2-inout); animation-fill-mode: both; }
+#services .sv__list > li > .sv__pic { animation-name: services-figure-sv-pic-clippath; animation-range: cover 25% cover 78%; }
+#services .sv__list > li > .sv__pic > img { animation-name: services-figure-sv-pic-img-scale; animation-range: cover 25% cover 78%; transform: none; }
+#services .sv__list > li > .sv__word > span { animation-name: services-h3-sv-word-span-translate, services-h3-sv-word-span-color; animation-range: cover 25% cover 41%, cover 25% cover 78%; transform: none; }
 @keyframes services-figure-sv-pic-clippath { 0% { clip-path: inset(46% 0% round 26px); } 30.1887% { clip-path: inset(0% round 26px); } 30.1907% { clip-path: none; } 69.8113% { clip-path: none; } 69.8133% { clip-path: inset(0% round 26px); } 100% { clip-path: inset(46% 0% round 26px); } }
 @keyframes services-figure-sv-pic-img-scale { 0% { scale: 1.25; } 30.1887% { scale: 1; } 69.8113% { scale: 1; } 100% { scale: 1.25; } }
-@keyframes services-h3-sv-word-span-translate { 0% { translate: 0px 0px; } 100% { translate: min(3vw, 48px) 0px; } }
+@keyframes services-h3-sv-word-span-translate { 0% { translate: 0px 0px; } 100% { translate: 3vw 0px; } }
 @keyframes services-h3-sv-word-span-color { 0% { color: var(--color-8); } 30.1887% { color: var(--color-2); } 69.8113% { color: var(--color-2); } 100% { color: var(--color-8); } }
 }
-</style>
-<style data-8b-part="scene:visit">
-@layer scenes {
-[data-8b-live] #visit .vi__track { view-timeline: --visit-t block; view-timeline-inset: 0; }
-[data-8b-live] #visit .vi__fill { animation: visit-fill auto linear both; animation-timeline: --visit-t; animation-range: cover 38vh cover calc(100% - 62vh); }
-@keyframes visit-fill { 0% { clip-path: inset(0% 0% 100% 0%); } 100% { clip-path: inset(0% 0% 0% 0%); } }
 }
 </style>
-<style data-8b-part="scene:work">
+<style data-8b-part="scene:work" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] #work { timeline-scope: --work-t2, --work-t3, --work-t4; }
-[data-8b-live] #work .wk__stack > li { view-timeline-inset: 0; }
-[data-8b-live] #work .wk__stack > li:nth-of-type(-n+3), [data-8b-live] #work .wk__stack > li > .wk__band > img, [data-8b-live] #work .wk__stack > li:nth-of-type(-n+3) > .wk__dim { animation-timing-function: linear; animation-fill-mode: both; }
-[data-8b-live] #work .wk__stack > li:nth-of-type(1) { view-timeline: --work-item block; animation-name: work-li-wk-card-scale; animation-timeline: --work-t2; animation-range: cover 0% cover calc(100vh - 30px); transform: none; transform-origin: 50% 0%; }
-[data-8b-live] #work .wk__stack > li:nth-of-type(2) { view-timeline: --work-item block, --work-t2 block; animation-name: work-li-wk-card-scale; animation-timeline: --work-t3; animation-range: cover 0% cover calc(100vh - 44px); transform: none; transform-origin: 50% 0%; }
-[data-8b-live] #work .wk__stack > li:nth-of-type(3) { view-timeline: --work-item block, --work-t3 block; animation-name: work-li-wk-card-scale; animation-timeline: --work-t4; animation-range: cover 0% cover calc(100vh - 58px); transform: none; transform-origin: 50% 0%; }
-[data-8b-live] #work .wk__stack > li:nth-of-type(4) { view-timeline: --work-item block, --work-t4 block; }
-[data-8b-live] #work .wk__stack > li > .wk__band > img { animation-name: work-figure-wk-band-img-translate; animation-timeline: --work-item; animation-range: cover 0% cover calc(100vh - 16px - 14px * var(--i)); transform: none; scale: 1.12; }
-[data-8b-live] #work .wk__stack > li:nth-of-type(-n+3) > .wk__dim { animation-name: work-div-wk-dim-opacity; }
-[data-8b-live] #work .wk__stack > li:nth-of-type(1) > .wk__dim { animation-timeline: --work-t2; animation-range: cover 0% cover calc(100vh - 30px); }
-[data-8b-live] #work .wk__stack > li:nth-of-type(2) > .wk__dim { animation-timeline: --work-t3; animation-range: cover 0% cover calc(100vh - 44px); }
-[data-8b-live] #work .wk__stack > li:nth-of-type(3) > .wk__dim { animation-timeline: --work-t4; animation-range: cover 0% cover calc(100vh - 58px); }
+#work { timeline-scope: --work-t2, --work-t3, --work-t4; }
+#work .wk__stack > li { view-timeline-inset: 0; }
+#work .wk__stack > li:nth-of-type(-n+3), #work .wk__stack > li > .wk__band > img, #work .wk__stack > li:nth-of-type(-n+3) > .wk__dim { animation-timing-function: linear; animation-fill-mode: both; }
+#work .wk__stack > li:nth-of-type(1) { view-timeline: --work-item block; animation-name: work-li-wk-card-scale; animation-timeline: --work-t2; animation-range: cover 0% cover calc(100vh - 30px); transform: none; transform-origin: 50% 0%; }
+#work .wk__stack > li:nth-of-type(2) { view-timeline: --work-item block, --work-t2 block; animation-name: work-li-wk-card-scale; animation-timeline: --work-t3; animation-range: cover 0% cover calc(100vh - 44px); transform: none; transform-origin: 50% 0%; }
+#work .wk__stack > li:nth-of-type(3) { view-timeline: --work-item block, --work-t3 block; animation-name: work-li-wk-card-scale; animation-timeline: --work-t4; animation-range: cover 0% cover calc(100vh - 58px); transform: none; transform-origin: 50% 0%; }
+#work .wk__stack > li:nth-of-type(4) { view-timeline: --work-item block, --work-t4 block; }
+#work .wk__stack > li > .wk__band > img { animation-name: work-figure-wk-band-img-translate; animation-timeline: --work-item; animation-range: cover 0% cover calc(100vh - 16px - 14px * var(--i)); transform: none; scale: 1.12; }
+#work .wk__stack > li:nth-of-type(-n+3) > .wk__dim { animation-name: work-div-wk-dim-opacity; }
+#work .wk__stack > li:nth-of-type(1) > .wk__dim { animation-timeline: --work-t2; animation-range: cover 0% cover calc(100vh - 30px); }
+#work .wk__stack > li:nth-of-type(2) > .wk__dim { animation-timeline: --work-t3; animation-range: cover 0% cover calc(100vh - 44px); }
+#work .wk__stack > li:nth-of-type(3) > .wk__dim { animation-timeline: --work-t4; animation-range: cover 0% cover calc(100vh - 58px); }
 @keyframes work-figure-wk-band-img-translate { 0% { translate: 0px -7%; } 100% { translate: 0px 0px; } }
 @keyframes work-li-wk-card-scale { 0% { scale: 1; } 100% { scale: 0.93; } }
 @keyframes work-div-wk-dim-opacity { 0% { opacity: 0; } 100% { opacity: 0.4; } }
 }
+}
 </style>
-<style data-8b-part="scene:heat">
+<style data-8b-part="scene:heat" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] { --ease-power2-inout: linear(0, 0.0001, 0.0005, 0.0017, 0.004, 0.0078, 0.0135, 0.0214, 0.032, 0.0456, 0.0625, 0.0832, 0.108, 0.1373, 0.1715, 0.2109, 0.256, 0.3071, 0.3645, 0.4287, 0.5, 0.5713, 0.6355, 0.6929, 0.744, 0.7891, 0.8285, 0.8627, 0.892, 0.9168, 0.9375, 0.9544, 0.968, 0.9786, 0.9865, 0.9922, 0.996, 0.9983, 0.9995, 0.9999, 1); }
-[data-8b-live] #heat .ht__stage { view-timeline: --heat-t1 block; view-timeline-inset: 0; }
-[data-8b-live] #heat .ht__half--cold, [data-8b-live] #heat .ht__half--hot { animation-timeline: --heat-t1; animation-timing-function: var(--ease-power2-inout); animation-fill-mode: both; transform: none; }
-[data-8b-live] #heat .ht__pic > img { animation-name: heat-figure-ht-pic-img-scale; animation-timeline: --heat-t1; animation-timing-function: linear; animation-fill-mode: both; transform: none; }
+html { --ease-power2-inout: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); }
+#heat .ht__stage { view-timeline: --heat-t1 block; view-timeline-inset: 0; container-type: inline-size; }
+#heat .ht__half--cold, #heat .ht__half--hot { animation-timeline: --heat-t1; animation-timing-function: var(--ease-power2-inout); animation-fill-mode: both; transform: none; }
+#heat .ht__pic > img { animation-name: heat-figure-ht-pic-img-scale; animation-timeline: --heat-t1; animation-timing-function: linear; animation-fill-mode: both; transform: none; }
 @keyframes heat-div-ht-half-translate-d { 0% { translate: calc(60% + 12px) 0px; } 100% { translate: 0px 0px; } }
-@keyframes heat-div-ht-half-translate-m { 0% { translate: 0px calc((100vw - 2 * var(--space-1)) * .375 + 12px); } 100% { translate: 0px 0px; } }
+@keyframes heat-div-ht-half-translate-m { 0% { translate: 0px calc(37.5cqw + 12px); } 100% { translate: 0px 0px; } }
 @keyframes heat-div-ht-half-translate-2-d { 0% { translate: calc(-60% - 12px) 0px; } 100% { translate: 0px 0px; } }
-@keyframes heat-div-ht-half-translate-2-m { 0% { translate: 0px calc((100vw - 2 * var(--space-1)) * -.375 - 12px); } 100% { translate: 0px 0px; } }
+@keyframes heat-div-ht-half-translate-2-m { 0% { translate: 0px calc(-37.5cqw - 12px); } 100% { translate: 0px 0px; } }
 @keyframes heat-figure-ht-pic-img-scale { 0% { scale: 1.3; } 100% { scale: 1; } }
 @media (min-width: 861px) {
-  [data-8b-live] #heat .ht__half--cold { animation-name: heat-div-ht-half-translate-d; animation-range: cover 18vh cover calc(50% - 2vh); }
-  [data-8b-live] #heat .ht__half--hot { animation-name: heat-div-ht-half-translate-2-d; animation-range: cover 18vh cover calc(50% - 2vh); }
-  [data-8b-live] #heat .ht__pic > img { animation-range: cover 18vh cover calc(50% - 2vh); }
+  #heat .ht__half--cold { animation-name: heat-div-ht-half-translate-d; animation-range: cover 18vh cover calc(50% - 2vh); }
+  #heat .ht__half--hot { animation-name: heat-div-ht-half-translate-2-d; animation-range: cover 18vh cover calc(50% - 2vh); }
+  #heat .ht__pic > img { animation-range: cover 18vh cover calc(50% - 2vh); }
 }
 @media (max-width: 860px) {
-  [data-8b-live] #heat .ht__half--cold { animation-name: heat-div-ht-half-translate-m; animation-range: cover 18vh cover 88vh; }
-  [data-8b-live] #heat .ht__half--hot { animation-name: heat-div-ht-half-translate-2-m; animation-range: cover 18vh cover 88vh; }
-  [data-8b-live] #heat .ht__pic > img { animation-range: cover 18vh cover 88vh; }
+  #heat .ht__half--cold { animation-name: heat-div-ht-half-translate-m; animation-range: cover 18vh cover 88vh; }
+  #heat .ht__half--hot { animation-name: heat-div-ht-half-translate-2-m; animation-range: cover 18vh cover 88vh; }
+  #heat .ht__pic > img { animation-range: cover 18vh cover 88vh; }
 }
 }
-</style>
-<style data-8b-part="scene:reviews">
-@layer scenes {
 }
 </style>
-<style data-8b-part="scene:emergency">
+<style data-8b-part="scene:emergency" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] #emergency, [data-8b-live] #emergency .em__number > span, [data-8b-live] #emergency .m-star, [data-8b-live] #emergency-title { animation-timeline: --emergency-t1; animation-fill-mode: both; }
-[data-8b-live] #emergency { view-timeline: --emergency-t1 block; view-timeline-inset: 0; animation-name: emergency-emergency-backgroundcolor; animation-range: cover 5vh cover 50.5vh; animation-timing-function: linear; }
-[data-8b-live] #emergency .em__number > span { animation-name: emergency-a-em-number-span-scale, emergency-a-em-number-span-color; animation-range: cover 5vh cover 70vh; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); transform: none; }
-[data-8b-live] #emergency .m-star { animation-name: emergency-svg-m-star-rotate; animation-range: cover 5vh cover 70vh; animation-timing-function: linear; transform: none; }
-[data-8b-live] #emergency-title { animation-name: emergency-emergency-title-color; animation-range: cover 18vh cover 50.5vh; animation-timing-function: linear; }
+#emergency, #emergency .em__number > span, #emergency .m-star, #emergency-title { animation-timeline: --emergency-t1; animation-fill-mode: both; }
+#emergency { view-timeline: --emergency-t1 block; view-timeline-inset: 0; animation-name: emergency-emergency-backgroundcolor; animation-range: cover 5vh cover 50.5vh; animation-timing-function: linear; }
+#emergency .em__number > span { animation-name: emergency-a-em-number-span-scale, emergency-a-em-number-span-color; animation-range: cover 5vh cover 70vh; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); transform: none; }
+#emergency .m-star { animation-name: emergency-svg-m-star-rotate; animation-range: cover 5vh cover 70vh; animation-timing-function: linear; transform: none; }
+#emergency-title { animation-name: emergency-emergency-title-color; animation-range: cover 18vh cover 50.5vh; animation-timing-function: linear; }
 @keyframes emergency-emergency-backgroundcolor { 0% { background-color: var(--color-1); } 100% { background-color: var(--color-2); } }
 @keyframes emergency-a-em-number-span-scale { 0% { scale: 0.62; } 100% { scale: 1; } }
 @keyframes emergency-a-em-number-span-color { 0% { color: var(--color-2); } 100% { color: var(--color-3); } }
 @keyframes emergency-svg-m-star-rotate { 0% { rotate: -120deg; } 100% { rotate: 0deg; } }
 @keyframes emergency-emergency-title-color { 0% { color: var(--color-2); } 100% { color: var(--color-5); } }
 }
-</style>
-<style data-8b-part="scene:contact">
-@layer scenes {
-[data-8b-live] #contact .ct__frame { view-timeline: --contact-t block; view-timeline-inset: 0; }
-[data-8b-live] #contact .ct__band, [data-8b-live] #contact .ct__band > img { animation-duration: auto; animation-fill-mode: both; animation-timeline: --contact-t; animation-range: cover 8vh cover 66vh; animation-timing-function: linear; }
-[data-8b-live] #contact .ct__band { animation-name: contact-band, contact-rest; animation-range: cover 8vh cover 66vh, cover 63.1vh cover 66vh; animation-fill-mode: both, forwards; }
-[data-8b-live] #contact .ct__band > img { animation-name: contact-img; }
-@keyframes contact-band { 0% { clip-path: inset(-16% calc(var(--space-1) * -1) round 0px); overflow: visible; border-radius: 0; background: transparent; animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0); } 50% { clip-path: inset(-8% calc(var(--space-1) * -.5) round calc(var(--radius-1) * .5)); overflow: visible; border-radius: 0; background: transparent; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); } 100% { clip-path: inset(0% 0px round var(--radius-1)); overflow: visible; border-radius: 0; background: transparent; } }
-@keyframes contact-rest { 0%, 100% { clip-path: none; overflow: hidden; border-radius: var(--radius-1); background: var(--color-2); } }
-@keyframes contact-img { 0% { scale: 1.3728; animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0); } 50% { scale: 1.1864; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); } 100% { scale: 1; } }
 }
 </style>
-<script data-8b-part="motion-gate">
-if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.supports('animation-timeline: view()')) document.documentElement.setAttribute('data-8b-live', '');
-</script>
+<style data-8b-part="scene:opening" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@property --opening-q { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --opening-k { syntax: '<number>'; inherits: true; initial-value: 1; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer sections {
+  #opening .op__line > span { animation: op-rise .9s cubic-bezier(.2, .7, .1, 1) backwards; }
+  #opening .op__l2 > span { animation-delay: .08s; }
+  #opening .op__l3 > span { animation-delay: .16s; }
+  #opening .op__tag > *, #opening .op__note > span, #opening .op__cta > span { animation: op-rise .8s .25s cubic-bezier(.2, .7, .1, 1) backwards; }
+  #opening .op__drift { animation: op-drift 7s ease-in-out infinite alternate; }
+  #opening .op__star .m-star { animation: op-spin 24s linear infinite; }
+}
+@layer scenes {
+  #opening { --opening-h: max(100svh, 540px); view-timeline: --opening-run block; }
+  #opening .op__band, #opening .op__drift > img, #opening .op__shade, #opening .op__second, #opening .op__title .op__line, #opening .op__tag, #opening .op__note, #opening .op__cta, #opening .op__star, #opening .op__title2 .op__line, #opening .op__tag2, #opening .op__sides { animation-duration: auto; animation-timeline: --opening-run; animation-fill-mode: both; }
+  #opening .op__frame { animation-name: op-frame, opening-q, opening-k; animation-duration: 1.1s, auto, auto; animation-delay: 0s; animation-timeline: auto, --opening-run, --opening-run; animation-range: normal, contain calc(var(--opening-h) * 0) contain calc(var(--opening-h) * 0.560748), contain calc(var(--opening-h) * 0.280374) contain calc(var(--opening-h) * 0.560748); animation-timing-function: cubic-bezier(.2, .7, .1, 1), linear(0, 0.0001 2.5%, 0.0005 5%, 0.0017 7.5%, 0.004 10%, 0.0078 12.5%, 0.0135 15%, 0.0214 17.5%, 0.032 20%, 0.0456 22.5%, 0.0625 25%, 0.0832 27.5%, 0.108 30%, 0.1373 32.5%, 0.1715 35%, 0.2109 37.5%, 0.256 40%, 0.3071 42.5%, 0.3645 45%, 0.4287 47.5%, 0.5 50%, 0.5713 52.5%, 0.6355 55%, 0.6929 57.5%, 0.744 60%, 0.7891 62.5%, 0.8285 65%, 0.8627 67.5%, 0.892 70%, 0.9168 72.5%, 0.9375 75%, 0.9544 77.5%, 0.968 80%, 0.9786 82.5%, 0.9865 85%, 0.9922 87.5%, 0.996 90%, 0.9983 92.5%, 0.9995 95%, 0.9999 97.5%, 1), linear; animation-fill-mode: backwards, both, both; }
+  #opening .op__band { overflow: visible; border-radius: 0; background: transparent; clip-path: inset(calc(-1 * var(--opening-q) * var(--op-nav, 64px)) calc(-1 * var(--opening-q) * var(--space-1)) calc(-1 * var(--opening-q) * (var(--opening-h) - var(--op-nav, 64px) - 100%)) round calc(var(--opening-k) * var(--radius-1))); animation-name: opening-band-rest; animation-range: contain 0.5px contain 1px; animation-timing-function: linear; }
+  #opening .op__drift { container-type: size; }
+  #opening .op__drift > img {
+    --opening-r: calc(attr(width type(<number>), 16) / attr(height type(<number>), 9));
+    --opening-w0: max(100cqw, 100cqh * var(--opening-r));
+    --opening-w1: max(100cqw + 2 * var(--space-1), var(--opening-h) * var(--opening-r));
+    --opening-iw: calc(var(--opening-w0) + (var(--opening-w1) - var(--opening-w0)) * var(--opening-q));
+    inset: auto; max-width: none; object-fit: fill;
+    width: var(--opening-iw); height: calc(var(--opening-iw) / var(--opening-r));
+    left: calc((100cqw - var(--opening-iw)) / 2);
+    top: calc(100cqh / 2 * (1 - var(--opening-q)) + (var(--opening-h) / 2 - var(--op-nav, 64px)) * var(--opening-q) - var(--opening-iw) / var(--opening-r) / 2);
+    animation-name: opening-box-rest; animation-range: contain 0.5px contain 1px; animation-timing-function: linear;
+  }
+  #opening .op__shade { inset: auto; left: calc(-1 * var(--space-1)); top: calc(-1 * var(--op-nav, 64px)); width: calc(100% + 2 * var(--space-1)); height: var(--opening-h); animation-name: opening-box-rest, opening-shade; animation-timeline: --opening-run, --opening-run; animation-range: contain 0.5px contain 1px, contain calc(var(--opening-h) * 0.233645) contain calc(var(--opening-h) * 0.654206); animation-timing-function: linear, linear; }
+  #opening .op__second { background-color: transparent; animation-name: opening-second-rest; animation-range: contain 0.5px contain 1px; animation-timing-function: linear; }
+  #opening .op__star { animation-name: opening-star; animation-range: contain calc(var(--opening-h) * 0) contain calc(var(--opening-h) * 0.420561); animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0.3333); }
+  #opening .op__title .op__line { animation-name: opening-line-left; animation-range: contain calc(var(--opening-h) * 0.037383 * (sibling-index() - 1)) contain calc(var(--opening-h) * (0.373832 + 0.037383 * (sibling-index() - 1))); animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0); }
+  #opening .op__title .op__line:nth-child(even) { animation-name: opening-line-right; }
+  #opening .op__tag, #opening .op__note, #opening .op__cta { animation-name: opening-aside; animation-timing-function: linear; }
+  #opening .op__tag { animation-range: contain calc(var(--opening-h) * 0) contain calc(var(--opening-h) * 0.205607); }
+  #opening .op__note { animation-range: contain calc(var(--opening-h) * 0.028037) contain calc(var(--opening-h) * 0.233645); }
+  #opening .op__cta { animation-range: contain calc(var(--opening-h) * 0.056075) contain calc(var(--opening-h) * 0.261682); }
+  #opening .op__title2 .op__line { animation-name: opening-line2-left; animation-range: contain calc(var(--opening-h) * (0.514019 + 0.056075 * (sibling-index() - 1))) contain calc(var(--opening-h) * (0.88785 + 0.056075 * (sibling-index() - 1))); animation-timing-function: linear(0, 0.0963 2.5%, 0.1855 5%, 0.2679 7.5%, 0.3439 10%, 0.4138 12.5%, 0.478 15%, 0.5367 17.5%, 0.5904 20%, 0.6392 22.5%, 0.6836 25%, 0.7237 27.5%, 0.7599 30%, 0.7924 32.5%, 0.8215 35%, 0.8474 37.5%, 0.8704 40%, 0.8907 42.5%, 0.9085 45%, 0.924 47.5%, 0.9375 50%, 0.9491 52.5%, 0.959 55%, 0.9674 57.5%, 0.9744 60%, 0.9802 62.5%, 0.985 65%, 0.9888 67.5%, 0.9919 70%, 0.9943 72.5%, 0.9961 75%, 0.9974 77.5%, 0.9984 80%, 0.9991 82.5%, 0.9995 85%, 0.9998 87.5%, 0.9999 90%, 1 92.5%, 1); }
+  #opening .op__title2 .op__line:nth-child(even) { animation-name: opening-line2-right; }
+  #opening .op__tag2, #opening .op__sides { animation-name: opening-rest2; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); }
+  #opening .op__tag2 { animation-range: contain calc(var(--opening-h) * 0.700935) contain calc(var(--opening-h) * 0.934579); }
+  #opening .op__sides { animation-range: contain calc(var(--opening-h) * 0.747664) contain calc(var(--opening-h) * 0.981308); }
+  @media (max-width: 760px) {
+    #opening { --opening-h: max(100svh, 600px); }
+  }
+@keyframes opening-q { 0% { --opening-q: 0; } 100% { --opening-q: 1; } }
+@keyframes opening-k { 0% { --opening-k: 1; } 100% { --opening-k: 0; } }
+@keyframes opening-band-rest { 0% { overflow: hidden; border-radius: var(--radius-1); background-color: var(--color-2); clip-path: none; } }
+@keyframes opening-box-rest { 0% { left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; } }
+@keyframes opening-second-rest { 0% { background-color: var(--color-2); } }
+@keyframes opening-shade { 0% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes opening-star { 0% { rotate: 0deg; scale: 1; opacity: 1; } 100% { rotate: 150deg; scale: 2.6; opacity: 0; } }
+@keyframes opening-line-left { 0% { translate: 0 0; } 100% { translate: -115% 0; } }
+@keyframes opening-line-right { 0% { translate: 0 0; } 100% { translate: 115% 0; } }
+@keyframes opening-aside { 0% { translate: 0 0; opacity: 1; } 100% { translate: 0 50px; opacity: 0; } }
+@keyframes opening-line2-left { 0% { translate: -70% 0; opacity: 0; } 100% { translate: 0 0; opacity: 1; } }
+@keyframes opening-line2-right { 0% { translate: 70% 0; opacity: 0; } 100% { translate: 0 0; opacity: 1; } }
+@keyframes opening-rest2 { 0% { translate: 0 40px; opacity: 0; } 100% { translate: 0 0; opacity: 1; } }
+}
+}
+</style>
+<style data-8b-part="scene:visit" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer scenes {
+  #visit .vi__track { view-timeline: --visit-track block; }
+  #visit .vi__fill { animation-name: visit-fill; animation-duration: auto; animation-timeline: --visit-track; animation-range: cover 38vh cover calc(100% - 62vh); animation-timing-function: linear; animation-fill-mode: both; }
+  #visit .vi__step:has(> .vi__mark.is-in) .vi__num { background: var(--color-2); color: var(--color-5); }
+  #visit .vi__step:not(:has(> .vi__mark.is-in)) .vi__body { color: var(--color-8); }
+  #visit .vi__step:not(:has(> .vi__mark.is-in)) .vi__num { border-color: var(--color-7); color: var(--color-8); }
+@keyframes visit-fill { 0% { clip-path: inset(0% 0% 100% 0%); } 100% { clip-path: inset(0% 0% 0% 0%); } }
+}
+}
+</style>
+<style data-8b-part="scene:contact" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@property --contact-p { syntax: '<number>'; inherits: true; initial-value: 1; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer scenes {
+  #contact { timeline-scope: --contact-band; }
+  #contact .ct__frame { animation-name: contact-p; animation-duration: auto; animation-timeline: --contact-band; animation-range: cover 8vh cover 66vh; animation-timing-function: linear(0, 0.0001 2.5%, 0.0005 5%, 0.0017 7.5%, 0.004 10%, 0.0078 12.5%, 0.0135 15%, 0.0214 17.5%, 0.032 20%, 0.0456 22.5%, 0.0625 25%, 0.0832 27.5%, 0.108 30%, 0.1373 32.5%, 0.1715 35%, 0.2109 37.5%, 0.256 40%, 0.3071 42.5%, 0.3645 45%, 0.4287 47.5%, 0.5 50%, 0.5713 52.5%, 0.6355 55%, 0.6929 57.5%, 0.744 60%, 0.7891 62.5%, 0.8285 65%, 0.8627 67.5%, 0.892 70%, 0.9168 72.5%, 0.9375 75%, 0.9544 77.5%, 0.968 80%, 0.9786 82.5%, 0.9865 85%, 0.9922 87.5%, 0.996 90%, 0.9983 92.5%, 0.9995 95%, 0.9999 97.5%, 1); animation-fill-mode: both; }
+  #contact .ct__band { view-timeline: --contact-band block; overflow: visible; border-radius: 0; background: transparent; clip-path: inset(calc(-16% * var(--contact-p)) calc(-1 * var(--space-1) * var(--contact-p)) round calc(var(--radius-1) * (1 - var(--contact-p)))); animation-name: contact-rest; animation-duration: auto; animation-timeline: --contact-band; animation-range: cover 63.1vh cover calc(63.1vh + 1px); animation-timing-function: linear; animation-fill-mode: both; }
+  #contact .ct__band > img { animation-name: contact-img; animation-duration: auto; animation-timeline: --contact-band; animation-range: cover 8vh cover 66vh; animation-timing-function: linear(0, 0.0001 2.5%, 0.0005 5%, 0.0017 7.5%, 0.004 10%, 0.0078 12.5%, 0.0135 15%, 0.0214 17.5%, 0.032 20%, 0.0456 22.5%, 0.0625 25%, 0.0832 27.5%, 0.108 30%, 0.1373 32.5%, 0.1715 35%, 0.2109 37.5%, 0.256 40%, 0.3071 42.5%, 0.3645 45%, 0.4287 47.5%, 0.5 50%, 0.5713 52.5%, 0.6355 55%, 0.6929 57.5%, 0.744 60%, 0.7891 62.5%, 0.8285 65%, 0.8627 67.5%, 0.892 70%, 0.9168 72.5%, 0.9375 75%, 0.9544 77.5%, 0.968 80%, 0.9786 82.5%, 0.9865 85%, 0.9922 87.5%, 0.996 90%, 0.9983 92.5%, 0.9995 95%, 0.9999 97.5%, 1); animation-fill-mode: both; }
+@keyframes contact-p { 0% { --contact-p: 1; } 100% { --contact-p: 0; } }
+@keyframes contact-rest { 100% { overflow: hidden; border-radius: var(--radius-1); background-color: var(--color-2); clip-path: none; } }
+@keyframes contact-img { 0% { scale: 1.3728; } 100% { scale: 1; } }
+}
+}
+</style>
+<style data-8b-part="scene:reviews" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer scenes {
+  #reviews .rv__viewport { overflow: clip; padding: 0; }
+  #reviews .rv__row { display: flex; gap: 0; width: max-content; animation: rv-loop 70s linear infinite; }
+  #reviews .rv__item { width: clamp(280px, 30vw, 400px); padding-left: 14px; }
+  #reviews .rv__viewport:hover .rv__row, #reviews .rv__viewport:focus-within .rv__row { animation-play-state: paused; }
+}
+}
+</style>
 </head>
 <body>
 <!-- navigation: fixed row of outlined pills: wordmark, area select, four section links, phone and a black Book a visit; Menu pill and full-screen overlay on phones; hides on scroll down -->
-<header id="navigation" data-8b-section="navigation">
+<header id="navigation" data-8b-section="navigation" data-8b-bar="hide" data-8b-bar-after="72px">
   <nav class="nav__bar" aria-label="Main">
     <a class="m-btn-3 nav__brand" href="#opening"><span>Ferrule<sup>®</sup></span></a>
     <label class="m-field-2 nav__area"><span class="visually-hidden">Your area</span><select class="m-field-2__select" data-area-select>
@@ -749,14 +781,14 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     </ul>
     <a data-8b-placeholder="phone" class="m-btn-3 nav__phone" href="tel:+441140000000"><span>0114 000 0000</span></a>
     <a class="m-btn-2 nav__book" href="#contact"><span>Book a visit</span></a>
-    <button class="m-btn-3 nav__menu" type="button" aria-expanded="false" aria-controls="menu"><span>Menu</span></button>
+    <button class="m-btn-3 nav__menu" type="button" popovertarget="menu"><span>Menu</span></button>
   </nav>
-  <div class="nav__overlay" id="menu" hidden>
+  <div class="nav__overlay" id="menu" popover>
     <div class="nav__overlay-top">
       <a class="m-btn-3 nav__brand" href="#opening"><span>Ferrule<sup>®</sup></span></a>
-      <button class="m-icon-btn nav__close" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <button class="m-icon-btn nav__close" type="button" aria-label="Close menu" popovertarget="menu" popovertargetaction="hide" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </div>
-    <ul class="nav__overlay-links" data-8b-items=":scope > li">
+    <ul class="nav__overlay-links" data-8b-items>
       <li><a class="m-text-2" href="#services">Services</a></li>
       <li><a class="m-text-2" href="#prices">Prices</a></li>
       <li><a class="m-text-2" href="#visit">How a visit goes</a></li>
@@ -772,7 +804,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 </header>
 <main>
 <!-- opening: two screens: a wide rounded photo band over a three-line staggered uppercase headline with an orange tagline, a note, the asterisk and a Book a visit button, then a dark screen with a statement and the cold side and hot side lists (animation: scene:opening) -->
-<section id="opening" class="l-clip" data-8b-section="opening" aria-labelledby="opening-title">
+<section id="opening" class="l-clip" data-8b-section="opening" aria-labelledby="opening-title" style="--op-nav: 64px">
   <div class="op__first">
     <div class="op__spacer" aria-hidden="true"></div>
     <div class="op__frame">
@@ -815,44 +847,44 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 <!-- services: index of seven services as giant words, each with a note, a price tag and a panoramic photo strip (animation: scene:services) -->
 <section id="services" class="l-clip" data-8b-section="services" aria-labelledby="services-title">
   <div class="sv__head">
-    <h2 class="sv__title m-text-2" id="services-title" data-8b-motion="relay" data-8b-items=":scope > span"><span style="--len:11">What we fix</span><span style="--len:7">and fit</span></h2>
+    <h2 class="sv__title m-text-2" id="services-title" data-8b-motion="relay"><span style="--len:11">What we fix</span><span style="--len:7">and fit</span></h2>
     <p class="sv__lead m-text-6">Seven kinds of work, one firm and one phone number. Each one starts with a survey and a quote in writing.</p>
   </div>
-  <ol class="sv__list" data-8b-items=":scope > li">
+  <ol class="sv__list" data-8b-items>
     <li class="sv__row">
       <h3 class="sv__word m-text-2" style="--len:7"><span>Boilers</span></h3>
       <div class="sv__info"><p class="m-text-4">Combi, system and regular boilers fitted, serviced and repaired, with the manufacturer's warranty registered for you.</p><span class="m-badge">From £2,450 fitted</span></div>
-      <figure class="sv__pic m-band"><img src="https://images.unsplash.com/photo-1667264921635-0fdd6bab6174?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8M3x8Ym9pbGVyJTIwaW5zdGFsbGF0aW9ufGVufDF8MHx8fDE3OTE0MDUwOTN8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=720&q=60" width="1600" height="1067" alt="Copper flow and return pipes packed around a boiler's pump" loading="lazy"></figure>
+      <figure class="sv__pic m-band"><img src="https://images.unsplash.com/photo-1667264921635-0fdd6bab6174?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8M3x8Ym9pbGVyJTIwaW5zdGFsbGF0aW9ufGVufDF8MHx8fDE3OTE0MDUwOTN8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=580&q=60" width="1600" height="1067" alt="Copper flow and return pipes packed around a boiler's pump" loading="lazy"></figure>
     </li>
     <li class="sv__row">
       <h3 class="sv__word m-text-2" style="--len:9"><span>Radiators</span></h3>
       <div class="sv__info"><p class="m-text-4">New radiators and valves, cold spots chased down, systems balanced so every room warms at the same pace.</p><span class="m-badge">From £190 a swap</span></div>
-      <figure class="sv__pic m-band"><img src="https://images.unsplash.com/photo-1669725341213-7379ff6c90d5?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8cmFkaWF0b3J8ZW58MXwwfHx8MTc5MTQwNjE2MXww&ixlib=rb-4.1.0&auto=format&fit=crop&w=720&q=60" width="1600" height="1065" alt="A white panel radiator under a window in a quiet room" loading="lazy"></figure>
+      <figure class="sv__pic m-band"><img src="https://images.unsplash.com/photo-1669725341213-7379ff6c90d5?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8cmFkaWF0b3J8ZW58MXwwfHx8MTc5MTQwNjE2MXww&ixlib=rb-4.1.0&auto=format&fit=crop&w=580&q=60" width="1600" height="1065" alt="A white panel radiator under a window in a quiet room" loading="lazy"></figure>
     </li>
     <li class="sv__row">
       <h3 class="sv__word m-text-2" style="--len:10"><span>Underfloor</span></h3>
       <div class="sv__info"><p class="m-text-4">Wet underfloor heating laid in screed or on overlay boards, with a thermostat for every room.</p><span class="m-badge">Priced per room</span></div>
-      <figure class="sv__pic m-band"><img src="https://images.unsplash.com/photo-1667491295131-c6ccecd35f65?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8dW5kZXJmbG9vciUyMGhlYXRpbmclMjBwaXBlc3xlbnwxfDB8fHwxNzkxNDA1MDEzfDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=720&q=60" width="1600" height="1067" alt="Blue and red underfloor heating pipes clipped across a floor before the screed" loading="lazy"></figure>
+      <figure class="sv__pic m-band"><img src="https://images.unsplash.com/photo-1667491295131-c6ccecd35f65?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8dW5kZXJmbG9vciUyMGhlYXRpbmclMjBwaXBlc3xlbnwxfDB8fHwxNzkxNDA1MDEzfDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=580&q=60" width="1600" height="1067" alt="Blue and red underfloor heating pipes clipped across a floor before the screed" loading="lazy"></figure>
     </li>
     <li class="sv__row">
       <h3 class="sv__word m-text-2" style="--len:5"><span>Leaks</span></h3>
       <div class="sv__info"><p class="m-text-4">From a dripping trap to a burst main: traced, isolated and fixed, usually on the first visit.</p><span class="m-badge">From £140</span></div>
-      <figure class="sv__pic m-band"><img src="https://images.unsplash.com/photo-1637939157381-fe0d03755314?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NXx8ZHJpcHBpbmclMjB0YXB8ZW58MXwwfHx8MTc5MTQwNjE2Mnww&ixlib=rb-4.1.0&auto=format&fit=crop&w=720&q=60" width="1600" height="1067" alt="A drop of water hanging from a chrome tap against a brick wall" loading="lazy" data-pos="top"></figure>
+      <figure class="sv__pic m-band"><img src="https://images.unsplash.com/photo-1637939157381-fe0d03755314?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NXx8ZHJpcHBpbmclMjB0YXB8ZW58MXwwfHx8MTc5MTQwNjE2Mnww&ixlib=rb-4.1.0&auto=format&fit=crop&w=580&q=60" width="1600" height="1067" alt="A drop of water hanging from a chrome tap against a brick wall" loading="lazy" data-pos="top"></figure>
     </li>
     <li class="sv__row">
       <h3 class="sv__word m-text-2" style="--len:9"><span>Bathrooms</span></h3>
       <div class="sv__info"><p class="m-text-4">Showers, baths, toilets and full refits, with the pipework finished before the tiler arrives.</p><span class="m-badge">Quoted after a survey</span></div>
-      <figure class="sv__pic m-band"><img src="https://images.unsplash.com/photo-1685949546169-0d6e2505acae?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NXx8d2Fsay1pbiUyMHNob3dlcnxlbnwxfDB8fHwxNzkxNDA2MTYzfDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=720&q=60" width="1600" height="1067" alt="A brass hand shower spraying water across a tiled wall" loading="lazy"></figure>
+      <figure class="sv__pic m-band"><img src="https://images.unsplash.com/photo-1685949546169-0d6e2505acae?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NXx8d2Fsay1pbiUyMHNob3dlcnxlbnwxfDB8fHwxNzkxNDA2MTYzfDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=580&q=60" width="1600" height="1067" alt="A brass hand shower spraying water across a tiled wall" loading="lazy"></figure>
     </li>
     <li class="sv__row">
       <h3 class="sv__word m-text-2" style="--len:9"><span>Cylinders</span></h3>
       <div class="sv__info"><p class="m-text-4">Vented and unvented hot water cylinders swapped in a day, with the G3 paperwork done.</p><span class="m-badge">From £1,650</span></div>
-      <figure class="sv__pic m-band"><img src="https://images.unsplash.com/photo-1594233078955-e1f73a02ebb2?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8Ym9pbGVyfGVufDF8MXx8fDE3OTE0MDUwNjR8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=720&q=60" width="1600" height="2000" alt="A copper hot water cylinder mounted on a pale wall" loading="lazy"></figure>
+      <figure class="sv__pic m-band"><img src="https://images.unsplash.com/photo-1594233078955-e1f73a02ebb2?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8Ym9pbGVyfGVufDF8MXx8fDE3OTE0MDUwNjR8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=580&q=60" width="1600" height="2000" alt="A copper hot water cylinder mounted on a pale wall" loading="lazy"></figure>
     </li>
     <li class="sv__row">
       <h3 class="sv__word m-text-2" style="--len:10"><span>Heat pumps</span></h3>
       <div class="sv__info"><p class="m-text-4">Air source surveys and installs, sized room by room, with the £7,500 grant application handled.</p><span class="m-badge">Survey free</span></div>
-      <figure class="sv__pic m-band"><img src="https://images.unsplash.com/photo-1776860150272-653efc74193c?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8M3x8aGVhdCUyMHB1bXAlMjBvdXRkb29yJTIwdW5pdHxlbnwxfDB8fHwxNzkxNDA0OTk0fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=720&q=60" width="1600" height="1203" alt="An air source heat pump on the lawn beside a modern stone-clad house" loading="lazy"></figure>
+      <figure class="sv__pic m-band"><img src="https://images.unsplash.com/photo-1776860150272-653efc74193c?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8M3x8aGVhdCUyMHB1bXAlMjBvdXRkb29yJTIwdW5pdHxlbnwxfDB8fHwxNzkxNDA0OTk0fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=580&q=60" width="1600" height="1203" alt="An air source heat pump on the lawn beside a modern stone-clad house" loading="lazy"></figure>
     </li>
   </ol>
 </section>
@@ -860,11 +892,11 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 <section id="prices" class="l-clip" data-8b-section="prices" aria-labelledby="prices-title">
   <div class="pr__grid">
     <div class="pr__side">
-      <h2 class="pr__title m-text-2" id="prices-title" data-8b-motion="relay" data-8b-items=":scope > span"><span style="--len:9">Prices we</span><span style="--len:14">put in writing</span></h2>
+      <h2 class="pr__title m-text-2" id="prices-title" data-8b-motion="relay"><span style="--len:9">Prices we</span><span style="--len:14">put in writing</span></h2>
       <p class="pr__lead m-text-6">The number on the quote is the number on the invoice. No padded callouts, no surprises once the floorboards are up.</p>
       <div class="pr__mark"><svg class="m-star" viewBox="-60 -60 120 120" aria-hidden="true"><path d="M-13 -22.52L-13 -44A13 13 0 0 1 13 -44L13 -22.52L31.61 -33.26A13 13 0 0 1 44.61 -10.74L26 0L44.61 10.74A13 13 0 0 1 31.61 33.26L13 22.52L13 44A13 13 0 0 1 -13 44L-13 22.52L-31.61 33.26A13 13 0 0 1 -44.61 10.74L-26 0L-44.61 -10.74A13 13 0 0 1 -31.61 -33.26Z"/></svg><p class="m-text-4">Prices include VAT and the parts named. If we find something else, we stop, show you and quote it before going on.</p></div>
     </div>
-    <dl class="pr__board" data-8b-items=":scope > .pr__row">
+    <dl class="pr__board" data-8b-items>
       <div class="pr__row"><dt class="pr__name m-text-5">Boiler service <span class="m-badge-3">Most booked</span></dt><dd class="pr__dots" data-8b-motion="leader" aria-hidden="true" data-8b-enter="92%"></dd><dd class="pr__price m-text-5">£95</dd><dd class="pr__note m-text-4">Annual service with flue gas analysis and the warranty stamp.</dd></div>
       <div class="pr__row"><dt class="pr__name m-text-5">Landlord gas certificate</dt><dd class="pr__dots" data-8b-motion="leader" aria-hidden="true" data-8b-enter="92%"></dd><dd class="pr__price m-text-5">£79</dd><dd class="pr__note m-text-4">CP12 for one boiler and up to three gas appliances.</dd></div>
       <div class="pr__row"><dt class="pr__name m-text-5">Callout, first hour</dt><dd class="pr__dots" data-8b-motion="leader" aria-hidden="true" data-8b-enter="92%"></dd><dd class="pr__price m-text-5">£85</dd><dd class="pr__note m-text-4">Then £20 a quarter hour. The same rate at weekends.</dd></div>
@@ -879,27 +911,27 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 <!-- visit: five steps of a visit zig-zagging either side of a vertical line that fills from blue to orange (animation: scene:visit) -->
 <section id="visit" class="l-clip" data-8b-section="visit" aria-labelledby="visit-title">
   <div class="vi__head">
-    <h2 class="vi__title m-text-2" id="visit-title" data-8b-motion="relay" data-8b-items=":scope > span"><span style="--len:11">How a visit</span><span style="--len:4">goes</span></h2>
+    <h2 class="vi__title m-text-2" id="visit-title" data-8b-motion="relay"><span style="--len:11">How a visit</span><span style="--len:4">goes</span></h2>
     <p class="vi__lead m-text-6">Five steps, the same on a dripping tap as on a new heating system.</p>
   </div>
   <div class="vi__track">
     <div class="vi__line" aria-hidden="true"><div class="vi__fill"></div></div>
-    <ol class="vi__steps" data-8b-items=":scope > li">
-      <li class="vi__step"><span class="vi__num">1</span><div class="vi__body"><h3 class="m-text-5">You call or book</h3><p class="m-text">A person answers from 7 a.m. to 9 p.m. Tell us what's wrong, send a photo if you can, and pick a two-hour slot.</p></div></li>
-      <li class="vi__step"><span class="vi__num">2</span><div class="vi__body"><h3 class="m-text-5">We look first</h3><p class="m-text">The engineer finds the cause, measures and photographs it, and shows you what they've found before touching anything.</p></div></li>
-      <li class="vi__step"><span class="vi__num">3</span><div class="vi__body"><h3 class="m-text-5">A quote in writing</h3><p class="m-text">Small jobs are priced on the spot; bigger ones arrive by email within a working day, itemised, with dates.</p></div></li>
-      <li class="vi__step"><span class="vi__num">4</span><div class="vi__body"><h3 class="m-text-5">The work</h3><p class="m-text">Dust sheets down, water and heating off only as long as needed, old parts taken away, the room left as we found it.</p></div></li>
-      <li class="vi__step"><span class="vi__num">5</span><div class="vi__body"><h3 class="m-text-5">Tested and signed off</h3><p class="m-text">Pressure and flue tests, the certificate and warranty registered in your name, and a walk round the controls.</p></div></li>
+    <ol class="vi__steps" data-8b-items>
+      <li class="vi__step"><span class="vi__mark" data-8b-motion="mark" data-8b-enter="62% toggle" aria-hidden="true"></span><span class="vi__num">1</span><div class="vi__body"><h3 class="m-text-5">You call or book</h3><p class="m-text">A person answers from 7 a.m. to 9 p.m. Tell us what's wrong, send a photo if you can, and pick a two-hour slot.</p></div></li>
+      <li class="vi__step"><span class="vi__mark" data-8b-motion="mark" data-8b-enter="62% toggle" aria-hidden="true"></span><span class="vi__num">2</span><div class="vi__body"><h3 class="m-text-5">We look first</h3><p class="m-text">The engineer finds the cause, measures and photographs it, and shows you what they've found before touching anything.</p></div></li>
+      <li class="vi__step"><span class="vi__mark" data-8b-motion="mark" data-8b-enter="62% toggle" aria-hidden="true"></span><span class="vi__num">3</span><div class="vi__body"><h3 class="m-text-5">A quote in writing</h3><p class="m-text">Small jobs are priced on the spot; bigger ones arrive by email within a working day, itemised, with dates.</p></div></li>
+      <li class="vi__step"><span class="vi__mark" data-8b-motion="mark" data-8b-enter="62% toggle" aria-hidden="true"></span><span class="vi__num">4</span><div class="vi__body"><h3 class="m-text-5">The work</h3><p class="m-text">Dust sheets down, water and heating off only as long as needed, old parts taken away, the room left as we found it.</p></div></li>
+      <li class="vi__step"><span class="vi__mark" data-8b-motion="mark" data-8b-enter="62% toggle" aria-hidden="true"></span><span class="vi__num">5</span><div class="vi__body"><h3 class="m-text-5">Tested and signed off</h3><p class="m-text">Pressure and flue tests, the certificate and warranty registered in your name, and a walk round the controls.</p></div></li>
     </ol>
   </div>
 </section>
 <!-- work: four recent jobs as panoramic photo cards that stack as you scroll, each with a title, three tags and a line (animation: scene:work) -->
 <section id="work" class="l-clip" data-8b-section="work" aria-labelledby="work-title">
   <div class="wk__head">
-    <h2 class="wk__title m-text-2" id="work-title" data-8b-motion="relay" data-8b-items=":scope > span"><span style="--len:6">Recent</span><span style="--len:4">jobs</span></h2>
+    <h2 class="wk__title m-text-2" id="work-title" data-8b-motion="relay"><span style="--len:6">Recent</span><span style="--len:4">jobs</span></h2>
     <p class="wk__lead m-text-6">Four jobs from the last month, photographed on the day we finished.</p>
   </div>
-  <ol class="wk__stack" data-8b-items=":scope > li" data-8b-fixed="4">
+  <ol class="wk__stack" data-8b-items data-8b-fixed="4">
     <li class="wk__card">
       <figure class="wk__band m-band"><img src="https://images.unsplash.com/photo-1721825157088-1cf9e64ddba5?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTF8fGJhdGhyb29tJTIwcmVub3ZhdGlvbnxlbnwxfDB8fHwxNzkxNDA1MDkyfDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=1350&q=60" width="1600" height="1067" alt="A finished bathroom with a freestanding bath, a black-framed shower screen and a floating vanity" loading="lazy"></figure>
       <div class="wk__meta"><h3 class="m-text-5">Bathroom refit, Nether Edge</h3><ul class="wk__tags"><li class="m-badge">Bathrooms</li><li class="m-badge">6 days</li><li class="m-badge">S7</li></ul><p class="m-text-4">Freestanding bath and walk-in shower; old lead pipework replaced back to the stopcock.</p></div>
@@ -925,30 +957,30 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 <!-- team: four engineers in tall capsule portraits on a staggered row, each with a name, two tags and a line -->
 <section id="team" class="l-clip" data-8b-section="team" aria-labelledby="team-title">
   <div class="tm__head">
-    <h2 class="tm__title m-text-2" id="team-title" data-8b-motion="relay" data-8b-items=":scope > span"><span style="--len:9">Who turns</span><span style="--len:2">up</span></h2>
+    <h2 class="tm__title m-text-2" id="team-title" data-8b-motion="relay"><span style="--len:9">Who turns</span><span style="--len:2">up</span></h2>
     <p class="tm__lead m-text-6">Four engineers, all employed by us, all Gas Safe registered. You get a name and a photo the evening before.</p>
   </div>
-  <ul class="tm__list" data-8b-items=":scope > li">
+  <ul class="tm__list" data-8b-items>
     <li class="tm__card">
-      <figure class="tm__pic" data-8b-motion="strip"><img src="https://images.unsplash.com/photo-1688841747582-41097036109d?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Mnx8ZmVtYWxlJTIwZW5naW5lZXIlMjBwb3J0cmFpdHxlbnwxfDF8fHwxNzkxNDA1MDkwfDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=380&q=60" width="1600" height="2400" alt="Kwame Mensah in a hard hat and orange high-visibility jacket, smiling" loading="lazy"></figure>
+      <figure class="tm__pic" data-8b-motion="strip"><img src="https://images.unsplash.com/photo-1688841747582-41097036109d?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Mnx8ZmVtYWxlJTIwZW5naW5lZXIlMjBwb3J0cmFpdHxlbnwxfDF8fHwxNzkxNDA1MDkwfDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=310&q=60" width="1600" height="2400" alt="Kwame Mensah in a hard hat and orange high-visibility jacket, smiling" loading="lazy"></figure>
       <h3 class="m-text-5">Kwame Mensah</h3>
       <ul class="tm__facts"><li class="m-badge">Heating</li><li class="m-badge">14 years</li></ul>
       <p class="m-text-4">Boilers and system design. Gas Safe 000000.</p>
     </li>
     <li class="tm__card">
-      <figure class="tm__pic" data-8b-motion="strip"><img src="https://images.unsplash.com/photo-1690166444493-b3f5fbcd4762?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NXx8ZmVtYWxlJTIwZW5naW5lZXIlMjBwb3J0cmFpdHxlbnwxfDF8fHwxNzkxNDA1MDkwfDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=380&q=60" width="1600" height="2406" alt="Aisha Rahman in orange workwear and a white hard hat, holding a set of drawings" loading="lazy"></figure>
+      <figure class="tm__pic" data-8b-motion="strip"><img src="https://images.unsplash.com/photo-1690166444493-b3f5fbcd4762?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NXx8ZmVtYWxlJTIwZW5naW5lZXIlMjBwb3J0cmFpdHxlbnwxfDF8fHwxNzkxNDA1MDkwfDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=310&q=60" width="1600" height="2406" alt="Aisha Rahman in orange workwear and a white hard hat, holding a set of drawings" loading="lazy"></figure>
       <h3 class="m-text-5">Aisha Rahman</h3>
       <ul class="tm__facts"><li class="m-badge">Heat pumps</li><li class="m-badge">8 years</li></ul>
       <p class="m-text-4">Surveys, heat loss and the grant paperwork. Gas Safe 000000.</p>
     </li>
     <li class="tm__card">
-      <figure class="tm__pic" data-8b-motion="strip"><img src="https://images.unsplash.com/photo-1728516687003-58347d3412b3?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTJ8fHRyYWRlc21hbiUyMHBvcnRyYWl0fGVufDF8MXx8fDE3OTE0MDUwNjl8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=380&q=60" width="1600" height="2400" alt="Tom Hallam in a blue shirt, smiling, against a white wall" loading="lazy"></figure>
+      <figure class="tm__pic" data-8b-motion="strip"><img src="https://images.unsplash.com/photo-1728516687003-58347d3412b3?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTJ8fHRyYWRlc21hbiUyMHBvcnRyYWl0fGVufDF8MXx8fDE3OTE0MDUwNjl8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=310&q=60" width="1600" height="2400" alt="Tom Hallam in a blue shirt, smiling, against a white wall" loading="lazy"></figure>
       <h3 class="m-text-5">Tom Hallam</h3>
       <ul class="tm__facts"><li class="m-badge">Plumbing</li><li class="m-badge">11 years</li></ul>
       <p class="m-text-4">Bathrooms, cylinders and anything wet.</p>
     </li>
     <li class="tm__card">
-      <figure class="tm__pic" data-8b-motion="strip"><img src="https://images.unsplash.com/photo-1768421433981-46bb7881e3dd?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8d29ya3dlYXIlMjBwb3J0cmFpdCUyMG1hbnxlbnwxfDF8fHwxNzkxNDA1MDkxfDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=360&q=60" width="1600" height="2844" alt="Callum Reid, bearded, in overalls and a bowler hat" loading="lazy"></figure>
+      <figure class="tm__pic" data-8b-motion="strip"><img src="https://images.unsplash.com/photo-1768421433981-46bb7881e3dd?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8d29ya3dlYXIlMjBwb3J0cmFpdCUyMG1hbnxlbnwxfDF8fHwxNzkxNDA1MDkxfDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=290&q=60" width="1600" height="2844" alt="Callum Reid, bearded, in overalls and a bowler hat" loading="lazy"></figure>
       <h3 class="m-text-5">Callum Reid</h3>
       <ul class="tm__facts"><li class="m-badge">Callouts</li><li class="m-badge">19 years</li></ul>
       <p class="m-text-4">The night line, leaks and breakdowns. Gas Safe 000000.</p>
@@ -958,22 +990,22 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 <!-- heat: boiler or heat pump advice: a blue card and an orange card that part to reveal a heat pump photo between them (animation: scene:heat) -->
 <section id="heat" class="l-clip" data-8b-section="heat" aria-labelledby="heat-title">
   <div class="ht__head">
-    <h2 class="ht__title m-text-2" id="heat-title" data-8b-motion="relay" data-8b-items=":scope > span"><span style="--len:9">Boiler or</span><span style="--len:10">heat pump?</span></h2>
+    <h2 class="ht__title m-text-2" id="heat-title" data-8b-motion="relay"><span style="--len:9">Boiler or</span><span style="--len:10">heat pump?</span></h2>
     <p class="ht__lead m-text-6">We fit both, so we can tell you straight which one suits your house.</p>
   </div>
   <div class="ht__stage">
     <div class="ht__half ht__half--cold">
       <div><span class="m-badge">Keep a boiler</span><h3 class="m-text-5">If the house leaks heat faster than it holds it</h3></div>
-      <ul class="ht__list m-text" data-8b-items=":scope > li">
+      <ul class="ht__list m-text" data-8b-items>
         <li>Solid walls, single glazing or a loft you can't insulate yet.</li>
         <li>Small radiators you'd rather not change.</li>
         <li>Nowhere outside for a unit the size of a washing machine.</li>
       </ul>
     </div>
-    <figure class="ht__pic m-band"><img src="https://images.unsplash.com/photo-1776860150305-108ed577d7d4?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8aGVhdCUyMHB1bXAlMjBvdXRkb29yJTIwdW5pdHxlbnwxfDB8fHwxNzkxNDA0OTk0fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=1160&q=60" width="1600" height="1067" alt="An air source heat pump between shrubs beside a brick house" loading="lazy"></figure>
+    <figure class="ht__pic m-band"><img src="https://images.unsplash.com/photo-1776860150305-108ed577d7d4?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8aGVhdCUyMHB1bXAlMjBvdXRkb29yJTIwdW5pdHxlbnwxfDB8fHwxNzkxNDA0OTk0fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=890&q=60" width="1600" height="1067" alt="An air source heat pump between shrubs beside a brick house" loading="lazy"></figure>
     <div class="ht__half ht__half--hot">
       <div><span class="m-badge">Switch to a heat pump</span><h3 class="m-text-5">If the house is snug and you want gas gone</h3></div>
-      <ul class="ht__list m-text" data-8b-items=":scope > li">
+      <ul class="ht__list m-text" data-8b-items>
         <li>Cavity walls filled, a loft with a thick blanket of insulation.</li>
         <li>Room for a hot water cylinder and a unit outside.</li>
         <li>You qualify for the £7,500 grant; we check and apply for you.</li>
@@ -984,11 +1016,11 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 <!-- reviews: six short reviews on white cards in one continuous moving row (animation: scene:reviews) -->
 <section id="reviews" class="l-clip" data-8b-section="reviews" aria-labelledby="reviews-title">
   <div class="rv__head">
-    <h2 class="rv__title m-text-2" id="reviews-title" data-8b-motion="relay" data-8b-items=":scope > span"><span style="--len:8">What the</span><span style="--len:14">neighbours say</span></h2>
+    <h2 class="rv__title m-text-2" id="reviews-title" data-8b-motion="relay"><span style="--len:8">What the</span><span style="--len:14">neighbours say</span></h2>
     <p class="rv__lead m-text-6">Rated 4.9 out of 5 from 612 reviews on Google and Checkatrade.</p>
   </div>
-  <div class="rv__viewport" data-loop-row>
-    <ul class="rv__row" data-8b-items=":scope > li">
+  <div class="rv__viewport">
+    <ul class="rv__row" data-8b-items data-8b-copies="1 children">
       <li class="rv__item"><blockquote class="rv__card m-surface"><p class="m-text-6">“Boiler died on a Sunday night. Callum was here before ten and we had heating by midnight.”</p><footer class="rv__who"><span class="m-text-4">Hannah, Crookes</span><span class="m-badge">Breakdown</span></footer></blockquote></li>
       <li class="rv__item"><blockquote class="rv__card m-surface"><p class="m-text-6">“The quote was itemised to the last valve, and the invoice matched it exactly.”</p><footer class="rv__who"><span class="m-text-4">Richard, Ecclesall</span><span class="m-badge">New boiler</span></footer></blockquote></li>
       <li class="rv__item"><blockquote class="rv__card m-surface"><p class="m-text-6">“Aisha walked us through the heat loss room by room before selling us anything.”</p><footer class="rv__who"><span class="m-text-4">Sam and Priya, Totley</span><span class="m-badge">Heat pump</span></footer></blockquote></li>
@@ -1007,7 +1039,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   <a data-8b-placeholder="phone" class="em__number m-text-2" href="tel:+441140000000"><span style="--len:13">0114 000 0000</span></a>
   <div class="em__foot">
     <p class="m-text-6">An engineer at most Sheffield postcodes within 90 minutes, at the same hourly rate at 3 a.m. as at 3 p.m.</p>
-    <ol class="em__tips" data-8b-items=":scope > li">
+    <ol class="em__tips" data-8b-items>
       <li><span class="m-badge">1</span><p class="m-text">Turn the stopcock clockwise until it stops. It's usually under the kitchen sink.</p></li>
       <li><span class="m-badge">2</span><p class="m-text">Switch the boiler off at its fused spur and leave any lights off that water has reached.</p></li>
       <li><span class="m-badge">3</span><p class="m-text">Lift what you can off the floor, put towels down and call us. We'll talk you through the rest.</p></li>
@@ -1019,10 +1051,10 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 <section id="faq" class="l-clip" data-8b-section="faq" aria-labelledby="faq-title">
   <div class="fq__grid">
     <div class="fq__side">
-      <h2 class="fq__title m-text-2" id="faq-title" data-8b-motion="relay" data-8b-items=":scope > span"><span style="--len:6">Before</span><span style="--len:7">you ask</span></h2>
+      <h2 class="fq__title m-text-2" id="faq-title" data-8b-motion="relay"><span style="--len:6">Before</span><span style="--len:7">you ask</span></h2>
       <p class="m-text-6">Anything else, <a data-8b-placeholder="phone" class="m-link" href="tel:+441140000000">call 0114 000 0000</a> and a person will answer.</p>
     </div>
-    <div class="fq__list" data-8b-items=":scope > details">
+    <div class="fq__list" data-8b-items>
       <details class="fq__item"><summary class="fq__q"><span class="fq__rule" data-8b-motion="leader" aria-hidden="true" data-8b-enter="92%"></span><span class="m-text-5">Do you charge for quotes?</span><svg class="m-star" viewBox="-60 -60 120 120" aria-hidden="true"><path d="M-13 -22.52L-13 -44A13 13 0 0 1 13 -44L13 -22.52L31.61 -33.26A13 13 0 0 1 44.61 -10.74L26 0L44.61 10.74A13 13 0 0 1 31.61 33.26L13 22.52L13 44A13 13 0 0 1 -13 44L-13 22.52L-31.61 33.26A13 13 0 0 1 -44.61 10.74L-26 0L-44.61 -10.74A13 13 0 0 1 -31.61 -33.26Z"/></svg></summary><div class="fq__a"><p class="m-text">No. Surveys and written quotes are free anywhere inside the ring road and £45 beyond it, taken off the bill if you go ahead.</p></div></details>
       <details class="fq__item"><summary class="fq__q"><span class="fq__rule" data-8b-motion="leader" aria-hidden="true" data-8b-enter="92%"></span><span class="m-text-5">Is everyone Gas Safe registered?</span><svg class="m-star" viewBox="-60 -60 120 120" aria-hidden="true"><path d="M-13 -22.52L-13 -44A13 13 0 0 1 13 -44L13 -22.52L31.61 -33.26A13 13 0 0 1 44.61 -10.74L26 0L44.61 10.74A13 13 0 0 1 31.61 33.26L13 22.52L13 44A13 13 0 0 1 -13 44L-13 22.52L-31.61 33.26A13 13 0 0 1 -44.61 10.74L-26 0L-44.61 -10.74A13 13 0 0 1 -31.61 -33.26Z"/></svg></summary><div class="fq__a"><p class="m-text">Every engineer who works on gas is, and their number is on the text we send the evening before. Ask to see the card at the door; they expect it.</p></div></details>
       <details class="fq__item"><summary class="fq__q"><span class="fq__rule" data-8b-motion="leader" aria-hidden="true" data-8b-enter="92%"></span><span class="m-text-5">How long does a new boiler take?</span><svg class="m-star" viewBox="-60 -60 120 120" aria-hidden="true"><path d="M-13 -22.52L-13 -44A13 13 0 0 1 13 -44L13 -22.52L31.61 -33.26A13 13 0 0 1 44.61 -10.74L26 0L44.61 10.74A13 13 0 0 1 31.61 33.26L13 22.52L13 44A13 13 0 0 1 -13 44L-13 22.52L-31.61 33.26A13 13 0 0 1 -44.61 10.74L-26 0L-44.61 -10.74A13 13 0 0 1 -31.61 -33.26Z"/></svg></summary><div class="fq__a"><p class="m-text">A like-for-like combi swap is one day. Moving it or converting from a system boiler is two. You're never left without hot water overnight.</p></div></details>
@@ -1034,7 +1066,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 </section>
 <!-- contact: closing photo band, a giant three-line heading with a call-back tagline, phone and email pills, the address and a call-back form (animation: scene:contact) -->
 <section id="contact" class="l-clip" data-8b-section="contact" aria-labelledby="contact-title">
-  <div class="ct__frame"><figure class="ct__band m-band"><img src="https://images.unsplash.com/photo-1696154994502-93dd97495a4f?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8Y29wcGVyJTIwcGlwZSUyMGJsdWV8ZW58MXwwfHx8MTc5MTQwNTAxMXww&ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=60" width="1600" height="900" alt="A red valve wheel on a blue pipe running down a white wall" loading="lazy"></figure></div>
+  <div class="ct__frame"><figure class="ct__band m-band"><img src="https://images.unsplash.com/photo-1696154994502-93dd97495a4f?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8Y29wcGVyJTIwcGlwZSUyMGJsdWV8ZW58MXwwfHx8MTc5MTQwNTAxMXww&ixlib=rb-4.1.0&auto=format&fit=crop&w=1230&q=60" width="1600" height="900" alt="A red valve wheel on a blue pipe running down a white wall" loading="lazy"></figure></div>
   <div class="ct__type">
     <h2 class="ct__title m-text-2" id="contact-title"><span class="ct__l1" style="--len:14">Tell us what's</span><span class="ct__l2" style="--len:16">leaking, banging</span><span class="ct__l3" style="--len:7">or cold</span></h2>
     <div class="ct__tag"><p class="m-text-3">We call back within<br>the working hour</p><p class="m-text-4">Monday to Saturday, 7 a.m. to 9 p.m.</p></div>
@@ -1045,7 +1077,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <a data-8b-placeholder="email" class="m-btn-3" href="mailto:hello@ferrule.example"><span>hello@ferrule.example</span></a>
       <p class="m-text-4">1 Example Street, Sheffield S3 0ZZ. Emergencies any hour on the same number.</p>
     </div>
-    <form data-8b-placeholder="form" class="ct__form m-surface" action="#contact" method="post" novalidate>
+    <form data-8b-placeholder="form" class="ct__form m-surface" action="#contact" method="post">
       <label class="ct__field"><span class="m-text-4">Your name</span><input class="m-field" type="text" name="name" autocomplete="name" required></label>
       <label class="ct__field"><span class="m-text-4">Phone</span><input class="m-field" type="tel" name="phone" autocomplete="tel" required></label>
       <label class="ct__field"><span class="m-text-4">Postcode</span><input class="m-field" type="text" name="postcode" autocomplete="postal-code"></label>
@@ -1065,7 +1097,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 <footer id="footer" data-8b-section="footer">
   <div class="ft__top">
     <p class="ft__lead m-text-6">Ferrule Plumbing &amp; Heating. Gas Safe engineers for Sheffield and South Yorkshire since 2011.</p>
-    <ul class="ft__links m-text" data-8b-items=":scope > li">
+    <ul class="ft__links m-text" data-8b-items>
       <li><a class="m-link" href="#services">Services</a></li>
       <li><a class="m-link" href="#prices">Prices</a></li>
       <li><a class="m-link" href="#visit">How a visit goes</a></li>
@@ -1086,111 +1118,81 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <a class="m-link" href="#contact">Book a visit</a>
   </div>
 </footer>
-<script data-8b-part="section-script:navigation">
+<script data-8b-part="8b">
 (() => {
-  const header = document.getElementById('navigation');
-  const toggle = header.querySelector('.nav__menu');
-  const overlay = header.querySelector('.nav__overlay');
-  const close = header.querySelector('.nav__close');
-  const setMenu = open => {
-    overlay.hidden = !open;
-    toggle.setAttribute('aria-expanded', String(open));
-    if (open) { window.motionKit?.wheel?.stop(); close.focus(); } else { window.motionKit?.wheel?.start(); }
-  };
-  toggle.addEventListener('click', () => setMenu(true));
-  close.addEventListener('click', () => { setMenu(false); toggle.focus(); });
-  overlay.addEventListener('click', event => { if (event.target.closest('a')) setMenu(false); });
-  document.addEventListener('keydown', event => { if (event.key === 'Escape' && !overlay.hidden) { setMenu(false); toggle.focus(); } });
-  let last = window.scrollY, travel = 0;
-  window.addEventListener('scroll', () => {
-    const y = window.scrollY, step = y - last;
-    last = y;
-    if (!step) return;
-    travel = Math.sign(step) === Math.sign(travel) ? travel + step : step;
-    if (y < 80 || travel < -24) header.classList.remove('is-hidden');
-    else if (travel > 24 && !header.contains(document.activeElement)) header.classList.add('is-hidden');
-  }, { passive: true });
-  header.addEventListener('focusin', () => header.classList.remove('is-hidden'));
-  const select = header.querySelector('[data-area-select]');
-  select.addEventListener('change', () => {
-    document.querySelectorAll('[data-area-text]').forEach(node => { node.textContent = select.value; });
-  });
-})();
-</script>
-<script data-8b-part="section-script:opening">
-(() => {
-  const section = document.getElementById('opening');
-  const header = document.getElementById('navigation');
-  const setNav = () => section.style.setProperty('--op-nav', header.querySelector('.nav__bar').offsetHeight + 24 + 'px');
-  setNav();
-  new ResizeObserver(setNav).observe(header.querySelector('.nav__bar'));
-  new IntersectionObserver(([entry]) => section.classList.toggle('is-off', !entry.isIntersecting)).observe(section.querySelector('.op__first'));
-})();
-</script>
-<script data-8b-part="section-script:contact">
-(() => {
-  const form = document.querySelector('#contact .ct__form');
-  const status = form.querySelector('.ct__status');
-  form.addEventListener('submit', event => {
-    event.preventDefault();
-    if (!form.checkValidity()) { status.textContent = status.dataset.invalid; form.querySelector(':invalid')?.focus(); return; }
-    status.textContent = status.dataset.done;
-    form.reset();
-  });
-})();
-</script>
-<script data-8b-part="motion-kit">
-(() => {
-const live = document.documentElement.hasAttribute('data-8b-live');
+const root = document.documentElement;
+const live = matchMedia('(prefers-reduced-motion: no-preference)').matches
+&& CSS.supports('animation-timeline: view()') && CSS.supports('order: sibling-index()');
+const ready = fn => document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn, { once: true }) : fn();
+const sheet = css => { const s = new CSSStyleSheet(); s.replaceSync(css); document.adoptedStyleSheets = [...document.adoptedStyleSheets, s]; };
+const guard = (name, fn) => { try { fn(); } catch (error) { console.error(`[8b] ${name} failed`, error); } };
 const measures = new Set();
 let queued = false;
-const run = fn => { try { fn(); } catch (error) { console.error('[motion-kit] measure failed', error); } };
-const remeasure = () => {
-if (queued) return;
-queued = true;
-requestAnimationFrame(() => { queued = false; measures.forEach(run); realign(); });
-};
-const realign = () => document.getAnimations().forEach(animation => {
-if (animation.timeline && animation.timeline !== document.timeline && animation.playState === 'running') { animation.pause(); animation.play(); }
-});
-window.motionKit = {
-live,
-box(element) {
+const measure = fn => { measures.add(fn); guard('measure', fn); };
+const remeasure = () => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; measures.forEach(fn => guard('measure', fn)); }); };
+const box = element => {
 if (!(element instanceof HTMLElement)) { const r = element.getBoundingClientRect(); return { x: r.left + scrollX, y: r.top + scrollY, w: r.width, h: r.height }; }
 let x = 0, y = 0, node = element;
 while (node) { x += node.offsetLeft; y += node.offsetTop; node = node.offsetParent; }
 return { x, y, w: element.offsetWidth, h: element.offsetHeight };
-},
-set(element, vars) { for (const [name, value] of Object.entries(vars)) element.style.setProperty(name, String(value)); },
-measure(fn) { if (!live) return; measures.add(fn); run(fn); },
-scene(id, fn) {
-if (!live) return;
-try { fn(); } catch (error) {
-console.error(`[motion-kit] scene ${id} failed; its section stays static`, error);
-document.querySelector(`style[data-8b-part="scene:${id}"]`)?.setAttribute('media', 'not all');
-}
-}
 };
-if (!live) { window.motionReady = Promise.resolve(); return; }
-const number = () => document.querySelectorAll('[data-8b-items]').forEach(group => {
-let items;
-try { items = [...group.querySelectorAll(group.getAttribute('data-8b-items'))]; } catch { return; }
-items.forEach((item, index) => { item.style.setProperty('--i', index); item.style.setProperty('--n', items.length); });
-});
-number();
-measures.add(number);
-requestAnimationFrame(realign);
+let settled;
+window.motionReady = new Promise(resolve => { settled = resolve; });
+
+ready(() => {
+if (live) guard('copies', () => document.querySelectorAll('[data-8b-copies]').forEach(element => {
+const [count, mode] = element.getAttribute('data-8b-copies').trim().split(/\s+/);
+const n = Math.max(0, parseInt(count, 10) || 0);
+const sources = mode === 'children' ? [...element.children] : [element];
+const clean = copy => {
+copy.removeAttribute('data-8b-copies');
+copy.setAttribute('aria-hidden', 'true');
+copy.setAttribute('inert', '');
+copy.classList.add('is-copy');
+[copy, ...copy.querySelectorAll('[id]')].forEach(node => node.removeAttribute('id'));
+[copy, ...copy.querySelectorAll('[data-8b-box]')].forEach(node => node.removeAttribute('data-8b-box'));
+copy.querySelectorAll('img').forEach(img => { img.alt = ''; img.removeAttribute('fetchpriority'); });
+if (copy.tagName === 'IMG') { copy.alt = ''; copy.removeAttribute('fetchpriority'); }
+};
+sources.forEach(source => { source.style.setProperty('--copy', 0); source.style.setProperty('--copies', n); });
+let anchor = element;
+for (let k = 1; k <= n; k++) {
+const made = sources.map(source => { const copy = source.cloneNode(true); clean(copy); copy.style.setProperty('--copy', k); return copy; });
+if (mode === 'children') element.append(...made);
+else { anchor.after(made[0]); anchor = made[0]; }
+}
+}));
+
 new ResizeObserver(remeasure).observe(document.body);
 document.fonts.ready.then(remeasure);
 addEventListener('load', remeasure);
-window.motionReady = document.fonts.ready.then(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-})();
-(() => {
-const kit = window.motionKit;
-if (!kit.live || !matchMedia('(pointer: fine)').matches) return;
-let target = scrollY, current = scrollY, last = 0, running = false, paused = false;
+
+guard('box', () => {
+const boxes = [...document.querySelectorAll('[data-8b-box]')];
+measure(() => {
+const writes = [[root, '--doc-h', root.scrollHeight + 'px']], bases = new Map();
+for (const element of boxes) {
+const section = element.closest('[data-8b-section]') || root;
+if (!bases.has(section)) bases.set(section, box(section));
+const own = box(element), base = bases.get(section);
+const values = { x: own.x - base.x, y: own.y - base.y, px: own.x, py: own.y, w: own.w, h: own.h, cw: element.clientWidth, ch: element.clientHeight, sw: element.scrollWidth, sh: element.scrollHeight };
+for (const token of element.getAttribute('data-8b-box').trim().split(/\s+/)) {
+const [name, where] = token.split('@');
+const target = where === 'section' ? section : where === 'html' ? root : element;
+for (const [key, value] of Object.entries(values)) {
+const rounded = Math.round(value * 100) / 100;
+writes.push([target, `--${name}-${key}`, rounded + 'px'], [target, `--${name}-${key}-n`, rounded]);
+}
+}
+}
+for (const [target, name, value] of writes) target.style.setProperty(name, value);
+});
+});
+
+if (live && matchMedia('(pointer: fine)').matches) guard('wheel', () => {
+let target = scrollY, current = scrollY, last = 0, running = false;
 const inner = (node, dy) => {
-for (; node && node !== document.body && node !== document.documentElement; node = node.parentElement) {
+for (; node && node !== document.body && node !== root; node = node.parentElement) {
 if (!/(auto|scroll)/.test(getComputedStyle(node).overflowY) || node.scrollHeight <= node.clientHeight) continue;
 if (dy > 0 ? node.scrollTop + node.clientHeight < node.scrollHeight - 1 : node.scrollTop > 0) return true;
 }
@@ -1204,121 +1206,138 @@ scrollTo({ top: current, behavior: 'instant' });
 if (current !== target) requestAnimationFrame(step); else running = false;
 };
 addEventListener('wheel', event => {
-if (paused || event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY) || inner(event.target, event.deltaY)) return;
+if (event.ctrlKey || document.querySelector(':popover-open') || Math.abs(event.deltaX) > Math.abs(event.deltaY) || inner(event.target, event.deltaY)) return;
 event.preventDefault();
 if (!running) target = current = scrollY;
 const unit = event.deltaMode === 1 ? 40 : event.deltaMode === 2 ? innerHeight : 1;
-target = Math.max(0, Math.min(document.documentElement.scrollHeight - innerHeight, target + event.deltaY * unit * 0.95));
+target = Math.max(0, Math.min(root.scrollHeight - innerHeight, target + event.deltaY * unit * 0.95));
 if (!running) { running = true; last = performance.now(); requestAnimationFrame(step); }
 }, { passive: false });
-kit.wheel = { stop() { paused = true; }, start() { paused = false; } };
-})();
-(() => {
-const kit = window.motionKit;
-if (!kit.live) return;
-const at = element => {
-const own = parseFloat(element.getAttribute('data-8b-enter'));
-return own >= 0 && own <= 100 ? own / 100 : 0.88;
-};
-let pending = [...document.querySelectorAll('[data-8b-motion]')].map(element => ({ element, y: 0, at: at(element) }));
-let queued = false;
-const check = () => {
-queued = false;
-pending = pending.filter(item => {
-if (item.y > scrollY + innerHeight * item.at) return true;
-item.element.classList.add('is-in');
-return false;
 });
+
+if (live) guard('enter', () => {
+const at = element => { const own = parseFloat(element.getAttribute('data-8b-enter')); return own >= 0 && own <= 100 ? own / 100 : 0.88; };
+let pending = [...document.querySelectorAll('[data-8b-motion]')].map(element => ({ element, y: 0, at: at(element), back: /\btoggle\b/.test(element.getAttribute('data-8b-enter')) }));
+let checking = false;
+const check = () => {
+checking = false;
+pending = pending.filter(item => { const out = item.y >= scrollY + innerHeight * item.at; item.element.classList.toggle('is-in', !out); return out || item.back; });
 };
-const queue = () => { if (!queued) { queued = true; requestAnimationFrame(check); } };
-kit.measure(() => { pending.forEach(item => { item.y = kit.box(item.element).y; }); queue(); });
+const queue = () => { if (!checking) { checking = true; requestAnimationFrame(check); } };
+measure(() => { pending.forEach(item => { item.y = box(item.element).y; }); queue(); });
 addEventListener('scroll', queue, { passive: true });
-})();
-(() => {
-if (!window.motionKit.live) return;
-const sheet = new CSSStyleSheet();
-sheet.replaceSync('[data-8b-off],[data-8b-off]::before,[data-8b-off]::after{animation-play-state:paused!important}');
-document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
-const seen = new Set(), loops = new Map();
+});
+
+if (live) guard('split', () => {
+sheet('[data-8b-split=lines]>.line{display:block;overflow:clip;padding-block:.12em;margin-block:-.12em}[data-8b-split=lines]>.line:not(:last-child){margin-bottom:0}[data-8b-split=lines]>.line+.line{margin-top:-.24em}.line+.line>.line__in{text-indent:0}:where(h1,h2,h3,h4,h5,h6,p,div,blockquote,figcaption,dd,dt):where([data-8b-split="lines"]:has(>.line)){display:flow-root}.line__in{display:block}.kit-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}');
+const sources = new WeakMap(), widths = new WeakMap(), segmenter = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
+const span = (className, text) => { const element = document.createElement('span'); element.className = className; if (text != null) element.textContent = text; return element; };
+const split = element => {
+const mode = element.getAttribute('data-8b-split'), again = sources.has(element);
+if (again) element.innerHTML = sources.get(element); else sources.set(element, element.innerHTML);
+const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT), texts = [];
+while (walker.nextNode()) texts.push(walker.currentNode);
+let index = 0;
+for (const node of texts) {
+const fragment = document.createDocumentFragment();
+for (const piece of node.data.split(/(\s+)/)) {
+if (!piece) continue;
+if (/^\s+$/.test(piece)) { fragment.append(piece); continue; }
+const word = span('w');
+if (mode === 'chars') {
+word.setAttribute('aria-hidden', 'true');
+for (const part of segmenter.segment(piece)) { const c = span('c', part.segment); c.style.setProperty('--i', index++); word.append(c); }
+} else { word.textContent = piece; if (mode === 'words') word.style.setProperty('--i', index++); }
+fragment.append(word);
+}
+node.replaceWith(fragment);
+}
+if (mode === 'chars') element.append(span('kit-sr', element.textContent.replace(/\s+/g, ' ').trim()));
+if (mode === 'lines') {
+const lines = [];
+let top = null;
+for (const child of [...element.childNodes]) {
+const probe = child.nodeType === 1 ? child : null;
+const y = probe ? probe.getBoundingClientRect().top : top;
+if (probe && (top === null || Math.abs(y - top) > 2)) { lines.push([]); top = y; }
+if (!lines.length) lines.push([]);
+lines.at(-1).push(child);
+}
+lines.forEach((nodes, i) => { const line = span('line'), inner = span('line__in'); line.style.setProperty('--i', i); nodes[0].before(line); inner.append(...nodes); line.append(inner); });
+index = lines.length;
+widths.set(element, element.clientWidth);
+}
+element.style.setProperty('--n', index);
+if (again) element.getAnimations({ subtree: true }).forEach(animation => { if (animation.timeline === document.timeline) try { animation.finish(); } catch {} });
+};
+const pending = [];
+let busy = false;
+const drain = () => {
+if (busy) return;
+const element = pending.shift();
+if (!element) return;
+busy = true;
+setTimeout(() => { guard('split', () => split(element)); busy = false; drain(); }, 0);
+};
+const near = new IntersectionObserver(entries => entries.forEach(entry => { if (!entry.isIntersecting) return; near.unobserve(entry.target); pending.push(entry.target); drain(); }), { rootMargin: '100% 0px' });
+document.fonts.ready.then(() => document.querySelectorAll('[data-8b-split]').forEach(element => near.observe(element)));
+measures.add(() => document.querySelectorAll('[data-8b-split="lines"]').forEach(element => { if (sources.has(element) && widths.get(element) !== element.clientWidth) { pending.push(element); drain(); } }));
+});
+
+if (live) guard('loops', () => {
+sheet('[data-8b-off],[data-8b-off]::before,[data-8b-off]::after{animation-play-state:paused!important}');
+const seen = new Set(), loops = new Map(), started = new Set();
+let looking = false;
 const watch = new IntersectionObserver(entries => {
 entries.forEach(entry => entry.isIntersecting ? seen.add(entry.target) : seen.delete(entry.target));
 loops.forEach((section, element) => element.toggleAttribute('data-8b-off', !seen.has(element) && !seen.has(section)));
 });
-const scan = () => document.getAnimations().forEach(animation => {
+const look = animations => animations.forEach(animation => {
 const element = animation.effect?.target;
-if (!element || loops.has(element) || animation.effect.getTiming().iterations !== Infinity || animation.timeline !== document.timeline) return;
-const section = element.closest('section,header,footer') || element;
-loops.set(element, section);
-watch.observe(element);
-watch.observe(section);
+if (!element || loops.has(element) || animation.timeline !== document.timeline || animation.effect.getTiming().iterations !== Infinity) return;
+const section = element.closest('[data-8b-section],section,header,footer') || element;
+loops.set(element, section); watch.observe(element); watch.observe(section);
 });
-scan();
-addEventListener('load', scan);
-document.addEventListener('animationstart', scan, true);
-})();
-(() => {
-const kit = window.motionKit;
-kit.track = () => {};
-if (!kit.live) return;
-const named = { top: 0, center: 0.5, bottom: 1 };
-const point = text => text.trim().split(/\s+/).map(word => named[word] ?? parseFloat(word) / 100);
-kit.track = (element, start, end, fn) => {
-const [s0, v0] = point(start), [s1, v1] = point(end);
-let queued = false;
-const run = () => {
-queued = false;
-const box = element.getBoundingClientRect(), vh = innerHeight;
-const d0 = box.top + box.height * s0 - vh * v0, d1 = box.top + box.height * s1 - vh * v1;
-fn(d1 === d0 ? (d0 <= 0 ? 1 : 0) : Math.min(1, Math.max(0, -d0 / (d1 - d0))));
+look(document.getAnimations());
+addEventListener('load', () => look(document.getAnimations()));
+document.addEventListener('animationstart', event => {
+started.add(event.target);
+if (!looking) { looking = true; requestAnimationFrame(() => { looking = false; started.forEach(element => look(element.getAnimations({ subtree: true }))); started.clear(); }); }
+}, true);
+});
+
+document.querySelectorAll('[data-8b-bar~="hide"]').forEach(bar => guard('bar', () => {
+let after = 0, last = scrollY, travel = 0, frame = 0;
+measure(() => {
+const value = (bar.getAttribute('data-8b-bar-after') || '0px').trim();
+if (/h$/.test(value)) after = parseFloat(value) * bar.offsetHeight;
+else if (/px$|^\d/.test(value)) after = parseFloat(value);
+else { const element = document.querySelector(value); after = element ? box(element).y + element.offsetHeight - bar.offsetHeight : 0; }
+});
+const update = () => {
+frame = 0;
+const y = scrollY, dy = y - last;
+last = y;
+if (y <= after || document.querySelector(':popover-open')) { bar.removeAttribute('data-8b-hidden'); travel = 0; return; }
+if (Math.sign(dy) !== Math.sign(travel)) travel = 0;
+travel += dy;
+if (travel > 6) bar.setAttribute('data-8b-hidden', '');
+else if (travel < -6) bar.removeAttribute('data-8b-hidden');
 };
-addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(run); } }, { passive: true });
-kit.measure(run);
-};
+addEventListener('scroll', () => { if (!frame) frame = requestAnimationFrame(update); }, { passive: true });
+bar.addEventListener('focusin', () => bar.removeAttribute('data-8b-hidden'));
+update();
+}));
+
+document.addEventListener('click', event => {
+const link = event.target.closest?.('a[href]');
+const open = link?.closest(':popover-open');
+if (open) open.hidePopover();
+});
+
+if (live) document.fonts.ready.then(() => requestAnimationFrame(() => requestAnimationFrame(settled))); else settled();
+});
 })();
-</script>
-<script data-8b-part="scene-script:opening">
-motionKit.scene('opening', () => {
-  const section = document.getElementById('opening');
-  const first = section.querySelector('.op__first');
-  const frame = section.querySelector('.op__frame');
-  const img = section.querySelector('.op__img');
-  const ratio = Number(img.getAttribute('width')) / Number(img.getAttribute('height'));
-  motionKit.measure(() => {
-    const vw = first.clientWidth, vh = first.clientHeight;
-    const bl = frame.offsetLeft, bt = frame.offsetTop, bw = frame.offsetWidth, bh = frame.offsetHeight;
-    const W = Math.max(vw, vh * ratio), H = W / ratio;
-    motionKit.set(section, {
-      '--opening-h': first.offsetHeight + 'px', '--opening-vw': vw + 'px', '--opening-vh': vh + 'px',
-      '--opening-top': bt + 'px', '--opening-left': bl + 'px', '--opening-right': vw - bl - bw + 'px', '--opening-bottom': vh - bt - bh + 'px',
-      '--opening-w': W + 'px', '--opening-ph': H + 'px', '--opening-img-left': (vw - W) / 2 - bl + 'px', '--opening-img-top': (vh - H) / 2 - bt + 'px',
-      '--opening-s0': Math.max(bw, bh * ratio) / W, '--opening-x0': bl + bw / 2 - vw / 2 + 'px', '--opening-y0': bt + bh / 2 - vh / 2 + 'px'
-    });
-  });
-  motionKit.track(section, 'top top', 'top -100%', progress => section.classList.toggle('is-staged', progress > 0.0005));
-});
-</script>
-<script data-8b-part="scene-script:visit">
-motionKit.scene('visit', () => {
-  const track = document.querySelector('#visit .vi__track');
-  const steps = [...track.querySelectorAll('.vi__step')];
-  let marks = [];
-  motionKit.measure(() => { marks = steps.map(step => (step.offsetTop + step.querySelector('.vi__num').offsetHeight / 2) / track.offsetHeight); });
-  track.classList.add('is-pending');
-  motionKit.track(track, 'top 62%', 'bottom 62%', progress => steps.forEach((step, i) => step.classList.toggle('is-done', progress >= marks[i] - 0.001)));
-});
-</script>
-<script data-8b-part="scene-script:reviews">
-motionKit.scene('reviews', () => {
-  const viewport = document.querySelector('#reviews [data-loop-row]');
-  const row = viewport.querySelector('[data-8b-items]');
-  [...row.children].forEach(item => {
-    const copy = item.cloneNode(true);
-    copy.setAttribute('aria-hidden', 'true');
-    copy.inert = true;
-    row.append(copy);
-  });
-  viewport.classList.add('is-looping');
-});
 </script>
 </body>
 </html>

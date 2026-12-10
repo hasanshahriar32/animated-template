@@ -1,6 +1,6 @@
 # Free HTML podiatrist website template with scroll animations and no libraries
 
-Podiatrist website template: one free HTML file for a foot clinic that takes bookings and home visits, with a four-step first visit, six condition areas, a gait lab, insoles, a seven-row price list and a call-back form. Pale lime and deep green tiles carry a condensed serif. Motion is CSS with no library; AGENTS.md guides Claude Code, Cursor or Codex.
+This podiatrist website template is a free HTML page for a foot clinic with bookings and home visits: a four-step first visit, six condition areas, a gait lab, insoles, seven prices and a call-back form. Of the free podiatry website templates, it fits a small practice. Motion is plain CSS, no library, and AGENTS.md steers Claude Code, Cursor or Codex.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE) ![one HTML file: no build](https://img.shields.io/badge/one%20HTML%20file-no%20build-orange) ![dependencies: none](https://img.shields.io/badge/dependencies-none-brightgreen)
 
@@ -27,23 +27,23 @@ Then fill in the angle brackets and give your agent this prompt:
 Read AGENTS.md, then edit index.html. Make this the site for <my clinic: name, town, treatments, prices, hours, registration body, insurers, podiatrists, home visits, how people book>. Replace the clinic name, prices, staff, the three patient stories and the 23 photos first. Motion is CSS scroll-driven animation plus the inline kit: keep the gate script, section ids, data-8b-* attributes, the classes AGENTS.md lists and one condition photo per row in order; add no library. Ask me for missing facts; never invent prices, registrations, clinical claims, patient quotes or contacts.
 ```
 
-As a podiatrist website template for Claude Code and Cursor, it goes fastest when you vibe code it and the agent gets the facts only the clinic has: name, address, hours, registration body, prices and times, staff, insurers and the home-visit radius. The demo invents all of them, along with three patient quotes. The agent should replace the clinic name in the logo, the phone menu, the footer wordmark, the copyright line and the title tags, then swap the photos. Real patient stories need written consent.
+As a podiatrist website template to hand to Claude Code or Cursor, the quickest route is to vibe code it, once the agent has what only the clinic knows: name, address, hours, registration body, prices and times, staff, insurers and the home-visit radius. Every one of those is made up in the demo, as are the three patient quotes. Have the agent change the clinic name in the logo, phone menu, footer wordmark, copyright line and title tags, then swap the photos. Real patient stories need written consent.
 
 No agent? Click **[Use this template](https://github.com/new?template_name=podiatrist-website-template&template_owner=8bsite)**, edit `index.html` on GitHub and turn on **Settings > Pages**.
 
 ## Sections and motion
 
 - **Navigation**: wordmark, six links and a booking button; a round menu button and full-screen sheet on small screens.
-- **Since 2011, three podiatrists in Nottingham have looked after more than 11,000 pairs of feet: toddlers’ first shoes, marathon training blocks, ninety-year-old gardeners and everyone in between.**: one screen: a long statement as the h1 with two actions and two round photo discs in a pale cell, and three lime trust notes under it. Smooth wheel scrolling throughout. On load the statement and buttons rise into place, and the two round photos pop in while a green fill shrinks away from each, all with CSS keyframes.
+- **Since 2011, three podiatrists in Nottingham have looked after more than 11,000 pairs of feet: toddlers’ first shoes, marathon training blocks, ninety-year-old gardeners and everyone in between.**: one screen: a long statement as the h1 with two actions and two round photo discs in a pale cell, and three lime trust notes under it. Wheel scrolling is smoothed everywhere. When the page loads, the opening statement and buttons rise into place, and the two round photos pop in as a green fill shrinks off each one, all in CSS keyframes.
 - **Your first visit, step by step**: your first visit as four numbered cards in a green frame beside a photo, each card washed by a green fill in turn. Tied to scroll: a green wash sweeps across each of the four step cards in turn, its numeral nudges right, and the round photos shrink and bounce back.
 - **Where does it hurt?**: six body regions from toes to skin as a list, beside a held green cell whose photo changes for each region. A light green stage stays in view while the six rows scroll; each new row opens its photo as a circle growing from the left edge.
 - **We watch you walk**: a held stage with a runner photo cut into strips that slide into one frame, then four gait observations in a row. Held on screen for a little over one screen of scrolling on a desktop: the runner photo is cut into nine strips (seven on phones) that slide into one picture as you scroll.
-- **Insoles made from your own feet**: insole offer with a button, then four stages from scan to fit on a grid. The four stage cards slide in from alternating sides with a small tilt as each reaches the lower part of the screen.
+- **Insoles made from your own feet**: insole offer with a button, then four stages from scan to fit on a grid. Each of the four insole stage cards comes in from one side, then the other, with a slight tilt, as it comes into the bottom of the viewport.
 - **Back on their feet**: three patient stories with round portraits, each quote filling from faint to full ink word by word. Each quote fills from faint to full ink word by word while you scroll, and each round portrait shrinks slightly and springs back once on arrival.
-- **Three podiatrists, one standard**: a green heading cell and three podiatrist cards with portraits, specialities and an ask-about line. The three podiatrist cards slide in from alternating sides as they arrive.
+- **Three podiatrists, one standard**: a green heading cell and three podiatrist cards with portraits, specialities and an ask-about line. The three podiatrist cards enter from left and right in turn as they arrive.
 - **We come to you**: home visit offer on the left, a round portrait with three growing rings on the right. Tied to scroll: the round portrait turns upright and grows while three rings scale up and fade in around it.
 - **Prices, plainly**: lime note cell and a pale list of seven services with duration and price. Each of the seven rows slides in from alternating sides once.
-- **Questions we hear at the door**: six questions and answers (native &lt;details&gt;) with a green heading cell and the front desk phone. The six question rows start piled toward the first and deal down into the list as it scrolls into view; opening one turns its plus into a minus.
+- **Questions we hear at the door**: six questions and answers (native &lt;details&gt;) with a green heading cell and the front desk phone. The six question rows start piled toward the first and deal down into the list as it scrolls into view; opening a row changes its plus sign to a minus.
 - **Book an assessment**: call-back form with eight topics and a lime cell with the clinic address, contacts and opening hours. The three detail blocks slide in from alternating sides on arrival.
 - **Footer**: lime footer: wordmark with a line, two link columns, the address and phone, and the legal line. The three link columns slide in from alternating sides when the footer reaches the lower part of the screen.
 
@@ -61,17 +61,17 @@ No agent? Click **[Use this template](https://github.com/new?template_name=podia
 ## Questions
 
 **Does the call-back form send anything?**  
-No. The script needs a name and a phone number, shows a thank-you line and clears the fields; nothing leaves the page. Connect Formspree or Netlify Forms with the steps in AGENTS.md. The form has a free-text box, so add a privacy notice and tell patients not to write sensitive details.
+No. The script checks for a name and a phone number, answers with a thank-you message and wipes the form, and no data goes anywhere. To make it live, follow the steps in AGENTS.md for Formspree or Netlify Forms. Since the form has a free-text box, add a privacy notice and ask patients not to type sensitive details.
 
-**Does the motion work in every browser and with reduced motion?**  
-In browsers without CSS scroll-driven animations, Firefox today, and with reduced motion, the page shows its finished layout. The conditions stage then shows only the last photo, for skin, beside every row, and the gait lab holds a plain photo for a little over a screen. Hover still works; in Firefox the opening text still rises.
+**Will the animations play in all browsers, and with reduced motion enabled?**  
+Lacking CSS scroll-driven animations, as Firefox does today, or set to reduced motion, the page appears in its finished layout. The conditions stage then keeps only the last photo, for skin, next to every row, and the gait lab holds a plain photo for a little over a screen. Hover still works; in Firefox the opening text still rises.
 
 **Can I get a clinic site like this without editing code?**  
-Yes: use [8B's AI website builder](https://8b.com/). You describe the site in a sentence and it designs a new one, not this template. Designing and restyling are free; publishing with hosting and SSL, full HTML export and AI edits in chat are on Pro at $9 a month billed yearly. It also runs inside Claude and ChatGPT.
+Yes: [8B's AI website builder](https://8b.com/) makes one. In one sentence you say what your clinic does and it designs a site of its own instead. Designing and restyling are free. Pro adds hosted publishing with SSL, plus full HTML export and chat-based editing by AI, at $9 a month billed yearly. Inside Claude or ChatGPT it runs too.
 
 ## Is it the right base?
 
-This podiatrist website template suits a clinic that wants a calm, rounded look. It is the light build: the same look and behaviour, no animation library, no script from a CDN, about 39 KB of code gzipped against 84 KB and three extra requests for the GSAP version. A [pharmacy](https://8b.com/templates/hale/) needs a different page shape. The weak spot is booking: every booking button jumps to a call-back form that sends nothing until connected. No code? 8B's builder designs a site from a sentence.
+This podiatrist website template suits a clinic that wants a calm, rounded look. It is the light build: identical look and behaviour, no animation library, nothing loaded from a CDN. The page weighs about 39 KB gzipped; the GSAP version needs 84 KB and three extra requests. A [pharmacy](https://8b.com/templates/hale/) needs a different page shape. Booking is the weak spot: each booking button jumps to a call-back form that sends nothing until connected. No code? 8B's builder designs a site from a sentence.
 
 ## Before you publish
 
@@ -80,7 +80,7 @@ This podiatrist website template suits a clinic that wants a calm, rounded look.
 
 ## Tech
 
-No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 157 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 113+ (it uses color-mix(), cascade layers, small/dynamic viewport units). Without scroll-driven animations (Firefox today) the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
+No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 155 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 113+ (it uses color-mix(), cascade layers, small/dynamic viewport units). Without scroll-driven animations (Firefox today) the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
 
 A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, Lenis 1.3.27 from jsDelivr, 144 KB; its scroll motion also plays in Firefox. Use one of the two files.
 

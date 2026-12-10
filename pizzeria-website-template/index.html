@@ -184,6 +184,11 @@
   .visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 }
 </style>
+<style data-8b-part="8b-style">
+@property --i { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --n { syntax: '<number>'; inherits: true; initial-value: 0; }
+@layer base { [data-8b-items] > * { --i: calc(sibling-index() - 1); --n: sibling-count(); } }
+</style>
 <style data-8b-part="system">
 @layer atoms {
 .m-text { font-family: var(--font-3); font-size: clamp(15px, 1.05vw, 17px); font-weight: 400; line-height: 1.55; letter-spacing: 0; text-transform: none; font-style: normal; font-stretch: 115%; }
@@ -249,14 +254,14 @@ textarea.m-field { min-height: 104px; resize: vertical; }
   #navigation { position: fixed; inset: 0 0 auto; z-index: 50; pointer-events: none; }
   #navigation .nav__bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 18px var(--space-1); }
   #navigation .nav__bar > * { transition: transform .45s cubic-bezier(.3, .7, .2, 1); }
-  #navigation[data-hidden] .nav__bar > * { transform: translateY(-130px); }
+  :root #navigation:where(#navigation[data-8b-hidden]) .nav__bar > * { transform: translateY(-130px); }
   #navigation .nav__social { justify-self: start; pointer-events: auto; color: var(--color-2); border-color: transparent; }
   #navigation .nav__logo { pointer-events: auto; display: inline-flex; align-items: flex-start; gap: .1em; color: var(--color-2); text-decoration: none; font-family: var(--font-1); font-size: 34px; font-weight: 800; line-height: 1; text-transform: uppercase; font-stretch: 75%; letter-spacing: .01em; }
   #navigation .nav__logo .m-lift { color: var(--color-4); font-size: 11px; vertical-align: 0; margin-top: 2px; font-family: var(--font-3); font-weight: 700; font-stretch: 115%; letter-spacing: .06em; }
   #navigation .nav__menu { justify-self: end; pointer-events: auto; background: var(--color-2); border-color: var(--color-2); color: var(--color-3); }
   #navigation .nav__menu:focus-visible { outline-color: var(--color-4); }
-  #navigation[data-ground="light"] .nav__social, #navigation[data-ground="light"] .nav__logo, #navigation[data-ground="light"] .nav__logo .m-lift { color: var(--color-3); }
-  #navigation[data-menu-ground="light"] .nav__menu { background: var(--color-1); border-color: var(--color-1); color: var(--color-4); }
+  :root:has(.nav-ground--bar.is-in + .nav-ground--bar-end:not(.is-in)) #navigation :is(.nav__social, .nav__logo, .nav__logo .m-lift) { color: var(--color-3); }
+  :root:has(.nav-ground--menu.is-in + .nav-ground--menu-end:not(.is-in)) #navigation .nav__menu { background: var(--color-1); border-color: var(--color-1); color: var(--color-4); }
   #navigation .nav__overlay { position: fixed; inset: 0; z-index: 60; pointer-events: auto; background: var(--color-2); color: var(--color-3); display: grid; grid-template-rows: auto 1fr auto; padding: 18px var(--space-1) 32px; overflow-y: auto; }
   #navigation .nav__overlay[hidden] { display: none; }
   #navigation .nav__overlay-top { display: flex; justify-content: space-between; align-items: center; }
@@ -272,9 +277,13 @@ textarea.m-field { min-height: 104px; resize: vertical; }
     #navigation .nav__bar { padding: 14px var(--space-1); }
     #navigation .nav__logo { font-size: 28px; }
     #navigation .nav__menu { position: fixed; left: 50%; bottom: 18px; margin-left: -28px; }
-    #navigation[data-hidden] .nav__menu { transform: none; }
+    :root #navigation:where(#navigation[data-8b-hidden]) .nav__menu { transform: none; }
   }
 }
+@layer sections {
+#navigation #site-menu[popover]:not(:popover-open) { display: none; }
+}
+@layer base { #navigation :where(#site-menu[popover]) { position: static; inset: auto; margin: 0; border: 0; padding: 0; width: auto; height: auto; max-width: none; max-height: none; overflow: visible; color: inherit; background-color: transparent; } }
 </style>
 <style data-8b-part="section:opening">
 @layer sections {
@@ -309,16 +318,7 @@ textarea.m-field { min-height: 104px; resize: vertical; }
   #opening .opening__say .m-text { max-width: 36ch; }
   #opening .opening__say .m-btn { --m-btn-hover-ink: var(--color-2); }
   @media (prefers-reduced-motion: no-preference) {
-    #opening .opening__line-in { animation: opening-rise .85s cubic-bezier(.2, .75, .2, 1) backwards; }
-    #opening .opening__line--2 .opening__line-in { animation-delay: .08s; }
-    #opening .opening__pill-intro { animation: opening-swing 1s cubic-bezier(.25, .8, .25, 1.15) .05s backwards; }
-    #opening .opening__foot > * { animation: opening-rise-small .8s cubic-bezier(.2, .75, .2, 1) .25s backwards; }
-    #opening .opening__pill-bob { animation: opening-bob 5.5s ease-in-out infinite alternate; }
-    #opening .opening__ring > i { display: block; animation: opening-drift 6.5s ease-in-out infinite alternate; }
-    #opening .opening__ring:nth-child(2n) > i { animation-duration: 8s; animation-delay: -3s; }
-    #opening .opening__ring:nth-child(3n) > i { animation-duration: 5.2s; animation-delay: -1.5s; }
-    #opening .opening__wave svg { animation: opening-wave 9s linear infinite; }
-    #opening[data-offscreen] .opening__pill-bob, #opening[data-offscreen] .opening__ring > i, #opening[data-offscreen] .opening__wave svg { animation-play-state: paused; }
+    #opening .opening__ring > i { display: block; }
   }
   @keyframes opening-rise { from { transform: translateY(.42em) skewY(5deg); } }
   @keyframes opening-rise-small { from { transform: translateY(28px); } }
@@ -581,81 +581,105 @@ textarea.m-field { min-height: 104px; resize: vertical; }
   @media (max-width: 760px) { #footer .footer__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; } #footer .footer__col:last-child { grid-column: 1 / -1; } }
 }
 </style>
-<style data-8b-part="motion">
+<style data-8b-part="motion" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] [data-8b-motion~="swell"] { view-timeline: --motion-swell block; view-timeline-inset: 0; animation-name: motion-swell-scale; animation-timeline: --motion-swell; animation-range: cover 0% cover 50vh; animation-timing-function: linear; animation-fill-mode: both; transform: none; }
-[data-8b-live] [data-8b-motion~="tilt"] { view-timeline: --motion-tilt block; view-timeline-inset: 0; animation-name: motion-tilt-rotate; animation-timeline: --motion-tilt; animation-range: cover 0% cover calc(50% - 10vh); animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); animation-fill-mode: both; transform: none; }
-[data-8b-live] [data-8b-motion~="float"] { view-timeline: --motion-float block; view-timeline-inset: 0; animation-name: motion-float-translate; animation-timeline: --motion-float; animation-range: cover 0% cover calc(50% - 5vh); animation-timing-function: linear; animation-fill-mode: both; transform: none; }
-[data-8b-live] { --motion-lift-ease: linear(0, 0.1302, 0.2509, 0.3626, 0.4654, 0.5598, 0.646, 0.7244, 0.7952, 0.8589, 0.9156, 0.9658, 1.0098, 1.0478, 1.0803, 1.1074, 1.1296, 1.1471, 1.1603, 1.1695, 1.175, 1.1771, 1.1762, 1.1725, 1.1664, 1.1582, 1.1482, 1.1368, 1.1242, 1.1108, 1.0969, 1.0828, 1.0688, 1.0553, 1.0425, 1.0309, 1.0206, 1.0121, 1.0056, 1.0014, 1); }
-[data-8b-live] [data-8b-motion~="lift"] .m-lift, [data-8b-live] .m-lift[data-8b-motion~="lift"] { animation: motion-lift .7s var(--motion-lift-ease) calc(var(--i, 0) * .14s) both paused; }
-[data-8b-live] [data-8b-motion~="lift"].is-in .m-lift, [data-8b-live] .m-lift[data-8b-motion~="lift"].is-in { animation-play-state: running; }
-@keyframes motion-lift { 0% { translate: 0px 130%; rotate: -10deg; background-size: 0% .09em; } 100% { translate: 0px 0px; rotate: 0deg; background-size: 100% .09em; } }
+[data-8b-motion~="swell"] { view-timeline: --motion-swell block; view-timeline-inset: 0; animation-name: motion-swell-scale; animation-timeline: --motion-swell; animation-range: cover 0% cover 50vh; animation-timing-function: linear; animation-fill-mode: both; transform: none; }
+[data-8b-motion~="tilt"] { view-timeline: --motion-tilt block; view-timeline-inset: 0; animation-name: motion-tilt-rotate; animation-timeline: --motion-tilt; animation-range: cover 0% cover calc(50% - 10vh); animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); animation-fill-mode: both; transform: none; }
+[data-8b-motion~="float"] { view-timeline: --motion-float block; view-timeline-inset: 0; animation-name: motion-float-translate; animation-timeline: --motion-float; animation-range: cover 0% cover calc(50% - 5vh); animation-timing-function: linear; animation-fill-mode: both; transform: none; }
 @keyframes motion-swell-scale { 0% { scale: 1 0.1; } 100% { scale: 1; } }
-@keyframes motion-tilt-rotate { 0% { rotate: -18deg; } 100% { rotate: -7deg; } }
+@keyframes motion-tilt-rotate { 0% { rotate: -18deg; } }
 @keyframes motion-float-translate { 0% { translate: 0px min(16vh, 150px); } 100% { translate: 0px 0px; } }
+[data-8b-motion~="lift"] .m-lift, .m-lift[data-8b-motion~="lift"] { translate: 0 130%; rotate: -10deg; background-size: 0% .09em; transition-property: translate, rotate, background-size; transition-duration: .7s; transition-timing-function: linear(0 0%, 0.1302 2.5%, 0.2509 5%, 0.3626 7.5%, 0.4654 10%, 0.5598 12.5%, 0.646 15%, 0.7243 17.5%, 0.7952 20%, 0.8589 22.5%, 0.9156 25%, 0.9658 27.5%, 1.0098 30%, 1.0478 32.5%, 1.0803 35%, 1.1074 37.5%, 1.1296 40%, 1.1471 42.5%, 1.1603 45%, 1.1695 47.5%, 1.175 50%, 1.1771 52.5%, 1.1762 55%, 1.1725 57.5%, 1.1664 60%, 1.1582 62.5%, 1.1482 65%, 1.1368 67.5%, 1.1242 70%, 1.1108 72.5%, 1.0969 75%, 1.0828 77.5%, 1.0688 80%, 1.0553 82.5%, 1.0425 85%, 1.0309 87.5%, 1.0206 90%, 1.0121 92.5%, 1.0056 95%, 1.0014 97.5%, 1 100%), linear(0 0%, 0.1302 2.5%, 0.2509 5%, 0.3626 7.5%, 0.4654 10%, 0.5598 12.5%, 0.646 15%, 0.7243 17.5%, 0.7952 20%, 0.8589 22.5%, 0.9156 25%, 0.9658 27.5%, 1.0098 30%, 1.0478 32.5%, 1.0803 35%, 1.1074 37.5%, 1.1296 40%, 1.1471 42.5%, 1.1603 45%, 1.1695 47.5%, 1.175 50%, 1.1771 52.5%, 1.1762 55%, 1.1725 57.5%, 1.1664 60%, 1.1582 62.5%, 1.1482 65%, 1.1368 67.5%, 1.1242 70%, 1.1108 72.5%, 1.0969 75%, 1.0828 77.5%, 1.0688 80%, 1.0553 82.5%, 1.0425 85%, 1.0309 87.5%, 1.0206 90%, 1.0121 92.5%, 1.0056 95%, 1.0014 97.5%, 1 100%), cubic-bezier(0.3333, 1, 0.6667, 1); }
+[data-8b-motion~="lift"].is-in .m-lift, .m-lift[data-8b-motion~="lift"].is-in { translate: none; rotate: none; background-size: 100% .09em; }
+[data-8b-motion~="lift"] .m-lift { transition-delay: calc((sibling-index() - 1) * .14s); }
+[data-8b-motion~="mark"] { display: block; position: absolute; inset-inline-start: 0; width: 0; height: 0; pointer-events: none; }
+}
 }
 </style>
-<style data-8b-part="scene:opening">
+<style data-8b-part="scene:opening" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer sections {
+    #opening .opening__line-in { animation: opening-rise .85s cubic-bezier(.2, .75, .2, 1) backwards; }
+    #opening .opening__line--2 .opening__line-in { animation-delay: .08s; }
+    #opening .opening__pill-intro { animation: opening-swing 1s cubic-bezier(.25, .8, .25, 1.15) .05s backwards; }
+    #opening .opening__foot > * { animation: opening-rise-small .8s cubic-bezier(.2, .75, .2, 1) .25s backwards; }
+    #opening .opening__pill-bob { animation: opening-bob 5.5s ease-in-out infinite alternate; }
+    #opening .opening__ring > i { animation: opening-drift 6.5s ease-in-out infinite alternate; }
+    #opening .opening__ring:nth-child(2n) > i { animation-duration: 8s; animation-delay: -3s; }
+    #opening .opening__ring:nth-child(3n) > i { animation-duration: 5.2s; animation-delay: -1.5s; }
+    #opening .opening__wave svg { animation: opening-wave 9s linear infinite; }
+}
 @layer scenes {
-[data-8b-live] #opening { timeline-scope: --opening-t1; }
-[data-8b-live] #opening .opening__first { view-timeline: --opening-t1 block; view-timeline-inset: 0; }
-[data-8b-live] #opening .opening__line--1, [data-8b-live] #opening .opening__line--2, [data-8b-live] #opening .opening__pill, [data-8b-live] #opening .m-wave, [data-8b-live] #opening .opening__rings > span:nth-of-type(-n+6), [data-8b-live] #opening .opening__window, [data-8b-live] #opening .opening__window > img { animation-timeline: --opening-t1; animation-fill-mode: both; }
-[data-8b-live] #opening .opening__line--1 { animation-name: opening-span-opening-line-translate; animation-range: cover 100vh cover 100%; animation-timing-function: linear; transform: none; }
-[data-8b-live] #opening .opening__line--2 { animation-name: opening-span-opening-line-translate-2; animation-range: cover 100vh cover 100%; animation-timing-function: linear; transform: none; }
-[data-8b-live] #opening .opening__pill { animation-name: opening-div-opening-pill-translate, opening-div-opening-pill-rotate; animation-range: cover 100vh cover calc(85% + 15vh); animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0.3333); transform: none; }
-[data-8b-live] #opening .m-wave { animation-name: opening-div-m-wave-scale; animation-range: cover 100vh cover calc(76% + 24vh); animation-timing-function: linear; transform: none; }
-[data-8b-live] #opening .opening__rings > span:nth-of-type(1) { animation-name: opening-span-opening-ring-translate; animation-range: cover 100vh cover 100%; animation-timing-function: linear; transform: none; }
-[data-8b-live] #opening .opening__rings > span:nth-of-type(2) { animation-name: opening-span-opening-ring-translate-2; animation-range: cover 100vh cover 100%; animation-timing-function: linear; transform: none; }
-[data-8b-live] #opening .opening__rings > span:nth-of-type(3) { animation-name: opening-span-opening-ring-translate-3; animation-range: cover 100vh cover 100%; animation-timing-function: linear; transform: none; }
-[data-8b-live] #opening .opening__rings > span:nth-of-type(4) { animation-name: opening-span-opening-ring-translate; animation-range: cover 100vh cover 100%; animation-timing-function: linear; transform: none; }
-[data-8b-live] #opening .opening__rings > span:nth-of-type(5) { animation-name: opening-span-opening-ring-translate-2; animation-range: cover 100vh cover 100%; animation-timing-function: linear; transform: none; }
-[data-8b-live] #opening .opening__rings > span:nth-of-type(6) { animation-name: opening-span-opening-ring-translate-3; animation-range: cover 100vh cover 100%; animation-timing-function: linear; transform: none; }
-[data-8b-live] #opening .opening__window { animation-name: opening-figure-opening-window-clippath; animation-range: cover calc(38% + 62vh) cover 100%; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
-[data-8b-live] #opening .opening__window > img { animation-name: opening-figure-opening-window-img-scale; animation-range: cover calc(38% + 62vh) cover 100%; animation-timing-function: linear; transform: none; }
-[data-8b-live] #opening .m-text-5 > .m-lift { --opening-lift: calc(.3 / (.7 + .14 * (var(--n) - 1))); --opening-lift-a: calc(.7 + var(--opening-lift) * .14 * var(--i)); --opening-lift-b: calc(var(--opening-lift-a) + var(--opening-lift) * .7); animation-name: motion-lift; animation-timeline: --opening-t1; animation-range: cover calc(var(--opening-lift-a) * 100% + (1 - var(--opening-lift-a)) * 100vh) cover calc(var(--opening-lift-b) * 100% + (1 - var(--opening-lift-b)) * 100vh); animation-timing-function: var(--motion-lift-ease); animation-fill-mode: both; }
+html { --ease-power2-inout: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); --ease-c95eca: linear(0, 0.1302, 0.2509, 0.3626, 0.4654, 0.5598, 0.646, 0.7244, 0.7952, 0.8589, 0.9156, 0.9658, 1.0098, 1.0478, 1.0803, 1.1074, 1.1296, 1.1471, 1.1603, 1.1695, 1.175, 1.1771, 1.1762, 1.1725, 1.1664, 1.1582, 1.1482, 1.1368, 1.1242, 1.1108, 1.0969, 1.0828, 1.0688, 1.0553, 1.0425, 1.0309, 1.0206, 1.0121, 1.0056, 1.0014, 1); --ease-b56d90: linear(0, 0.11 2.1%, 0.218 4.3%, 0.319 6.5%, 0.413 8.7%, 0.5003 10.9%, 0.5812 13.1%, 0.659 15.4%, 0.7303 17.7%, 0.7952 20%, 0.8564 22.4%, 0.9113 24.8%, 0.9601 27.2%, 1.0048 29.7%, 1.0436 32.2%, 1.0767 34.7%, 1.1054 37.3%, 1.1255 39.5%, 1.1427 41.8%, 1.1561 44.1%, 1.1663 46.5%, 1.1732 49%, 1.1767 51.5%, 1.1768 54.1%, 1.1738 56.8%, 1.162 61.4%, 1.1415 66.5%, 1.1168 71.4%, 1.0521 83.1%, 1.0241 89.1%, 1.0136 92%, 1.006 94.8%, 1.0014 97.5%, 1); }
+#opening { timeline-scope: --opening-t1; }
+#opening .opening__first { view-timeline: --opening-t1 block; view-timeline-inset: 0; }
+#opening .opening__line--1, #opening .opening__line--2, #opening .opening__pill, #opening .m-wave, #opening .opening__rings > span:nth-of-type(-n+6), #opening .opening__window, #opening .opening__window > img, #opening .opening__say .m-text-5 > .m-lift:nth-of-type(-n+3) { animation-timeline: --opening-t1; animation-fill-mode: both; }
+#opening .opening__line--1 { animation-name: opening-span-opening-line-translate; animation-range: cover 100vh cover 100%; animation-timing-function: linear; transform: none; }
+#opening .opening__line--2 { animation-name: opening-span-opening-line-translate-2; animation-range: cover 100vh cover 100%; animation-timing-function: linear; transform: none; }
+#opening .opening__pill { animation-name: opening-div-opening-pill-translate, opening-div-opening-pill-rotate; animation-range: cover 100vh cover calc(85% + 15vh); animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0.3333); transform: none; }
+#opening .m-wave { animation-name: opening-div-m-wave-scale; animation-range: cover 100vh cover calc(76% + 24vh); animation-timing-function: linear; transform: none; }
+#opening .opening__rings > span:nth-of-type(1) { animation-name: opening-span-opening-ring-translate; animation-range: cover 100vh cover 100%; animation-timing-function: linear; transform: none; }
+#opening .opening__rings > span:nth-of-type(2) { animation-name: opening-span-opening-ring-translate-2; animation-range: cover 100vh cover 100%; animation-timing-function: linear; transform: none; }
+#opening .opening__rings > span:nth-of-type(3) { animation-name: opening-span-opening-ring-translate-3; animation-range: cover 100vh cover 100%; animation-timing-function: linear; transform: none; }
+#opening .opening__rings > span:nth-of-type(4) { animation-name: opening-span-opening-ring-translate; animation-range: cover 100vh cover 100%; animation-timing-function: linear; transform: none; }
+#opening .opening__rings > span:nth-of-type(5) { animation-name: opening-span-opening-ring-translate-2; animation-range: cover 100vh cover 100%; animation-timing-function: linear; transform: none; }
+#opening .opening__rings > span:nth-of-type(6) { animation-name: opening-span-opening-ring-translate-3; animation-range: cover 100vh cover 100%; animation-timing-function: linear; transform: none; }
+#opening .opening__window { animation-name: opening-figure-opening-window-clippath; animation-range: cover calc(38% + 62vh) cover 100%; animation-timing-function: var(--ease-power2-inout); }
+#opening .opening__window > img { animation-name: opening-figure-opening-window-img-scale; animation-range: cover calc(38% + 62vh) cover 100%; animation-timing-function: linear; transform: none; }
+#opening .opening__say .m-text-5 > .m-lift:nth-of-type(-n+3) { animation-timing-function: var(--ease-c95eca), var(--ease-b56d90), cubic-bezier(0.3333, 1, 0.6667, 1); }
+#opening .opening__say .m-text-5 > .m-lift:nth-of-type(1) { animation-range: cover calc(70% + 30vh) cover calc(91.4286% + 8.5714vh); transform: none; }
+#opening .opening__say .m-text-5 > .m-lift:nth-of-type(2) { animation-range: cover calc(74.2857% + 25.7143vh) cover calc(95.7143% + 4.2857vh); transform: none; }
+#opening .opening__say .m-text-5 > .m-lift:nth-of-type(3) { animation-range: cover calc(78.5714% + 21.4286vh) cover 100%; transform: none; }
 @keyframes opening-span-opening-line-translate { 0% { translate: 0px 0px; } 100% { translate: -42% 0px; } }
 @keyframes opening-span-opening-line-translate-2 { 0% { translate: 0px 0px; } 100% { translate: 34% 0px; } }
 @keyframes opening-div-opening-pill-translate { 0% { translate: 0px 0px; } 100% { translate: 0px 30vh; } }
 @keyframes opening-div-opening-pill-rotate { 0% { rotate: -16deg; } 100% { rotate: 34deg; } }
-@keyframes opening-div-m-wave-scale { 0% { scale: 1; animation-timing-function: linear(0, 0.0494, 0.0975, 0.1444, 0.19, 0.2344, 0.2775, 0.3194, 0.36, 0.3994, 0.4375, 0.4744, 0.51, 0.5444, 0.5775, 0.6094, 0.64, 0.6694, 0.6975, 0.7244, 0.75, 0.7744, 0.7975, 0.8194, 0.84, 0.8594, 0.8775, 0.8944, 0.91, 0.9244, 0.9375, 0.9494, 0.96, 0.9694, 0.9775, 0.9844, 0.99, 0.9944, 0.9975, 0.9994, 1); } 55.2632% { scale: 1 3.2; animation-timing-function: linear(0, 0.0013, 0.005, 0.0112, 0.02, 0.0313, 0.045, 0.0612, 0.08, 0.1013, 0.125, 0.1512, 0.18, 0.2112, 0.245, 0.2813, 0.32, 0.3613, 0.405, 0.4512, 0.5, 0.5487, 0.595, 0.6388, 0.68, 0.7188, 0.755, 0.7887, 0.82, 0.8488, 0.875, 0.8988, 0.92, 0.9387, 0.955, 0.9688, 0.98, 0.9888, 0.995, 0.9988, 1); } 100% { scale: 1; } }
+@keyframes opening-div-m-wave-scale { 0% { scale: 1; animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); } 55.2632% { scale: 1 3.2; animation-timing-function: linear(0, 0.0019 3.1%, 0.0077 6.2%, 0.0173 9.3%, 0.0313 12.5%, 0.0487 15.6%, 0.0699 18.7%, 0.095 21.8%, 0.125 25%, 0.1602 28.3%, 0.201 31.7%, 0.2464 35.1%, 0.2964 38.5%, 0.3478 41.7%, 0.4032 44.9%, 0.4551 47.7%, 0.5713 53.7%, 0.6163 56.2%, 0.6589 58.7%, 0.7066 61.7%, 0.7508 64.7%, 0.7913 67.7%, 0.8295 70.8%, 0.8689 74.4%, 0.9041 78.1%, 0.933 81.7%, 0.9574 85.4%, 0.9758 89%, 0.9893 92.7%, 0.9973 96.3%, 1); } 100% { scale: 1; } }
 @keyframes opening-span-opening-ring-translate { 0% { translate: 0px 0px; } 100% { translate: 0px -35vh; } }
 @keyframes opening-span-opening-ring-translate-2 { 0% { translate: 0px 0px; } 100% { translate: 0px -53vh; } }
 @keyframes opening-span-opening-ring-translate-3 { 0% { translate: 0px 0px; } 100% { translate: 0px -71vh; } }
 @keyframes opening-figure-opening-window-clippath { 0% { clip-path: circle(6% at 50% 50%); } 99.998% { clip-path: circle(76% at 50% 50%); } 100% { clip-path: none; } }
 @keyframes opening-figure-opening-window-img-scale { 0% { scale: 1.35; } 100% { scale: 1; } }
+@keyframes opening-span-m-lift-translate { 0% { translate: 0px 130%; } 0.002% { translate: 0px 129.673%; } 100% { translate: 0px 0px; } }
+@keyframes opening-span-m-lift-rotate { 0% { rotate: -10deg; } 100% { rotate: 0deg; } }
+@keyframes opening-span-m-lift-backgroundsize { 0% { background-size: 0% .09em; } 100% { background-size: 100% .09em; } }
+@keyframes opening-span-m-lift-translate-3 { 0% { translate: 0px 130%; } 0.002% { translate: 0px 129.674%; } 100% { translate: 0px 0px; } }
+#opening .opening__say .m-text-5 > .m-lift:nth-of-type(-n+2) { animation-name: opening-span-m-lift-translate, opening-span-m-lift-rotate, opening-span-m-lift-backgroundsize; }
+#opening .opening__say .m-text-5 > .m-lift:nth-of-type(3) { animation-name: opening-span-m-lift-translate-3, opening-span-m-lift-rotate, opening-span-m-lift-backgroundsize; }
+}
 }
 </style>
-<style data-8b-part="scene:dough">
+<style data-8b-part="scene:dough" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-  @media (prefers-reduced-motion: no-preference) {
-    [data-8b-live] #dough .dough__track { height: calc(100svh + var(--dough-count, 5) * 58svh); }
-    [data-8b-live] #dough .dough__stage { position: sticky; top: 0; min-height: 100svh; align-content: center; padding: 72px 0 40px; }
-  }
+    #dough .dough__track { height: calc(100svh + var(--dough-count, 5) * 58svh); }
+    #dough .dough__stage { position: sticky; top: 0; min-height: 100svh; align-content: center; padding: 72px 0 40px; }
   @media (prefers-reduced-motion: no-preference) and (max-width: 760px) {
-    [data-8b-live] #dough .dough__stage { gap: 18px; padding: 64px 0 24px; }
-    [data-8b-live] #dough .dough__frame-wrap { max-width: 46vw; }
-    [data-8b-live] #dough .dough__steps { gap: 10px; }
+    #dough .dough__stage { gap: 18px; padding: 64px 0 24px; }
+    #dough .dough__frame-wrap { max-width: 46vw; }
+    #dough .dough__steps { gap: 10px; }
   }
 }
 @layer scenes {
 @media (min-width: 761px) {
-[data-8b-live] #dough { --dough-count: 5; }
+#dough { --dough-count: 5; }
 }
 @media (max-width: 760px) {
-[data-8b-live] #dough { --dough-count: 5; }
+#dough { --dough-count: 5; }
 }
-[data-8b-live] #dough { --dough-wipe: linear(0, 0.0001, 0.0005, 0.0017, 0.004, 0.0078, 0.0135, 0.0214, 0.032, 0.0456, 0.0625, 0.0832, 0.108, 0.1373, 0.1715, 0.2109, 0.256, 0.3071, 0.3645, 0.4287, 0.5, 0.5713, 0.6355, 0.6929, 0.744, 0.7891, 0.8285, 0.8627, 0.892, 0.9168, 0.9375, 0.9544, 0.968, 0.9786, 0.9865, 0.9922, 0.996, 0.9983, 0.9995, 0.9999, 1); }
-[data-8b-live] #dough .dough__track { view-timeline: --dough-t1 block; view-timeline-inset: 0; }
-[data-8b-live] #dough .dough__frame-wrap, [data-8b-live] #dough .dough__frame > img:is(:nth-of-type(2), :nth-of-type(3), :nth-of-type(4), :nth-of-type(5)), [data-8b-live] #dough .dough__steps > li:is(:nth-of-type(2), :nth-of-type(3), :nth-of-type(4), :nth-of-type(5)) > .dough__name { animation-timeline: --dough-t1; animation-fill-mode: both; }
-[data-8b-live] #dough .dough__frame-wrap { animation-name: dough-div-dough-frame-wrap-rotate; animation-range: cover 100vh cover calc(100% - 100vh); animation-timing-function: linear; transform: none; }
-[data-8b-live] #dough .dough__frame > img:nth-of-type(2) { animation-name: dough-img-dough-shot-clippath; animation-range: cover calc(6% + 88vh) cover calc(100% - 100vh); animation-timing-function: var(--dough-wipe); }
-[data-8b-live] #dough .dough__steps > li:nth-of-type(2) > .dough__name { animation-name: dough-h3-dough-name-color; animation-range: cover calc(11% + 78vh) cover calc(17% + 66vh); animation-timing-function: linear; }
-[data-8b-live] #dough .dough__frame > img:nth-of-type(3) { animation-name: dough-img-dough-shot-clippath-2; animation-range: cover calc(26% + 48vh) cover calc(100% - 100vh); animation-timing-function: var(--dough-wipe); }
-[data-8b-live] #dough .dough__steps > li:nth-of-type(3) > .dough__name { animation-name: dough-h3-dough-name-color; animation-range: cover calc(31% + 38vh) cover calc(37% + 26vh); animation-timing-function: linear; }
-[data-8b-live] #dough .dough__frame > img:nth-of-type(4) { animation-name: dough-img-dough-shot-clippath-3; animation-range: cover calc(46% + 8vh) cover calc(100% - 100vh); animation-timing-function: var(--dough-wipe); }
-[data-8b-live] #dough .dough__steps > li:nth-of-type(4) > .dough__name { animation-name: dough-h3-dough-name-color; animation-range: cover calc(51% - 2vh) cover calc(57% - 14vh); animation-timing-function: linear; }
-[data-8b-live] #dough .dough__frame > img:nth-of-type(5) { animation-name: dough-img-dough-shot-clippath-4; animation-range: cover calc(66% - 32vh) cover calc(100% - 100vh); animation-timing-function: var(--dough-wipe); }
-[data-8b-live] #dough .dough__steps > li:nth-of-type(5) > .dough__name { animation-name: dough-h3-dough-name-color; animation-range: cover calc(71% - 42vh) cover calc(77% - 54vh); animation-timing-function: linear; }
+html { --ease-power2-inout: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); }
+#dough .dough__track { view-timeline: --dough-t1 block; view-timeline-inset: 0; }
+#dough .dough__frame-wrap, #dough .dough__frame > img:is(:nth-of-type(2), :nth-of-type(3), :nth-of-type(4), :nth-of-type(5)), #dough .dough__steps > li:is(:nth-of-type(2), :nth-of-type(3), :nth-of-type(4), :nth-of-type(5)) > .dough__name { animation-timeline: --dough-t1; animation-fill-mode: both; }
+#dough .dough__frame-wrap { animation-name: dough-div-dough-frame-wrap-rotate; animation-range: cover 100vh cover calc(100% - 100vh); animation-timing-function: linear; transform: none; }
+#dough .dough__frame > img:nth-of-type(2) { animation-name: dough-img-dough-shot-clippath; animation-range: cover calc(6% + 88vh) cover calc(100% - 100vh); animation-timing-function: var(--ease-power2-inout); }
+#dough .dough__steps > li:nth-of-type(2) > .dough__name { animation-name: dough-h3-dough-name-color; animation-range: cover calc(11% + 78vh) cover calc(17% + 66vh); animation-timing-function: linear; }
+#dough .dough__frame > img:nth-of-type(3) { animation-name: dough-img-dough-shot-clippath-2; animation-range: cover calc(26% + 48vh) cover calc(100% - 100vh); animation-timing-function: var(--ease-power2-inout); }
+#dough .dough__steps > li:nth-of-type(3) > .dough__name { animation-name: dough-h3-dough-name-color; animation-range: cover calc(31% + 38vh) cover calc(37% + 26vh); animation-timing-function: linear; }
+#dough .dough__frame > img:nth-of-type(4) { animation-name: dough-img-dough-shot-clippath-3; animation-range: cover calc(46% + 8vh) cover calc(100% - 100vh); animation-timing-function: var(--ease-power2-inout); }
+#dough .dough__steps > li:nth-of-type(4) > .dough__name { animation-name: dough-h3-dough-name-color; animation-range: cover calc(51% - 2vh) cover calc(57% - 14vh); animation-timing-function: linear; }
+#dough .dough__frame > img:nth-of-type(5) { animation-name: dough-img-dough-shot-clippath-4; animation-range: cover calc(66% - 32vh) cover calc(100% - 100vh); animation-timing-function: var(--ease-power2-inout); }
+#dough .dough__steps > li:nth-of-type(5) > .dough__name { animation-name: dough-h3-dough-name-color; animation-range: cover calc(71% - 42vh) cover calc(77% - 54vh); animation-timing-function: linear; }
 @keyframes dough-div-dough-frame-wrap-rotate { 0% { rotate: -13deg; } 100% { rotate: 0deg; } }
 @keyframes dough-img-dough-shot-clippath { 0% { clip-path: inset(100% 0% 0%); } 14.8936% { clip-path: inset(0%); } 99.998% { clip-path: inset(0%); } 100% { clip-path: none; } }
 @keyframes dough-h3-dough-name-color { 0% { color: var(--color-4); } 100% { color: var(--color-2); } }
@@ -663,39 +687,33 @@ textarea.m-field { min-height: 104px; resize: vertical; }
 @keyframes dough-img-dough-shot-clippath-3 { 0% { clip-path: inset(100% 0% 0%); } 25.9259% { clip-path: inset(0%); } 99.998% { clip-path: inset(0%); } 100% { clip-path: none; } }
 @keyframes dough-img-dough-shot-clippath-4 { 0% { clip-path: inset(100% 0% 0%); } 41.1765% { clip-path: inset(0%); } 99.998% { clip-path: inset(0%); } 100% { clip-path: none; } }
 }
+}
 </style>
-<style data-8b-part="scene:rule">
+<style data-8b-part="scene:rule" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-  @media (prefers-reduced-motion: no-preference) {
-    [data-8b-live] #rule .rule__track { height: 320svh; }
-    [data-8b-live] #rule .rule__stage { position: sticky; top: 0; height: 100svh; }
-  }
+    #rule .rule__track { height: 320svh; }
+    #rule .rule__stage { position: sticky; top: 0; height: 100svh; }
 }
 @layer scenes {
-[data-8b-live] #rule { --ease-power2-inout: linear(0, 0.0001, 0.0005, 0.0017, 0.004, 0.0078, 0.0135, 0.0214, 0.032, 0.0456, 0.0625, 0.0832, 0.108, 0.1373, 0.1715, 0.2109, 0.256, 0.3071, 0.3645, 0.4287, 0.5, 0.5713, 0.6355, 0.6929, 0.744, 0.7891, 0.8285, 0.8627, 0.892, 0.9168, 0.9375, 0.9544, 0.968, 0.9786, 0.9865, 0.9922, 0.996, 0.9983, 0.9995, 0.9999, 1); }
-[data-8b-live] #rule .rule__track { view-timeline: --rule-t1 block; view-timeline-inset: 0; }
-[data-8b-live] #rule .rule__pill, [data-8b-live] #rule .rule__rings > span:nth-of-type(-n+12) { animation-timeline: --rule-t1; animation-fill-mode: both; transform: none; }
-[data-8b-live] #rule .rule__pill { animation-name: rule-div-rule-pill-translate, rule-div-rule-pill-rotate; animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); }
-[data-8b-live] #rule .rule__rings > span:nth-of-type(-n+12) { animation-timing-function: linear; }
-[data-8b-live] #rule .rule__rings > span:nth-of-type(3n+1) { --rule-ring-f: .8; }
-[data-8b-live] #rule .rule__rings > span:nth-of-type(3n+2) { --rule-ring-f: .9; }
-[data-8b-live] #rule .rule__rings > span:nth-of-type(3n+3) { --rule-ring-f: 1; }
-[data-8b-live] #rule .rule__rings > span { animation-range: cover 20vh cover calc(20vh + var(--rule-ring-f) * (35% + 10vh)); }
-[data-8b-live] #rule .rule__rings > span:nth-of-type(1) { animation-name: rule-span-rule-ring-translate; }
-[data-8b-live] #rule .rule__rings > span:nth-of-type(2) { animation-name: rule-span-rule-ring-translate-2; }
-[data-8b-live] #rule .rule__rings > span:nth-of-type(3) { animation-name: rule-span-rule-ring-translate-3; }
-[data-8b-live] #rule .rule__rings > span:nth-of-type(4) { animation-name: rule-span-rule-ring-translate-4; }
-[data-8b-live] #rule .rule__rings > span:nth-of-type(5) { animation-name: rule-span-rule-ring-translate; }
-[data-8b-live] #rule .rule__rings > span:nth-of-type(6) { animation-name: rule-span-rule-ring-translate-2; }
-[data-8b-live] #rule .rule__rings > span:nth-of-type(7) { animation-name: rule-span-rule-ring-translate-3; }
-[data-8b-live] #rule .rule__rings > span:nth-of-type(8) { animation-name: rule-span-rule-ring-translate-4; }
-[data-8b-live] #rule .rule__rings > span:nth-of-type(9) { animation-name: rule-span-rule-ring-translate; }
-[data-8b-live] #rule .rule__rings > span:nth-of-type(10) { animation-name: rule-span-rule-ring-translate-2; }
-[data-8b-live] #rule .rule__rings > span:nth-of-type(11) { animation-name: rule-span-rule-ring-translate-3; }
-[data-8b-live] #rule .rule__rings > span:nth-of-type(12) { animation-name: rule-span-rule-ring-translate-4; }
-@keyframes rule-line-translate { 0% { translate: calc(var(--rule-line-w) * 1.4 + 50vw) 0px; animation-timing-function: linear; } 71.5789% { translate: calc(var(--rule-line-w) * -1.4 + 46vw) 0px; animation-timing-function: linear(0, 0.0001, 0.0005, 0.0017, 0.004, 0.0078, 0.0135, 0.0214, 0.032, 0.0456, 0.0625, 0.0832, 0.108, 0.1373, 0.1715, 0.2109, 0.256, 0.3071, 0.3645, 0.4287, 0.5, 0.5713, 0.6355, 0.6929, 0.744, 0.7891, 0.8285, 0.8627, 0.892, 0.9168, 0.9375, 0.9544, 0.968, 0.9786, 0.9865, 0.9922, 0.996, 0.9983, 0.9995, 0.9999, 1); } 100% { translate: 0px 0px; } }
-@keyframes rule-word-translate { 0% { translate: calc(var(--rule-side) * (50vw + var(--rule-word-w) * .85 + 12px)) 0px; animation-timing-function: linear; } 70% { translate: calc(var(--rule-side) * var(--rule-word-w) * -.22) 0px; animation-timing-function: linear(0, 0.0001, 0.0005, 0.0017, 0.004, 0.0078, 0.0135, 0.0214, 0.032, 0.0456, 0.0625, 0.0832, 0.108, 0.1373, 0.1715, 0.2109, 0.256, 0.3071, 0.3645, 0.4287, 0.5, 0.5713, 0.6355, 0.6929, 0.744, 0.7891, 0.8285, 0.8627, 0.892, 0.9168, 0.9375, 0.9544, 0.968, 0.9786, 0.9865, 0.9922, 0.996, 0.9983, 0.9995, 0.9999, 1); } 100% { translate: 0px 0px; } }
-@keyframes rule-word-scale { 0% { scale: 1.7; animation-timing-function: linear; } 70% { scale: 1.7; animation-timing-function: linear(0, 0.0001, 0.0005, 0.0017, 0.004, 0.0078, 0.0135, 0.0214, 0.032, 0.0456, 0.0625, 0.0832, 0.108, 0.1373, 0.1715, 0.2109, 0.256, 0.3071, 0.3645, 0.4287, 0.5, 0.5713, 0.6355, 0.6929, 0.744, 0.7891, 0.8285, 0.8627, 0.892, 0.9168, 0.9375, 0.9544, 0.968, 0.9786, 0.9865, 0.9922, 0.996, 0.9983, 0.9995, 0.9999, 1); } 100% { scale: 1; } }
+html { --ease-power2-inout: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); }
+#rule .rule__track { view-timeline: --rule-t1 block; view-timeline-inset: 0; }
+#rule .rule__pill, #rule .rule__rings > span:nth-of-type(-n+12) { animation-timeline: --rule-t1; animation-fill-mode: both; transform: none; }
+#rule .rule__pill { animation-name: rule-div-rule-pill-translate, rule-div-rule-pill-rotate; animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); }
+#rule .rule__rings > span:nth-of-type(-n+12) { animation-timing-function: linear; }
+#rule .rule__rings > span:nth-of-type(1) { animation-name: rule-span-rule-ring-translate; }
+#rule .rule__rings > span:nth-of-type(2) { animation-name: rule-span-rule-ring-translate-2; }
+#rule .rule__rings > span:nth-of-type(3) { animation-name: rule-span-rule-ring-translate-3; }
+#rule .rule__rings > span:nth-of-type(4) { animation-name: rule-span-rule-ring-translate-4; }
+#rule .rule__rings > span:nth-of-type(5) { animation-name: rule-span-rule-ring-translate; }
+#rule .rule__rings > span:nth-of-type(6) { animation-name: rule-span-rule-ring-translate-2; }
+#rule .rule__rings > span:nth-of-type(7) { animation-name: rule-span-rule-ring-translate-3; }
+#rule .rule__rings > span:nth-of-type(8) { animation-name: rule-span-rule-ring-translate-4; }
+#rule .rule__rings > span:nth-of-type(9) { animation-name: rule-span-rule-ring-translate; }
+#rule .rule__rings > span:nth-of-type(10) { animation-name: rule-span-rule-ring-translate-2; }
+#rule .rule__rings > span:nth-of-type(11) { animation-name: rule-span-rule-ring-translate-3; }
+#rule .rule__rings > span:nth-of-type(12) { animation-name: rule-span-rule-ring-translate-4; }
+@keyframes rule-p-rule-line-translate { 0% { translate: calc(140% + 50vw) 0px; animation-timing-function: linear(0, 0.025, 0.05, 0.075, 0.1, 0.125, 0.15, 0.175, 0.2, 0.225, 0.25, 0.275, 0.3, 0.325, 0.35, 0.375, 0.4, 0.425, 0.45, 0.475, 0.5, 0.525, 0.55, 0.575, 0.6, 0.625, 0.65, 0.675, 0.7, 0.725, 0.75, 0.775, 0.8, 0.825, 0.85, 0.875, 0.9, 0.925, 0.95, 0.975, 1); } 71.5789% { translate: calc(46vw - 140%) 0px; animation-timing-function: linear(0, 0.0001, 0.0005, 0.0017, 0.004, 0.0078, 0.0135, 0.0214, 0.032, 0.0456, 0.0625, 0.0832, 0.108, 0.1373, 0.1715, 0.2109, 0.256, 0.3071, 0.3645, 0.4287, 0.5, 0.5713, 0.6355, 0.6929, 0.744, 0.7891, 0.8285, 0.8627, 0.892, 0.9168, 0.9375, 0.9544, 0.968, 0.9786, 0.9865, 0.9922, 0.996, 0.9983, 0.9995, 0.9999, 1); } 100% { translate: 0px 0px; } }
 @keyframes rule-p-rule-line-scale { 0% { scale: 2.8; } 71.5789% { scale: 2.8; } 100% { scale: 1; } }
 @keyframes rule-div-rule-pill-translate { 0% { translate: 0px 50vh; } 100% { translate: 0px 0px; } }
 @keyframes rule-div-rule-pill-rotate { 0% { rotate: -48deg; } 100% { rotate: 0deg; } }
@@ -703,69 +721,115 @@ textarea.m-field { min-height: 104px; resize: vertical; }
 @keyframes rule-span-rule-ring-translate-2 { 0% { translate: 0px 67vh; } 100% { translate: 0px 0px; } }
 @keyframes rule-span-rule-ring-translate-3 { 0% { translate: 0px 89vh; } 100% { translate: 0px 0px; } }
 @keyframes rule-span-rule-ring-translate-4 { 0% { translate: 0px 111vh; } 100% { translate: 0px 0px; } }
+@keyframes rule-span-rule-word-translate { 0% { translate: calc(50vw + 85% + 12px) 0px; } 70% { translate: -22% 0px; animation-timing-function: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); } 100% { translate: 0px 0px; } }
+@keyframes rule-span-rule-word-scale { 0% { scale: 1.7; } 70% { scale: 1.7; } 100% { scale: 1; } }
+@keyframes rule-span-rule-word-translate-2 { 0% { translate: calc(-50vw - 85% - 12px) 0px; } 70% { translate: 22% 0px; animation-timing-function: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); } 100% { translate: 0px 0px; } }
+@keyframes rule-span-rule-word-translate-3 { 0% { translate: calc(50vw + 85% + 12px) 0px; } 70% { translate: -22% 0px; animation-timing-function: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); } 100% { translate: 0px 0px; } }
 @media (min-width: 761px) {
-  [data-8b-live] #rule .rule__line { animation-name: rule-line-translate, rule-p-rule-line-scale; animation-timeline: --rule-t1; animation-range: cover 100vh cover calc(79.1667% - 58.3333vh); animation-timing-function: linear, var(--ease-power2-inout); animation-fill-mode: both; transform: none; }
-  [data-8b-live] #rule .rule__pill { animation-range: cover 100vh cover calc(79.1667% - 58.3333vh); }
+  #rule .rule__line { animation-name: rule-p-rule-line-translate, rule-p-rule-line-scale; animation-timeline: --rule-t1; animation-range: cover 100vh cover calc(79.1667% - 58.3333vh); animation-timing-function: linear, var(--ease-power2-inout); animation-fill-mode: both; transform: none; }
+  #rule .rule__pill { animation-range: cover 100vh cover calc(79.1667% - 58.3333vh); }
+  #rule .rule__rings > span:nth-of-type(1) { animation-range: cover 20vh cover 145.6vh; }
+  #rule .rule__rings > span:nth-of-type(2) { animation-range: cover 20vh cover 161.3vh; }
+  #rule .rule__rings > span:nth-of-type(3) { animation-range: cover 20vh cover 177vh; }
+  #rule .rule__rings > span:nth-of-type(4) { animation-range: cover 20vh cover 145.6vh; }
+  #rule .rule__rings > span:nth-of-type(5) { animation-range: cover 20vh cover 161.3vh; }
+  #rule .rule__rings > span:nth-of-type(6) { animation-range: cover 20vh cover 177vh; }
+  #rule .rule__rings > span:nth-of-type(7) { animation-range: cover 20vh cover 145.6vh; }
+  #rule .rule__rings > span:nth-of-type(8) { animation-range: cover 20vh cover 161.3vh; }
+  #rule .rule__rings > span:nth-of-type(9) { animation-range: cover 20vh cover 177vh; }
+  #rule .rule__rings > span:nth-of-type(10) { animation-range: cover 20vh cover 145.6vh; }
+  #rule .rule__rings > span:nth-of-type(11) { animation-range: cover 20vh cover 161.3vh; }
+  #rule .rule__rings > span:nth-of-type(12) { animation-range: cover 20vh cover 177vh; }
 }
 @media (max-width: 760px) {
-  [data-8b-live] #rule .rule__pill { animation-range: cover 100vh cover calc(70.8955% - 41.791vh); }
-  [data-8b-live] #rule .rule__line > .rule__word { --rule-t: calc(max(.27 * (var(--n) - 1) + .6, 1) + .2); --rule-a: calc(.27 * var(--i) / var(--rule-t)); --rule-b: calc((.27 * var(--i) + .6) / var(--rule-t)); animation-name: rule-word-translate, rule-word-scale; animation-timeline: --rule-t1; animation-range: cover calc(var(--rule-a) * 100% + (1 - 2 * var(--rule-a)) * 100vh) cover calc(var(--rule-b) * 100% + (1 - 2 * var(--rule-b)) * 100vh); animation-fill-mode: both; transform: none; }
+  #rule .rule__pill { animation-range: cover 100vh cover calc(70.8955% - 41.791vh); }
+  #rule .rule__rings > span:nth-of-type(1) { animation-range: cover 20vh cover 145.5764vh; }
+  #rule .rule__rings > span:nth-of-type(2) { animation-range: cover 20vh cover 161.2734vh; }
+  #rule .rule__rings > span:nth-of-type(3) { animation-range: cover 20vh cover 176.9704vh; }
+  #rule .rule__rings > span:nth-of-type(4) { animation-range: cover 20vh cover 145.5764vh; }
+  #rule .rule__rings > span:nth-of-type(5) { animation-range: cover 20vh cover 161.2734vh; }
+  #rule .rule__rings > span:nth-of-type(6) { animation-range: cover 20vh cover 176.9704vh; }
+  #rule .rule__rings > span:nth-of-type(7) { animation-range: cover 20vh cover 145.5764vh; }
+  #rule .rule__rings > span:nth-of-type(8) { animation-range: cover 20vh cover 161.2734vh; }
+  #rule .rule__rings > span:nth-of-type(9) { animation-range: cover 20vh cover 176.9704vh; }
+  #rule .rule__rings > span:nth-of-type(10) { animation-range: cover 20vh cover 145.5764vh; }
+  #rule .rule__rings > span:nth-of-type(11) { animation-range: cover 20vh cover 161.2734vh; }
+  #rule .rule__rings > span:nth-of-type(12) { animation-range: cover 20vh cover 176.9704vh; }
+  #rule .rule__line > span:nth-of-type(-n+3) { animation-timeline: --rule-t1; animation-timing-function: linear, var(--ease-power2-inout); animation-fill-mode: both; transform: none; }
+  #rule .rule__line > span:nth-of-type(1) { animation-name: rule-span-rule-word-translate, rule-span-rule-word-scale; animation-range: cover 100vh cover calc(44.7761% + 10.4478vh); }
+  #rule .rule__line > span:nth-of-type(2) { animation-name: rule-span-rule-word-translate-2, rule-span-rule-word-scale; animation-range: cover calc(20.1493% + 59.7015vh) cover calc(64.9254% - 29.8507vh); }
+  #rule .rule__line > span:nth-of-type(3) { animation-name: rule-span-rule-word-translate-3, rule-span-rule-word-scale; animation-range: cover calc(40.2985% + 19.403vh) cover calc(85.0746% - 70.1493vh); }
+}
 }
 }
 </style>
-<style data-8b-part="scene:pies">
+<style data-8b-part="scene:pies" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@property --pies-xp { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --pies-yp { syntax: '<number>'; inherits: false; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] #pies .pies__list > li { animation-fill-mode: both; transform: none; }
-@keyframes pies-deal { 0% { translate: var(--pies-x) calc(30vh - var(--i) * 14px); rotate: var(--pies-fan); animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); } 38% { translate: var(--pies-x) 0px; rotate: var(--pies-fan); animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); } 100% { translate: 0px 0px; rotate: 0deg; } }
+#pies .pies__list > li { animation-fill-mode: both; transform: none; }
+@keyframes pies-deal-y { 0% { --pies-yp: 1; animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); } 38% { --pies-yp: 0; } 100% { --pies-yp: 0; } }
+@keyframes pies-deal-x { 0% { --pies-xp: 1; } 38% { --pies-xp: 1; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); } 100% { --pies-xp: 0; } }
+@keyframes pies-deal-rotate { 0% { rotate: var(--pies-li-pie-rotate-from, 0deg); } 38% { rotate: var(--pies-li-pie-rotate-from, 0deg); animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); } 100% { rotate: 0deg; } }
 @keyframes pies-li-pie-translate-m { 0% { translate: -55vw 0px; } 100% { translate: 0px 0px; } }
-@keyframes pies-li-pie-rotate-m { 0% { rotate: -11deg; } 100% { rotate: 0deg; } }
 @keyframes pies-li-pie-translate-2-m { 0% { translate: 55vw 0px; } 100% { translate: 0px 0px; } }
+@keyframes pies-li-pie-rotate-m { 0% { rotate: -11deg; } 100% { rotate: 0deg; } }
 @keyframes pies-li-pie-rotate-2 { 0% { rotate: 11deg; } 100% { rotate: 0deg; } }
 @media (min-width: 601px) {
-  [data-8b-live] #pies .pies__list { view-timeline: --pies-t1 block; view-timeline-inset: 0; }
-  [data-8b-live] #pies .pies__list > li { animation-name: pies-deal; animation-timeline: --pies-t1; animation-range: cover 2vh cover 78vh; }
+  #pies .pies__list { --pies-cols: 4; view-timeline: --pies-t1 block; view-timeline-inset: 0; }
+  #pies .pies__list > li { animation-name: pies-deal-y, pies-deal-x, pies-deal-rotate; animation-timeline: --pies-t1; animation-range: cover 2vh cover 78vh; animation-timing-function: linear; translate: calc(var(--pies-xp) * ((var(--pies-cols) - 1) / 2 - mod(var(--i), var(--pies-cols))) * (100% + clamp(14px, 1.8vw, 28px))) calc(var(--pies-yp) * (30vh - var(--i) * 14px)); }
+}
+@media (min-width: 601px) and (max-width: 1080px) {
+  #pies .pies__list { --pies-cols: 2; }
 }
 @media (max-width: 600px) {
-  [data-8b-live] #pies .pies__list > li { view-timeline: --pies-item block; view-timeline-inset: 0; animation-timeline: --pies-item; animation-range: cover 0% cover 50vh; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); }
-  [data-8b-live] #pies .pies__list > li:nth-of-type(2n+1) { animation-name: pies-li-pie-translate-m, pies-li-pie-rotate-m; }
-  [data-8b-live] #pies .pies__list > li:nth-of-type(2n+2) { animation-name: pies-li-pie-translate-2-m, pies-li-pie-rotate-2; }
+  #pies .pies__list > li { view-timeline: --pies-item block; view-timeline-inset: 0; animation-timeline: --pies-item; animation-range: cover 0% cover 50vh; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); }
+  #pies .pies__list > li:nth-of-type(2n+1) { animation-name: pies-li-pie-translate-m, pies-li-pie-rotate-m; }
+  #pies .pies__list > li:nth-of-type(2n+2) { animation-name: pies-li-pie-translate-2-m, pies-li-pie-rotate-2; }
+}
 }
 }
 </style>
-<style data-8b-part="scene:people">
+<style data-8b-part="scene:people" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] { --ease-cb0991: linear(0, 0.1207, 0.2329, 0.3369, 0.433, 0.5215, 0.6026, 0.6767, 0.744, 0.8048, 0.8594, 0.908, 0.951, 0.9886, 1.0211, 1.0488, 1.072, 1.0909, 1.1059, 1.1171, 1.125, 1.1297, 1.1316, 1.131, 1.128, 1.123, 1.1164, 1.1083, 1.099, 1.0889, 1.0781, 1.0671, 1.056, 1.0452, 1.0349, 1.0254, 1.017, 1.01, 1.0046, 1.0012, 1); }
-[data-8b-live] #people .people__list { view-timeline: --people-t1 block; view-timeline-inset: 0; }
-[data-8b-live] #people .people__list > li { animation-name: people-li-person-translate; animation-timeline: --people-t1; animation-range: cover 0% cover 63.9344vh; animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); animation-fill-mode: both; transform: none; }
-[data-8b-live] #people .people__list > li > .person__photo > .person__ring { animation-name: people-span-person-ring-scale; animation-timeline: --people-t1; animation-range: cover calc(26.8525vh + 6.3934vh * var(--i)) cover calc(58.8197vh + 6.3934vh * var(--i)); animation-timing-function: var(--ease-cb0991); animation-fill-mode: both; transform: none; }
+html { --ease-616f6c: linear(0, 0.1066 2.2%, 0.2067 4.4%, 0.3004 6.6%, 0.3878 8.8%, 0.4693 11%, 0.5482 13.3%, 0.621 15.6%, 0.6879 17.9%, 0.7491 20.2%, 0.8071 22.6%, 0.8594 25%, 0.908 27.5%, 0.951 30%, 0.9886 32.5%, 1.0223 35.1%, 1.0508 37.7%, 1.072 40%, 1.0896 42.3%, 1.1043 44.7%, 1.116 47.2%, 1.1242 49.7%, 1.1295 52.3%, 1.1316 54.9%, 1.1308 57.7%, 1.1233 62.4%, 1.1076 67.7%, 1.088 72.7%, 1.0377 84.3%, 1.017 90%, 1.0043 95.2%, 1.0011 97.6%, 1); }
+#people .people__list { view-timeline: --people-t1 block; view-timeline-inset: 0; }
+#people .people__list > li { animation-name: people-li-person-translate; animation-timeline: --people-t1; animation-range: cover 0% cover 63.9344vh; animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); animation-fill-mode: both; transform: none; }
+#people .people__list > li > .person__photo > .person__ring { animation-name: people-span-person-ring-scale; animation-timeline: --people-t1; animation-range: cover calc(26.8525vh + 6.3934vh * var(--i)) cover calc(58.8197vh + 6.3934vh * var(--i)); animation-timing-function: var(--ease-616f6c); animation-fill-mode: both; transform: none; }
 @keyframes people-li-person-translate { 0% { translate: 0px var(--people-li-person-translate-from-2, 22vh); } 100% { translate: 0px 0px; } }
 @keyframes people-span-person-ring-scale { 0% { scale: 0.78; } 100% { scale: 1; } }
 }
+}
 </style>
-<style data-8b-part="scene:corner">
+<style data-8b-part="scene:corner" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] #corner .corner__mark { view-timeline: --corner-t1 block; view-timeline-inset: 0; }
-[data-8b-live] #corner .corner__ring, [data-8b-live] #corner .corner__photo { animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); transform: none; }
-[data-8b-live] #corner .corner__ring { animation-name: corner-svg-corner-ring-scale, corner-svg-corner-ring-rotate; animation-timeline: --corner-t1; animation-range: cover 0% cover calc(50% - 2vh); animation-fill-mode: both; }
-[data-8b-live] #corner .corner__photo { animation-name: corner-div-corner-photo-translate, corner-div-corner-photo-rotate; animation-timeline: --corner-t1; animation-range: cover calc(2.5% - 0.1vh) cover calc(47.5% - 1.9vh); animation-fill-mode: both; }
-[data-8b-live] #corner .corner__ring > ellipse { animation-name: corner-svg-corner-ring-ellipse-strokedashoffset; animation-timeline: --corner-t1; animation-range: cover calc(7.5% - 0.3vh) cover calc(50% - 2vh); animation-timing-function: linear; animation-fill-mode: both; }
+#corner .corner__mark { view-timeline: --corner-t1 block; view-timeline-inset: 0; }
+#corner .corner__ring, #corner .corner__photo { animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); transform: none; }
+#corner .corner__ring { animation-name: corner-svg-corner-ring-scale, corner-svg-corner-ring-rotate; animation-timeline: --corner-t1; animation-range: cover 0% cover calc(50% - 2vh); animation-fill-mode: both; }
+#corner .corner__photo { animation-name: corner-div-corner-photo-translate, corner-div-corner-photo-rotate; animation-timeline: --corner-t1; animation-range: cover calc(2.5% - 0.1vh) cover calc(47.5% - 1.9vh); animation-fill-mode: both; }
+#corner .corner__ring > ellipse { animation-name: corner-svg-corner-ring-ellipse-strokedashoffset; animation-timeline: --corner-t1; animation-range: cover calc(7.5% - 0.3vh) cover calc(50% - 2vh); animation-timing-function: linear; animation-fill-mode: both; }
 @keyframes corner-svg-corner-ring-scale { 0% { scale: 6.5; } 100% { scale: 1; } }
 @keyframes corner-svg-corner-ring-rotate { 0% { rotate: -40deg; } 100% { rotate: 0deg; } }
 @keyframes corner-div-corner-photo-translate { 0% { translate: 0px 220px; } 100% { translate: 0px 0px; } }
 @keyframes corner-div-corner-photo-rotate { 0% { rotate: -22deg; } 100% { rotate: 0deg; } }
 @keyframes corner-svg-corner-ring-ellipse-strokedashoffset { 0% { stroke-dashoffset: 0.7px; } 100% { stroke-dashoffset: 0px; } }
 }
+}
 </style>
-<style data-8b-part="scene:contact">
+<style data-8b-part="scene:contact" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] #contact .contact__send { view-timeline: --contact-t1 block; view-timeline-inset: 0; }
-[data-8b-live] #contact .contact__rings > span:nth-of-type(-n+6) { animation-timeline: --contact-t1; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; transform: none; }
-[data-8b-live] #contact .contact__rings > span:nth-of-type(1) { animation-name: contact-span-contact-ring-translate, contact-span-contact-ring-scale; animation-range: cover 0% cover calc(41.6667% - 10vh); }
-[data-8b-live] #contact .contact__rings > span:nth-of-type(2) { animation-name: contact-span-contact-ring-translate-2, contact-span-contact-ring-scale-2; animation-range: cover calc(1.6667% - 0.4vh) cover calc(43.3333% - 10.4vh); }
-[data-8b-live] #contact .contact__rings > span:nth-of-type(3) { animation-name: contact-span-contact-ring-translate-3, contact-span-contact-ring-scale-3; animation-range: cover calc(3.3333% - 0.8vh) cover calc(45% - 10.8vh); }
-[data-8b-live] #contact .contact__rings > span:nth-of-type(4) { animation-name: contact-span-contact-ring-translate-4, contact-span-contact-ring-scale; animation-range: cover calc(5% - 1.2vh) cover calc(46.6667% - 11.2vh); }
-[data-8b-live] #contact .contact__rings > span:nth-of-type(5) { animation-name: contact-span-contact-ring-translate-5, contact-span-contact-ring-scale-2; animation-range: cover calc(6.6667% - 1.6vh) cover calc(48.3333% - 11.6vh); }
-[data-8b-live] #contact .contact__rings > span:nth-of-type(6) { animation-name: contact-span-contact-ring-translate-6, contact-span-contact-ring-scale-3; animation-range: cover calc(8.3333% - 2vh) cover calc(50% - 12vh); }
+#contact .contact__send { view-timeline: --contact-t1 block; view-timeline-inset: 0; }
+#contact .contact__rings > span:nth-of-type(-n+6) { animation-timeline: --contact-t1; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; transform: none; }
+#contact .contact__rings > span:nth-of-type(1) { animation-name: contact-span-contact-ring-translate, contact-span-contact-ring-scale; animation-range: cover 0% cover calc(41.6667% - 10vh); }
+#contact .contact__rings > span:nth-of-type(2) { animation-name: contact-span-contact-ring-translate-2, contact-span-contact-ring-scale-2; animation-range: cover calc(1.6667% - 0.4vh) cover calc(43.3333% - 10.4vh); }
+#contact .contact__rings > span:nth-of-type(3) { animation-name: contact-span-contact-ring-translate-3, contact-span-contact-ring-scale-3; animation-range: cover calc(3.3333% - 0.8vh) cover calc(45% - 10.8vh); }
+#contact .contact__rings > span:nth-of-type(4) { animation-name: contact-span-contact-ring-translate-4, contact-span-contact-ring-scale; animation-range: cover calc(5% - 1.2vh) cover calc(46.6667% - 11.2vh); }
+#contact .contact__rings > span:nth-of-type(5) { animation-name: contact-span-contact-ring-translate-5, contact-span-contact-ring-scale-2; animation-range: cover calc(6.6667% - 1.6vh) cover calc(48.3333% - 11.6vh); }
+#contact .contact__rings > span:nth-of-type(6) { animation-name: contact-span-contact-ring-translate-6, contact-span-contact-ring-scale-3; animation-range: cover calc(8.3333% - 2vh) cover calc(50% - 12vh); }
 @keyframes contact-span-contact-ring-translate { 0% { translate: 35vw -3.644vh; } 100% { translate: 0px 0px; } }
 @keyframes contact-span-contact-ring-scale { 0% { scale: 0.35; } 100% { scale: 1; } }
 @keyframes contact-span-contact-ring-translate-2 { 0% { translate: 4.685vw 21.68vh; } 100% { translate: 0px 0px; } }
@@ -776,20 +840,22 @@ textarea.m-field { min-height: 104px; resize: vertical; }
 @keyframes contact-span-contact-ring-translate-5 { 0% { translate: -4.685vw -61.68vh; } 100% { translate: 0px 0px; } }
 @keyframes contact-span-contact-ring-translate-6 { 0% { translate: 30.316vw -45.324vh; } 100% { translate: 0px 0px; } }
 }
+}
 </style>
-<style data-8b-part="scene:footer">
+<style data-8b-part="scene:footer" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] #footer { view-timeline: --footer-t1 block; view-timeline-inset: 0; }
-[data-8b-live] #footer .footer__mark, [data-8b-live] #footer .footer__rings > span:nth-of-type(-n+5), [data-8b-live] #footer .footer__bar { animation-timeline: --footer-t1; animation-fill-mode: both; transform: none; }
-[data-8b-live] #footer .footer__mark { animation-name: footer-p-footer-mark-translate, footer-p-footer-mark-rotate; animation-range: cover 20vh cover calc(100% - 100vh); animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); }
-[data-8b-live] #footer .footer__rings > span:nth-of-type(-n+5) { animation-range: cover 20vh cover calc(90% - 88vh); }
-[data-8b-live] #footer .footer__rings > span:nth-of-type(-n+5), [data-8b-live] #footer .footer__bar { animation-timing-function: linear; }
-[data-8b-live] #footer .footer__rings > span:nth-of-type(1) { animation-name: footer-span-footer-ring-translate; }
-[data-8b-live] #footer .footer__rings > span:nth-of-type(2) { animation-name: footer-span-footer-ring-translate-2; }
-[data-8b-live] #footer .footer__rings > span:nth-of-type(3) { animation-name: footer-span-footer-ring-translate-3; }
-[data-8b-live] #footer .footer__rings > span:nth-of-type(4) { animation-name: footer-span-footer-ring-translate; }
-[data-8b-live] #footer .footer__rings > span:nth-of-type(5) { animation-name: footer-span-footer-ring-translate-2; }
-[data-8b-live] #footer .footer__bar { animation-name: footer-span-footer-bar-scale; animation-range: cover calc(45% - 34vh) cover calc(95% - 94vh); }
+#footer { view-timeline: --footer-t1 block; view-timeline-inset: 0; }
+#footer .footer__mark, #footer .footer__rings > span:nth-of-type(-n+5), #footer .footer__bar { animation-timeline: --footer-t1; animation-fill-mode: both; transform: none; }
+#footer .footer__mark { animation-name: footer-p-footer-mark-translate, footer-p-footer-mark-rotate; animation-range: cover 20vh cover calc(100% - 100vh); animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); }
+#footer .footer__rings > span:nth-of-type(-n+5) { animation-range: cover 20vh cover calc(90% - 88vh); }
+#footer .footer__rings > span:nth-of-type(-n+5), #footer .footer__bar { animation-timing-function: linear; }
+#footer .footer__rings > span:nth-of-type(1) { animation-name: footer-span-footer-ring-translate; }
+#footer .footer__rings > span:nth-of-type(2) { animation-name: footer-span-footer-ring-translate-2; }
+#footer .footer__rings > span:nth-of-type(3) { animation-name: footer-span-footer-ring-translate-3; }
+#footer .footer__rings > span:nth-of-type(4) { animation-name: footer-span-footer-ring-translate; }
+#footer .footer__rings > span:nth-of-type(5) { animation-name: footer-span-footer-ring-translate-2; }
+#footer .footer__bar { animation-name: footer-span-footer-bar-scale; animation-range: cover calc(45% - 34vh) cover calc(95% - 94vh); }
 @keyframes footer-p-footer-mark-translate { 0% { translate: 0px 55%; } 100% { translate: 0px 0px; } }
 @keyframes footer-p-footer-mark-rotate { 0% { rotate: 6deg; } 100% { rotate: 0deg; } }
 @keyframes footer-span-footer-ring-translate { 0% { translate: 0px 160px; } 100% { translate: 0px 0px; } }
@@ -797,23 +863,21 @@ textarea.m-field { min-height: 104px; resize: vertical; }
 @keyframes footer-span-footer-ring-translate-3 { 0% { translate: 0px 400px; } 100% { translate: 0px 0px; } }
 @keyframes footer-span-footer-bar-scale { 0% { scale: 0 1; } 100% { scale: 1; } }
 }
+}
 </style>
-<script data-8b-part="motion-gate">
-if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.supports('animation-timeline: view()')) document.documentElement.setAttribute('data-8b-live', '');
-</script>
 </head>
 <body>
 <!-- navigation: an Instagram round button, the name Monella pizza and a round menu button; a full-screen menu with six links, address, phone and email -->
-<header id="navigation" data-8b-section="navigation">
+<header id="navigation" data-8b-section="navigation" data-8b-bar="hide" data-8b-bar-after="96px">
   <div class="nav__bar">
     <a data-8b-placeholder="social" class="m-round nav__social" href="https://instagram.com/" aria-label="Monella on Instagram"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg></a>
     <a class="nav__logo" href="#opening" aria-label="Monella, back to the top">Monella<span class="m-lift">pizza</span></a>
-    <button class="m-round nav__menu" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="site-menu"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 8h14M5 12h14M5 16h14"/></svg></button>
+    <button class="m-round nav__menu" type="button" aria-label="Open the menu" popovertarget="site-menu"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 8h14M5 12h14M5 16h14"/></svg></button>
   </div>
-  <div class="nav__overlay" id="site-menu" hidden>
+  <div class="nav__overlay" id="site-menu" popover>
     <div class="nav__overlay-top">
       <p class="m-text-4">Monella · 14 Example Street</p>
-      <button class="m-round nav__close" type="button" aria-label="Close the menu"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <button class="m-round nav__close" type="button" aria-label="Close the menu" popovertarget="site-menu" popovertargetaction="hide" autofocus><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
     <nav class="nav__links" aria-label="Main">
       <a class="m-text-2" href="#pies"><span>My pies</span></a>
@@ -862,26 +926,27 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   <div class="opening__second" data-ground="light">
     <div class="m-wave opening__wave" aria-hidden="true"><svg viewBox="0 0 2880 120" preserveAspectRatio="none"><path d="M0 60Q180 8 360 60T720 60T1080 60T1440 60T1800 60T2160 60T2520 60T2880 60V120H0Z"/></svg></div>
     <figure class="opening__window">
-      <img src="https://images.unsplash.com/photo-1600628421060-939639517883?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8M3x8ZnJpZW5kcyUyMGVhdGluZyUyMHBpenphfGVufDF8MHx8fDE3OTE0NDA4MTJ8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=970&amp;q=60" alt="Many hands reaching for slices from one big pizza on a shared table" width="1600" height="1067" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1600628421060-939639517883?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8M3x8ZnJpZW5kcyUyMGVhdGluZyUyMHBpenphfGVufDF8MHx8fDE3OTE0NDA4MTJ8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=720&amp;q=60" alt="Many hands reaching for slices from one big pizza on a shared table" width="1600" height="1067" loading="lazy">
     </figure>
     <div class="opening__say">
-      <p class="m-text-5" data-8b-items=":scope > .m-lift">As you'll see, I'm not <span class="m-lift" style="--i:0;--n:3">very</span> fancy. I'm <span class="m-lift" style="--i:1;--n:3">more</span> of a shared-table, extra-napkins <span class="m-lift" style="--i:2;--n:3">and</span> one-more-slice kind of place.</p>
+      <p class="m-text-5">As you'll see, I'm not <span class="m-lift">very</span> fancy. I'm <span class="m-lift">more</span> of a shared-table, extra-napkins <span class="m-lift">and</span> one-more-slice kind of place.</p>
       <p class="m-text">Thin in the middle, puffed at the edge, eaten with hands. The neighbours have been squeezing round my tables for thirty years, and I like it loud.</p>
       <a class="m-btn" href="#people"><span class="m-btn__label">Meet my people</span></a>
     </div>
-  </div>
+    <span class="nav-ground nav-ground--bar" data-8b-motion="mark" style="top: -44px" data-8b-enter="0% toggle" aria-hidden="true" hidden></span><span class="nav-ground nav-ground--bar-end" data-8b-motion="mark" style="top: calc(100% - 44px)" data-8b-enter="0% toggle" aria-hidden="true" hidden></span><span class="nav-ground nav-ground--menu" data-8b-motion="mark" style="top: calc(0px - calc(46px + (100vh - 92px) * clamp(0, (761px - 100vw) / 1px, 1)))" data-8b-enter="0% toggle" aria-hidden="true" hidden></span><span class="nav-ground nav-ground--menu-end" data-8b-motion="mark" style="top: calc(100% - calc(46px + (100vh - 92px) * clamp(0, (761px - 100vw) / 1px, 1)))" data-8b-enter="0% toggle" aria-hidden="true" hidden></span>
+</div>
 </section>
 
 <!-- dough: five steps of the dough held in one tilted frame, each next photo wiping up over the last as the step names light up (animation: scene:dough) -->
 <section id="dough" data-8b-section="dough" aria-labelledby="dough-title">
   <div class="m-wave" aria-hidden="true"><svg viewBox="0 0 2880 120" preserveAspectRatio="none"><path d="M0 60Q180 8 360 60T720 60T1080 60T1440 60T1800 60T2160 60T2520 60T2880 60V120H0Z"/></svg></div>
   <div class="dough__head">
-    <h2 class="m-text-2" id="dough-title" data-8b-motion="lift" data-8b-enter="82%" data-8b-items=":scope > .m-lift">I take <span class="m-lift">my</span> time</h2>
+    <h2 class="m-text-2" id="dough-title" data-8b-motion="lift" data-8b-enter="82%">I take <span class="m-lift">my</span> time</h2>
     <p class="m-text">Every pie you eat here started two days before you sat down. Five steps, no shortcuts, the same since my first night on Example Street.</p>
   </div>
   <div class="dough__track">
     <div class="dough__stage">
-      <ol class="dough__steps" data-8b-items=":scope > li" data-8b-fixed="5">
+      <ol class="dough__steps" data-8b-items data-8b-fixed="5">
         <li class="dough__step"><span class="dough__num m-text-4">Step 1</span><h3 class="dough__name m-text-2">Rest</h3><p class="dough__note m-text">Forty-eight hours in the cold. The dough does the work, I just wait.</p></li>
         <li class="dough__step"><span class="dough__num m-text-4">Step 2</span><h3 class="dough__name m-text-2">Knead</h3><p class="dough__note m-text">By hand, at seven in the morning, before the street wakes up.</p></li>
         <li class="dough__step"><span class="dough__num m-text-4">Step 3</span><h3 class="dough__name m-text-2">Stretch</h3><p class="dough__note m-text">Fingers from the middle out. A rolling pin never touches it.</p></li>
@@ -889,12 +954,12 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
         <li class="dough__step"><span class="dough__num m-text-4">Step 5</span><h3 class="dough__name m-text-2">Fire</h3><p class="dough__note m-text">Ninety seconds in the wood oven. Puffed, spotted, done.</p></li>
       </ol>
       <div class="dough__frame-wrap">
-        <div class="dough__frame" data-8b-items=":scope > .dough__shot" data-8b-fixed="5">
-          <img class="dough__shot" src="https://images.unsplash.com/photo-1604745186348-f2ced902a93c?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Mnx8ZG91Z2glMjBiYWxscyUyMHByb29maW5nfGVufDF8MXx8fDE3OTE0NDA4MDh8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=450&amp;q=60" alt="Rows of dough balls resting on a floured tray" width="900" height="1350" loading="lazy">
-          <img class="dough__shot" src="https://images.unsplash.com/photo-1652283321082-72bb2b601abd?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8M3x8cGl6emElMjBkb3VnaCUyMGhhbmRzfGVufDF8MXx8fDE3OTE0NDA4MDd8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=450&amp;q=60" alt="Hands kneading a ball of dough on a floured table" width="900" height="1350" loading="lazy">
-          <img class="dough__shot" src="https://images.unsplash.com/photo-1626202380338-2369f39e30d4?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8ZG91Z2glMjBiYWxscyUyMHByb29maW5nfGVufDF8MXx8fDE3OTE0NDA4MDh8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=450&amp;q=60" alt="Hands stretching a round of dough above a red and white cloth" width="900" height="1350" loading="lazy">
-          <img class="dough__shot" src="https://images.unsplash.com/photo-1754799565094-14f6e224aa9f?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8M3x8cGl6emElMjB0b21hdG8lMjBzYXVjZSUyMHNwcmVhZGluZ3xlbnwxfDF8fHwxNzkxNDQwODEwfDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=450&amp;q=60" alt="Tomato sauce spread over a stretched base in a spiral" width="900" height="1350" loading="lazy">
-          <img class="dough__shot" src="https://images.unsplash.com/photo-1693307090398-2a6d5cc39c77?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OHx8d29vZCUyMGZpcmVkJTIwcGl6emElMjBvdmVufGVufDF8MXx8fDE3OTE0NDA4MTF8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=450&amp;q=60" alt="A pizza blistering in the flames of a wood oven" width="900" height="1350" loading="lazy">
+        <div class="dough__frame" data-8b-items data-8b-fixed="5">
+          <img class="dough__shot" src="https://images.unsplash.com/photo-1604745186348-f2ced902a93c?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Mnx8ZG91Z2glMjBiYWxscyUyMHByb29maW5nfGVufDF8MXx8fDE3OTE0NDA4MDh8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=440&amp;q=60" alt="Rows of dough balls resting on a floured tray" width="900" height="1350" loading="lazy">
+          <img class="dough__shot" src="https://images.unsplash.com/photo-1652283321082-72bb2b601abd?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8M3x8cGl6emElMjBkb3VnaCUyMGhhbmRzfGVufDF8MXx8fDE3OTE0NDA4MDd8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=440&amp;q=60" alt="Hands kneading a ball of dough on a floured table" width="900" height="1350" loading="lazy">
+          <img class="dough__shot" src="https://images.unsplash.com/photo-1626202380338-2369f39e30d4?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8ZG91Z2glMjBiYWxscyUyMHByb29maW5nfGVufDF8MXx8fDE3OTE0NDA4MDh8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=440&amp;q=60" alt="Hands stretching a round of dough above a red and white cloth" width="900" height="1350" loading="lazy">
+          <img class="dough__shot" src="https://images.unsplash.com/photo-1754799565094-14f6e224aa9f?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8M3x8cGl6emElMjB0b21hdG8lMjBzYXVjZSUyMHNwcmVhZGluZ3xlbnwxfDF8fHwxNzkxNDQwODEwfDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=440&amp;q=60" alt="Tomato sauce spread over a stretched base in a spiral" width="900" height="1350" loading="lazy">
+          <img class="dough__shot" src="https://images.unsplash.com/photo-1693307090398-2a6d5cc39c77?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OHx8d29vZCUyMGZpcmVkJTIwcGl6emElMjBvdmVufGVufDF8MXx8fDE3OTE0NDA4MTF8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=440&amp;q=60" alt="A pizza blistering in the flames of a wood oven" width="900" height="1350" loading="lazy">
         </div>
       </div>
     </div>
@@ -914,8 +979,8 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
         <h2 class="m-text-4" id="rule-title">The house rule</h2>
         <p class="rule__say m-text-5">Nobody leaves my tables <span class="m-lift">still</span> hungry. If you're wavering, the answer is <span class="m-lift">always</span> yes.</p>
       </div>
-      <p class="rule__line m-text-3" style="--len:14" data-8b-items=":scope > .rule__word"><span class="rule__word">One</span> <span class="rule__word">more</span> <span class="rule__word">slice</span></p>
-      <div class="rule__pill"><div class="m-pill"><img src="https://images.unsplash.com/photo-1689793605149-8c5c4b6db1cf?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MjN8fHBpenphJTIwc2xpY2V8ZW58MXwxfHx8MTc5MTQ0MDc4N3ww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=300&amp;q=60" alt="A slice of pepperoni pizza held up against a blue wall" width="900" height="1125" loading="lazy"></div></div>
+      <p class="rule__line m-text-3" style="--len:14"><span class="rule__word">One</span> <span class="rule__word">more</span> <span class="rule__word">slice</span></p>
+      <div class="rule__pill"><div class="m-pill"><img src="https://images.unsplash.com/photo-1689793605149-8c5c4b6db1cf?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MjN8fHBpenphJTIwc2xpY2V8ZW58MXwxfHx8MTc5MTQ0MDc4N3ww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=240&amp;q=60" alt="A slice of pepperoni pizza held up against a blue wall" width="900" height="1125" loading="lazy"></div></div>
       <p class="rule__note m-text-4">After ten at night the last slice on the table is on the house.</p>
     </div>
   </div>
@@ -928,24 +993,24 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <h2 class="m-text-2" id="pies-title">My pies</h2>
     <p class="m-text">Some days spicier, some days softer. The dough never changes. Four that never leave the menu, and a special on the board most nights.</p>
   </div>
-  <ul class="pies__list" data-8b-items=":scope > li">
-    <li class="pie" style="--pies-li-pie-rotate-from: -15.6deg; --pies-li-pie-rotate-at38: -15.6deg">
-      <figure class="pie__photo"><img src="https://images.unsplash.com/photo-1680405620826-83b0f0f61b28?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NXx8bWFyZ2hlcml0YSUyMHBpenphfGVufDF8MXx8fDE3OTE0NDA4NDV8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=590&amp;q=60" alt="A margherita with torn basil and grated cheese, seen from above" width="900" height="1350" loading="lazy"></figure>
+  <ul class="pies__list" data-8b-items data-8b-fixed="4">
+    <li class="pie" style="--pies-li-pie-rotate-from: -15.6deg">
+      <figure class="pie__photo"><img src="https://images.unsplash.com/photo-1680405620826-83b0f0f61b28?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NXx8bWFyZ2hlcml0YSUyMHBpenphfGVufDF8MXx8fDE3OTE0NDA4NDV8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=520&amp;q=60" alt="A margherita with torn basil and grated cheese, seen from above" width="900" height="1350" loading="lazy"></figure>
       <div class="pie__body"><h3 class="pie__name m-text-2">The Monella</h3><p class="m-text">Tomato, fior di latte, basil and far too much olive oil. The one I'm named for.</p></div>
       <p class="pie__foot"><span class="m-text-4">Vegetarian</span><span class="m-badge">£11</span></p>
     </li>
-    <li class="pie" style="--pies-li-pie-rotate-from: 9.1deg; --pies-li-pie-rotate-at38: 9.1deg">
-      <figure class="pie__photo"><img src="https://images.unsplash.com/photo-1716237387578-11ac7842b31e?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTB8fHBlcHBlcm9uaSUyMHBpenphfGVufDF8MXx8fDE3OTE0NDA4NDZ8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=590&amp;q=60" alt="A pepperoni pizza covered edge to edge in cups of pepperoni" width="900" height="1350" loading="lazy"></figure>
+    <li class="pie" style="--pies-li-pie-rotate-from: 9.1deg">
+      <figure class="pie__photo"><img src="https://images.unsplash.com/photo-1716237387578-11ac7842b31e?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTB8fHBlcHBlcm9uaSUyMHBpenphfGVufDF8MXx8fDE3OTE0NDA4NDZ8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=520&amp;q=60" alt="A pepperoni pizza covered edge to edge in cups of pepperoni" width="900" height="1350" loading="lazy"></figure>
       <div class="pie__body"><h3 class="pie__name m-text-2">Big Mouth</h3><p class="m-text">Tomato, pepperoni, chilli honey, and then more pepperoni on top of that.</p></div>
       <p class="pie__foot"><span class="m-text-4">Hot</span><span class="m-badge">£13</span></p>
     </li>
-    <li class="pie" style="--pies-li-pie-rotate-from: -5.2deg; --pies-li-pie-rotate-at38: -5.2deg">
-      <figure class="pie__photo"><img src="https://images.unsplash.com/photo-1754047166193-bbab382fcf25?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8bXVzaHJvb20lMjBwaXp6YXxlbnwxfDF8fHwxNzkxNDQwODM0fDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=590&amp;q=60" alt="A white pizza with mushrooms and herbs on a dark board" width="900" height="1350" loading="lazy"></figure>
+    <li class="pie" style="--pies-li-pie-rotate-from: -5.2deg">
+      <figure class="pie__photo"><img src="https://images.unsplash.com/photo-1754047166193-bbab382fcf25?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8bXVzaHJvb20lMjBwaXp6YXxlbnwxfDF8fHwxNzkxNDQwODM0fDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=520&amp;q=60" alt="A white pizza with mushrooms and herbs on a dark board" width="900" height="1350" loading="lazy"></figure>
       <div class="pie__body"><h3 class="pie__name m-text-2">Night Shift</h3><p class="m-text">No tomato. Mushrooms, garlic cream, thyme and black pepper, for after dark.</p></div>
       <p class="pie__foot"><span class="m-text-4">Vegetarian</span><span class="m-badge">£12</span></p>
     </li>
-    <li class="pie" style="--pies-li-pie-rotate-from: 16.9deg; --pies-li-pie-rotate-at38: 16.9deg">
-      <figure class="pie__photo"><img src="https://images.unsplash.com/photo-1596818532151-94f23db18997?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OHx8dmVnZXRhYmxlJTIwcGl6emF8ZW58MXwxfHx8MTc5MTQ0MDg0N3ww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=590&amp;q=60" alt="A pizza with peppers, olives and soft cheese" width="900" height="1350" loading="lazy"></figure>
+    <li class="pie" style="--pies-li-pie-rotate-from: 16.9deg">
+      <figure class="pie__photo"><img src="https://images.unsplash.com/photo-1596818532151-94f23db18997?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OHx8dmVnZXRhYmxlJTIwcGl6emF8ZW58MXwxfHx8MTc5MTQ0MDg0N3ww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=520&amp;q=60" alt="A pizza with peppers, olives and soft cheese" width="900" height="1350" loading="lazy"></figure>
       <div class="pie__body"><h3 class="pie__name m-text-2">Garden Gossip</h3><p class="m-text">Courgette, peppers, olives, ricotta and whatever the market had that morning.</p></div>
       <p class="pie__foot"><span class="m-text-4">Vegetarian</span><span class="m-badge">£12</span></p>
     </li>
@@ -954,6 +1019,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <a data-8b-placeholder="phone" class="m-btn" href="tel:+442000000000"><span class="m-btn__label">Call to order</span></a>
     <a class="m-text-4 m-link" href="#slices">Or grab a slice at the window</a>
   </div>
+  <span class="nav-ground nav-ground--bar" data-8b-motion="mark" style="top: -44px" data-8b-enter="0% toggle" aria-hidden="true" hidden></span><span class="nav-ground nav-ground--bar-end" data-8b-motion="mark" style="top: calc(100% - 44px)" data-8b-enter="0% toggle" aria-hidden="true" hidden></span><span class="nav-ground nav-ground--menu" data-8b-motion="mark" style="top: calc(0px - calc(46px + (100vh - 92px) * clamp(0, (761px - 100vw) / 1px, 1)))" data-8b-enter="0% toggle" aria-hidden="true" hidden></span><span class="nav-ground nav-ground--menu-end" data-8b-motion="mark" style="top: calc(100% - calc(46px + (100vh - 92px) * clamp(0, (761px - 100vw) / 1px, 1)))" data-8b-enter="0% toggle" aria-hidden="true" hidden></span>
 </section>
 
 <!-- slices: a photo of trays and a price list for the slice window -->
@@ -961,11 +1027,11 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   <div class="m-wave" aria-hidden="true" data-8b-motion="swell"><svg viewBox="0 0 2880 120" preserveAspectRatio="none"><path d="M0 60Q180 8 360 60T720 60T1080 60T1440 60T1800 60T2160 60T2520 60T2880 60V120H0Z"/></svg></div>
   <span class="slices__ring m-ring" aria-hidden="true" data-8b-motion="float"></span>
   <span class="slices__ring m-ring" aria-hidden="true" data-8b-motion="float"></span>
-  <div class="slices__photo m-pill" data-8b-motion="tilt"><img src="https://images.unsplash.com/photo-1638981367648-d4909c40ab16?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8N3x8cGl6emElMjBkb3VnaCUyMGhhbmRzfGVufDF8MXx8fDE3OTE0NDA4MDd8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=490&amp;q=60" alt="Trays of pizza by the slice lined up on the counter" width="900" height="1350" loading="lazy"></div>
+  <div class="slices__photo m-pill" data-8b-motion="tilt"><img src="https://images.unsplash.com/photo-1638981367648-d4909c40ab16?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8N3x8cGl6emElMjBkb3VnaCUyMGhhbmRzfGVufDF8MXx8fDE3OTE0NDA4MDd8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=400&amp;q=60" alt="Trays of pizza by the slice lined up on the counter" width="900" height="1350" loading="lazy"></div>
   <div class="slices__text">
-    <h2 class="m-text-2" id="slices-title" data-8b-motion="lift" data-8b-enter="82%" data-8b-items=":scope > .m-lift">The <span class="m-lift">little</span> slice window</h2>
+    <h2 class="m-text-2" id="slices-title" data-8b-motion="lift" data-8b-enter="82%">The <span class="m-lift">little</span> slice window</h2>
     <p class="m-text">No table? No problem. The hatch on Example Street opens at eleven and closes when the last tray is gone. Slices are cut big, folded in paper, eaten on the kerb.</p>
-    <dl class="slices__menu" data-8b-items=":scope > div">
+    <dl class="slices__menu" data-8b-items>
       <div class="slices__row"><dt class="m-text-4">Margherita</dt><dd class="m-badge">£3.50</dd></div>
       <div class="slices__row"><dt class="m-text-4">Pepperoni &amp; hot honey</dt><dd class="m-badge">£4</dd></div>
       <div class="slices__row"><dt class="m-text-4">Potato &amp; rosemary</dt><dd class="m-badge">£3.50</dd></div>
@@ -980,9 +1046,9 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   <div class="m-wave" aria-hidden="true" data-8b-motion="swell"><svg viewBox="0 0 2880 120" preserveAspectRatio="none"><path d="M0 60Q180 8 360 60T720 60T1080 60T1440 60T1800 60T2160 60T2520 60T2880 60V120H0Z"/></svg></div>
   <div class="people__head">
     <h2 class="m-text-2" id="people-title">My people</h2>
-    <p class="people__say m-text-5" data-8b-motion="lift" data-8b-enter="82%" data-8b-items=":scope > .m-lift">They come <span class="m-lift">for</span> the pizza. They stay <span class="m-lift">for</span> the gossip.</p>
+    <p class="people__say m-text-5" data-8b-motion="lift" data-8b-enter="82%">They come <span class="m-lift">for</span> the pizza. They stay <span class="m-lift">for</span> the gossip.</p>
   </div>
-  <ul class="people__list" data-8b-items=":scope > li">
+  <ul class="people__list" data-8b-items>
     <li class="person" style="--people-li-person-translate-from-2: 22vh">
       <div class="person__photo"><span class="person__ring m-ring" aria-hidden="true"></span><img src="https://images.unsplash.com/photo-1703759354715-17fcbeea4b66?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NXx8b2xkJTIwbWFuJTIwcG9ydHJhaXQlMjBzbWlsaW5nfGVufDF8MXx8fDE3OTE0NDA4Njd8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=220&amp;q=60" alt="Sal, an older man in a green jumper, smiling by the harbour" width="900" height="1350" loading="lazy"></div>
       <h3 class="person__name m-text-2">Sal</h3>
@@ -1008,16 +1074,17 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <p class="m-text">“I know every buzzer on the block, and which ones tip in pizza crusts.”</p>
     </li>
   </ul>
+  <span class="nav-ground nav-ground--bar" data-8b-motion="mark" style="top: -44px" data-8b-enter="0% toggle" aria-hidden="true" hidden></span><span class="nav-ground nav-ground--bar-end" data-8b-motion="mark" style="top: calc(100% - 44px)" data-8b-enter="0% toggle" aria-hidden="true" hidden></span><span class="nav-ground nav-ground--menu" data-8b-motion="mark" style="top: calc(0px - calc(46px + (100vh - 92px) * clamp(0, (761px - 100vw) / 1px, 1)))" data-8b-enter="0% toggle" aria-hidden="true" hidden></span><span class="nav-ground nav-ground--menu-end" data-8b-motion="mark" style="top: calc(100% - calc(46px + (100vh - 92px) * clamp(0, (761px - 100vw) / 1px, 1)))" data-8b-enter="0% toggle" aria-hidden="true" hidden></span>
 </section>
 
 <!-- nights: three weekly nights with a day, a time and a photo -->
 <section id="nights" data-8b-section="nights" aria-labelledby="nights-title">
   <div class="m-wave" aria-hidden="true" data-8b-motion="swell"><svg viewBox="0 0 2880 120" preserveAspectRatio="none"><path d="M0 60Q180 8 360 60T720 60T1080 60T1440 60T1800 60T2160 60T2520 60T2880 60V120H0Z"/></svg></div>
   <div class="nights__head">
-    <h2 class="m-text-2" id="nights-title" data-8b-motion="lift" data-8b-enter="82%" data-8b-items=":scope > .m-lift">Every <span class="m-lift">single</span> week</h2>
+    <h2 class="m-text-2" id="nights-title" data-8b-motion="lift" data-8b-enter="82%">Every <span class="m-lift">single</span> week</h2>
     <p class="m-text">Three nights when the room turns into something else. Come early, there are never enough chairs.</p>
   </div>
-  <ul class="nights__list" data-8b-items=":scope > li">
+  <ul class="nights__list" data-8b-items>
     <li class="night">
       <p class="night__day m-text-3">Tue</p>
       <div class="night__text"><h3 class="night__title m-text-2">Dough school</h3><p class="m-text">Kids from six to twelve stretch, sauce and bake their own pie. Flour everywhere, parents on the bench.</p><p class="m-badge">4.30 pm</p></div>
@@ -1047,7 +1114,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   <div class="corner__info">
     <h2 class="m-text-2" id="corner-title">Find me</h2>
     <p class="corner__address m-text-5">14 Example Street, on the corner <span class="m-lift">with</span> Lime Row</p>
-    <dl class="corner__hours" data-8b-items=":scope > div">
+    <dl class="corner__hours" data-8b-items>
       <div><dt class="m-text-4">Monday</dt><dd class="m-text">Closed, the oven rests too</dd></div>
       <div><dt class="m-text-4">Tuesday to Thursday</dt><dd class="m-text">Noon to 10 pm</dd></div>
       <div><dt class="m-text-4">Friday and Saturday</dt><dd class="m-text">Noon to 11.30 pm</dd></div>
@@ -1059,16 +1126,17 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <a data-8b-placeholder="phone" class="m-text-4 m-link" href="tel:+442000000000">020 0000 0000</a>
     </div>
   </div>
+  <span class="nav-ground nav-ground--bar" data-8b-motion="mark" style="top: -44px" data-8b-enter="0% toggle" aria-hidden="true" hidden></span><span class="nav-ground nav-ground--bar-end" data-8b-motion="mark" style="top: calc(100% - 44px)" data-8b-enter="0% toggle" aria-hidden="true" hidden></span><span class="nav-ground nav-ground--menu" data-8b-motion="mark" style="top: calc(0px - calc(46px + (100vh - 92px) * clamp(0, (761px - 100vw) / 1px, 1)))" data-8b-enter="0% toggle" aria-hidden="true" hidden></span><span class="nav-ground nav-ground--menu-end" data-8b-motion="mark" style="top: calc(100% - calc(46px + (100vh - 92px) * clamp(0, (761px - 100vw) / 1px, 1)))" data-8b-enter="0% toggle" aria-hidden="true" hidden></span>
 </section>
 
 <!-- faq: five questions as native <details> -->
 <section id="faq" data-8b-section="faq" aria-labelledby="faq-title">
   <div class="m-wave" aria-hidden="true" data-8b-motion="swell"><svg viewBox="0 0 2880 120" preserveAspectRatio="none"><path d="M0 60Q180 8 360 60T720 60T1080 60T1440 60T1800 60T2160 60T2520 60T2880 60V120H0Z"/></svg></div>
   <div class="faq__head">
-    <h2 class="m-text-2" id="faq-title" data-8b-motion="lift" data-8b-enter="82%" data-8b-items=":scope > .m-lift">Asked <span class="m-lift">at</span> the counter</h2>
+    <h2 class="m-text-2" id="faq-title" data-8b-motion="lift" data-8b-enter="82%">Asked <span class="m-lift">at</span> the counter</h2>
     <p class="m-text">The things the neighbours ask me most. Anything else, shout through the hatch.</p>
   </div>
-  <div class="faq__list" data-8b-items=":scope > details">
+  <div class="faq__list" data-8b-items>
     <details><summary><span class="faq__q">Can I book for a big group?</span><span class="faq__icon" aria-hidden="true"></span></summary><p class="faq__a m-text">Up to twenty-four of you on the long table, any night but Thursday. Book through the form below or call the shop.</p></details>
     <details><summary><span class="faq__q">Is there anything gluten-free?</span><span class="faq__icon" aria-hidden="true"></span></summary><p class="faq__a m-text">Yes: a gluten-free base for any pie, baked on its own tray. Tell us about any allergy when you order.</p></details>
     <details><summary><span class="faq__q">Are dogs welcome?</span><span class="faq__icon" aria-hidden="true"></span></summary><p class="faq__a m-text">Very. Water bowl by the door, crusts by negotiation.</p></details>
@@ -1081,10 +1149,10 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 <section id="contact" data-8b-section="contact" data-ground="light" aria-labelledby="contact-title">
   <div class="m-wave" aria-hidden="true" data-8b-motion="swell"><svg viewBox="0 0 2880 120" preserveAspectRatio="none"><path d="M0 60Q180 8 360 60T720 60T1080 60T1440 60T1800 60T2160 60T2520 60T2880 60V120H0Z"/></svg></div>
   <div class="contact__head">
-    <h2 class="m-text-2" id="contact-title" data-8b-motion="lift" data-8b-enter="82%" data-8b-items=":scope > .m-lift">What brings <span class="m-lift">you</span> here?</h2>
+    <h2 class="m-text-2" id="contact-title" data-8b-motion="lift" data-8b-enter="82%">What brings <span class="m-lift">you</span> here?</h2>
     <p class="m-text">Tell me what you need and we'll sort it, love. We answer the same day, usually between two pies.</p>
   </div>
-  <form data-8b-placeholder="form" class="contact__form" action="#" method="post" novalidate data-sent="Thank you. We'll ring or write back today, between two pies." data-error="I need your name and a phone number or email to get back to you.">
+  <form data-8b-placeholder="form" class="contact__form" action="#" method="post" data-sent="Thank you. We'll ring or write back today, between two pies." data-error="I need your name and a phone number or email to get back to you.">
     <div class="contact__field contact__field--wide">
       <label class="m-text-4" for="contact-reason">I'd like to</label>
       <select class="m-field" id="contact-reason" name="reason">
@@ -1105,6 +1173,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     </div>
     <p class="contact__status m-text" role="status" aria-live="polite"></p>
   </form>
+  <span class="nav-ground nav-ground--bar" data-8b-motion="mark" style="top: -44px" data-8b-enter="0% toggle" aria-hidden="true" hidden></span><span class="nav-ground nav-ground--bar-end" data-8b-motion="mark" style="top: calc(100% - 44px)" data-8b-enter="0% toggle" aria-hidden="true" hidden></span><span class="nav-ground nav-ground--menu" data-8b-motion="mark" style="top: calc(0px - calc(46px + (100vh - 92px) * clamp(0, (761px - 100vw) / 1px, 1)))" data-8b-enter="0% toggle" aria-hidden="true" hidden></span><span class="nav-ground nav-ground--menu-end" data-8b-motion="mark" style="top: calc(100% - calc(46px + (100vh - 92px) * clamp(0, (761px - 100vw) / 1px, 1)))" data-8b-enter="0% toggle" aria-hidden="true" hidden></span>
 </section>
 </main>
 
@@ -1148,123 +1217,81 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <a class="m-text-4 m-link" href="#opening">Back to the top</a>
   </div>
 </footer>
-<script data-8b-part="section-script:navigation">
+<script data-8b-part="8b">
 (() => {
-  const nav = document.getElementById('navigation');
-  const menuButton = nav.querySelector('.nav__menu');
-  const overlay = nav.querySelector('.nav__overlay');
-  const closeButton = nav.querySelector('.nav__close');
-  const lightGrounds = [...document.querySelectorAll('[data-ground="light"]')];
-  let lastY = scrollY, travel = 0;
-  function update() {
-    const y = scrollY, delta = y - lastY;
-    lastY = y;
-    if (y < 80) { travel = 0; nav.removeAttribute('data-hidden'); }
-    else if (delta > 0) { travel = Math.max(0, travel) + delta; if (travel > 24) nav.setAttribute('data-hidden', ''); }
-    else if (delta < 0) { travel = Math.min(0, travel) + delta; if (travel < -24) nav.removeAttribute('data-hidden'); }
-    const onLight = probe => lightGrounds.some(el => { const r = el.getBoundingClientRect(); return r.top <= probe && r.bottom > probe; });
-    const menuBox = menuButton.getBoundingClientRect();
-    nav.dataset.ground = onLight(44) ? 'light' : 'dark';
-    nav.dataset.menuGround = onLight(menuBox.top + menuBox.height / 2) ? 'light' : 'dark';
-  }
-  addEventListener('scroll', update, { passive: true });
-  update();
-  function open() {
-    overlay.hidden = false;
-    menuButton.setAttribute('aria-expanded', 'true');
-    window.motionKit?.wheel?.stop();
-    closeButton.focus();
-  }
-  function close(returnFocus) {
-    overlay.hidden = true;
-    menuButton.setAttribute('aria-expanded', 'false');
-    window.motionKit?.wheel?.start();
-    if (returnFocus) menuButton.focus();
-  }
-  menuButton.addEventListener('click', open);
-  closeButton.addEventListener('click', () => close(true));
-  overlay.addEventListener('keydown', event => { if (event.key === 'Escape') close(true); });
-  overlay.querySelectorAll('a[href^="#"]').forEach(link => link.addEventListener('click', () => close(false)));
-})();
-</script>
-<script data-8b-part="section-script:opening">
-(() => {
-  const section = document.getElementById('opening');
-  document.fonts?.ready.then(() => section.style.setProperty('--opening-fonts', '1'));
-  if (!('IntersectionObserver' in window)) return;
-  new IntersectionObserver(([entry]) => section.toggleAttribute('data-offscreen', !entry.isIntersecting))
-    .observe(section.querySelector('.opening__first'));
-})();
-</script>
-<script data-8b-part="section-script:contact">
-(() => {
-  const form = document.querySelector('#contact .contact__form');
-  const status = form.querySelector('.contact__status');
-  form.addEventListener('submit', event => {
-    event.preventDefault();
-    const name = form.elements.name, reach = form.elements.reach;
-    if (!name.value.trim() || !reach.value.trim()) {
-      status.textContent = form.dataset.error;
-      (name.value.trim() ? reach : name).focus();
-      return;
-    }
-    status.textContent = form.dataset.sent;
-    form.reset();
-  });
-})();
-</script>
-<script data-8b-part="motion-kit">
-(() => {
-const live = document.documentElement.hasAttribute('data-8b-live');
+const root = document.documentElement;
+const live = matchMedia('(prefers-reduced-motion: no-preference)').matches
+&& CSS.supports('animation-timeline: view()') && CSS.supports('order: sibling-index()');
+const ready = fn => document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn, { once: true }) : fn();
+const sheet = css => { const s = new CSSStyleSheet(); s.replaceSync(css); document.adoptedStyleSheets = [...document.adoptedStyleSheets, s]; };
+const guard = (name, fn) => { try { fn(); } catch (error) { console.error(`[8b] ${name} failed`, error); } };
 const measures = new Set();
 let queued = false;
-const run = fn => { try { fn(); } catch (error) { console.error('[motion-kit] measure failed', error); } };
-const remeasure = () => {
-if (queued) return;
-queued = true;
-requestAnimationFrame(() => { queued = false; measures.forEach(run); realign(); });
-};
-const realign = () => document.getAnimations().forEach(animation => {
-if (animation.timeline && animation.timeline !== document.timeline && animation.playState === 'running') { animation.pause(); animation.play(); }
-});
-window.motionKit = {
-live,
-box(element) {
+const measure = fn => { measures.add(fn); guard('measure', fn); };
+const remeasure = () => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; measures.forEach(fn => guard('measure', fn)); }); };
+const box = element => {
 if (!(element instanceof HTMLElement)) { const r = element.getBoundingClientRect(); return { x: r.left + scrollX, y: r.top + scrollY, w: r.width, h: r.height }; }
 let x = 0, y = 0, node = element;
 while (node) { x += node.offsetLeft; y += node.offsetTop; node = node.offsetParent; }
 return { x, y, w: element.offsetWidth, h: element.offsetHeight };
-},
-set(element, vars) { for (const [name, value] of Object.entries(vars)) element.style.setProperty(name, String(value)); },
-measure(fn) { if (!live) return; measures.add(fn); run(fn); },
-scene(id, fn) {
-if (!live) return;
-try { fn(); } catch (error) {
-console.error(`[motion-kit] scene ${id} failed; its section stays static`, error);
-document.querySelector(`style[data-8b-part="scene:${id}"]`)?.setAttribute('media', 'not all');
-}
-}
 };
-if (!live) { window.motionReady = Promise.resolve(); return; }
-const number = () => document.querySelectorAll('[data-8b-items]').forEach(group => {
-let items;
-try { items = [...group.querySelectorAll(group.getAttribute('data-8b-items'))]; } catch { return; }
-items.forEach((item, index) => { item.style.setProperty('--i', index); item.style.setProperty('--n', items.length); });
-});
-number();
-measures.add(number);
-requestAnimationFrame(realign);
+let settled;
+window.motionReady = new Promise(resolve => { settled = resolve; });
+
+ready(() => {
+if (live) guard('copies', () => document.querySelectorAll('[data-8b-copies]').forEach(element => {
+const [count, mode] = element.getAttribute('data-8b-copies').trim().split(/\s+/);
+const n = Math.max(0, parseInt(count, 10) || 0);
+const sources = mode === 'children' ? [...element.children] : [element];
+const clean = copy => {
+copy.removeAttribute('data-8b-copies');
+copy.setAttribute('aria-hidden', 'true');
+copy.setAttribute('inert', '');
+copy.classList.add('is-copy');
+[copy, ...copy.querySelectorAll('[id]')].forEach(node => node.removeAttribute('id'));
+[copy, ...copy.querySelectorAll('[data-8b-box]')].forEach(node => node.removeAttribute('data-8b-box'));
+copy.querySelectorAll('img').forEach(img => { img.alt = ''; img.removeAttribute('fetchpriority'); });
+if (copy.tagName === 'IMG') { copy.alt = ''; copy.removeAttribute('fetchpriority'); }
+};
+sources.forEach(source => { source.style.setProperty('--copy', 0); source.style.setProperty('--copies', n); });
+let anchor = element;
+for (let k = 1; k <= n; k++) {
+const made = sources.map(source => { const copy = source.cloneNode(true); clean(copy); copy.style.setProperty('--copy', k); return copy; });
+if (mode === 'children') element.append(...made);
+else { anchor.after(made[0]); anchor = made[0]; }
+}
+}));
+
 new ResizeObserver(remeasure).observe(document.body);
 document.fonts.ready.then(remeasure);
 addEventListener('load', remeasure);
-window.motionReady = document.fonts.ready.then(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-})();
-(() => {
-const kit = window.motionKit;
-if (!kit.live || !matchMedia('(pointer: fine)').matches) return;
-let target = scrollY, current = scrollY, last = 0, running = false, paused = false;
+
+guard('box', () => {
+const boxes = [...document.querySelectorAll('[data-8b-box]')];
+measure(() => {
+const writes = [[root, '--doc-h', root.scrollHeight + 'px']], bases = new Map();
+for (const element of boxes) {
+const section = element.closest('[data-8b-section]') || root;
+if (!bases.has(section)) bases.set(section, box(section));
+const own = box(element), base = bases.get(section);
+const values = { x: own.x - base.x, y: own.y - base.y, px: own.x, py: own.y, w: own.w, h: own.h, cw: element.clientWidth, ch: element.clientHeight, sw: element.scrollWidth, sh: element.scrollHeight };
+for (const token of element.getAttribute('data-8b-box').trim().split(/\s+/)) {
+const [name, where] = token.split('@');
+const target = where === 'section' ? section : where === 'html' ? root : element;
+for (const [key, value] of Object.entries(values)) {
+const rounded = Math.round(value * 100) / 100;
+writes.push([target, `--${name}-${key}`, rounded + 'px'], [target, `--${name}-${key}-n`, rounded]);
+}
+}
+}
+for (const [target, name, value] of writes) target.style.setProperty(name, value);
+});
+});
+
+if (live && matchMedia('(pointer: fine)').matches) guard('wheel', () => {
+let target = scrollY, current = scrollY, last = 0, running = false;
 const inner = (node, dy) => {
-for (; node && node !== document.body && node !== document.documentElement; node = node.parentElement) {
+for (; node && node !== document.body && node !== root; node = node.parentElement) {
 if (!/(auto|scroll)/.test(getComputedStyle(node).overflowY) || node.scrollHeight <= node.clientHeight) continue;
 if (dy > 0 ? node.scrollTop + node.clientHeight < node.scrollHeight - 1 : node.scrollTop > 0) return true;
 }
@@ -1278,81 +1305,138 @@ scrollTo({ top: current, behavior: 'instant' });
 if (current !== target) requestAnimationFrame(step); else running = false;
 };
 addEventListener('wheel', event => {
-if (paused || event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY) || inner(event.target, event.deltaY)) return;
+if (event.ctrlKey || document.querySelector(':popover-open') || Math.abs(event.deltaX) > Math.abs(event.deltaY) || inner(event.target, event.deltaY)) return;
 event.preventDefault();
 if (!running) target = current = scrollY;
 const unit = event.deltaMode === 1 ? 40 : event.deltaMode === 2 ? innerHeight : 1;
-target = Math.max(0, Math.min(document.documentElement.scrollHeight - innerHeight, target + event.deltaY * unit * 0.95));
+target = Math.max(0, Math.min(root.scrollHeight - innerHeight, target + event.deltaY * unit * 0.95));
 if (!running) { running = true; last = performance.now(); requestAnimationFrame(step); }
 }, { passive: false });
-kit.wheel = { stop() { paused = true; }, start() { paused = false; } };
-})();
-(() => {
-const kit = window.motionKit;
-if (!kit.live) return;
-const at = element => {
-const own = parseFloat(element.getAttribute('data-8b-enter'));
-return own >= 0 && own <= 100 ? own / 100 : 0.88;
-};
-let pending = [...document.querySelectorAll('[data-8b-motion]')].map(element => ({ element, y: 0, at: at(element) }));
-let queued = false;
-const check = () => {
-queued = false;
-pending = pending.filter(item => {
-if (item.y > scrollY + innerHeight * item.at) return true;
-item.element.classList.add('is-in');
-return false;
 });
+
+if (live) guard('enter', () => {
+const at = element => { const own = parseFloat(element.getAttribute('data-8b-enter')); return own >= 0 && own <= 100 ? own / 100 : 0.88; };
+let pending = [...document.querySelectorAll('[data-8b-motion]')].map(element => ({ element, y: 0, at: at(element), back: /\btoggle\b/.test(element.getAttribute('data-8b-enter')) }));
+let checking = false;
+const check = () => {
+checking = false;
+pending = pending.filter(item => { const out = item.y >= scrollY + innerHeight * item.at; item.element.classList.toggle('is-in', !out); return out || item.back; });
 };
-const queue = () => { if (!queued) { queued = true; requestAnimationFrame(check); } };
-kit.measure(() => { pending.forEach(item => { item.y = kit.box(item.element).y; }); queue(); });
+const queue = () => { if (!checking) { checking = true; requestAnimationFrame(check); } };
+measure(() => { pending.forEach(item => { item.y = box(item.element).y; }); queue(); });
 addEventListener('scroll', queue, { passive: true });
-})();
-(() => {
-if (!window.motionKit.live) return;
-const sheet = new CSSStyleSheet();
-sheet.replaceSync('[data-8b-off],[data-8b-off]::before,[data-8b-off]::after{animation-play-state:paused!important}');
-document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
-const seen = new Set(), loops = new Map();
+});
+
+if (live) guard('split', () => {
+sheet('[data-8b-split=lines]>.line{display:block;overflow:clip;padding-block:.12em;margin-block:-.12em}[data-8b-split=lines]>.line:not(:last-child){margin-bottom:0}[data-8b-split=lines]>.line+.line{margin-top:-.24em}.line+.line>.line__in{text-indent:0}:where(h1,h2,h3,h4,h5,h6,p,div,blockquote,figcaption,dd,dt):where([data-8b-split="lines"]:has(>.line)){display:flow-root}.line__in{display:block}.kit-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}');
+const sources = new WeakMap(), widths = new WeakMap(), segmenter = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
+const span = (className, text) => { const element = document.createElement('span'); element.className = className; if (text != null) element.textContent = text; return element; };
+const split = element => {
+const mode = element.getAttribute('data-8b-split'), again = sources.has(element);
+if (again) element.innerHTML = sources.get(element); else sources.set(element, element.innerHTML);
+const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT), texts = [];
+while (walker.nextNode()) texts.push(walker.currentNode);
+let index = 0;
+for (const node of texts) {
+const fragment = document.createDocumentFragment();
+for (const piece of node.data.split(/(\s+)/)) {
+if (!piece) continue;
+if (/^\s+$/.test(piece)) { fragment.append(piece); continue; }
+const word = span('w');
+if (mode === 'chars') {
+word.setAttribute('aria-hidden', 'true');
+for (const part of segmenter.segment(piece)) { const c = span('c', part.segment); c.style.setProperty('--i', index++); word.append(c); }
+} else { word.textContent = piece; if (mode === 'words') word.style.setProperty('--i', index++); }
+fragment.append(word);
+}
+node.replaceWith(fragment);
+}
+if (mode === 'chars') element.append(span('kit-sr', element.textContent.replace(/\s+/g, ' ').trim()));
+if (mode === 'lines') {
+const lines = [];
+let top = null;
+for (const child of [...element.childNodes]) {
+const probe = child.nodeType === 1 ? child : null;
+const y = probe ? probe.getBoundingClientRect().top : top;
+if (probe && (top === null || Math.abs(y - top) > 2)) { lines.push([]); top = y; }
+if (!lines.length) lines.push([]);
+lines.at(-1).push(child);
+}
+lines.forEach((nodes, i) => { const line = span('line'), inner = span('line__in'); line.style.setProperty('--i', i); nodes[0].before(line); inner.append(...nodes); line.append(inner); });
+index = lines.length;
+widths.set(element, element.clientWidth);
+}
+element.style.setProperty('--n', index);
+if (again) element.getAnimations({ subtree: true }).forEach(animation => { if (animation.timeline === document.timeline) try { animation.finish(); } catch {} });
+};
+const pending = [];
+let busy = false;
+const drain = () => {
+if (busy) return;
+const element = pending.shift();
+if (!element) return;
+busy = true;
+setTimeout(() => { guard('split', () => split(element)); busy = false; drain(); }, 0);
+};
+const near = new IntersectionObserver(entries => entries.forEach(entry => { if (!entry.isIntersecting) return; near.unobserve(entry.target); pending.push(entry.target); drain(); }), { rootMargin: '100% 0px' });
+document.fonts.ready.then(() => document.querySelectorAll('[data-8b-split]').forEach(element => near.observe(element)));
+measures.add(() => document.querySelectorAll('[data-8b-split="lines"]').forEach(element => { if (sources.has(element) && widths.get(element) !== element.clientWidth) { pending.push(element); drain(); } }));
+});
+
+if (live) guard('loops', () => {
+sheet('[data-8b-off],[data-8b-off]::before,[data-8b-off]::after{animation-play-state:paused!important}');
+const seen = new Set(), loops = new Map(), started = new Set();
+let looking = false;
 const watch = new IntersectionObserver(entries => {
 entries.forEach(entry => entry.isIntersecting ? seen.add(entry.target) : seen.delete(entry.target));
 loops.forEach((section, element) => element.toggleAttribute('data-8b-off', !seen.has(element) && !seen.has(section)));
 });
-const scan = () => document.getAnimations().forEach(animation => {
+const look = animations => animations.forEach(animation => {
 const element = animation.effect?.target;
-if (!element || loops.has(element) || animation.effect.getTiming().iterations !== Infinity || animation.timeline !== document.timeline) return;
-const section = element.closest('section,header,footer') || element;
-loops.set(element, section);
-watch.observe(element);
-watch.observe(section);
+if (!element || loops.has(element) || animation.timeline !== document.timeline || animation.effect.getTiming().iterations !== Infinity) return;
+const section = element.closest('[data-8b-section],section,header,footer') || element;
+loops.set(element, section); watch.observe(element); watch.observe(section);
 });
-scan();
-addEventListener('load', scan);
-document.addEventListener('animationstart', scan, true);
+look(document.getAnimations());
+addEventListener('load', () => look(document.getAnimations()));
+document.addEventListener('animationstart', event => {
+started.add(event.target);
+if (!looking) { looking = true; requestAnimationFrame(() => { looking = false; started.forEach(element => look(element.getAnimations({ subtree: true }))); started.clear(); }); }
+}, true);
+});
+
+document.querySelectorAll('[data-8b-bar~="hide"]').forEach(bar => guard('bar', () => {
+let after = 0, last = scrollY, travel = 0, frame = 0;
+measure(() => {
+const value = (bar.getAttribute('data-8b-bar-after') || '0px').trim();
+if (/h$/.test(value)) after = parseFloat(value) * bar.offsetHeight;
+else if (/px$|^\d/.test(value)) after = parseFloat(value);
+else { const element = document.querySelector(value); after = element ? box(element).y + element.offsetHeight - bar.offsetHeight : 0; }
+});
+const update = () => {
+frame = 0;
+const y = scrollY, dy = y - last;
+last = y;
+if (y <= after || document.querySelector(':popover-open')) { bar.removeAttribute('data-8b-hidden'); travel = 0; return; }
+if (Math.sign(dy) !== Math.sign(travel)) travel = 0;
+travel += dy;
+if (travel > 6) bar.setAttribute('data-8b-hidden', '');
+else if (travel < -6) bar.removeAttribute('data-8b-hidden');
+};
+addEventListener('scroll', () => { if (!frame) frame = requestAnimationFrame(update); }, { passive: true });
+bar.addEventListener('focusin', () => bar.removeAttribute('data-8b-hidden'));
+update();
+}));
+
+document.addEventListener('click', event => {
+const link = event.target.closest?.('a[href]');
+const open = link?.closest(':popover-open');
+if (open) open.hidePopover();
+});
+
+if (live) document.fonts.ready.then(() => requestAnimationFrame(() => requestAnimationFrame(settled))); else settled();
+});
 })();
-</script>
-<script data-8b-part="scene-script:rule">
-motionKit.scene('rule', () => {
-  const line = document.querySelector('#rule .rule__line');
-  const words = [...line.querySelectorAll('.rule__word')];
-  words.forEach((word, index) => motionKit.set(word, { '--rule-side': index % 2 ? -1 : 1 }));
-  motionKit.measure(() => {
-    motionKit.set(line, { '--rule-line-w': `${line.offsetWidth}px` });
-    words.forEach(word => motionKit.set(word, { '--rule-word-w': `${word.offsetWidth}px` }));
-  });
-});
-</script>
-<script data-8b-part="scene-script:pies">
-motionKit.scene('pies', () => {
-  const list = document.querySelector('#pies .pies__list');
-  const cards = [...list.querySelectorAll('.pie')];
-  const fan = [-12, 7, -4, 13, -8, 10];
-  cards.forEach((card, index) => motionKit.set(card, { '--pies-fan': `${fan[index % fan.length] * 1.3}deg` }));
-  motionKit.measure(() => {
-    const centre = list.offsetLeft + list.offsetWidth / 2;
-    cards.forEach(card => motionKit.set(card, { '--pies-x': `${centre - card.offsetLeft - card.offsetWidth / 2}px` }));
-  });
-});
 </script>
 </body>
 </html>

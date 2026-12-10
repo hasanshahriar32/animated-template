@@ -124,6 +124,11 @@
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 </style>
+<style data-8b-part="8b-style">
+@property --i { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --n { syntax: '<number>'; inherits: true; initial-value: 0; }
+@layer base { [data-8b-items] > * { --i: calc(sibling-index() - 1); --n: sibling-count(); } }
+</style>
 <style data-8b-part="system">
 @layer atoms {
 .m-text { font-family: var(--font-1); font-size: 17px; font-weight: 400; line-height: 1.55; letter-spacing: -.005em; text-transform: none; font-style: normal; }
@@ -159,8 +164,8 @@
 .m-icon-btn__lines::before, .m-icon-btn__lines::after { content: ""; position: absolute; left: 0; right: 0; height: 2px; background: currentColor; transition: transform .45s cubic-bezier(.3, 1.6, .5, 1); }
 .m-icon-btn__lines::before { top: 0; }
 .m-icon-btn__lines::after { bottom: 0; }
-.m-icon-btn[aria-expanded="true"] .m-icon-btn__lines::before { transform: translateY(4px) rotate(45deg); }
-.m-icon-btn[aria-expanded="true"] .m-icon-btn__lines::after { transform: translateY(-4px) rotate(-45deg); }
+:root .m-icon-btn:where(:root:has(#menu:popover-open) #nav .nav__menu-btn) .m-icon-btn__lines::before { transform: translateY(4px) rotate(45deg); }
+:root .m-icon-btn:where(:root:has(#menu:popover-open) #nav .nav__menu-btn) .m-icon-btn__lines::after { transform: translateY(-4px) rotate(-45deg); }
 @media (hover: hover) {
   .m-icon-btn:hover .m-icon-btn__lines::before { transform: translateY(3px); }
   .m-icon-btn:hover .m-icon-btn__lines::after { transform: translateY(3px); }
@@ -183,7 +188,6 @@
   #nav .nav__bar > * { pointer-events: auto; }
   #nav .nav__social { display: flex; gap: 4px; }
   #nav .nav__logo { justify-self: center; display: block; padding: .1em .14em .06em; background: var(--color-2); color: var(--color-3); font-family: var(--font-1); font-size: 26px; font-weight: 800; line-height: .8; letter-spacing: -.055em; text-decoration: none; white-space: nowrap; transition: opacity .2s linear; }
-  #nav[data-logo="off"] .nav__logo { visibility: hidden; opacity: 0; transition: none; }
   #nav .nav__end { justify-self: end; display: flex; align-items: center; gap: 6px; }
   #nav .nav__cta { min-height: 48px; padding: 0 20px; border-radius: 0; }
   #nav .menu { position: fixed; inset: 0; z-index: 60; display: grid; grid-template-rows: auto 1fr auto; background: var(--color-2); color: var(--color-1); pointer-events: auto; overflow-y: auto; }
@@ -205,6 +209,10 @@
     #nav .nav__cta { padding: 0 16px; }
   }
 }
+@layer sections {
+#nav #menu[popover]:not(:popover-open) { display: none; }
+}
+@layer base { #nav :where(#menu[popover]) { position: static; inset: auto; margin: 0; border: 0; padding: 0; width: auto; height: auto; max-width: none; max-height: none; overflow: visible; color: inherit; background-color: transparent; } }
 </style>
 <style data-8b-part="section:opening">
 @layer sections {
@@ -256,17 +264,6 @@
     #opening .opening__card:nth-child(3) { right: 3vw; top: 7svh; }
     #opening .opening__card:nth-child(4) { right: 8vw; bottom: 5svh; width: 23vw; }
     #opening .opening__card:nth-child(5) { display: none; }
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    #opening .opening__photo-intro { animation: opening-photo 1.1s cubic-bezier(.2, .7, .2, 1) backwards; }
-    #opening .opening__word-text { animation: opening-lift .9s cubic-bezier(.2, .8, .2, 1) .05s backwards; }
-    #opening .opening__copy > *, #opening .opening__serif { animation: opening-rise .8s cubic-bezier(.2, .8, .2, 1) backwards; }
-    #opening .opening__copy > :nth-child(2) { animation-delay: .08s; }
-    #opening .opening__copy > :nth-child(3) { animation-delay: .16s; }
-    #opening .opening__serif { animation-delay: .22s; }
-    #opening .opening__float { animation: opening-bob 4.4s ease-in-out .9s infinite; }
-    #opening .opening__img { animation: opening-swell 9s ease-in-out infinite alternate; }
-    #opening.is-away .opening__float, #opening.is-away .opening__img { animation-play-state: paused; }
   }
   @keyframes opening-photo { from { transform: scale(1.08); } }
   @keyframes opening-lift { from { transform: translateY(24%); } }
@@ -375,14 +372,15 @@
   #passes .passes__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   #passes .passes__main { display: grid; gap: 30px; align-content: start; padding: clamp(24px, 4vw, 56px); }
   #passes .passes__switch { display: inline-flex; justify-self: start; gap: 4px; padding: 4px; border-radius: var(--radius-1); background: var(--color-1); }
-  #passes .passes__tab { position: relative; min-height: 44px; padding: 0 20px; border: 0; border-radius: var(--radius-1); background: transparent; color: var(--color-2); font-size: 15px; font-weight: 600; cursor: pointer; overflow: hidden; isolation: isolate; transition: color .35s ease; }
+  #passes .passes__tab { position: relative; display: inline-flex; align-items: center; min-height: 44px; letter-spacing: normal; padding: 0 20px; border: 0; border-radius: var(--radius-1); background: transparent; color: var(--color-2); font-size: 15px; font-weight: 600; cursor: pointer; overflow: hidden; isolation: isolate; transition: color .35s ease; }
   #passes .passes__tab::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--color-2); transform: translateY(104%); transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
-  #passes .passes__tab[aria-selected="true"] { color: var(--color-1); }
-  #passes .passes__tab[aria-selected="true"]::before { transform: translateY(0); }
+  #passes .passes__tab:has(:checked) { color: var(--color-1); }
+  #passes .passes__tab:has(:checked)::before { transform: translateY(0); }
+  #passes .passes__tab:has(:focus-visible) { outline: 2px solid var(--color-3); outline-offset: 3px; }
   @media (hover: hover) { #passes .passes__tab:hover { color: var(--color-1); } #passes .passes__tab:hover::before { transform: translateY(0); } }
   #passes .passes__panels { display: grid; }
   #passes .passes__panel { grid-area: 1 / 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px 48px; }
-  #passes .passes__panel[hidden] { display: grid; visibility: hidden; }
+  #passes:has(#pass-tab-day input:not(:checked)) #pass-day, #passes:has(#pass-tab-season input:not(:checked)) #pass-season { visibility: hidden; }
   #passes .passes__offer { display: grid; gap: 18px; align-content: start; }
   #passes .passes__price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
   #passes .passes__amount { font-size: clamp(72px, 8.4vw, 128px); font-weight: 800; line-height: .82; letter-spacing: -.05em; }
@@ -499,47 +497,58 @@
   @media (max-width: 900px) { #footer .footer__grid { grid-template-columns: 1fr 1fr; } #footer .footer__serif { grid-column: 1 / -1; } }
 }
 </style>
-<style data-8b-part="motion">
+<style data-8b-part="motion" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] { --ease-1ae169: linear(0, 0.1135, 0.2193, 0.3176, 0.4087, 0.4928, 0.5701, 0.641, 0.7056, 0.7643, 0.8172, 0.8647, 0.9069, 0.9442, 0.9768, 1.0049, 1.0288, 1.0488, 1.065, 1.0779, 1.0875, 1.0942, 1.0982, 1.0998, 1.0992, 1.0967, 1.0925, 1.0869, 1.0801, 1.0724, 1.0641, 1.0553, 1.0464, 1.0376, 1.0291, 1.0213, 1.0143, 1.0084, 1.0039, 1.001, 1); --ease-expo-out: linear(0, 0.1587, 0.2915, 0.403, 0.4969, 0.576, 0.6429, 0.6996, 0.7476, 0.7883, 0.8229, 0.8523, 0.8772, 0.8983, 0.9162, 0.9312, 0.9438, 0.9544, 0.9632, 0.9705, 0.9766, 0.9815, 0.9855, 0.9887, 0.9913, 0.9933, 0.9949, 0.9962, 0.9971, 0.9979, 0.9984, 0.9989, 0.9992, 0.9994, 0.9996, 0.9997, 0.9998, 0.9999, 0.9999, 1, 1); }
-[data-8b-live] [data-8b-motion~="surface"] { animation-name: motion-surface-translate, motion-surface-opacity; animation-duration: 0.95s; animation-delay: 0s; animation-timing-function: var(--ease-1ae169); animation-fill-mode: both; animation-play-state: paused; transform: none; }
-[data-8b-live] [data-8b-motion~="surface"].is-in { animation-play-state: running; }
-[data-8b-live] [data-8b-motion~="ripple"] { animation-name: motion-ripple-scale; animation-duration: 1.2s; animation-delay: 0s; animation-timing-function: var(--ease-expo-out); animation-fill-mode: both; animation-play-state: paused; transform: none; }
-[data-8b-live] [data-8b-motion~="ripple"].is-in { animation-play-state: running; }
-[data-8b-live] [data-8b-motion~="settle"] { view-timeline: --motion-settle block; view-timeline-inset: 0; }
-[data-8b-live] [data-8b-motion~="settle"] img { animation-name: motion-settle-img-scale, motion-settle-img-translate; animation-timeline: --motion-settle; animation-range: cover 0% cover calc(50% - 5vh); animation-timing-function: linear; animation-fill-mode: both; transform: none; }
+html { --ease-8982f2: linear(0, 0.1003 2.2%, 0.1946 4.4%, 0.2831 6.6%, 0.3659 8.8%, 0.4432 11%, 0.5182 13.3%, 0.5877 15.6%, 0.6544 18%, 0.7154 20.4%, 0.7709 22.8%, 0.8212 25.2%, 0.8682 27.7%, 0.9101 30.2%, 0.9483 32.8%, 0.9816 35.4%, 1.011 38.1%, 1.0323 40.4%, 1.0509 42.8%, 1.0668 45.3%, 1.0792 47.8%, 1.0888 50.4%, 1.0952 53%, 1.0989 55.7%, 1.0998 58.6%, 1.0953 63.4%, 1.0835 68.8%, 1.0681 73.8%, 1.0275 85.5%, 1.0118 91%, 1.0029 95.7%, 1); --ease-expo-out: linear(0, 0.086 1.3%, 0.1291 2%, 0.1702 2.7%, 0.2463 4.1%, 0.3201 5.6%, 0.3864 7.1%, 0.4501 8.7%, 0.5071 10.3%, 0.5612 12%, 0.6122 13.8%, 0.6574 15.6%, 0.7016 17.6%, 0.7404 19.6%, 0.776 21.7%, 0.8084 23.9%, 0.8376 26.2%, 0.8648 28.7%, 0.8861 31%, 0.9058 33.5%, 0.9231 36.1%, 0.9385 38.9%, 0.9516 41.8%, 0.9629 44.9%, 0.9723 48.2%, 0.98 51.7%, 0.9903 59%, 0.9964 68%, 0.9991 79.6%, 1); }
+[data-8b-motion~="surface"] { animation-name: motion-surface-translate, motion-surface-opacity; animation-duration: 0.95s; animation-delay: 0s; animation-timing-function: var(--ease-8982f2); animation-fill-mode: both; animation-play-state: paused; transform: none; }
+[data-8b-motion~="surface"].is-in { animation-play-state: running; }
+[data-8b-motion~="ripple"] { animation-name: motion-ripple-scale; animation-duration: 1.2s; animation-delay: 0s; animation-timing-function: var(--ease-expo-out); animation-fill-mode: both; animation-play-state: paused; transform: none; }
+[data-8b-motion~="ripple"].is-in { animation-play-state: running; }
+[data-8b-motion~="settle"] { view-timeline: --motion-settle block; view-timeline-inset: 0; }
+[data-8b-motion~="settle"] img { animation-name: motion-settle-img-scale, motion-settle-img-translate; animation-timeline: --motion-settle; animation-range: cover 0% cover calc(50% - 5vh); animation-timing-function: linear; animation-fill-mode: both; transform: none; }
+[data-8b-motion~="mark"] { display: block; position: absolute; inset-inline-start: 0; width: 0; height: 0; pointer-events: none; }
 @keyframes motion-surface-translate { 0% { translate: 0px 46px; } 100% { translate: 0px 0px; } }
 @keyframes motion-surface-opacity { 0% { opacity: 0; } 100% { opacity: 1; } }
 @keyframes motion-ripple-scale { 0% { scale: 0 1; } 100% { scale: 1; } }
 @keyframes motion-settle-img-scale { 0% { scale: 1.18; } 100% { scale: 1; } }
 @keyframes motion-settle-img-translate { 0% { translate: 0px 7%; } 100% { translate: 0px 0px; } }
 }
+}
 </style>
-<style data-8b-part="scene:opening">
-@property --opening-trim { syntax: '<length>'; inherits: true; initial-value: 0px; }
+<style data-8b-part="scene:opening" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@property --opening-p { syntax: '<number>'; inherits: false; initial-value: 0; }
 @property --opening-dim { syntax: '<number>'; inherits: true; initial-value: 0.62; }
-@layer scenes {
-  @media (prefers-reduced-motion: no-preference) {
-    [data-8b-live] #opening .opening__mark { height: 100%; }
-    [data-8b-live] #opening .opening__mark-pin { position: sticky; top: 0; bottom: auto; height: 100svh; min-height: 620px; }
-    [data-8b-live] #opening .opening__word { will-change: transform; }
-  }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer sections {
+    #opening .opening__photo-intro { animation: opening-photo 1.1s cubic-bezier(.2, .7, .2, 1) backwards; }
+    #opening .opening__word-text { animation: opening-lift .9s cubic-bezier(.2, .8, .2, 1) .05s backwards; }
+    #opening .opening__copy > *, #opening .opening__serif { animation: opening-rise .8s cubic-bezier(.2, .8, .2, 1) backwards; }
+    #opening .opening__copy > :nth-child(2) { animation-delay: .08s; }
+    #opening .opening__copy > :nth-child(3) { animation-delay: .16s; }
+    #opening .opening__serif { animation-delay: .22s; }
+    #opening .opening__float { animation: opening-bob 4.4s ease-in-out .9s infinite; }
+    #opening .opening__img { animation: opening-swell 9s ease-in-out infinite alternate; }
 }
 @layer scenes {
-[data-8b-live] { --ease-power2-inout: linear(0, 0.0001, 0.0005, 0.0017, 0.004, 0.0078, 0.0135, 0.0214, 0.032, 0.0456, 0.0625, 0.0832, 0.108, 0.1373, 0.1715, 0.2109, 0.256, 0.3071, 0.3645, 0.4287, 0.5, 0.5713, 0.6355, 0.6929, 0.744, 0.7891, 0.8285, 0.8627, 0.892, 0.9168, 0.9375, 0.9544, 0.968, 0.9786, 0.9865, 0.9922, 0.996, 0.9983, 0.9995, 0.9999, 1); }
-[data-8b-live] #opening { view-timeline: --opening-t1 block; view-timeline-inset: 0; }
-[data-8b-live] #opening .opening__word, [data-8b-live] #opening .opening__photo, [data-8b-live] #opening .opening__cards > li, [data-8b-live] #opening .opening__window, [data-8b-live] #opening .opening__window > img, [data-8b-live] #opening .m-text-2, [data-8b-live] #opening .opening__cards > li > .opening__card-in { animation-timeline: --opening-t1; animation-fill-mode: both; transform: none; }
-[data-8b-live] #opening .opening__word { animation-name: opening-p-opening-word-translate, opening-p-opening-word-scale, opening-p-opening-word---trim; animation-range: cover 100vh cover calc(100% - 100vh); animation-timing-function: var(--ease-power2-inout); --trim: var(--opening-trim); }
-[data-8b-live] #opening .opening__photo { animation-name: opening-div-opening-photo-translate, opening-div-opening-photo-scale, opening-div-opening-photo---dim; animation-range: cover 100vh cover calc(100% - 100vh); animation-timing-function: linear; --dim: var(--opening-dim); }
-[data-8b-live] #opening .opening__cards > li { animation-name: opening-li-opening-card-translate; animation-range: cover 100vh cover calc(100% - 100vh); animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); }
-[data-8b-live] #opening .opening__window, [data-8b-live] #opening .opening__window > img, [data-8b-live] #opening .m-text-2 { animation-range: cover calc(28% + 44vh) cover calc(100% - 100vh); }
-[data-8b-live] #opening .opening__window { animation-name: opening-div-opening-window-scale; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); }
-[data-8b-live] #opening .opening__window > img { animation-name: opening-div-opening-window-img-scale; animation-timing-function: linear; }
-[data-8b-live] #opening .m-text-2 { animation-name: opening-h2-m-text-2-translate; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); }
-[data-8b-live] #opening .opening__cards > li > .opening__card-in { animation-name: opening-figure-opening-card-in-translate; animation-range: cover calc(100% - 100vh) cover 100%; animation-timing-function: linear; }
-@keyframes opening-p-opening-word-translate { 0% { translate: 0px 0px; } 100% { translate: var(--opening-x, 0px) var(--opening-y, 0px); } }
-@keyframes opening-p-opening-word-scale { 0% { scale: 1; } 100% { scale: var(--opening-scale, 1); } }
-@keyframes opening-p-opening-word---trim { 0% { --opening-trim: 0px; } 100% { --opening-trim: var(--opening-inset, 0px); } }
+    #opening .opening__mark { height: 100%; }
+    #opening .opening__mark-pin { position: sticky; top: 0; bottom: auto; height: 100svh; min-height: 620px; }
+    #opening .opening__word { will-change: transform; }
+}
+@layer scenes {
+html { --ease-power2-inout: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); }
+#opening { view-timeline: --opening-t1 block; view-timeline-inset: 0; }
+#opening .opening__word, #opening .opening__photo, #opening .opening__cards > li, #opening .opening__window, #opening .opening__window > img, #opening .m-text-2, #opening .opening__cards > li > .opening__card-in { animation-timeline: --opening-t1; animation-fill-mode: both; transform: none; }
+#opening .opening__word { animation-name: opening-p-opening-word-progress; animation-range: cover 100vh cover calc(100% - 100vh); animation-timing-function: var(--ease-power2-inout); --opening-s: calc(26px / 1em); --opening-t: calc(50% - (var(--opening-text-w, 0px) + .28em) / 2); translate: calc(var(--opening-p) * 50% * (1 - var(--opening-s))) calc(var(--opening-p) * (25.52px + .96em - max(100svh, 620px))); scale: calc(1 - var(--opening-p) * (1 - var(--opening-s))); --trim: calc(var(--opening-p) * var(--opening-t)); }
+:root:has(#opening .opening-mark-1:not(.is-in)) #nav .nav__logo { visibility: hidden; opacity: 0; transition: none; }
+#opening .opening__photo { animation-name: opening-div-opening-photo-translate, opening-div-opening-photo-scale, opening-div-opening-photo---dim; animation-range: cover 100vh cover calc(100% - 100vh); animation-timing-function: linear; --dim: var(--opening-dim); }
+#opening .opening__cards > li { animation-name: opening-li-opening-card-translate; animation-range: cover 100vh cover calc(100% - 100vh); animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); }
+#opening .opening__window, #opening .opening__window > img, #opening .m-text-2 { animation-range: cover calc(28% + 44vh) cover calc(100% - 100vh); }
+#opening .opening__window { animation-name: opening-div-opening-window-scale; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); }
+#opening .opening__window > img { animation-name: opening-div-opening-window-img-scale; animation-timing-function: linear; }
+#opening .m-text-2 { animation-name: opening-h2-m-text-2-translate; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); }
+#opening .opening__cards > li > .opening__card-in { animation-name: opening-figure-opening-card-in-translate; animation-range: cover calc(100% - 100vh) cover 100%; animation-timing-function: linear; }
+@keyframes opening-p-opening-word-progress { 0% { --opening-p: 0; } 100% { --opening-p: 1; } }
 @keyframes opening-div-opening-photo-translate { 0% { translate: 0px 0px; } 100% { translate: 0px 16%; } }
 @keyframes opening-div-opening-photo-scale { 0% { scale: 1; } 100% { scale: 1.06; } }
 @keyframes opening-div-opening-photo---dim { 0% { --opening-dim: 0; } 100% { --opening-dim: 0.62; } }
@@ -548,155 +557,196 @@
 @keyframes opening-div-opening-window-img-scale { 0% { scale: 1.3; } 100% { scale: 1; } }
 @keyframes opening-h2-m-text-2-translate { 0% { translate: 0px 16vh; } 100% { translate: 0px 0px; } }
 @keyframes opening-figure-opening-card-in-translate { 0% { translate: 0px 0px; } 100% { translate: 0px var(--opening-figure-opening-card-in-translate-to-2, -34vh); } }
+@media (max-width: 760px) {
+  #opening .opening__word { --opening-s: calc(24px / 1em); translate: calc(var(--opening-p) * (16px - var(--opening-s) * var(--opening-t))) calc(var(--opening-p) * (24.48px + .96em - max(100svh, 620px))); }
+}
+}
 }
 </style>
-<style data-8b-part="scene:rides">
+<style data-8b-part="scene:rides" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
 @property --rides-shade { syntax: '<number>'; inherits: true; initial-value: 0.62; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] #rides .rides__list { view-timeline: --rides-t1 block; view-timeline-inset: 0; --rides-step: calc(max(100svh, 560px) + 36svh); }
-[data-8b-live] #rides .rides__list > li > .rides__sheet > .rides__photo > img { animation-name: rides-figure-rides-photo-img-scale; animation-timeline: --rides-t1; animation-range: cover calc(var(--rides-step) * var(--i)) cover calc(100vh + var(--rides-step) * var(--i)); animation-timing-function: linear; animation-fill-mode: both; transform: none; }
-[data-8b-live] #rides .rides__list > li:not(:last-child) > .rides__sheet { animation-name: rides-article-rides-sheet-scale, rides-article-rides-sheet-borderradius, rides-article-rides-sheet---shade; animation-timeline: --rides-t1; animation-range: cover calc(var(--rides-step) * (var(--i) + 1)) cover calc(100vh + var(--rides-step) * (var(--i) + 1)); animation-timing-function: linear; animation-fill-mode: both; transform: none; --shade: var(--rides-shade); }
+#rides .rides__list { view-timeline: --rides-t1 block; view-timeline-inset: 0; }
+#rides .rides__list > li > .rides__sheet > .rides__photo > img { animation-name: rides-figure-rides-photo-img-scale; animation-timeline: --rides-t1; animation-timing-function: linear; animation-fill-mode: both; transform: none; }
+#rides .rides__list > li:not(:last-child) > .rides__sheet { animation-name: rides-article-rides-sheet-scale, rides-article-rides-sheet-borderradius, rides-article-rides-sheet---shade; animation-timeline: --rides-t1; animation-timing-function: linear; animation-fill-mode: both; transform: none; --shade: var(--rides-shade); }
 @keyframes rides-figure-rides-photo-img-scale { 0% { scale: 1.2; } 100% { scale: 1; } }
 @keyframes rides-article-rides-sheet-scale { 0% { scale: 1; } 100% { scale: 0.88; } }
 @keyframes rides-article-rides-sheet-borderradius { 0% { border-radius: 0px; } 100% { border-radius: 32px; } }
 @keyframes rides-article-rides-sheet---shade { 0% { --rides-shade: 0; } 100% { --rides-shade: 0.62; } }
+#rides .rides__list { --rides-step: calc(max(100svh, 560px) + 36svh); }
+#rides .rides__list > li > .rides__sheet > .rides__photo > img { animation-range: cover calc(var(--rides-step) * var(--i)) cover calc(100vh + var(--rides-step) * var(--i)); }
+#rides .rides__list > li:not(:last-child) > .rides__sheet { animation-range: cover calc(var(--rides-step) * (var(--i) + 1)) cover calc(100vh + var(--rides-step) * (var(--i) + 1)); }
+}
 }
 </style>
-<style data-8b-part="scene:zones">
+<style data-8b-part="scene:zones" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
 @property --zones-l { syntax: '<percentage>'; inherits: true; initial-value: 0%; }
 @property --zones-r { syntax: '<percentage>'; inherits: true; initial-value: 0%; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-  @media (prefers-reduced-motion: no-preference) {
-    [data-8b-live] #zones .zones__water { will-change: clip-path; }
-  }
+    #zones .zones__water { will-change: clip-path; }
+    #zones .zones__dry[hidden] { display: block; }
 }
 @layer scenes {
-[data-8b-live] #zones .zones__head { view-timeline: --zones-t1 block; view-timeline-inset: 0; }
-[data-8b-live] #zones .zones__water, [data-8b-live] #zones .zones__water > h2:nth-of-type(1) { animation-timeline: --zones-t1; animation-range: cover 15vh cover calc(100% - 60vh); animation-fill-mode: both; }
-[data-8b-live] #zones .zones__water { animation-name: zones-div-zones-water---l, zones-div-zones-water---r; animation-timing-function: linear; --l: var(--zones-l); --r: var(--zones-r); }
-[data-8b-live] #zones .zones__water > h2:nth-of-type(1) { animation-name: zones-h2-m-text-2-translate; animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); transform: none; }
+#zones .zones__head { view-timeline: --zones-t1 block; view-timeline-inset: 0; }
+#zones .zones__water, #zones .zones__water > h2:nth-of-type(1) { animation-timeline: --zones-t1; animation-range: cover 15vh cover calc(100% - 60vh); animation-fill-mode: both; }
+#zones .zones__water { animation-name: zones-div-zones-water---l, zones-div-zones-water---r; animation-timing-function: linear; --l: var(--zones-l); --r: var(--zones-r); }
+#zones .zones__water > h2:nth-of-type(1) { animation-name: zones-h2-m-text-2-translate; animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); transform: none; }
 @keyframes zones-div-zones-water---l { 0% { --zones-l: 100%; animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0.3333); } 50% { --zones-l: 46.0216%; } 50.002% { --zones-l: 45.9724%; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); } 100% { --zones-l: 0%; } }
 @keyframes zones-div-zones-water---r { 0% { --zones-r: 100%; animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0.3333); } 50% { --zones-r: 70%; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); } 100% { --zones-r: 0%; } }
 @keyframes zones-h2-m-text-2-translate { 0% { translate: 0px 22px; } 100% { translate: 0px 0px; } }
 }
+}
 </style>
-<style data-8b-part="scene:band">
+<style data-8b-part="scene:band" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-  @media (prefers-reduced-motion: no-preference) {
-    [data-8b-live] #band { padding-top: 0; }
-    [data-8b-live] #band .band__run { height: calc(100svh + var(--travel, 0px)); padding-bottom: 0; }
-    [data-8b-live] #band .band__stage { position: sticky; top: 0; height: 100svh; min-height: 600px; justify-content: center; padding-top: 56px; }
-    [data-8b-live] #band .band__intro { padding-bottom: clamp(28px, 4svh, 48px); }
-    [data-8b-live] #band .band__strap { width: 100%; }
-    [data-8b-live] #band .band__track { flex-wrap: nowrap; width: max-content; }
-    [data-8b-live] #band .band__perk { flex: 0 0 clamp(290px, 30vw, 420px); }
-    [data-8b-live] #band .band__photo { flex: 0 0 clamp(220px, 22vw, 320px); }
-    [data-8b-live] #band .band__photo img { min-height: 0; height: clamp(300px, 40svh, 440px); }
-  }
+    #band { padding-top: 0; }
+    #band .band__run { height: calc(100svh + var(--travel, 0px)); padding-bottom: 0; }
+    #band .band__stage { position: sticky; top: 0; height: 100svh; min-height: 600px; justify-content: center; padding-top: 56px; }
+    #band .band__intro { padding-bottom: clamp(28px, 4svh, 48px); }
+    #band .band__strap { width: 100%; }
+    #band .band__track { flex-wrap: nowrap; width: max-content; }
+    #band .band__perk { flex: 0 0 clamp(290px, 30vw, 420px); }
+    #band .band__photo { flex: 0 0 clamp(220px, 22vw, 320px); }
+    #band .band__photo img { min-height: 0; height: clamp(300px, 40svh, 440px); }
 }
 @layer scenes {
-[data-8b-live] #band .band__run { view-timeline: --band-t1 block; view-timeline-inset: 0; }
-[data-8b-live] #band .band__track, [data-8b-live] #band .band__strap { animation-timeline: --band-t1; animation-fill-mode: both; transform: none; }
-[data-8b-live] #band .band__track { animation-name: band-ul-band-track-translate; animation-range: cover 100vh cover calc(100% - 100vh); animation-timing-function: linear; }
-[data-8b-live] #band .band__strap { animation-name: band-div-band-strap-rotate; animation-range: cover 100vh cover calc(20% + 60vh); animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); }
-@keyframes band-ul-band-track-translate { 0% { translate: 0px 0px; } 100% { translate: calc(-1 * var(--travel, 0px)) 0px; } }
+#band .band__run { --travel: max(0px, var(--band-track-sw, 0px) - var(--band-run-w, 100vw)); }
+#band .band__run { view-timeline: --band-t1 block; view-timeline-inset: 0; }
+#band .band__track, #band .band__strap { animation-timeline: --band-t1; animation-fill-mode: both; transform: none; }
+#band .band__track { animation-name: band-ul-band-track-translate; animation-range: cover 100vh cover calc(100% - 100vh); animation-timing-function: linear; }
+#band .band__strap { animation-name: band-div-band-strap-rotate; animation-range: cover 100vh cover calc(20% + 60vh); animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); }
+@keyframes band-ul-band-track-translate { 0% { translate: 0px 0px; } 0.002% { translate: calc(-0.01% + 0.01vw) 0px; } 100% { translate: calc(-100% + 99.993vw) 0px; } }
 @keyframes band-div-band-strap-rotate { 0% { rotate: -4deg; } 100% { rotate: 0deg; } }
 }
+}
 </style>
-<style data-8b-part="scene:after-dark">
+<style data-8b-part="scene:after-dark" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
 @property --after-dark-cut { syntax: '<percentage>'; inherits: true; initial-value: 0%; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
   @media (prefers-reduced-motion: no-preference) and (min-width: 900px) {
     @media (min-width: 900px) {
-    [data-8b-live] #after-dark { padding-block: 0; }
+    #after-dark { padding-block: 0; }
     }
     @media (min-width: 900px) {
-    [data-8b-live] #after-dark .dark__run { height: 400svh; }
+    #after-dark .dark__run { height: 400svh; }
     }
     @media (min-width: 900px) {
-    [data-8b-live] #after-dark .dark__stage { position: sticky; top: 0; height: 100svh; min-height: 640px; align-items: center; padding-top: 64px; }
+    #after-dark .dark__stage { position: sticky; top: 0; height: 100svh; min-height: 640px; align-items: center; padding-top: 64px; }
     }
     @media (min-width: 900px) {
-    [data-8b-live] #after-dark .dark__hours { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px 22px; }
+    #after-dark .dark__hours { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px 22px; }
     }
     @media (min-width: 900px) {
-    [data-8b-live] #after-dark .dark__hour { display: contents; }
+    #after-dark .dark__hour { display: contents; }
     }
     @media (min-width: 900px) {
-    [data-8b-live] #after-dark .dark__photo { grid-row: 1; grid-column: 1 / -1; aspect-ratio: auto; height: min(50svh, 30vw); }
+    #after-dark .dark__photo { grid-row: 1; grid-column: 1 / -1; aspect-ratio: auto; height: min(50svh, 30vw); }
     }
     @media (min-width: 900px) {
-    [data-8b-live] #after-dark .dark__copy { grid-row: 2; grid-template-columns: 1fr; }
+    #after-dark .dark__copy { grid-row: 2; grid-template-columns: 1fr; }
     }
     @media (min-width: 900px) {
-    [data-8b-live] #after-dark .dark__copy .m-text { grid-column: 1; font-size: 15px; }
+    #after-dark .dark__copy .m-text { grid-column: 1; font-size: 15px; }
     }
   }
 }
 @layer scenes {
-[data-8b-live] { --ease-power2-inout: linear(0, 0.0001, 0.0005, 0.0017, 0.004, 0.0078, 0.0135, 0.0214, 0.032, 0.0456, 0.0625, 0.0832, 0.108, 0.1373, 0.1715, 0.2109, 0.256, 0.3071, 0.3645, 0.4287, 0.5, 0.5713, 0.6355, 0.6929, 0.744, 0.7891, 0.8285, 0.8627, 0.892, 0.9168, 0.9375, 0.9544, 0.968, 0.9786, 0.9865, 0.9922, 0.996, 0.9983, 0.9995, 0.9999, 1); }
-[data-8b-live] #after-dark { animation-name: after-dark-after-dark-backgroundcolor; animation-timeline: --after-dark-t1; animation-timing-function: linear; animation-fill-mode: both; }
+html { --ease-power2-inout: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); }
+#after-dark { animation-name: after-dark-after-dark-backgroundcolor; animation-timeline: --after-dark-t1; animation-timing-function: linear; animation-fill-mode: both; }
 @keyframes after-dark-after-dark-backgroundcolor { 0% { background-color: var(--color-8); } 100% { background-color: var(--color-2); } }
 @keyframes after-dark-figure-dark-photo---cut { 0% { --after-dark-cut: 100%; } 100% { --after-dark-cut: 0%; } }
 @keyframes after-dark-figure-dark-photo-img-scale { 0% { scale: 1.12; } 100% { scale: 1; } }
 @keyframes after-dark-div-dark-copy-opacity { 0% { opacity: 0.32; } 100% { opacity: 1; } }
 @media (min-width: 900px) {
-  [data-8b-live] #after-dark { timeline-scope: --after-dark-t1; animation-range: cover 100vh cover calc(95.2381% - 90.4762vh); }
-  [data-8b-live] #after-dark .dark__run { view-timeline: --after-dark-t1 block; view-timeline-inset: 0; }
-  [data-8b-live] #after-dark .dark__hours > li:is(:nth-of-type(2), :nth-of-type(3), :nth-of-type(4)) > .dark__photo, [data-8b-live] #after-dark .dark__hours > li:is(:nth-of-type(2), :nth-of-type(3), :nth-of-type(4)) > .dark__photo > img, [data-8b-live] #after-dark .dark__hours > li:is(:nth-of-type(2), :nth-of-type(3), :nth-of-type(4)) > .dark__copy { animation-timeline: --after-dark-t1; animation-fill-mode: both; }
-  [data-8b-live] #after-dark .dark__hours > li:nth-of-type(2) > .dark__photo { animation-name: after-dark-figure-dark-photo---cut; animation-range: cover calc(4.7619% + 90.4762vh) cover calc(26.9841% + 46.0317vh); animation-timing-function: var(--ease-power2-inout); --cut: var(--after-dark-cut); }
-  [data-8b-live] #after-dark .dark__hours > li:nth-of-type(2) > .dark__photo > img { animation-name: after-dark-figure-dark-photo-img-scale; animation-range: cover calc(4.7619% + 90.4762vh) cover calc(36.5079% + 26.9841vh); animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); transform: none; }
-  [data-8b-live] #after-dark .dark__hours > li:nth-of-type(2) > .dark__copy { animation-name: after-dark-div-dark-copy-opacity; animation-range: cover calc(17.4603% + 65.0794vh) cover calc(26.9841% + 46.0317vh); animation-timing-function: linear; }
-  [data-8b-live] #after-dark .dark__hours > li:nth-of-type(3) > .dark__photo { animation-name: after-dark-figure-dark-photo---cut; animation-range: cover calc(36.5079% + 26.9841vh) cover calc(58.7302% - 17.4603vh); animation-timing-function: var(--ease-power2-inout); --cut: var(--after-dark-cut); }
-  [data-8b-live] #after-dark .dark__hours > li:nth-of-type(3) > .dark__photo > img { animation-name: after-dark-figure-dark-photo-img-scale; animation-range: cover calc(36.5079% + 26.9841vh) cover calc(68.254% - 36.5079vh); animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); transform: none; }
-  [data-8b-live] #after-dark .dark__hours > li:nth-of-type(3) > .dark__copy { animation-name: after-dark-div-dark-copy-opacity; animation-range: cover calc(49.2063% + 1.5873vh) cover calc(58.7302% - 17.4603vh); animation-timing-function: linear; }
-  [data-8b-live] #after-dark .dark__hours > li:nth-of-type(4) > .dark__photo { animation-name: after-dark-figure-dark-photo---cut; animation-range: cover calc(68.254% - 36.5079vh) cover calc(90.4762% - 80.9524vh); animation-timing-function: var(--ease-power2-inout); --cut: var(--after-dark-cut); }
-  [data-8b-live] #after-dark .dark__hours > li:nth-of-type(4) > .dark__photo > img { animation-name: after-dark-figure-dark-photo-img-scale; animation-range: cover calc(68.254% - 36.5079vh) cover calc(100% - 100vh); animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); transform: none; }
-  [data-8b-live] #after-dark .dark__hours > li:nth-of-type(4) > .dark__copy { animation-name: after-dark-div-dark-copy-opacity; animation-range: cover calc(80.9524% - 61.9048vh) cover calc(90.4762% - 80.9524vh); animation-timing-function: linear; }
+  #after-dark { timeline-scope: --after-dark-t1; animation-range: cover 100vh cover calc(95.2381% - 90.4762vh); }
+  #after-dark .dark__run { view-timeline: --after-dark-t1 block; view-timeline-inset: 0; }
+  #after-dark .dark__hours > li:is(:nth-of-type(2), :nth-of-type(3), :nth-of-type(4)) > .dark__photo, #after-dark .dark__hours > li:is(:nth-of-type(2), :nth-of-type(3), :nth-of-type(4)) > .dark__photo > img, #after-dark .dark__hours > li:is(:nth-of-type(2), :nth-of-type(3), :nth-of-type(4)) > .dark__copy { animation-timeline: --after-dark-t1; animation-fill-mode: both; }
+  #after-dark .dark__hours > li:nth-of-type(2) > .dark__photo { animation-name: after-dark-figure-dark-photo---cut; animation-range: cover calc(4.7619% + 90.4762vh) cover calc(26.9841% + 46.0317vh); animation-timing-function: var(--ease-power2-inout); --cut: var(--after-dark-cut); }
+  #after-dark .dark__hours > li:nth-of-type(2) > .dark__photo > img { animation-name: after-dark-figure-dark-photo-img-scale; animation-range: cover calc(4.7619% + 90.4762vh) cover calc(36.5079% + 26.9841vh); animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); transform: none; }
+  #after-dark .dark__hours > li:nth-of-type(2) > .dark__copy { animation-name: after-dark-div-dark-copy-opacity; animation-range: cover calc(17.4603% + 65.0794vh) cover calc(26.9841% + 46.0317vh); animation-timing-function: linear; }
+  #after-dark .dark__hours > li:nth-of-type(3) > .dark__photo { animation-name: after-dark-figure-dark-photo---cut; animation-range: cover calc(36.5079% + 26.9841vh) cover calc(58.7302% - 17.4603vh); animation-timing-function: var(--ease-power2-inout); --cut: var(--after-dark-cut); }
+  #after-dark .dark__hours > li:nth-of-type(3) > .dark__photo > img { animation-name: after-dark-figure-dark-photo-img-scale; animation-range: cover calc(36.5079% + 26.9841vh) cover calc(68.254% - 36.5079vh); animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); transform: none; }
+  #after-dark .dark__hours > li:nth-of-type(3) > .dark__copy { animation-name: after-dark-div-dark-copy-opacity; animation-range: cover calc(49.2063% + 1.5873vh) cover calc(58.7302% - 17.4603vh); animation-timing-function: linear; }
+  #after-dark .dark__hours > li:nth-of-type(4) > .dark__photo { animation-name: after-dark-figure-dark-photo---cut; animation-range: cover calc(68.254% - 36.5079vh) cover calc(90.4762% - 80.9524vh); animation-timing-function: var(--ease-power2-inout); --cut: var(--after-dark-cut); }
+  #after-dark .dark__hours > li:nth-of-type(4) > .dark__photo > img { animation-name: after-dark-figure-dark-photo-img-scale; animation-range: cover calc(68.254% - 36.5079vh) cover calc(100% - 100vh); animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); transform: none; }
+  #after-dark .dark__hours > li:nth-of-type(4) > .dark__copy { animation-name: after-dark-div-dark-copy-opacity; animation-range: cover calc(80.9524% - 61.9048vh) cover calc(90.4762% - 80.9524vh); animation-timing-function: linear; }
 }
 @media (max-width: 899px) {
-  [data-8b-live] #after-dark { view-timeline: --after-dark-t1 block; view-timeline-inset: 0; animation-range: cover 40vh cover calc(100% - 100vh); }
-  [data-8b-live] #after-dark .dark__hours > li:nth-of-type(2) > .dark__photo { view-timeline: --after-dark-t3 block; animation-timeline: --after-dark-t3; }
-  [data-8b-live] #after-dark .dark__hours > li:nth-of-type(3) > .dark__photo { view-timeline: --after-dark-t4 block; animation-timeline: --after-dark-t4; }
-  [data-8b-live] #after-dark .dark__hours > li:nth-of-type(4) > .dark__photo { view-timeline: --after-dark-t5 block; animation-timeline: --after-dark-t5; }
-  [data-8b-live] #after-dark .dark__hours > li > .dark__photo { view-timeline-inset: 0; animation-name: after-dark-figure-dark-photo---cut; animation-range: cover 12vh cover 60vh; animation-timing-function: var(--ease-power2-inout); animation-fill-mode: both; --cut: var(--after-dark-cut); }
-  [data-8b-live] #after-dark .dark__hours > li:nth-of-type(1) > .dark__photo { view-timeline: --after-dark-t2 block; animation-timeline: --after-dark-t2; }
+  #after-dark { view-timeline: --after-dark-t1 block; view-timeline-inset: 0; animation-range: cover 40vh cover calc(100% - 100vh); }
+  #after-dark .dark__hours > li:nth-of-type(2) > .dark__photo { view-timeline: --after-dark-t3 block; animation-timeline: --after-dark-t3; }
+  #after-dark .dark__hours > li:nth-of-type(3) > .dark__photo { view-timeline: --after-dark-t4 block; animation-timeline: --after-dark-t4; }
+  #after-dark .dark__hours > li:nth-of-type(4) > .dark__photo { view-timeline: --after-dark-t5 block; animation-timeline: --after-dark-t5; }
+  #after-dark .dark__hours > li > .dark__photo { view-timeline-inset: 0; animation-name: after-dark-figure-dark-photo---cut; animation-range: cover 12vh cover 60vh; animation-timing-function: var(--ease-power2-inout); animation-fill-mode: both; --cut: var(--after-dark-cut); }
+  #after-dark .dark__hours > li:nth-of-type(1) > .dark__photo { view-timeline: --after-dark-t2 block; animation-timeline: --after-dark-t2; }
+}
 }
 }
 </style>
-<style data-8b-part="scene:lessons">
+<style data-8b-part="scene:lessons" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] { --ease-power1-inout: linear(0, 0.0013, 0.005, 0.0112, 0.02, 0.0313, 0.045, 0.0612, 0.08, 0.1013, 0.125, 0.1512, 0.18, 0.2112, 0.245, 0.2813, 0.32, 0.3613, 0.405, 0.4512, 0.5, 0.5487, 0.595, 0.6388, 0.68, 0.7188, 0.755, 0.7887, 0.82, 0.8488, 0.875, 0.8988, 0.92, 0.9387, 0.955, 0.9688, 0.98, 0.9888, 0.995, 0.9988, 1); }
-[data-8b-live] #lessons .lessons__lanes { view-timeline: --lessons-t1 block; view-timeline-inset: 0; }
-[data-8b-live] #lessons .lessons__lanes > li > .lessons__swimmer { animation-name: lessons-div-lessons-swimmer-translate; animation-timing-function: var(--ease-power1-inout); animation-timeline: --lessons-t1; animation-range: cover 18vh cover calc(55% + 15% * var(--i) - 31.5vh - 13.5vh * var(--i)); animation-fill-mode: both; transform: none; }
-[data-8b-live] #lessons .lessons__lanes > li > .lessons__num { animation-name: lessons-span-lessons-num-fill; animation-timeline: --lessons-t1; animation-range: cover calc(54% + 15% * var(--i) - 30.6vh - 13.5vh * var(--i)) cover calc(54.2% + 15% * var(--i) - 30.78vh - 13.5vh * var(--i)); animation-timing-function: linear; animation-fill-mode: both; }
-@keyframes lessons-div-lessons-swimmer-translate { 0% { translate: var(--lessons-from, 0px) 0px; } 100% { translate: 0px 0px; } }
-@keyframes lessons-span-lessons-num-fill { 0% { background-color: transparent; border-color: var(--color-1); color: var(--color-1); } 100% { background-color: var(--color-3); border-color: var(--color-3); color: var(--color-2); } }
+html { --ease-power1-inout: linear(0, 0.0019 3.1%, 0.0077 6.2%, 0.0173 9.3%, 0.0313 12.5%, 0.0487 15.6%, 0.0699 18.7%, 0.095 21.8%, 0.125 25%, 0.1602 28.3%, 0.201 31.7%, 0.2464 35.1%, 0.2964 38.5%, 0.3478 41.7%, 0.4032 44.9%, 0.4551 47.7%, 0.5713 53.7%, 0.6163 56.2%, 0.6589 58.7%, 0.7066 61.7%, 0.7508 64.7%, 0.7913 67.7%, 0.8295 70.8%, 0.8689 74.4%, 0.9041 78.1%, 0.933 81.7%, 0.9574 85.4%, 0.9758 89%, 0.9893 92.7%, 0.9973 96.3%, 1); }
+#lessons .lessons__lanes { view-timeline: --lessons-t1 block; view-timeline-inset: 0; }
+#lessons .lessons__lane { container-type: inline-size; }
+#lessons .lessons__lanes > li > .lessons__swimmer { animation-timeline: --lessons-t1; animation-range: cover 18vh cover calc(55% + 15% * var(--i) - 31.5vh - 13.5vh * var(--i)); animation-timing-function: var(--ease-power1-inout); animation-fill-mode: both; transform: none; }
+#lessons .lessons__lanes > li > .lessons__num { animation-name: lessons-span-lessons-num-backgroundcolor, lessons-span-lessons-num-bordercolor, lessons-span-lessons-num-color; animation-timeline: --lessons-t1; animation-range: cover calc(54% + 15% * var(--i) - 30.6vh - 13.5vh * var(--i)) cover calc(54.2% + 15% * var(--i) - 30.78vh - 13.5vh * var(--i)); animation-timing-function: linear; animation-fill-mode: both; }
+@keyframes lessons-div-lessons-swimmer-translate-d { 0% { translate: calc(80px + 100% - 100cqw) 0px; } 100% { translate: 0px 0px; } }
+@keyframes lessons-div-lessons-swimmer-translate-m { 0% { translate: calc(100% - 100cqw) 0px; } 100% { translate: 0px 0px; } }
+@keyframes lessons-span-lessons-num-backgroundcolor { 0% { background-color: transparent; } 100% { background-color: var(--color-3); } }
+@keyframes lessons-span-lessons-num-bordercolor { 0% { border-color: var(--color-1); } 100% { border-color: var(--color-3); } }
+@keyframes lessons-span-lessons-num-color { 0% { color: var(--color-1); } 100% { color: var(--color-2); } }
+@media (min-width: 761px) {
+  #lessons .lessons__lanes > li > .lessons__swimmer { animation-name: lessons-div-lessons-swimmer-translate-d; }
+}
+@media (max-width: 760px) {
+  #lessons .lessons__lanes > li > .lessons__swimmer { animation-name: lessons-div-lessons-swimmer-translate-m; }
+}
+}
 }
 </style>
-<style data-8b-part="scene:crew">
+<style data-8b-part="scene:crew" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@property --crew-t { syntax: '<number>'; inherits: true; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] { --ease-power2-inout: linear(0, 0.0001, 0.0005, 0.0017, 0.004, 0.0078, 0.0135, 0.0214, 0.032, 0.0456, 0.0625, 0.0832, 0.108, 0.1373, 0.1715, 0.2109, 0.256, 0.3071, 0.3645, 0.4287, 0.5, 0.5713, 0.6355, 0.6929, 0.744, 0.7891, 0.8285, 0.8627, 0.892, 0.9168, 0.9375, 0.9544, 0.968, 0.9786, 0.9865, 0.9922, 0.996, 0.9983, 0.9995, 0.9999, 1); }
-[data-8b-live] #crew { timeline-scope: --crew-t1; }
-[data-8b-live] #crew .crew__row { view-timeline: --crew-t1 block; view-timeline-inset: 0; }
-[data-8b-live] #crew .crew__row .crew__frame { animation-name: crew-ul-crew-row-span-crew-frame-translate, crew-ul-crew-row-span-crew-frame-opacity; animation-timeline: --crew-t1; animation-range: cover 26vh cover calc(71.4286% - 29.7143vh), cover 26vh cover calc(100% - 52vh); animation-timing-function: var(--ease-power2-inout), linear; animation-fill-mode: both; transform: none; }
-[data-8b-live] #crew .crew__row > li > .crew__photo > img, [data-8b-live] #crew .crew__row > li > .m-text-7, [data-8b-live] #crew .crew__row > li > .m-text-5 { animation-range: cover calc(26vh - 18.5714vh * var(--i) + 23.8095% * var(--i)) cover calc(8.3333% + 23.8096% * var(--i) + 19.5vh - 18.5714vh * var(--i)); animation-timing-function: linear; }
-[data-8b-live] #crew .crew__row > li > .crew__photo > img { animation-name: crew-figure-crew-photo-img-filter; animation-timeline: --crew-t1; animation-fill-mode: both; }
-[data-8b-live] #crew .crew__row > li > .m-text-7, [data-8b-live] #crew .crew__row > li > .m-text-5 { animation-name: crew-h3-m-text-7-translate, crew-h3-m-text-7-opacity; animation-timeline: --crew-t1; animation-fill-mode: both; transform: none; }
-@keyframes crew-ul-crew-row-span-crew-frame-translate { 0%, 15% { translate: var(--crew-x0, 0px) var(--crew-y0, 0px); } 33.3333%, 48.3333% { translate: var(--crew-x1, 0px) var(--crew-y1, 0px); } 66.6667%, 81.6667% { translate: var(--crew-x2, 0px) var(--crew-y2, 0px); } 100% { translate: var(--crew-x3, 0px) var(--crew-y3, 0px); } }
-@keyframes crew-ul-crew-row-span-crew-frame-opacity { 0% { opacity: 1; } 92.8571% { opacity: 1; } 100% { opacity: 0; } }
-@keyframes crew-figure-crew-photo-img-filter { 0% { filter: grayscale(1) brightness(0.72); } 100% { filter: grayscale(0) brightness(1); } }
-@keyframes crew-h3-m-text-7-translate { 0% { translate: 0px 18px; } 100% { translate: 0px 0px; } }
-@keyframes crew-h3-m-text-7-opacity { 0% { opacity: 0.3; } 100% { opacity: 1; } }
+#crew .crew__row { --crew-cols: 4; --crew-gap-x: 20px; view-timeline: --crew-t1 block; view-timeline-inset: 0; animation: crew-ul-crew-row-progress linear both; animation-timeline: --crew-t1; animation-range: cover 26vh cover calc(100% - 52vh); }
+#crew .crew__row > * { --n: calc(sibling-count() - 1); }
+#crew .crew__person img, #crew .crew__person :is(h3, .crew__role) { animation-timeline: --crew-t1; animation-timing-function: linear; animation-fill-mode: both; animation-range: cover calc(26vh + (100% - 78vh) * var(--i) / (var(--n) + .2)) cover calc(26vh + (100% - 78vh) * (var(--i) + .35) / (var(--n) + .2)); }
+#crew .crew__person img { animation-name: crew-img-filter; }
+#crew .crew__person :is(h3, .crew__role) { animation-name: crew-name-rise; }
+#crew .crew__frame[hidden] { display: block; }
+#crew .crew__frame {
+  --t: calc(var(--crew-t) * (var(--n) + .2));
+  --u: calc(var(--t) + .55);
+  --k: round(down, var(--u), 1);
+  --f: min(1, (var(--u) - var(--k)) / .55);
+  --a: min(var(--f), .5);
+  --b: max(var(--f), .5);
+  --pos: clamp(0, var(--k) - 1 + 4 * var(--a) * var(--a) * var(--a) + .5 - 4 * (1 - var(--b)) * (1 - var(--b)) * (1 - var(--b)), var(--n) - 1);
+  --m: mod(var(--pos), var(--crew-cols));
+  --col: min(var(--m), (var(--crew-cols) - 1) * (var(--crew-cols) - var(--m)));
+  --row: calc(round(down, var(--pos) / var(--crew-cols), 1) + clamp(0, var(--m) - (var(--crew-cols) - 1), 1));
+  width: calc((100% - (var(--crew-cols) - 1) * var(--crew-gap-x)) / var(--crew-cols));
+  height: auto;
+  aspect-ratio: 3 / 4;
+  left: calc(var(--col) * (100% + var(--crew-gap-x)) / var(--crew-cols));
+  top: calc(var(--row) * (var(--crew-last-y, 0px) - var(--crew-row-y, 0px)) / max(1, round(up, var(--n) / var(--crew-cols), 1) - 1));
+  opacity: clamp(0, (var(--n) + .2 - var(--t)) / .3, 1);
+}
+@media (max-width: 900px) { #crew .crew__row { --crew-cols: 2; } }
+@keyframes crew-ul-crew-row-progress { 0% { --crew-t: 0; } 100% { --crew-t: 1; } }
+@keyframes crew-img-filter { 0% { filter: grayscale(1) brightness(.72); } 100% { filter: grayscale(0) brightness(1); } }
+@keyframes crew-name-rise { 0% { translate: 0px 18px; opacity: .3; } 100% { translate: 0px 0px; opacity: 1; } }
+}
 }
 </style>
-<script data-8b-part="motion-gate">
-if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.supports('animation-timeline: view()')) document.documentElement.setAttribute('data-8b-live', '');
-</script>
 </head>
 <body class="m-text">
 <!-- navigation: top bar: four small black social tags, the Cannonball logo tab (appears after the first section), a Tickets button and a menu button; full-screen menu overlay -->
-<header id="nav" data-8b-section="navigation" data-logo="off">
+<header id="nav" data-8b-section="navigation">
   <nav class="nav__bar" aria-label="Main">
     <ul class="nav__social">
       <li><a data-8b-placeholder="social" class="m-link-2" href="https://www.instagram.com/" aria-label="Instagram">IG</a></li>
@@ -707,13 +757,13 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <a class="nav__logo" href="#opening" aria-label="Cannonball, back to the top"><span class="nav__logo-text">Cannonball<sup>®</sup></span></a>
     <div class="nav__end">
       <a class="m-btn nav__cta" href="#passes"><span class="m-btn__label">Tickets</span></a>
-      <button class="m-icon-btn nav__menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span class="m-icon-btn__lines" aria-hidden="true"></span><span class="sr">Open the menu</span></button>
+      <button class="m-icon-btn nav__menu-btn" type="button" popovertarget="menu"><span class="m-icon-btn__lines" aria-hidden="true"></span><span class="sr">Open the menu</span></button>
     </div>
   </nav>
-  <div class="menu" id="menu" hidden role="dialog" aria-modal="true" aria-label="Menu">
-    <div class="menu__top"><button class="m-icon-btn menu__close" type="button"><span class="m-icon-btn__lines" aria-hidden="true"></span><span class="sr">Close the menu</span></button></div>
+  <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" popover>
+    <div class="menu__top"><button class="m-icon-btn menu__close" type="button" popovertarget="menu" popovertargetaction="hide"><span class="m-icon-btn__lines" aria-hidden="true"></span><span class="sr">Close the menu</span></button></div>
     <ul class="menu__list">
-      <li><a class="m-link" href="#rides">The rides</a></li>
+      <li><a class="m-link" href="#rides" autofocus>The rides</a></li>
       <li><a class="m-link" href="#zones">Zones</a></li>
       <li><a class="m-link" href="#band">Season band</a></li>
       <li><a class="m-link" href="#after-dark">After Dark</a></li>
@@ -742,13 +792,13 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   </div>
   <div class="opening__mark">
     <div class="opening__mark-pin">
-      <p class="opening__word" style="--len:11"><span class="opening__float"><span class="opening__word-text">Cannonball<sup>®</sup></span></span></p>
+      <p class="opening__word" style="--len:11"><span class="opening__float"><span class="opening__word-text" data-8b-box="opening-text@section">Cannonball<sup>®</sup></span></span></p>
     </div>
   </div>
   <div class="opening__second">
-    <div class="opening__window"><img src="https://images.unsplash.com/photo-1601142398465-a22358129044?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8N3x8cG9vbCUyMGp1bXAlMjBzcGxhc2h8ZW58MXwwfHx8MTc5MTQ3MTM3OHww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=1600&amp;q=60" alt="Seen from underwater, a swimmer in red shorts hits the pool in a cannonball, wrapped in white bubbles" width="1600" height="1067"></div>
+    <div class="opening__window"><img src="https://images.unsplash.com/photo-1601142398465-a22358129044?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8N3x8cG9vbCUyMGp1bXAlMjBzcGxhc2h8ZW58MXwwfHx8MTc5MTQ3MTM3OHww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=1370&amp;q=60" alt="Seen from underwater, a swimmer in red shorts hits the pool in a cannonball, wrapped in white bubbles" width="1600" height="1067" loading="lazy"></div>
     <h2 class="m-text-2 opening__statement">Scream on the way down, float all the way home.</h2>
-    <ul class="opening__cards" data-8b-items=":scope > li">
+    <ul class="opening__cards" data-8b-items>
       <li class="opening__card" style="--opening-li-opening-card-translate-from-2: 62vh; --opening-figure-opening-card-in-translate-to-2: -34vh"><figure class="opening__card-in"><img src="https://images.unsplash.com/photo-1778557403328-24ccdcc2a820?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTB8fHBvb2wlMjBmbG9hdCUyMHN1bW1lcnxlbnwxfDF8fHwxNzkxNDcxNTY0fDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=180&amp;q=60" alt="An orange-slice float drifting on bright blue water" width="1600" height="2400" loading="lazy"></figure></li>
       <li class="opening__card" style="--opening-li-opening-card-translate-from-2: 92vh; --opening-figure-opening-card-in-translate-to-2: -20vh"><figure class="opening__card-in"><img src="https://images.unsplash.com/photo-1597552816368-19555394e9b9?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8Y2hpbGQlMjBqdW1waW5nJTIwaW50byUyMHBvb2x8ZW58MXwwfHx8MTc5MTQ3MTM3Nnww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=270&amp;q=60" alt="A boy flipping upside down above the pool" width="1600" height="1247" loading="lazy"></figure></li>
       <li class="opening__card" style="--opening-li-opening-card-translate-from-2: 50vh; --opening-figure-opening-card-in-translate-to-2: -44vh"><figure class="opening__card-in"><img src="https://images.unsplash.com/photo-1660873124561-96bab816549d?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTB8fGNoaWxkJTIwanVtcGluZyUyMGludG8lMjBwb29sfGVufDF8MHx8fDE3OTE0NzEzNzZ8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=350&amp;q=60" alt="A swimmer in a red costume diving head first into blue water" width="1600" height="1115" loading="lazy"></figure></li>
@@ -756,6 +806,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <li class="opening__card" style="--opening-li-opening-card-translate-from-2: 78vh; --opening-figure-opening-card-in-translate-to-2: -28vh"><figure class="opening__card-in"><img src="https://images.unsplash.com/photo-1626313680130-d18000ed7303?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTJ8fGNoaWxkJTIwanVtcGluZyUyMGludG8lMjBwb29sfGVufDF8MHx8fDE3OTE0NzEzNzZ8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=170&amp;q=60" alt="A girl holding a pink ring and reaching for a beach ball" width="1600" height="1067" loading="lazy"></figure></li>
     </ul>
   </div>
+  <span class="mark opening-mark-1" data-8b-motion="mark" data-8b-enter="100% toggle" style="top: calc(100% - 3px)" aria-hidden="true" hidden></span>
 </section>
 <!-- rides: four full-screen ride sheets that stack as you scroll, each with a photo, name, zone, spec and one line (animation: scene:rides) -->
 <section id="rides" data-8b-section="rides">
@@ -763,7 +814,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <h2 class="m-text-3" data-8b-motion="surface" data-8b-enter="90%">The big four</h2>
     <p class="m-text rides__intro" data-8b-motion="surface" data-8b-enter="90%">Twenty-two slides in the park. These four are the ones with a queue, and the queue is worth it.</p>
   </div>
-  <ol class="rides__list" data-8b-items=":scope > li">
+  <ol class="rides__list" data-8b-items>
     <li class="rides__item">
       <article class="rides__sheet">
         <figure class="rides__photo"><img src="https://images.unsplash.com/photo-1691293882027-177e51726845?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8N3x8d2F0ZXIlMjBzbGlkZXxlbnwxfDB8fHwxNzkxNDcxNTE2fDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=1600&amp;q=60" alt="Looking up a red open slide from the splash pool to the platform under a cloudy sky" width="1600" height="1088" loading="lazy"></figure>
@@ -818,28 +869,29 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 <!-- zones: a huge lowercase heading that pool-blue water rises through, a lead, three zone rows with ride lists and a closing serif line with two links (animation: scene:zones) -->
 <section id="zones" data-8b-section="zones">
   <div class="zones__head">
+    <div class="zones__dry" aria-hidden="true" hidden><h2 class="m-text-2 zones__title wrap" style="--len:19">what's in the water</h2></div>
     <div class="zones__water"><h2 class="m-text-2 zones__title wrap" style="--len:19">what's in the water</h2></div>
   </div>
   <div class="zones__body wrap">
     <p class="m-text-6 zones__lead" data-8b-motion="surface" data-8b-enter="90%">Three zones and one current running through all of them, from a nine-storey drop to a pool you can stand up in.</p>
-    <ul class="zones__list" data-8b-items=":scope > li">
+    <ul class="zones__list" data-8b-items>
       <li class="zones__row" data-8b-motion="surface" data-8b-enter="90%">
         <span class="zones__rule" aria-hidden="true" data-8b-motion="ripple" data-8b-enter="90%"></span>
         <h3 class="m-text-3 zones__name">Thrill Tower —</h3>
         <p class="m-text zones__text">Nine storeys of tube and trapdoor. Clear the height sign at the bottom of the stairs and you can ride every one.</p>
-        <ul class="zones__rides m-text" data-8b-items=":scope > li"><li>The Kraken</li><li>Corkscrew</li><li>Black Hole</li><li>Free Fall</li><li>Twin Racer</li><li>The Boomerang</li></ul>
+        <ul class="zones__rides m-text" data-8b-items><li>The Kraken</li><li>Corkscrew</li><li>Black Hole</li><li>Free Fall</li><li>Twin Racer</li><li>The Boomerang</li></ul>
       </li>
       <li class="zones__row" data-8b-motion="surface" data-8b-enter="90%">
         <span class="zones__rule" aria-hidden="true" data-8b-motion="ripple" data-8b-enter="90%"></span>
         <h3 class="m-text-3 zones__name">The Lagoon —</h3>
         <p class="m-text zones__text">A wave pool, a lazy river and a heated beach of real sand, with a hot pool for the in-between.</p>
-        <ul class="zones__rides m-text" data-8b-items=":scope > li"><li>Big Swell</li><li>The Long Way Round</li><li>Rapids Run</li><li>Hot Pool</li><li>Sandbank Beach</li><li>Cabanas</li></ul>
+        <ul class="zones__rides m-text" data-8b-items><li>Big Swell</li><li>The Long Way Round</li><li>Rapids Run</li><li>Hot Pool</li><li>Sandbank Beach</li><li>Cabanas</li></ul>
       </li>
       <li class="zones__row" data-8b-motion="surface" data-8b-enter="90%">
         <span class="zones__rule" aria-hidden="true" data-8b-motion="ripple" data-8b-enter="90%"></span>
         <h3 class="m-text-3 zones__name">Shallows —</h3>
         <p class="m-text zones__text">Knee-deep water, small slides and a giant tipping bucket, built for anyone under 1.2 metres and their grown-ups.</p>
-        <ul class="zones__rides m-text" data-8b-items=":scope > li"><li>Tipping Bucket</li><li>Little Kraken</li><li>Splash Pad</li><li>Toddler Cove</li><li>Duck Race</li><li>Baby Slides</li></ul>
+        <ul class="zones__rides m-text" data-8b-items><li>Tipping Bucket</li><li>Little Kraken</li><li>Splash Pad</li><li>Toddler Cove</li><li>Duck Race</li><li>Baby Slides</li></ul>
       </li>
     </ul>
     <div class="zones__cta" data-8b-motion="surface" data-8b-enter="90%">
@@ -853,22 +905,22 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 
 <!-- wristband: black section: heading and text above one long orange strap holding six perks and three photos that travels sideways while the stage is held (animation: scene:band) -->
 <section id="band" data-8b-section="wristband">
-  <div class="band__run">
+  <div class="band__run" data-8b-box="band-run">
     <div class="band__stage">
       <div class="band__intro wrap">
         <h2 class="m-text-3" data-8b-motion="surface" data-8b-enter="90%">One band. Every slide, all season.</h2>
         <p class="m-text band__text" data-8b-motion="surface" data-8b-enter="90%">The season wristband is a membership you wear. Tap it at the gate, on a locker and at the café till, from the first weekend of March to the last of October.</p>
       </div>
       <div class="band__strap">
-        <ul class="band__track" data-8b-items=":scope > li">
+        <ul class="band__track" data-8b-items data-8b-box="band-track@section">
           <li class="band__perk"><h3 class="m-text-2 band__title">Every slide, every day</h3><p class="m-text">The Kraken at ten, the lazy river at four, the Kraken again at five to close.</p></li>
-          <li class="band__photo"><img src="https://images.unsplash.com/photo-1706843540963-ae52d784de62?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8d2F0ZXIlMjBzbGlkZXxlbnwxfDB8fHwxNzkxNDcxNTE2fDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=860&amp;q=60" alt="A grinning boy in goggles shooting out of an orange tube slide" width="1600" height="1067" loading="lazy"></li>
+          <li class="band__photo"><img src="https://images.unsplash.com/photo-1706843540963-ae52d784de62?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8d2F0ZXIlMjBzbGlkZXxlbnwxfDB8fHwxNzkxNDcxNTE2fDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=810&amp;q=60" alt="A grinning boy in goggles shooting out of an orange tube slide" width="1600" height="1067" loading="lazy"></li>
           <li class="band__perk"><h3 class="m-text-2 band__title">First in</h3><p class="m-text">Band holders get the tower to themselves for the half hour before the gates open.</p></li>
           <li class="band__perk"><h3 class="m-text-2 band__title">Locker on us</h3><p class="m-text">Tap any free locker and it is yours until you tap it again.</p></li>
-          <li class="band__photo"><img src="https://images.unsplash.com/photo-1790699593513-c3aacec2b8a2?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTB8fHdhdGVyJTIwcGFyayUyMHNsaWRlJTIwdHViZXxlbnwxfDB8fHwxNzkxNDcxNTE3fDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=860&amp;q=60" alt="Two riders in a yellow ring coming down a red and white slide into the pool" width="1600" height="1067" loading="lazy"></li>
+          <li class="band__photo"><img src="https://images.unsplash.com/photo-1790699593513-c3aacec2b8a2?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTB8fHdhdGVyJTIwcGFyayUyMHNsaWRlJTIwdHViZXxlbnwxfDB8fHwxNzkxNDcxNTE3fDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=810&amp;q=60" alt="Two riders in a yellow ring coming down a red and white slide into the pool" width="1600" height="1067" loading="lazy"></li>
           <li class="band__perk"><h3 class="m-text-2 band__title">Plus-one Tuesdays</h3><p class="m-text">Bring a friend every Tuesday in term time. They swim free; you look generous.</p></li>
           <li class="band__perk"><h3 class="m-text-2 band__title">Chips on the wrist</h3><p class="m-text">Pay at the café with a tap and settle up at the gate on the way out.</p></li>
-          <li class="band__photo"><img src="https://images.unsplash.com/photo-1790699592497-0cefe74cc31d?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTN8fHdhdGVyJTIwcGFyayUyMHNsaWRlJTIwdHViZXxlbnwxfDB8fHwxNzkxNDcxNTE3fDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=860&amp;q=60" alt="Swimmers in life vests floating on white and yellow rings in a wide blue pool" width="1600" height="1067" loading="lazy"></li>
+          <li class="band__photo"><img src="https://images.unsplash.com/photo-1790699592497-0cefe74cc31d?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTN8fHdhdGVyJTIwcGFyayUyMHNsaWRlJTIwdHViZXxlbnwxfDB8fHwxNzkxNDcxNTE3fDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=810&amp;q=60" alt="Swimmers in life vests floating on white and yellow rings in a wide blue pool" width="1600" height="1067" loading="lazy"></li>
           <li class="band__perk"><h3 class="m-text-2 band__title">Pause any time</h3><p class="m-text">Broken arm, new baby, exams: freeze the band for up to eight weeks a season.</p></li>
         </ul>
       </div>
@@ -886,21 +938,21 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
         <p class="m-text dark__text">Seven till eleven, over-18s only. The roof slides open, the lights go down and the slides glow from the inside.</p>
         <a class="m-btn" href="#visit"><span class="m-btn__label">Book a Friday</span></a>
       </div>
-      <ol class="dark__hours" data-8b-items=":scope > li" data-8b-fixed="4">
+      <ol class="dark__hours" data-8b-items data-8b-fixed="4">
         <li class="dark__hour">
           <figure class="dark__photo"><img src="https://images.unsplash.com/photo-1632533269739-68d109b5900c?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8N3x8bmlnaHQlMjBzd2ltfGVufDF8MHx8fDE3OTE0NzE1MzV8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=720&amp;q=60" alt="Two swimmers with orange and yellow floats in deep blue water at dusk" width="1600" height="1067" loading="lazy"></figure>
           <div class="dark__copy"><p class="m-text-5 dark__time"><time datetime="19:00">19:00</time></p><h3 class="m-text-7">Doors at dusk</h3><p class="m-text">The lagoon turns the colour of the sky and the floats come out.</p></div>
         </li>
         <li class="dark__hour">
-          <figure class="dark__photo"><img src="https://images.unsplash.com/photo-1722599324357-749ede5411c5?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Mnx8cG9vbCUyMHBhcnR5JTIwbmlnaHQlMjBuZW9ufGVufDF8MHx8fDE3OTE0NzE1MzR8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=810&amp;q=60" alt="A long outdoor pool at nightfall with red and green lights scattered over the deck" width="1600" height="1200" loading="lazy"></figure>
+          <figure class="dark__photo"><img src="https://images.unsplash.com/photo-1722599324357-749ede5411c5?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Mnx8cG9vbCUyMHBhcnR5JTIwbmlnaHQlMjBuZW9ufGVufDF8MHx8fDE3OTE0NzE1MzR8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=720&amp;q=60" alt="A long outdoor pool at nightfall with red and green lights scattered over the deck" width="1600" height="1200" loading="lazy"></figure>
           <div class="dark__copy"><p class="m-text-5 dark__time"><time datetime="20:00">20:00</time></p><h3 class="m-text-7">Lights over the lagoon</h3><p class="m-text">Lamps around the deck, waves every ten minutes, a DJ in the lifeguard tower.</p></div>
         </li>
         <li class="dark__hour">
-          <figure class="dark__photo"><img src="https://images.unsplash.com/photo-1696104282336-b9f5341c4a33?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTN8fHN3aW1taW5nJTIwcG9vbCUyMG5pZ2h0JTIwbGlnaHRzfGVufDF8MHx8fDE3OTE0NzE1MzJ8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=810&amp;q=60" alt="Looping slide tubes lit warm orange against the night sky" width="1600" height="1068" loading="lazy"></figure>
+          <figure class="dark__photo"><img src="https://images.unsplash.com/photo-1696104282336-b9f5341c4a33?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTN8fHN3aW1taW5nJTIwcG9vbCUyMG5pZ2h0JTIwbGlnaHRzfGVufDF8MHx8fDE3OTE0NzE1MzJ8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=720&amp;q=60" alt="Looping slide tubes lit warm orange against the night sky" width="1600" height="1068" loading="lazy"></figure>
           <div class="dark__copy"><p class="m-text-5 dark__time"><time datetime="21:00">21:00</time></p><h3 class="m-text-7">Slides lit from inside</h3><p class="m-text">Every tube on the tower glows, and the Kraken runs in the dark.</p></div>
         </li>
         <li class="dark__hour">
-          <figure class="dark__photo"><img src="https://images.unsplash.com/photo-1631831216148-e5d8472dc51c?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTB8fG5pZ2h0JTIwc3dpbXxlbnwxfDB8fHwxNzkxNDcxNTM1fDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=810&amp;q=60" alt="A woman floating on her back in dark, still water" width="1600" height="1063" loading="lazy"></figure>
+          <figure class="dark__photo"><img src="https://images.unsplash.com/photo-1631831216148-e5d8472dc51c?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTB8fG5pZ2h0JTIwc3dpbXxlbnwxfDB8fHwxNzkxNDcxNTM1fDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=720&amp;q=60" alt="A woman floating on her back in dark, still water" width="1600" height="1063" loading="lazy"></figure>
           <div class="dark__copy"><p class="m-text-5 dark__time"><time datetime="22:30">22:30</time></p><h3 class="m-text-7">Last float</h3><p class="m-text">Music off, lights low, one slow loop of the lazy river before the doors.</p></div>
         </li>
       </ol>
@@ -916,28 +968,28 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <p class="m-text passes__text" data-8b-motion="surface" data-8b-enter="90%">Kids under three swim free. Every ticket includes a locker, and towels are a pound at the desk.</p>
     </div>
     <div class="passes__card" data-8b-motion="surface" data-8b-enter="90%">
-      <figure class="passes__photo" data-8b-motion="settle"><img src="https://images.unsplash.com/photo-1766157722714-c1b199b57ad4?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTh8fHBvb2wlMjBmbG9hdCUyMHN1bW1lcnxlbnwxfDF8fHwxNzkxNDcxNTY0fDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=670&amp;q=60" alt="An amber swim ring floating at the edge of a tiled pool" width="1600" height="2133" loading="lazy"></figure>
+      <figure class="passes__photo" data-8b-motion="settle"><img src="https://images.unsplash.com/photo-1766157722714-c1b199b57ad4?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTh8fHBvb2wlMjBmbG9hdCUyMHN1bW1lcnxlbnwxfDF8fHwxNzkxNDcxNTY0fDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=570&amp;q=60" alt="An amber swim ring floating at the edge of a tiled pool" width="1600" height="2133" loading="lazy"></figure>
       <div class="passes__main">
-        <div class="passes__switch" role="tablist" aria-label="Ticket type">
-          <button class="passes__tab" type="button" role="tab" id="pass-tab-day" aria-controls="pass-day" aria-selected="true">Day ticket</button>
-          <button class="passes__tab" type="button" role="tab" id="pass-tab-season" aria-controls="pass-season" aria-selected="false" tabindex="-1">Season band</button>
+        <div class="passes__switch" role="radiogroup" aria-label="Ticket type">
+          <label class="passes__tab" id="pass-tab-day"><input class="sr" type="radio" name="pass" value="day" checked>Day ticket</label>
+          <label class="passes__tab" id="pass-tab-season"><input class="sr" type="radio" name="pass" value="season">Season band</label>
         </div>
         <div class="passes__panels">
-          <div class="passes__panel" id="pass-day" role="tabpanel" aria-labelledby="pass-tab-day">
+          <div class="passes__panel" id="pass-day" role="group" aria-labelledby="pass-tab-day">
             <div class="passes__offer">
               <p class="m-text-6">Every slide from open to close, for one day.</p>
               <p class="passes__price"><span class="passes__amount">£24</span><span class="m-text-5">per person</span></p>
               <p class="m-text passes__note">Under-12s £18 · family of four £78</p>
             </div>
-            <ul class="passes__list m-text" data-8b-items=":scope > li"><li>All twenty-two slides and the wave pool</li><li>A locker for the day</li><li>Lazy river, hot pool and the beach</li><li>Out and back in until 16:00</li></ul>
+            <ul class="passes__list m-text" data-8b-items><li>All twenty-two slides and the wave pool</li><li>A locker for the day</li><li>Lazy river, hot pool and the beach</li><li>Out and back in until 16:00</li></ul>
           </div>
-          <div class="passes__panel" id="pass-season" role="tabpanel" aria-labelledby="pass-tab-season" hidden>
+          <div class="passes__panel" id="pass-season" role="group" aria-labelledby="pass-tab-season">
             <div class="passes__offer">
               <p class="m-text-6">Every slide, every day, March to October.</p>
               <p class="passes__price"><span class="passes__amount">£89</span><span class="m-text-5">per season</span></p>
               <p class="m-text passes__note">Under-12s £64 · or £12 a month</p>
             </div>
-            <ul class="passes__list m-text" data-8b-items=":scope > li"><li>The tower to yourself before the gates open</li><li>Your own locker every visit</li><li>A friend free on Tuesdays in term time</li><li>Pause for up to eight weeks</li></ul>
+            <ul class="passes__list m-text" data-8b-items><li>The tower to yourself before the gates open</li><li>Your own locker every visit</li><li>A friend free on Tuesdays in term time</li><li>Pause for up to eight weeks</li></ul>
           </div>
         </div>
         <div class="passes__actions">
@@ -960,7 +1012,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
         <a class="m-btn" href="#visit"><span class="m-btn__label">Book a trial</span></a>
       </div>
     </div>
-    <ol class="lessons__lanes" data-8b-items=":scope > li">
+    <ol class="lessons__lanes" data-8b-items>
       <li class="lessons__lane">
         <span class="lessons__num">1</span>
         <div class="lessons__swimmer">
@@ -1001,7 +1053,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <p class="m-text faq__text" data-8b-motion="surface" data-8b-enter="90%">The questions the front desk hears most, answered once and properly.</p>
     </div>
     <div class="faq__body">
-      <div class="faq__list" data-8b-items=":scope > details">
+      <div class="faq__list" data-8b-items>
         <details class="faq__item"><summary><span class="m-text-7">How tall do I need to be for the big slides?</span><span class="faq__icon" aria-hidden="true"></span></summary><p class="m-text faq__answer">The Kraken and Corkscrew need 1.3 metres, most other tower slides 1.2. There is a measuring post at the bottom of every staircase, and staff at the top check again.</p></details>
         <details class="faq__item"><summary><span class="m-text-7">Can we bring our own food?</span><span class="faq__icon" aria-hidden="true"></span></summary><p class="m-text faq__answer">Yes. Picnics are welcome on the terrace and in the family area; please leave glass at home. The café does hot food and coffee from 10:00.</p></details>
         <details class="faq__item"><summary><span class="m-text-7">Do children need an adult in the water?</span><span class="faq__icon" aria-hidden="true"></span></summary><p class="m-text faq__answer">Under-eights need one adult in the water for every two children. Under-twelves can swim on their own as long as an adult is in the building.</p></details>
@@ -1010,7 +1062,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
         <details class="faq__item"><summary><span class="m-text-7">Is the park step-free?</span><span class="faq__icon" aria-hidden="true"></span></summary><p class="m-text faq__answer">From the car park to the poolside, yes, with a pool hoist, a changing places room and free entry for carers.</p></details>
       </div>
       <aside class="faq__aside" data-8b-motion="surface" data-8b-enter="90%">
-        <figure class="faq__photo" data-8b-motion="settle"><img src="https://images.unsplash.com/photo-1563131934-4e62c674f28e?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8bGlmZWd1YXJkfGVufDF8MXx8fDE3OTE0NzE1NjJ8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=670&amp;q=60" alt="A lifeguard on a tall chair under a red and white umbrella watching a busy outdoor pool" width="1600" height="2395" loading="lazy"></figure>
+        <figure class="faq__photo" data-8b-motion="settle"><img src="https://images.unsplash.com/photo-1563131934-4e62c674f28e?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8bGlmZWd1YXJkfGVufDF8MXx8fDE3OTE0NzE1NjJ8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=570&amp;q=60" alt="A lifeguard on a tall chair under a red and white umbrella watching a busy outdoor pool" width="1600" height="2395" loading="lazy"></figure>
         <p class="m-text-4">Still unsure?</p>
         <p class="m-text">The desk picks up from 9:00 every day.</p>
         <a data-8b-placeholder="phone" class="m-link" href="tel:+441130000000">0113 000 0000</a>
@@ -1026,11 +1078,12 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <h2 class="m-text-3" data-8b-motion="surface" data-8b-enter="90%">Forty lifeguards. Eyes on every lane.</h2>
       <p class="m-text" data-8b-motion="surface" data-8b-enter="90%">There is a guard at the bottom of every slide and two on the wave pool at all times. The water is tested every hour, and the numbers go up on the board by the gate.</p>
     </div>
-    <ul class="crew__row" data-8b-items=":scope > li">
-      <li class="crew__person"><figure class="crew__photo"><img src="https://images.unsplash.com/photo-1669151030267-7e7f82c3b2a2?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Mnx8c3dpbW1lciUyMHBvcnRyYWl0JTIwd2V0JTIwaGFpcnxlbnwxfDF8fHwxNzkxNDcxNTkwfDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=290&amp;q=60" alt="A weathered man in a wetsuit laughing on the beach, hair blown back" width="1600" height="2240" loading="lazy"></figure><h3 class="m-text-7">Dougie Reid</h3><p class="m-text-5 crew__role">Head lifeguard</p><p class="m-text crew__note">Twenty-two summers on the stand. Spots a tired swimmer from across the wave pool.</p></li>
-      <li class="crew__person"><figure class="crew__photo"><img src="https://images.unsplash.com/photo-1564564321441-e96763888581?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTF8fHN3aW0lMjBjb2FjaCUyMHBvcnRyYWl0fGVufDF8MHx8fDE3OTE0NzE1ODl8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=580&amp;q=60" alt="A smiling woman in a red cap by the water" width="1600" height="1060" loading="lazy"></figure><h3 class="m-text-7">Hana Kovač</h3><p class="m-text-5 crew__role">Slide marshal</p><p class="m-text crew__note">Runs the top of the tower: one rider at a time, no exceptions, plenty of jokes.</p></li>
-      <li class="crew__person"><figure class="crew__photo"><img src="https://images.unsplash.com/photo-1586730621413-82bd62409eed?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8c3dpbSUyMGNvYWNoJTIwcG9ydHJhaXR8ZW58MXwwfHx8MTc5MTQ3MTU4OXww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=570&amp;q=60" alt="A bearded swimmer in a pink cap and goggles leaning on the pool edge, smiling" width="1600" height="1067" loading="lazy"></figure><h3 class="m-text-7">Tomás Ferreira</h3><p class="m-text-5 crew__role">Swim school lead</p><p class="m-text crew__note">Has taught three thousand children to float, and a few of their parents.</p></li>
-      <li class="crew__person"><figure class="crew__photo"><img src="https://images.unsplash.com/photo-1581232158426-db5b62736d3e?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Mnx8c3dpbSUyMGNvYWNoJTIwcG9ydHJhaXR8ZW58MXwwfHx8MTc5MTQ3MTU4OXww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=430&amp;q=60" alt="A woman resting her arms on the edge of a bright blue pool" width="1600" height="1434" loading="lazy"></figure><h3 class="m-text-7">Jill Hartley</h3><p class="m-text-5 crew__role">Water quality</p><p class="m-text crew__note">Tests every pool on the hour and writes the numbers on the board by the gate.</p></li>
+    <ul class="crew__row" data-8b-items data-8b-box="crew-row">
+      <li class="crew__person" data-8b-box="crew-last@section"><figure class="crew__photo"><img src="https://images.unsplash.com/photo-1669151030267-7e7f82c3b2a2?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Mnx8c3dpbW1lciUyMHBvcnRyYWl0JTIwd2V0JTIwaGFpcnxlbnwxfDF8fHwxNzkxNDcxNTkwfDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=290&amp;q=60" alt="A weathered man in a wetsuit laughing on the beach, hair blown back" width="1600" height="2240" loading="lazy"></figure><h3 class="m-text-7">Dougie Reid</h3><p class="m-text-5 crew__role">Head lifeguard</p><p class="m-text crew__note">Twenty-two summers on the stand. Spots a tired swimmer from across the wave pool.</p></li>
+      <li class="crew__person" data-8b-box="crew-last@section"><figure class="crew__photo"><img src="https://images.unsplash.com/photo-1564564321441-e96763888581?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTF8fHN3aW0lMjBjb2FjaCUyMHBvcnRyYWl0fGVufDF8MHx8fDE3OTE0NzE1ODl8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=580&amp;q=60" alt="A smiling woman in a red cap by the water" width="1600" height="1060" loading="lazy"></figure><h3 class="m-text-7">Hana Kovač</h3><p class="m-text-5 crew__role">Slide marshal</p><p class="m-text crew__note">Runs the top of the tower: one rider at a time, no exceptions, plenty of jokes.</p></li>
+      <li class="crew__person" data-8b-box="crew-last@section"><figure class="crew__photo"><img src="https://images.unsplash.com/photo-1586730621413-82bd62409eed?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8c3dpbSUyMGNvYWNoJTIwcG9ydHJhaXR8ZW58MXwwfHx8MTc5MTQ3MTU4OXww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=570&amp;q=60" alt="A bearded swimmer in a pink cap and goggles leaning on the pool edge, smiling" width="1600" height="1067" loading="lazy"></figure><h3 class="m-text-7">Tomás Ferreira</h3><p class="m-text-5 crew__role">Swim school lead</p><p class="m-text crew__note">Has taught three thousand children to float, and a few of their parents.</p></li>
+      <li class="crew__person" data-8b-box="crew-last@section"><figure class="crew__photo"><img src="https://images.unsplash.com/photo-1581232158426-db5b62736d3e?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Mnx8c3dpbSUyMGNvYWNoJTIwcG9ydHJhaXR8ZW58MXwwfHx8MTc5MTQ3MTU4OXww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=430&amp;q=60" alt="A woman resting her arms on the edge of a bright blue pool" width="1600" height="1434" loading="lazy"></figure><h3 class="m-text-7">Jill Hartley</h3><p class="m-text-5 crew__role">Water quality</p><p class="m-text crew__note">Tests every pool on the hour and writes the numbers on the board by the gate.</p></li>
+      <span class="crew__frame" aria-hidden="true" hidden></span>
     </ul>
   </div>
 </section>
@@ -1040,7 +1093,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   <div class="wrap">
     <h2 class="m-text-2 visit__title" data-8b-motion="surface" data-8b-enter="90%">Find the deep end</h2>
     <div class="visit__grid">
-      <figure class="visit__photo" data-8b-motion="settle"><img src="https://images.unsplash.com/photo-1580889024581-1b25ac95156a?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Mnx8bGF6eSUyMHJpdmVyfGVufDF8MHx8fDE3OTE0NzE1MTh8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=740&amp;q=60" alt="An aerial view of curving pools, a lazy river, palms and rows of white cabanas" width="1600" height="1200" loading="lazy"></figure>
+      <figure class="visit__photo" data-8b-motion="settle"><img src="https://images.unsplash.com/photo-1580889024581-1b25ac95156a?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Mnx8bGF6eSUyMHJpdmVyfGVufDF8MHx8fDE3OTE0NzE1MTh8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=620&amp;q=60" alt="An aerial view of curving pools, a lazy river, palms and rows of white cabanas" width="1600" height="1200" loading="lazy"></figure>
       <div class="visit__info">
         <div class="visit__block" data-8b-motion="surface" data-8b-enter="90%">
           <h3 class="m-text-5">Where</h3>
@@ -1106,123 +1159,81 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   </div>
 </footer>
 
-<script data-8b-part="section-script:nav">
+<script data-8b-part="8b">
 (() => {
-  const nav = document.getElementById('nav');
-  const button = nav.querySelector('.nav__menu-btn');
-  const menu = nav.querySelector('.menu');
-  const close = nav.querySelector('.menu__close');
-  const first = document.querySelector('main > section');
-  const setLogo = () => {
-    const shown = !first || first.getBoundingClientRect().bottom <= innerHeight + 2;
-    nav.dataset.logo = shown ? 'on' : 'off';
-  };
-  let ticking = false;
-  const onScroll = () => { if (ticking) return; ticking = true; requestAnimationFrame(() => { ticking = false; setLogo(); }); };
-  addEventListener('scroll', onScroll, { passive: true });
-  addEventListener('resize', onScroll);
-  setLogo();
-  const open = () => {
-    menu.hidden = false;
-    button.setAttribute('aria-expanded', 'true');
-    window.motionKit?.wheel?.stop();
-    menu.querySelector('a')?.focus();
-  };
-  const shut = (restore = true) => {
-    if (menu.hidden) return;
-    menu.hidden = true;
-    button.setAttribute('aria-expanded', 'false');
-    window.motionKit?.wheel?.start();
-    if (restore) button.focus();
-  };
-  button.addEventListener('click', () => (menu.hidden ? open() : shut()));
-  close.addEventListener('click', () => shut());
-  menu.addEventListener('click', event => { if (event.target.closest('a')) shut(false); });
-  addEventListener('keydown', event => { if (event.key === 'Escape') shut(); });
-})();
-</script>
-<script data-8b-part="section-script:opening">
-(() => {
-  const section = document.getElementById('opening');
-  if (!('IntersectionObserver' in window)) return;
-  new IntersectionObserver(([entry]) => section.classList.toggle('is-away', !entry.isIntersecting)).observe(section);
-})();
-</script>
-<script data-8b-part="section-script:passes">
-(() => {
-  const section = document.getElementById('passes');
-  const tabs = [...section.querySelectorAll('[role="tab"]')];
-  const select = tab => tabs.forEach(item => {
-    const on = item === tab;
-    item.setAttribute('aria-selected', String(on));
-    item.tabIndex = on ? 0 : -1;
-    const panel = document.getElementById(item.getAttribute('aria-controls'));
-    if (panel) panel.hidden = !on;
-  });
-  tabs.forEach((tab, index) => {
-    tab.addEventListener('click', () => select(tab));
-    tab.addEventListener('keydown', event => {
-      if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
-      event.preventDefault();
-      const next = tabs[(index + (event.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
-      select(next);
-      next.focus();
-    });
-  });
-})();
-</script>
-<script data-8b-part="motion-kit">
-(() => {
-const live = document.documentElement.hasAttribute('data-8b-live');
+const root = document.documentElement;
+const live = matchMedia('(prefers-reduced-motion: no-preference)').matches
+&& CSS.supports('animation-timeline: view()') && CSS.supports('order: sibling-index()');
+const ready = fn => document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn, { once: true }) : fn();
+const sheet = css => { const s = new CSSStyleSheet(); s.replaceSync(css); document.adoptedStyleSheets = [...document.adoptedStyleSheets, s]; };
+const guard = (name, fn) => { try { fn(); } catch (error) { console.error(`[8b] ${name} failed`, error); } };
 const measures = new Set();
 let queued = false;
-const run = fn => { try { fn(); } catch (error) { console.error('[motion-kit] measure failed', error); } };
-const remeasure = () => {
-if (queued) return;
-queued = true;
-requestAnimationFrame(() => { queued = false; measures.forEach(run); realign(); });
-};
-const realign = () => document.getAnimations().forEach(animation => {
-if (animation.timeline && animation.timeline !== document.timeline && animation.playState === 'running') { animation.pause(); animation.play(); }
-});
-window.motionKit = {
-live,
-box(element) {
+const measure = fn => { measures.add(fn); guard('measure', fn); };
+const remeasure = () => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; measures.forEach(fn => guard('measure', fn)); }); };
+const box = element => {
 if (!(element instanceof HTMLElement)) { const r = element.getBoundingClientRect(); return { x: r.left + scrollX, y: r.top + scrollY, w: r.width, h: r.height }; }
 let x = 0, y = 0, node = element;
 while (node) { x += node.offsetLeft; y += node.offsetTop; node = node.offsetParent; }
 return { x, y, w: element.offsetWidth, h: element.offsetHeight };
-},
-set(element, vars) { for (const [name, value] of Object.entries(vars)) element.style.setProperty(name, String(value)); },
-measure(fn) { if (!live) return; measures.add(fn); run(fn); },
-scene(id, fn) {
-if (!live) return;
-try { fn(); } catch (error) {
-console.error(`[motion-kit] scene ${id} failed; its section stays static`, error);
-document.querySelector(`style[data-8b-part="scene:${id}"]`)?.setAttribute('media', 'not all');
-}
-}
 };
-if (!live) { window.motionReady = Promise.resolve(); return; }
-const number = () => document.querySelectorAll('[data-8b-items]').forEach(group => {
-let items;
-try { items = [...group.querySelectorAll(group.getAttribute('data-8b-items'))]; } catch { return; }
-items.forEach((item, index) => { item.style.setProperty('--i', index); item.style.setProperty('--n', items.length); });
-});
-number();
-measures.add(number);
-requestAnimationFrame(realign);
+let settled;
+window.motionReady = new Promise(resolve => { settled = resolve; });
+
+ready(() => {
+if (live) guard('copies', () => document.querySelectorAll('[data-8b-copies]').forEach(element => {
+const [count, mode] = element.getAttribute('data-8b-copies').trim().split(/\s+/);
+const n = Math.max(0, parseInt(count, 10) || 0);
+const sources = mode === 'children' ? [...element.children] : [element];
+const clean = copy => {
+copy.removeAttribute('data-8b-copies');
+copy.setAttribute('aria-hidden', 'true');
+copy.setAttribute('inert', '');
+copy.classList.add('is-copy');
+[copy, ...copy.querySelectorAll('[id]')].forEach(node => node.removeAttribute('id'));
+[copy, ...copy.querySelectorAll('[data-8b-box]')].forEach(node => node.removeAttribute('data-8b-box'));
+copy.querySelectorAll('img').forEach(img => { img.alt = ''; img.removeAttribute('fetchpriority'); });
+if (copy.tagName === 'IMG') { copy.alt = ''; copy.removeAttribute('fetchpriority'); }
+};
+sources.forEach(source => { source.style.setProperty('--copy', 0); source.style.setProperty('--copies', n); });
+let anchor = element;
+for (let k = 1; k <= n; k++) {
+const made = sources.map(source => { const copy = source.cloneNode(true); clean(copy); copy.style.setProperty('--copy', k); return copy; });
+if (mode === 'children') element.append(...made);
+else { anchor.after(made[0]); anchor = made[0]; }
+}
+}));
+
 new ResizeObserver(remeasure).observe(document.body);
-document.fonts?.ready.then(remeasure);
+document.fonts.ready.then(remeasure);
 addEventListener('load', remeasure);
-window.motionReady = (document.fonts?.ready ?? Promise.resolve()).then(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-})();
-(() => {
-const kit = window.motionKit;
-if (!kit.live || !matchMedia('(pointer: fine)').matches) return;
-let target = scrollY, current = scrollY, last = 0, running = false, paused = false;
+
+guard('box', () => {
+const boxes = [...document.querySelectorAll('[data-8b-box]')];
+measure(() => {
+const writes = [[root, '--doc-h', root.scrollHeight + 'px']], bases = new Map();
+for (const element of boxes) {
+const section = element.closest('[data-8b-section]') || root;
+if (!bases.has(section)) bases.set(section, box(section));
+const own = box(element), base = bases.get(section);
+const values = { x: own.x - base.x, y: own.y - base.y, px: own.x, py: own.y, w: own.w, h: own.h, cw: element.clientWidth, ch: element.clientHeight, sw: element.scrollWidth, sh: element.scrollHeight };
+for (const token of element.getAttribute('data-8b-box').trim().split(/\s+/)) {
+const [name, where] = token.split('@');
+const target = where === 'section' ? section : where === 'html' ? root : element;
+for (const [key, value] of Object.entries(values)) {
+const rounded = Math.round(value * 100) / 100;
+writes.push([target, `--${name}-${key}`, rounded + 'px'], [target, `--${name}-${key}-n`, rounded]);
+}
+}
+}
+for (const [target, name, value] of writes) target.style.setProperty(name, value);
+});
+});
+
+if (live && matchMedia('(pointer: fine)').matches) guard('wheel', () => {
+let target = scrollY, current = scrollY, last = 0, running = false;
 const inner = (node, dy) => {
-for (; node && node !== document.body && node !== document.documentElement; node = node.parentElement) {
+for (; node && node !== document.body && node !== root; node = node.parentElement) {
 if (!/(auto|scroll)/.test(getComputedStyle(node).overflowY) || node.scrollHeight <= node.clientHeight) continue;
 if (dy > 0 ? node.scrollTop + node.clientHeight < node.scrollHeight - 1 : node.scrollTop > 0) return true;
 }
@@ -1236,113 +1247,138 @@ scrollTo({ top: current, behavior: 'instant' });
 if (current !== target) requestAnimationFrame(step); else running = false;
 };
 addEventListener('wheel', event => {
-if (paused || event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY) || inner(event.target, event.deltaY)) return;
+if (event.ctrlKey || document.querySelector(':popover-open') || Math.abs(event.deltaX) > Math.abs(event.deltaY) || inner(event.target, event.deltaY)) return;
 event.preventDefault();
 if (!running) target = current = scrollY;
 const unit = event.deltaMode === 1 ? 40 : event.deltaMode === 2 ? innerHeight : 1;
-target = Math.max(0, Math.min(document.documentElement.scrollHeight - innerHeight, target + event.deltaY * unit * 0.95));
+target = Math.max(0, Math.min(root.scrollHeight - innerHeight, target + event.deltaY * unit * 0.95));
 if (!running) { running = true; last = performance.now(); requestAnimationFrame(step); }
 }, { passive: false });
-kit.wheel = { stop() { paused = true; }, start() { paused = false; } };
-})();
-(() => {
-const kit = window.motionKit;
-if (!kit.live) return;
-const at = element => {
-const own = /^(\d{1,3}(?:\.\d+)?)%$/.exec((element.getAttribute('data-8b-enter') || '').trim());
-return own && +own[1] <= 100 ? own[1] / 100 : 0.88;
-};
-let pending = [...document.querySelectorAll('[data-8b-motion]')].map(element => ({ element, y: 0, at: at(element) }));
-let queued = false;
+});
+
+if (live) guard('enter', () => {
+const at = element => { const own = parseFloat(element.getAttribute('data-8b-enter')); return own >= 0 && own <= 100 ? own / 100 : 0.88; };
+let pending = [...document.querySelectorAll('[data-8b-motion]')].map(element => ({ element, y: 0, at: at(element), back: /\btoggle\b/.test(element.getAttribute('data-8b-enter')) }));
+let checking = false;
 const check = () => {
-queued = false;
-pending = pending.filter(item => {
-if (item.y > scrollY + innerHeight * item.at) return true;
-item.element.classList.add('is-in');
-return false;
-});
+checking = false;
+pending = pending.filter(item => { const out = item.y >= scrollY + innerHeight * item.at; item.element.classList.toggle('is-in', !out); return out || item.back; });
 };
-const queue = () => { if (!queued) { queued = true; requestAnimationFrame(check); } };
-kit.measure(() => { pending.forEach(item => { item.y = kit.box(item.element).y; }); queue(); });
+const queue = () => { if (!checking) { checking = true; requestAnimationFrame(check); } };
+measure(() => { pending.forEach(item => { item.y = box(item.element).y; }); queue(); });
 addEventListener('scroll', queue, { passive: true });
-})();
-(() => {
-if (!window.motionKit.live) return;
-const sheet = new CSSStyleSheet();
-sheet.replaceSync('[data-8b-off],[data-8b-off]::before,[data-8b-off]::after{animation-play-state:paused!important}');
-document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
-const watch = new IntersectionObserver(entries => entries.forEach(entry => entry.target.toggleAttribute('data-8b-off', !entry.isIntersecting)));
-const watched = new WeakSet();
-const scan = () => document.getAnimations().forEach(animation => {
+});
+
+if (live) guard('split', () => {
+sheet('[data-8b-split=lines]>.line{display:block;overflow:clip;padding-block:.12em;margin-block:-.12em}[data-8b-split=lines]>.line:not(:last-child){margin-bottom:0}[data-8b-split=lines]>.line+.line{margin-top:-.24em}.line+.line>.line__in{text-indent:0}:where(h1,h2,h3,h4,h5,h6,p,div,blockquote,figcaption,dd,dt):where([data-8b-split="lines"]:has(>.line)){display:flow-root}.line__in{display:block}.kit-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}');
+const sources = new WeakMap(), widths = new WeakMap(), segmenter = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
+const span = (className, text) => { const element = document.createElement('span'); element.className = className; if (text != null) element.textContent = text; return element; };
+const split = element => {
+const mode = element.getAttribute('data-8b-split'), again = sources.has(element);
+if (again) element.innerHTML = sources.get(element); else sources.set(element, element.innerHTML);
+const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT), texts = [];
+while (walker.nextNode()) texts.push(walker.currentNode);
+let index = 0;
+for (const node of texts) {
+const fragment = document.createDocumentFragment();
+for (const piece of node.data.split(/(\s+)/)) {
+if (!piece) continue;
+if (/^\s+$/.test(piece)) { fragment.append(piece); continue; }
+const word = span('w');
+if (mode === 'chars') {
+word.setAttribute('aria-hidden', 'true');
+for (const part of segmenter.segment(piece)) { const c = span('c', part.segment); c.style.setProperty('--i', index++); word.append(c); }
+} else { word.textContent = piece; if (mode === 'words') word.style.setProperty('--i', index++); }
+fragment.append(word);
+}
+node.replaceWith(fragment);
+}
+if (mode === 'chars') element.append(span('kit-sr', element.textContent.replace(/\s+/g, ' ').trim()));
+if (mode === 'lines') {
+const lines = [];
+let top = null;
+for (const child of [...element.childNodes]) {
+const probe = child.nodeType === 1 ? child : null;
+const y = probe ? probe.getBoundingClientRect().top : top;
+if (probe && (top === null || Math.abs(y - top) > 2)) { lines.push([]); top = y; }
+if (!lines.length) lines.push([]);
+lines.at(-1).push(child);
+}
+lines.forEach((nodes, i) => { const line = span('line'), inner = span('line__in'); line.style.setProperty('--i', i); nodes[0].before(line); inner.append(...nodes); line.append(inner); });
+index = lines.length;
+widths.set(element, element.clientWidth);
+}
+element.style.setProperty('--n', index);
+if (again) element.getAnimations({ subtree: true }).forEach(animation => { if (animation.timeline === document.timeline) try { animation.finish(); } catch {} });
+};
+const pending = [];
+let busy = false;
+const drain = () => {
+if (busy) return;
+const element = pending.shift();
+if (!element) return;
+busy = true;
+setTimeout(() => { guard('split', () => split(element)); busy = false; drain(); }, 0);
+};
+const near = new IntersectionObserver(entries => entries.forEach(entry => { if (!entry.isIntersecting) return; near.unobserve(entry.target); pending.push(entry.target); drain(); }), { rootMargin: '100% 0px' });
+document.fonts.ready.then(() => document.querySelectorAll('[data-8b-split]').forEach(element => near.observe(element)));
+measures.add(() => document.querySelectorAll('[data-8b-split="lines"]').forEach(element => { if (sources.has(element) && widths.get(element) !== element.clientWidth) { pending.push(element); drain(); } }));
+});
+
+if (live) guard('loops', () => {
+sheet('[data-8b-off],[data-8b-off]::before,[data-8b-off]::after{animation-play-state:paused!important}');
+const seen = new Set(), loops = new Map(), started = new Set();
+let looking = false;
+const watch = new IntersectionObserver(entries => {
+entries.forEach(entry => entry.isIntersecting ? seen.add(entry.target) : seen.delete(entry.target));
+loops.forEach((section, element) => element.toggleAttribute('data-8b-off', !seen.has(element) && !seen.has(section)));
+});
+const look = animations => animations.forEach(animation => {
 const element = animation.effect?.target;
-if (!element || watched.has(element) || animation.effect.getTiming().iterations !== Infinity || animation.timeline !== document.timeline) return;
-watched.add(element);
-watch.observe(element);
+if (!element || loops.has(element) || animation.timeline !== document.timeline || animation.effect.getTiming().iterations !== Infinity) return;
+const section = element.closest('[data-8b-section],section,header,footer') || element;
+loops.set(element, section); watch.observe(element); watch.observe(section);
 });
-scan();
-addEventListener('load', scan);
-document.addEventListener('animationstart', scan, true);
+look(document.getAnimations());
+addEventListener('load', () => look(document.getAnimations()));
+document.addEventListener('animationstart', event => {
+started.add(event.target);
+if (!looking) { looking = true; requestAnimationFrame(() => { looking = false; started.forEach(element => look(element.getAnimations({ subtree: true }))); started.clear(); }); }
+}, true);
+});
+
+document.querySelectorAll('[data-8b-bar~="hide"]').forEach(bar => guard('bar', () => {
+let after = 0, last = scrollY, travel = 0, frame = 0;
+measure(() => {
+const value = (bar.getAttribute('data-8b-bar-after') || '0px').trim();
+if (/h$/.test(value)) after = parseFloat(value) * bar.offsetHeight;
+else if (/px$|^\d/.test(value)) after = parseFloat(value);
+else { const element = document.querySelector(value); after = element ? box(element).y + element.offsetHeight - bar.offsetHeight : 0; }
+});
+const update = () => {
+frame = 0;
+const y = scrollY, dy = y - last;
+last = y;
+if (y <= after || document.querySelector(':popover-open')) { bar.removeAttribute('data-8b-hidden'); travel = 0; return; }
+if (Math.sign(dy) !== Math.sign(travel)) travel = 0;
+travel += dy;
+if (travel > 6) bar.setAttribute('data-8b-hidden', '');
+else if (travel < -6) bar.removeAttribute('data-8b-hidden');
+};
+addEventListener('scroll', () => { if (!frame) frame = requestAnimationFrame(update); }, { passive: true });
+bar.addEventListener('focusin', () => bar.removeAttribute('data-8b-hidden'));
+update();
+}));
+
+document.addEventListener('click', event => {
+const link = event.target.closest?.('a[href]');
+const open = link?.closest(':popover-open');
+if (open) open.hidePopover();
+});
+
+if (live) document.fonts.ready.then(() => requestAnimationFrame(() => requestAnimationFrame(settled))); else settled();
+});
 })();
-</script>
-<script data-8b-part="scene-script:opening">
-motionKit.scene("opening", () => {
-  const word = document.querySelector("#opening .opening__word");
-  const text = word.querySelector(".opening__word-text");
-  const logo = document.querySelector('[data-8b-section="navigation"] .nav__logo');
-  motionKit.measure(() => {
-    const chip = text.offsetWidth + .28 * parseFloat(getComputedStyle(word).fontSize);
-    const inset = Math.max(0, (word.offsetWidth - chip) / 2);
-    const target = logo.getBoundingClientRect();
-    const scale = target.width / chip;
-    motionKit.set(word, {
-      "--opening-x": `${target.left - word.offsetLeft - scale * inset}px`,
-      "--opening-y": `${target.top - word.offsetTop}px`,
-      "--opening-scale": String(scale),
-      "--opening-inset": `${inset}px`
-    });
-  });
-});
-</script>
-<script data-8b-part="scene-script:zones">
-motionKit.scene("zones", () => {
-  const make = (tag, attrs, ...children) => { const el = tag.startsWith('svg:') ? document.createElementNS('http://www.w3.org/2000/svg', tag.slice(4)) : document.createElement(tag); for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v); el.append(...children); return el; };
-  const copy = (element, deep, attrs = {}) => { const el = element.cloneNode(deep); for (const [k, v] of Object.entries(attrs)) v == null ? el.removeAttribute(k) : el.setAttribute(k, v); return el; };
-  document.querySelector("#zones .zones__water").before(make("div", { class: "zones__dry", "aria-hidden": "true" }, copy(document.querySelector("#zones .zones__water > h2:nth-of-type(1)"), true, { "style": "--len:19" })));
-});
-</script>
-<script data-8b-part="scene-script:band">
-motionKit.scene("band", () => {
-  const run = document.querySelector("#band .band__run");
-  const track = run.querySelector(".band__track");
-  motionKit.measure(() => motionKit.set(run, { "--travel": `${Math.max(0, track.scrollWidth - document.documentElement.clientWidth)}px` }));
-});
-</script>
-<script data-8b-part="scene-script:lessons">
-motionKit.scene("lessons", () => {
-  const lanes = [...document.querySelectorAll("#lessons .lessons__lane")].map(lane => [lane.querySelector(".lessons__swimmer"), lane.querySelector(".lessons__num")]);
-  motionKit.measure(() => lanes.forEach(([swimmer, number]) => {
-    const start = number.offsetTop + number.offsetHeight <= swimmer.offsetTop ? 0 : number.offsetLeft + number.offsetWidth + 24;
-    motionKit.set(swimmer, { "--lessons-from": `${start - swimmer.offsetLeft}px` });
-  }));
-});
-</script>
-<script data-8b-part="scene-script:crew">
-motionKit.scene("crew", () => {
-  const row = document.querySelector("#crew .crew__row");
-  const photos = [...row.querySelectorAll(".crew__photo")];
-  const frame = document.createElement("span");
-  frame.className = "crew__frame";
-  frame.setAttribute("aria-hidden", "true");
-  row.append(frame);
-  motionKit.measure(() => {
-    const vars = { width: `${photos[0].offsetWidth}px`, height: `${photos[0].offsetHeight}px` };
-    photos.forEach((photo, index) => {
-      vars[`--crew-x${index}`] = `${photo.offsetLeft}px`;
-      vars[`--crew-y${index}`] = `${photo.offsetTop}px`;
-    });
-    motionKit.set(frame, vars);
-  });
-});
 </script>
 </body>
 </html>

@@ -14,12 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The motion parts `motion-gate` (head: sets `data-8b-live` on `<html>` only with scroll-driven animation support and no reduced motion), `motion-kit` and `motion`, and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
-- Selectors the scripts use:
-  - `section-script:navigation`: `.nav__menu` `.menu__close`
-  - `section-script:market`: `.market__field` `.market__lines` `.market__count` `.market__chart` `data-bank`
-  - `section-script:contact`: `.contact__form` `.contact__status`
-  - `scene-script:switch`: `.switch__track`
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - The market chart counts its lines from the value of the data element in the lead paragraph (94; section-script:market then sets --market-count, whose inline value draws the plain stripes shown before the script runs). The bank's dark line is the position in data-bank (31) on the field, and the label follows the inline --market-bank on the chart: keep the two equal and below the count. The 94 also appears as text in the opening card, the method step and chip, the ledger and the offer checks: change them all together.
 - The growth of the chart lines is timed in scene:market by :nth-child rules written for exactly 94 lines spreading out from the 32nd (data-bank 31). With another count or bank position, rewrite those rules, or lines past the 94th stand still and the spread starts from the wrong line.
 - The method scene is CSS written for four steps (:nth-of-type rules for the photos, the index dots and the step timelines), so keep four steps with four photos and four dots, or add the rules with them.
@@ -36,7 +31,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 - Request a call button of the call-back form: now action="#contact" with method post; a script checks required fields, clears the form and shows a thank-you line, nothing is sent; owner's target: your form endpoint (Formspree, Netlify Forms) or your own handler; replace section-script:contact when you do, since it resets the fields inside the submit handler and a plain post without its preventDefault would send them empty.
 - Privacy and Complaints links in the footer legal line: now /privacy and /complaints on your own domain, which do not exist yet; owner's target: your privacy notice and complaints procedure pages.
 - See how it works link in the first screen: now #method; owner's target: keep it.
-- The form in `#contact` (fields `name`, `phone`, `email`, `plan`, `time`) sends nothing; `section-script:contact` handles its submit in the page (read it before you connect a service). Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it and the script.
+- The form in `#contact` (fields `name`, `phone`, `email`, `plan`, `time`) sends nothing. Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it.
 - The name Keylight Mortgages (any letter case); the favicon letter and colours in `<link rel="icon">`.
 - Photos (13, Unsplash: method 4, advisers 4, stories 3, offer 1, contact 1): `src`, no `srcset`/`sizes`, `width`/`height` to the ratio, `alt`, CREDITS.md.
 - `<title>`, meta description, og tags.

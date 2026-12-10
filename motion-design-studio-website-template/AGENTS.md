@@ -14,14 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The motion parts `motion-gate` (head: sets `data-8b-live` on `<html>` only with scroll-driven animation support and no reduced motion), `motion-kit` and `motion`, and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
-- Selectors the scripts use:
-  - `section-script:site-nav`: `.nav__menu` `.nav__close`
-  - `section-script:contact`: `.ct-form` `.ct-status`
-  - `scene-script:practice-deal`: `.pr-card`
-  - `scene-script:work-index`: `.wk-title`
-  - `scene-script:method-timeline`: `.mt-step`
-  - `scene-script:studio-register`: `.st-room`
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `inertia` is 7.
 - The brand name appears as a wordmark in the footer: "inertia" in .ft-word with style="--len:7", the number of characters, which sizes the word to the full width. Set --len to the length of your name.
 - Headings, quote cards, the quote's picture pill and the photos carry data-8b-motion values (brake, streak, drift); the motion CSS and the kit find elements by these attributes, and the scene CSS and scripts by classes such as .pr-card, .wk-row, .wk-title, .wk-shot, .mt-step, .en-plan and .en-runner. Keep them when you add or remove items.
@@ -39,7 +32,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 - Book a sprint, Plan a season and Start a retainer links in the engagement plans: now #contact for all three; owner's target: a booking page per plan, or keep them on the brief form.
 - Send the brief button in the contact form: now the form has action="#"; the script validates it, shows the thank-you line and sends nothing; owner's target: your form service (Formspree, Netlify Forms) or your own endpoint, with the thank-you line kept.
 - Instagram, Vimeo and LinkedIn links in the footer: now the home pages instagram.com, vimeo.com and linkedin.com; owner's target: your own profile addresses.
-- The form in `#contact` (fields `name`, `email`, `message`) sends nothing; `section-script:contact` handles its submit in the page (read it before you connect a service). Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it and the script.
+- The form in `#contact` (fields `name`, `email`, `message`) sends nothing. Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it.
 - The name Inertia (any letter case); the favicon letter and colours in `<link rel="icon">`.
 - Photos (26, Unsplash: opening 2, contact 1, practice 2, work 5, method 4, voices 3, studio 5, lab 6): `src`, no `srcset`/`sizes`, `width`/`height` to the ratio, `alt`, CREDITS.md.
 - `<title>`, meta description, og tags.

@@ -14,14 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The motion parts `motion-gate` (head: sets `data-8b-live` on `<html>` only with scroll-driven animation support and no reduced motion), `motion-kit` and `motion`, and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
-- Selectors the scripts use:
-  - `section-script:contact`: `.ct__form` `.ct__status` `data-done` `data-missing`
-  - `scene-script:opening-roll`: `.op__screen--1` `.op__mline`
-  - `scene-script:promises-track`: `.pr__track` `.pr__panel` `.pr__ghost`
-  - `scene-script:units-block`: `.un__faces` `.un__face`
-  - `scene-script:move-in-deal`: `.mv__wall` `.mv__sheet`
-  - `scene-script:extras-drum`: `.ex__drum` `.ex__item`
+- The parts `tokens`, `base`, `system`, `layers`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `We keep what you` is 16, `are not using yet` is 17, `so the rooms you` is 16, `the bike, the cot,` is 18, `the boxed letters,` is 18, `the sofa for your` is 17, `new flat, kept dry` is 18, `and lit till you` is 16, `want it all back.` is 17, `Room` is 4, `Reach` is 5, `Return` is 6, `Elbowroom` is 9.
 - The giant ghost words in the promise panels repeat the three promise names, and each carries style="--len:N" (Room 4, Reach 5, Return 6) that sizes it to fit: update --len when you rename a promise. The footer wordmark (--len:9) and the giant lettering in the contact section (--len:7, one span per letter) work the same way.
 - The unit block turns exactly four faces, 90 degrees apart, and the move-in wall deals exactly four sheets (each with its own --move-in-tilt). The manifesto in the opening has ten lines in separate spans, and the opening scene reads their count to set its length. The extras drum reads its item count and takes another number of items; the neighbours grid places its five items by the classes nb__item--a to nb__item--e, so a sixth item needs its own grid position.
@@ -36,7 +29,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 - See the sizes button on the first screen and the Find the size that fits link in the room section: now #units; owner's target: keep as it is, or point to a page with your full price list.
 - Privacy and terms link in the footer: now /privacy, a page the template does not contain; owner's target: your privacy policy and storage terms page.
 - Phone links in the questions section and the contact section: now tel:+441610000000; owner's target: your own number, in the tel: link and in the visible text.
-- The form in `#contact` (fields `name`, `contact`, `size`, `date`) sends nothing; `section-script:contact` handles its submit in the page (read it before you connect a service). Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it and the script.
+- The form in `#contact` (fields `name`, `contact`, `size`, `date`) sends nothing. Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it.
 - The name Elbowroom Storage (any letter case); the favicon letter and colours in `<link rel="icon">`.
 - Photos (18, Unsplash: promises 2, clear-room 1, units 4, conditions 1, move-in 4, neighbours 5, extras 1): `src`, no `srcset`/`sizes`, `width`/`height` to the ratio, `alt`, CREDITS.md.
 - `<title>`, meta description, og tags.

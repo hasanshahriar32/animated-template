@@ -14,14 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The motion parts `motion-gate` (head: sets `data-8b-live` on `<html>` only with scroll-driven animation support and no reduced motion), `motion-kit` and `motion`, and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
-- Selectors the scripts use:
-  - `section-script:nav`: `.nav__menu` `.nav__sheet` `.nav__close`
-  - `section-script:contact`: `.ct-status` `data-sent` `data-missing`
-  - `scene-script:visit`: `.vi-step--1` `.m-text-6` `.vi-step--2` `.vi-circle` `.vi-step--3` `.vi-step--4`
-  - `scene-script:gait`: `.ga-stage`
-  - `scene-script:stories`: `.st-quote`
-  - `scene-script:faq`: `.fq-item`
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - The first-visit cards sit in a zig-zag CSS grid by their own classes (vi-step--1 to vi-step--4), the gait observations in a four-column grid and the insole stages in a two-column grid, so keep four of each or adjust those grid rules when you change the count.
 - The scene scripts build what the scroll scenes move: scene-script:visit adds a fill element inside each first-visit card (before the numeral of cards 1 and 4 and before the round photo of cards 2 and 3), scene-script:gait lays strips of the runner photo over the stage, and scene-script:stories splits each quote into word spans. Keep the card, numeral, photo and quote markup as it is.
 - The gait strips do not copy the stage image: scene-script:gait has the photo address written in twice (nine strips and seven strips). When you change the runner photo, put the same address in both places in that script, or the strips show the old photo over the new one.
@@ -38,7 +31,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 - Email link in the contact section: now a mailto: link to the demo address; owner's target: your clinic email.
 - Request a call back button in the contact form: now submits the form to nothing; a script shows a thank-you line and resets the fields; owner's target: a form service (Formspree, Netlify Forms) or your booking system.
 - Insole prices, See the prices and Can I claim on insurance? links: now #prices and #faq; owner's target: keep them.
-- The form in `#contact` (fields `name`, `phone`, `email`, `topic`, `time`, `message`) sends nothing; `section-script:contact` handles its submit in the page (read it before you connect a service). Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it and the script.
+- The form in `#contact` (fields `name`, `phone`, `email`, `topic`, `time`, `message`) sends nothing. Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it.
 - The name Footnote Podiatry (any letter case); the favicon letter and colours in `<link rel="icon">`.
 - Photos (23, Unsplash: opening 2, process 3, conditions 6, gait-lab 1, orthotics 4, stories 3, team 3, home-visits 1): `src`, no `srcset`/`sizes`, `width`/`height` to the ratio, `alt`, CREDITS.md.
 - `<title>`, meta description, og tags.

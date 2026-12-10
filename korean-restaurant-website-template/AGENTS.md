@@ -14,15 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The motion parts `motion-gate` (head: sets `data-8b-live` on `<html>` only with scroll-driven animation support and no reduced motion), `motion-kit` and `motion`, and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
-- Selectors the scripts use:
-  - `section-script:nav`: `.nv` `.nv-toggle` `.nv-close`
-  - `section-script:contact`: `.ct-form` `.ct-status` `data-done`
-  - `scene-script:grill`: `.gr-nav` `.gr-index__mark` `.gr-row`
-  - `scene-script:night`: `.nt-sticky` `.nt-cell--main` `.nt-cell`
-  - `scene-script:table`: `.tb-stage` `.tb-sticky` `.tb-steps`
-  - `scene-script:journey`: `.jr-track` `.jr-rail` `.jr-ph`
-  - `scene-script:contact`: `.ct-title`
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `The rooms.` is 10, `Book a grill.` is 13, `hwaro` is 5.
 - "The rooms." (style="--len:10"), "Book a grill." (style="--len:13") and the footer wordmark "hwaro" (style="--len:5") are sized by --len, the number of characters including spaces and the full stop, so they fill the grid on one line (white-space: nowrap). Change N with the text, or the line overflows or falls short.
 - Fixed counts the CSS scenes are built on (marked data-8b-fixed): nine night cells with the 21:00 cell (.nt-cell--main) in the middle, since the scene shrinks it and pulls the other eight in from their grid places; four grilling steps, since the dark card's clockwise path and the lit thresholds are made for a 2×2 grid; four grill rows, each with its own scroll timeline by id (#grill-beef, #grill-pork, #grill-ssam, #grill-stew), paired with the index links by order; four rooms and three guest quotes, targeted by position, with one portrait per quote in .st-strip in the same order; three set cards with one .ss-card--hot.
@@ -38,7 +30,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 - Book this set buttons on the three set menu cards: now #contact (the form has no field for the set); owner's target: the booking page for each set, or keep #contact and add a set field to the form.
 - Allergens link in the footer: now #faq (the allergens answer); owner's target: your allergen menu or allergen page, if you have one.
 - Private hire link in the footer: now #contact; owner's target: a private hire page or enquiry form, or keep #contact.
-- The form in `#contact` (fields `name`, `phone`, `email`, `date`, `time`, `guests`, `room`, `message`) sends nothing; `section-script:contact` handles its submit in the page (read it before you connect a service). Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it and the script.
+- The form in `#contact` (fields `name`, `phone`, `email`, `date`, `time`, `guests`, `room`, `message`) sends nothing. Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it.
 - The name Hwaro (any letter case); the favicon letter and colours in `<link rel="icon">`.
 - Photos (32, Unsplash: opening 2, grill 8, rooms 4, night 9, stories 3, banchan 2, journey 4): `src`, no `srcset`/`sizes`, `width`/`height` to the ratio, `alt`, CREDITS.md.
 - `<title>`, meta description, og tags.

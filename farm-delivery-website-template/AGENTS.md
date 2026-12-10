@@ -14,15 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The motion parts `motion-gate` (head: sets `data-8b-live` on `<html>` only with scroll-driven animation support and no reduced motion), `motion-kit` and `motion`, and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
-- Selectors the scripts use:
-  - `section-script:nav`: `.nav__menu` `.menu__close`
-  - `section-script:boxes`: `.bo-slip` `.bo-price` `.bo-when` `.bo-fit` `data-price` `data-label` `data-fit`
-  - `section-script:contact`: `.ct-form` `data-state` `.ct-areas` `data-prefix` `data-slot` `data-day`
-  - `scene-script:day-track`: `.dy-track`
-  - `scene-script:promises-dial`: `.pr-list`
-  - `scene-script:recipes-deal`: `.rc-grid` `.rc-card`
-  - `scene-script:contact-open`: `.ct-slip` `.ct-slip__ground`
+- The parts `tokens`, `base`, `system`, `layers`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `FURROW` is 6.
 - The postcode check is a script that takes the first one or two letters of what is typed and looks for a row in the area list with the same data-prefix; the day shown comes from its data-day. Add or change areas by editing those rows; a prefix is one or two letters, such as SE or BN.
 - The box builder reads data-price, data-fit and data-label on its inputs, so a new size or extra needs those attributes and a matching price in the visible label.
@@ -40,8 +32,8 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 - Check my postcode button under the box builder: now #contact (the postcode check); owner's target: your checkout with the chosen size and extras, or keep it on the postcode check.
 - How returns work link in the returns section: now #faq; owner's target: your returns page, or keep it on the FAQ.
 - The postcode check (Check button and the six area rows): now a script that reads the first letters of the postcode against six areas and shows a day or a no; owner's target: your own delivery areas and days (change each row's data-prefix and data-day), or a call to your delivery-area service.
-- The form in `#boxes` (fields `size`, `often`, `extra`) sends nothing; `section-script:boxes` handles its submit in the page (read it before you connect a service). Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it and the script.
-- The form in `#contact` (fields `postcode`) sends nothing; `section-script:contact` handles its submit in the page (read it before you connect a service). Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it and the script.
+- The form in `#boxes` (fields `size`, `often`, `extra`) sends nothing. Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it.
+- The form in `#contact` (fields `postcode`) sends nothing. Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it.
 - The name Furrow (any letter case); the favicon letter and colours in `<link rel="icon">`.
 - Photos (23, Unsplash: opening 1, box 7, growers 4, day 5, returns 1, recipes 4, contact 1): `src`, no `srcset`/`sizes`, `width`/`height` to the ratio, `alt`, CREDITS.md.
 - `<title>`, meta description, og tags.

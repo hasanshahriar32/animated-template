@@ -1,6 +1,6 @@
 # Free HTML group fitness website template with scroll animations and no libraries
 
-Group fitness website template: one free HTML file for a class and pass studio, with seven classes, a fifty-minute class arc, four coach cards, a weekly timetable, a monthly roller night and a free-class form. Retro 80s pastels, striped suns and spinning stickers. Scroll motion runs on CSS with no JavaScript libraries, and AGENTS.md guides Claude Code or Cursor.
+Group fitness website template as a free HTML file for a class and pass studio: seven classes, a fifty-minute class arc, four coach cards, a weekly timetable, a monthly roller night and a free-class form. Retro 80s pastels, striped suns and spinning stickers. CSS drives the scroll effects with no JavaScript libraries, while Claude Code or Cursor can follow AGENTS.md.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE) ![one HTML file: no build](https://img.shields.io/badge/one%20HTML%20file-no%20build-orange) ![dependencies: none](https://img.shields.io/badge/dependencies-none-brightgreen)
 
@@ -27,7 +27,7 @@ Then fill in the angle brackets and give your agent this prompt:
 Read AGENTS.md, then edit index.html. Make this the site for <my studio: name, city, address, classes with lengths and levels, weekly timetable with coaches, pass prices and rules, a monthly event, desk hours, how members book>. Replace the brand name, classes, timetable, passes, coaches and quotes first. Motion is CSS scroll-driven animation plus the inline motion kit: keep the gate script, ids, data-8b-* attributes and the classes AGENTS.md lists; set --len on the event word and footer wordmark; add no animation library. Never invent prices or hours; ask me.
 ```
 
-As a group fitness website template for Claude Code, Cursor or Codex, the agent needs the facts first: class names and lengths, the weekly timetable, pass prices, coach names, desk hours, address and how members book. Replace those and the brand name, then set --len on the event word and the footer wordmark. The timetable line says twenty-four classes while the columns hold 22, so fix the line. If you vibe code it, never invent prices or dates.
+Before Claude Code, Cursor or Codex touches this group fitness website template, it needs the facts: class names and lengths, the weekly timetable, pass prices, coach names, desk hours, address and how members book. Swap those in along with the brand name, then set --len on the event word and the footer wordmark. The timetable line says twenty-four classes while the columns hold 22, so correct the line. If you vibe code it, never invent prices or dates.
 
 No agent? Click **[Use this template](https://github.com/new?template_name=group-fitness-website-template&template_owner=8bsite)**, edit `index.html` on GitHub and turn on **Settings > Pages**.
 
@@ -35,15 +35,15 @@ No agent? Click **[Use this template](https://github.com/new?template_name=group
 
 - **Navigation**: wordmark, five links in a pill, a free-class button; a round menu button and full-screen menu on small screens. The bar slides away on a downward scroll past 120px and returns on any upward scroll.
 - **Sweat like it’s 1986**: two screens: a jumping photo between the halves of the h1 "Sweat like it's 1986" with stickers, then a sunset floor with a three-line promise and two snapshots. On load the headline halves slide in, the photo tilts into place and the stickers pop in and then bob; over about one screen of scrolling, without a hold, the halves part, the photo sinks and turns until it sets behind the sunset floor, the striped sun rises and the promise lines and snapshots slide in.
-- **Seven classes. Pick your noise.**: seven classes as a list of big names where the row in the middle of the screen is lit with a lime band, a photo and details. The row nearest the middle of the screen lights up: a lime band wipes in behind its name, the photo pops up at a tilt and the details slide across.
-- **The fifty-minute arc**: a held screen where an orange sun rides an intensity curve while four phases light up. Held for about one and a half screens: the lime curve draws itself, the orange dot rides along it and the four phase blocks light up in turn.
+- **Seven classes. Pick your noise.**: seven classes as a list of big names where the row in the middle of the screen is lit with a lime band, a photo and details. The class row closest to the centre of the screen lights up: a lime band wipes in behind its name, the photo pops up at a tilt and the details slide across.
+- **The fifty-minute arc**: a held screen where an orange sun rides an intensity curve while four phases light up. The arc stays pinned while about one and a half screens scroll past: the lime curve draws itself, the orange dot rides along it and the four phase blocks light up in turn.
 - **One big loud room**: facts about the studio room beside a pile of five tilted photos. The five photos fly in from alternating sides, tilted, and settle into a pile as it scrolls toward the middle.
 - **Your coaches**: a held screen where four coach cards roll past sideways with striped suns. Held while the heading and four coach cards slide sideways; each striped sun rolls round and each portrait swings into place as its card arrives.
 - **This week on the floor**: a seven-day timetable of class slots with times and coaches. Each day's slots stamp in one after another with a small overshoot and tilt as the column comes into view.
 - **Rewind Fridays**: the monthly Rewind Friday night: a wordmark that glides in with colour ghosts and rewinds away, two photos and the event facts. The Rewind word glides in from the right with coloured ghosts trailing it, settles with a pink offset, then slides off to the left while the two photos drift in opposite directions.
 - **Pay your way**: three passes drawn as tickets with a stub, a price, a description and a button, and a first-class-free note. The three tickets stamp in one after another, the heading rises and two stickers turn as they scroll past.
 - **The regulars**: five member quotes on cards that stand up from a flat board. The quote board stands up from a steep backward tilt while the five cards pop up one after another.
-- **Your first class is on us**: free-class form on the left, three info cards on the right. The three info cards stamp in once as they reach the lower part of the screen.
+- **Your first class is on us**: free-class form on the left, three info cards on the right. The three info cards stamp in a single time when they enter the bottom of the screen.
 - **Footer**: a giant wordmark, three columns and a base line. One sticker turns and drifts while the footer scrolls past.
 
 ## Design
@@ -63,17 +63,17 @@ No agent? Click **[Use this template](https://github.com/new?template_name=group
 ## Questions
 
 **Does the class timetable take bookings?**  
-No. The timetable is 22 slots in seven day columns, and the Book buttons jump to the free-class form, which shows a thank-you line and sends nothing. Connect Formspree or Netlify Forms, or point the buttons at your booking system such as Mindbody, Glofox or Momence.
+No. The 22 timetable slots sit in seven day columns, and every Book button scrolls to the free-class form, which only displays a thank-you line and sends nothing. To take sign-ups, attach the free-class form to Netlify Forms or Formspree, or aim the Book buttons at your own system, such as Mindbody, Glofox or Momence.
 
-**What happens on a phone, in Firefox or with reduced motion?**  
-Below 960px the nav links move into a round menu button. Without CSS scroll-driven animations (Firefox today) or with reduced motion, the page shows its finished layout with ordinary scrolling: the arc fully drawn, the coaches as a grid, no lime class band. Firefox still plays the opening load-in and the bobbing stickers.
+**What does the page do on a phone, under Firefox or when motion is reduced?**  
+Under 960px the nav links collapse into a round menu button. Browsers that cannot run CSS scroll-driven animations (Firefox for now), and visitors on reduced motion, get everything in its final layout with ordinary scrolling: the arc fully drawn, the coaches as a grid, no lime class band. In Firefox the opening load-in and bobbing stickers still play.
 
-**Can I get a site like this without editing code?**  
-Yes, with [8B's AI website builder](https://8b.com/): describe the studio in a sentence and its engine designs a new site, not this one. Designing and restyling are free; publishing with hosting and SSL, full HTML export and AI edits in chat are on Pro at $9 a month billed yearly. It also runs in Claude and ChatGPT.
+**Is there a way to get a studio site like this without editing code?**  
+Yes. Tell [8B's AI website builder](https://8b.com/) about the studio in a sentence and it designs a fresh site of its own, not this one. Designing and restyling stay free, and the Pro plan, $9 a month on yearly billing, brings AI edits in chat, hosting with SSL for publishing and a full HTML export. It runs in Claude and ChatGPT.
 
 ## Is it the right base?
 
-Choose it for a studio with a big personality and a short list of classes. A gym that wants a calm, measured look is closer to the [training club](https://8b.com/templates/arcline/) template, and a personal trainer website template wants one coach and no timetable. This is the light build: the same look and motion with no script from a CDN, about 29 KB of code gzipped in one file against 83 KB and four extra requests for the GSAP version.
+Pick it for a studio with a loud personality and a short list of classes. A gym after a calm, measured look is closer to the [training club](https://8b.com/templates/arcline/) template, and a personal trainer website template wants one coach and no timetable. This page is the light build, with the studio's look and motion intact and no script pulled from a CDN, and it ships in one file of roughly 29 KB gzipped, while the GSAP version weighs 83 KB and adds four requests.
 
 ## Before you publish
 
@@ -82,9 +82,9 @@ Choose it for a studio with a big personality and a short list of classes. A gym
 
 ## Tech
 
-No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 120 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 113+ (it uses color-mix(), cascade layers, small/dynamic viewport units). Without scroll-driven animations (Firefox today) the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
+No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 126 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 121+ (it uses color-mix(), :has(), cascade layers, small/dynamic viewport units). Without scroll-driven animations (Firefox today) the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
 
-A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, MotionPathPlugin, Lenis 1.3.27 from jsDelivr, 102 KB; its scroll motion also plays in Firefox. Use one of the two files.
+A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, MotionPathPlugin, Lenis 1.3.27 from jsDelivr, 100 KB; its scroll motion also plays in Firefox. Use one of the two files.
 
 ## License
 

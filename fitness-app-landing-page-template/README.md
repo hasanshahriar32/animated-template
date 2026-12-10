@@ -1,6 +1,6 @@
 # Free HTML fitness app landing page template with scroll animations and no libraries
 
-Fitness app landing page template: one free HTML file for a training app with adaptive plans and coaching. Rounded panels in a charcoal frame hold a seven-day chart, four coaches, a drawn phone whose screen changes as you scroll, a distance challenge, group runs and three plans. The motion runs on CSS, with no JavaScript libraries.
+Fitness app landing page template: one HTML file, free, made for a training app that adapts its plans and offers coaching. Rounded panels in a charcoal frame carry a seven-day chart, four coaches, a drawn phone whose screen changes as you scroll, a distance challenge, group runs and three plans. Motion comes from CSS alone, no JavaScript libraries.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE) ![one HTML file: no build](https://img.shields.io/badge/one%20HTML%20file-no%20build-orange) ![dependencies: none](https://img.shields.io/badge/dependencies-none-brightgreen)
 
@@ -33,7 +33,7 @@ No agent? Click **[Use this template](https://github.com/new?template_name=fitne
 
 ## Sections and motion
 
-- **Navigation**: fixed top bar: logo in a dark corner tab, four section links, Get the app button; hides on scroll down; full-screen menu on phones. The bar slides away while you scroll down and returns when you scroll back up; after 400 px its link pill turns charcoal and its Get the app button turns lime.
+- **Navigation**: fixed top bar: logo in a dark corner tab, four section links, Get the app button; hides on scroll down; full-screen menu on phones. The top bar slips out of sight as you read downward and reappears the moment you move back toward the top; after 400 px its link pill turns charcoal and its Get the app button turns lime.
 - **Plans that bend**: first screen: the h1, a lead, three cues as pills with a line each, a button, and a seven-day bar chart with a line over the bar tops. On load the headline opens from condensed to extended letters and the seven bars, starting nearly level and grey, grow or shrink to their minutes and take their colours one after another; on screens 768 px and wider the line over them draws itself.
 - **Coaches who know you**: four coaches as large overlapping round portraits with name, discipline pill and one line; lime Find my coach button. The heading stretches open as the panel arrives, and each discipline pill drops in tilted, then settles level with a bounce.
 - **Train anything**: four disciplines as full-width pill rows: big name, weekly class count, one line and a photo. Scrubbed with the scroll, the four rows come in lower, tilted, shifted sideways and clipped short, then level out, line up and open to show the class count, text and photo.
@@ -66,14 +66,14 @@ No agent? Click **[Use this template](https://github.com/new?template_name=fitne
 To the plans list. With no store badges, QR code or sign-up form, Get the app, Start free, Try Pro free, Try Duo free, Find my coach and Join the hundred all point to #get-app. As a download app landing page, it needs your store and sign-up links; a waitlist needs a form wired to Formspree or Netlify Forms.
 
 **Does the scroll motion need GSAP or another library?**  
-No. The scenes are CSS scroll-driven animations; a short inline kit smooths the wheel and lights the phone notes and checkpoints. Nothing changes for the visitor, and the page loads about a third of the code: 25 KB gzipped against 71 KB. Keep the gate script, every id and data-8b-motion value, three phone screens, three notes and five checkpoints.
+No. CSS scroll-driven animations carry the effects; a short inline kit smooths the wheel and lights the phone notes and the challenge route's checkpoints. Keep the gate script, every id and data-8b-motion value, three phone screens, three notes and five checkpoints. Members notice nothing, yet the code shrinks to about a third, 25 KB gzipped instead of 71 KB.
 
 **How does it behave on phones, with reduced motion or with JavaScript off?**  
-On phones chart days become sideways bars. Without CSS scroll-driven animations (Firefox today) or with reduced motion, the page shows its finished layout: wide headings, full bars, the drawn route, plans in a row, the three phone screens stacked, ordinary scrolling. Hover effects and the hiding nav stay. Without JavaScript the menu cannot open.
+On phones chart days become sideways bars. In Firefox today, where CSS scroll-driven animations are missing, or with reduced motion, the page appears already laid out: wide headings, full bars, the drawn route, plans in a row, the three phone screens stacked, ordinary scrolling. Hover effects and the hiding nav stay. Without JavaScript the menu cannot open.
 
 ## Is it the right base?
 
-Choose this as your fitness landing page when you sell a training app with free and paid plans, coaches, challenges and group runs. It is the light build, with no animation library: about 25 KB of code gzipped in one file against 71 KB for the GSAP version. An app outside fitness sits better on the [captioning app](https://8b.com/templates/linea/) template. Weak spots: no store badges, so every Get the app and plan button stops at the plans list, and five disciplines promised beside four rows.
+Choose this as your fitness landing page when you sell a training app with free and paid plans, coaches, challenges and group runs. It is the light build, with no animation library: it weighs about 25 KB gzipped as a single file, where the GSAP version weighs 71 KB. An app outside fitness sits better on the [captioning app](https://8b.com/templates/linea/) template. Weak spots: no store badges, so every Get the app and plan button stops at the plans list, and five disciplines promised beside four rows.
 
 ## Before you publish
 
@@ -81,7 +81,7 @@ Choose this as your fitness landing page when you sell a training app with free 
 
 ## Tech
 
-No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 91 KB, no build step. Chrome and Edge 108+, Safari 15.4+, Firefox 121+ (it uses :has(), cascade layers, small/dynamic viewport units). Without scroll-driven animations (Firefox today) the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
+No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 101 KB, no build step. Chrome and Edge 108+, Safari 15.4+, Firefox 121+ (it uses :has(), cascade layers, small/dynamic viewport units). Without scroll-driven animations (Firefox today) the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
 
 A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, Lenis 1.3.27 from jsDelivr, 85 KB; its scroll motion also plays in Firefox. Use one of the two files.
 

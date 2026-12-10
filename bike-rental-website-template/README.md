@@ -1,6 +1,6 @@
 # Free HTML bike rental website template with scroll animations and no libraries
 
-Bike rental website template: one free HTML file for an e-bike or bike hire business with several pick-up stands, guided rides and prices by the hour, day and week. Near black and pale grey with one acid-lime accent, tight sans type and double rules that draw across the page. Its scroll motion runs on CSS with no libraries.
+Bike rental website template: a free HTML file built for an e-bike or bike hire business with several pick-up stands, guided rides and prices by the hour, day and week. Near black and pale grey with one acid-lime accent, tight sans type and double rules that draw across the page. The scroll movement is plain CSS, no libraries.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE) ![one HTML file: no build](https://img.shields.io/badge/one%20HTML%20file-no%20build-orange) ![dependencies: none](https://img.shields.io/badge/dependencies-none-brightgreen)
 
@@ -27,7 +27,7 @@ Then fill in the angle brackets and give your agent this prompt:
 Read AGENTS.md, then edit index.html. Make this the site for <my hire business: name, town, bikes and prices, stands with addresses and hours, routes, hire terms, deposit, excess, phone, email, legal name>. Keep four bike articles; if the number of stands changes, edit the letters A to E by hand too. Motion is CSS scroll-driven animation plus the inline kit: keep the gate script, the data-8b-motion attributes and the classes AGENTS.md lists; add no animation library. Never invent prices, hours, addresses, reviews or contacts; ask me.
 ```
 
-Vibe coding goes fastest when the agent gets the facts only the business has: bike specs and prices, stand addresses and hours, route distances, deposit, excess and hire terms. The demo invents all of them, plus the Sheffield places, rider quotes and Saturday dates. Change the bike articles with the bike options and price rows, and the stand rows with the collect-from options; edit the letters A to E by hand. As a bike rental website template for Claude Code, Cursor or Codex it needs only those facts.
+Vibe coding runs smoothest when the agent gets what only the shop knows: bike specs and prices, stand addresses and hours, route distances, deposit, excess and hire terms. The demo makes these up, along with the Sheffield places, rider quotes and Saturday dates. Change the bike articles with the bike options and price rows, and the stand rows with the collect-from options; edit the letters A to E by hand. For Claude Code, Cursor or Codex, this bike rental website template needs only those facts.
 
 No agent? Click **[Use this template](https://github.com/new?template_name=bike-rental-website-template&template_owner=8bsite)**, edit `index.html` on GitHub and turn on **Settings > Pages**.
 
@@ -42,7 +42,7 @@ No agent? Click **[Use this template](https://github.com/new?template_name=bike-
 - **In every basket**: photo and a list of six things included with every hire. The photo and the six kit items rise in as they enter.
 - **Saturday rides**: dark band: a group-ride photo opens from a slit while the two words of the heading part, then a date list and a join button. The group photo opens from a central slit to full width while the two words of the heading part toward the edges.
 - **Prices**: price table of four bikes by hour, half day, day and week, and a monthly pass card. The price table and the monthly pass card rise in once.
-- **Riders**: three rider quotes that ride in from alternate sides into one ruled column. The three quotes slide in from alternating sides as the list scrolls into view.
+- **Riders**: three rider quotes that ride in from alternate sides into one ruled column. Rider quotes, all three, come sliding in from left and right in turn as the list scrolls into view.
 - **Questions**: five questions and answers (native details). Each question rises in; opening one turns its plus sign 45 degrees into a cross.
 - **Book a bike**: address, phone, e-mail and hours beside a booking form, over a night photo with a scattered stand line. The night photo settles from slightly enlarged and shifted, and eight marks (a dash, a bar, a dot and the letters A to E) fly into line with a spin.
 - **Footer**: dark footer with brand, three link columns and two legal lines.
@@ -61,18 +61,18 @@ No agent? Click **[Use this template](https://github.com/new?template_name=bike-
 
 ## Questions
 
-**Can I get a site like this without editing code?**  
-Not from this file, which needs an AI coding agent or a developer. For no code, [8B's AI website builder](https://8b.com/) designs a new site from a sentence, in its own design rather than this one. Designing is free; publishing with hosting, HTML export and AI edits are on Pro at $9 a month billed yearly.
+**Can a bike hire shop get a site without touching code?**  
+Not from this file; working with it takes an AI coding agent or a developer. For no code, give [8B's AI website builder](https://8b.com/) a line about your shop and it returns a new site in its own design. Designing is free. On Pro ($9 a month billed yearly) you also get AI edits, HTML export and publishing with hosting.
 
 **Does the booking form send anything?**  
-No. The form requires a name, an email and a date, then shows a thank-you line and disables the button without sending anything. Connect Formspree or Netlify Forms with the steps in AGENTS.md, or point the Book buttons at your own booking page, and edit the promise to confirm within the hour.
+No. Name, email and date are required; once they are filled in, the page shows a thank-you line, disables the button and sends nothing. For real bookings, connect Formspree or Netlify Forms using the AGENTS.md steps, or send the Book buttons to your own booking page, and reword the promise to confirm within the hour.
 
-**Does this version need GSAP, Lenis or any other library?**  
-No. The scroll scenes are CSS scroll-driven animations with a short inline script; visitors see the same page from about a third of the code, 25 KB gzipped against 70 KB. Keep the gate script, the data-8b-motion attributes and four bike articles, because the CSS times each bike's wipe by its position. Route panels can be added or removed.
+**Is GSAP, Lenis or any other library needed for the bike stage?**  
+No. A short inline script supports the CSS scroll-driven animations, so riders load the same page at 25 KB gzipped against 70 KB, about a third of the code. Keep the data-8b-motion attributes, the gate script and four bike articles, because the CSS times each bike's wipe by its position. Route panels can be added or removed.
 
 ## Is it the right base?
 
-Among bike rental website templates this is the light build: the same look and scroll behaviour, with no animation library and no script from a CDN. Measured here, it downloads about 25 KB of code gzipped in one file; the GSAP version needs about 70 KB and three extra requests. A shop that rents tents and boots suits the [tent and boot hire](https://8b.com/templates/kitfell/) template; a bike shop website template that sells bikes needs a cart.
+Of all the bike rental website templates, this is the lighter build: identical look and scroll behaviour, minus the animation library and any script pulled from a CDN. In our measurement the one file weighs about 25 KB of code once gzipped; the GSAP version comes to about 70 KB plus three extra requests. A shop renting out tents and boots fits the [tent and boot hire](https://8b.com/templates/kitfell/) template better, and a bike shop website template that sells bikes needs a cart.
 
 ## Before you publish
 
@@ -81,7 +81,7 @@ Among bike rental website templates this is the light build: the same look and s
 
 ## Tech
 
-No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 109 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 113+ (it uses color-mix(), cascade layers, small/dynamic viewport units). Without scroll-driven animations (Firefox today) the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
+No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 111 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 113+ (it uses color-mix(), container query units, cascade layers, small/dynamic viewport units). Without scroll-driven animations (Firefox today) the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
 
 A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, Lenis 1.3.4 from jsDelivr, 91 KB; its scroll motion also plays in Firefox. Use one of the two files.
 

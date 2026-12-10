@@ -14,14 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The motion parts `motion-gate` (head: sets `data-8b-live` on `<html>` only with scroll-driven animation support and no reduced motion), `motion-kit` and `motion`, and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
-- Selectors the scripts use:
-  - `section-script:nav`: `.nav__toggle` `.nav__close` `.nav__menu`
-  - `section-script:contact`: `.contact__form` `.contact__status` `data-sent`
-  - `scene-script:practice`: `.practice__panels` `.area` `.practice__index` `.area__figure` `.area__piece` `data-figure`
-  - `scene-script:people`: `.people__hold` `.people__track` `.person`
-  - `scene-script:fees`: `.mode__bar`
-  - `scene-script:contact`: `.contact__fan` `.contact__photo`
+- The parts `tokens`, `base`, `system`, `layers`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - The red figures in the practice panels are CSS spans (.area__piece), not images: each panel's data-figure (split, skew, halves, plots) sets their resting shapes in the section CSS, and scene:practice animates only as many pieces as its table holds for that figure (2, 4, 2, 3). Keep the data-figure values and piece counts, and recolour them through --color-4.
 - Each city photo on the ring sits by its inline style --city-i: ten values from -4.5 to 4.5, 19 degrees apart, with Edinburgh and Dublin at -0.5 and 0.5 resting at the top. If you add or remove a city, renumber --city-i so the values stay centred on 0.
 - The h1 is three .opening__line spans with one .opening__word each: the CSS steps the second and third lines to the right and the scroll animation moves each of the three lines on its own by its :nth-child position, so keep three short lines.
@@ -35,7 +28,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 - Book a first call buttons in the nav bar, the phone menu and the questions section: now #contact; owner's target: your booking calendar URL (Calendly, Cal.com) if clients book first calls there, or keep #contact once the form is connected.
 - Talk to the corporate, disputes, employment and property team links in the four practice panels: now #contact; owner's target: a page per practice area or the lead partner's contact, or keep #contact.
 - Privacy notice, Cookies, Complaints, Terms of engagement and Modern slavery statement links in the footer: now #footer (nothing); owner's target: the URLs of your own policy pages, or remove the ones you do not publish.
-- The form in `#contact` (fields `name`, `email`, `company`, `matter`, `message`) sends nothing; `section-script:contact` handles its submit in the page (read it before you connect a service). Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it and the script.
+- The form in `#contact` (fields `name`, `email`, `company`, `matter`, `message`) sends nothing. Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it.
 - The name Fellgate (any letter case); the favicon letter and colours in `<link rel="icon">`.
 - Photos (26, Unsplash: opening 1, practice areas 4, offices 10, partners 6, pro bono 1, contact 4): `src`, no `srcset`/`sizes`, `width`/`height` to the ratio, `alt`, CREDITS.md.
 - `<title>`, meta description, og tags.

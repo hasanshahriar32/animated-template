@@ -329,6 +329,11 @@
   ::selection { background: var(--color-5); color: var(--color-2); }
 }
 </style>
+<style data-8b-part="8b-style">
+@property --i { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --n { syntax: '<number>'; inherits: true; initial-value: 0; }
+@layer base { [data-8b-items] > * { --i: calc(sibling-index() - 1); --n: sibling-count(); } }
+</style>
 <style data-8b-part="system">
 @layer atoms {
 .m-text { font-family: var(--font-2); font-size: 1.0625rem; font-weight: 400; line-height: 1.55; letter-spacing: 0; text-transform: none; font-style: normal; }
@@ -382,13 +387,12 @@
   [data-8b-motion~="echo"], .fx-echo { position: relative; z-index: 1; }
   [data-8b-motion~="echo"]::before, [data-8b-motion~="echo"]::after, .fx-echo::before, .fx-echo::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--fx-echo, var(--color-6)); pointer-events: none; opacity: calc(var(--fx-t, 0) * .5); transform: translateX(calc(var(--fx-t, 0) * -34px * var(--fx-dir, 1))) scale(calc(1 - var(--fx-t, 0) * .08)); }
   [data-8b-motion~="echo"]::after, .fx-echo::after { opacity: calc(var(--fx-t, 0) * .25); transform: translateX(calc(var(--fx-t, 0) * -68px * var(--fx-dir, 1))) scale(calc(1 - var(--fx-t, 0) * .16)); }
-  [data-loop].is-paused, [data-loop].is-paused * { animation-play-state: paused; }
 }
 </style>
 <style data-8b-part="section:nav">
 @layer sections {
   #nav { position: sticky; top: 0; z-index: 40; display: flex; align-items: center; gap: 14px; padding: 14px var(--space-1); background: var(--color-1); transition: transform .45s cubic-bezier(.2,.8,.2,1); }
-  #nav.is-hidden { transform: translateY(-110%); }
+  :root #nav:where(#nav[data-8b-hidden]) { transform: translateY(-110%); }
   #nav .nav-logo { display: inline-flex; align-items: center; gap: 10px; margin-right: 10px; text-decoration: none; font-family: var(--font-1); font-size: 1.5rem; font-weight: 500; letter-spacing: -0.03em; line-height: 1; }
   #nav .nav-logo svg { width: 38px; height: 38px; fill: none; stroke: var(--color-2); stroke-width: 2.6; stroke-linecap: round; }
   #nav .nav-search { position: relative; width: min(300px, 26vw); }
@@ -418,11 +422,15 @@
     #nav .nav-logo svg { width: 34px; height: 34px; }
   }
 }
+@layer sections {
+#nav #nav-panel[popover]:not(:popover-open) { display: none; }
+}
+@layer base { #nav :where(#nav-panel[popover]) { position: static; inset: auto; margin: 0; border: 0; padding: 0; width: auto; height: auto; max-width: none; max-height: none; overflow: visible; color: inherit; background-color: transparent; } }
 </style>
 <style data-8b-part="section:opening">
 @layer sections {
   #opening { isolation: isolate; }
-  #opening .op-first { display: grid; grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr auto; grid-template-areas: "head media" "lead media" "card media" "new media"; column-gap: clamp(28px, 3.2vw, 56px); min-height: calc(100svh - var(--op-nav, 76px)); padding: 6px var(--space-1) 28px; }
+  #opening .op-first { display: grid; grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr auto; grid-template-areas: "head media" "lead media" "card media" "new media"; column-gap: clamp(28px, 3.2vw, 56px); min-height: calc(100svh - var(--nav-h, 76px)); padding: 6px var(--space-1) 28px; }
   #opening .op-head { grid-area: head; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto auto; align-items: center; padding-top: clamp(4px, 2svh, 24px); }
   #opening .op-title { grid-column: 1 / -1; grid-row: 1 / 4; display: grid; grid-template-columns: subgrid; grid-template-rows: subgrid; text-align: right; }
   #opening .op-line { display: flex; align-items: center; justify-content: flex-end; gap: .2em; white-space: nowrap; }
@@ -497,24 +505,6 @@
     #opening .plus-row .m-badge { grid-column: 2; justify-self: start; }
   }
   @media (prefers-reduced-motion: no-preference) {
-    #opening .op-line { animation: op-slide 1s cubic-bezier(.2,.8,.2,1) backwards; }
-    #opening .op-line--2 { animation-delay: .07s; }
-    #opening .op-line--3 { animation-delay: .14s; }
-    #opening .op-chev, #opening .op-loopglyph { animation: op-pop .7s .35s cubic-bezier(.3,1.5,.5,1) backwards; }
-    #opening .op-add { animation: op-pop .7s .22s cubic-bezier(.3,1.4,.5,1) backwards; }
-    #opening .op-photo { animation: op-open 1s cubic-bezier(.2,.8,.2,1) backwards; }
-    #opening .op-cell, #opening .op-paid { animation: op-in .9s .1s cubic-bezier(.2,.8,.2,1) backwards; }
-    #opening .op-cell--star { animation-delay: .18s; }
-    #opening .op-paid { animation-delay: .26s; }
-    #opening .op-lead, #opening .op-card, #opening .op-new li { animation: op-lift .8s .2s cubic-bezier(.2,.8,.2,1) backwards; }
-    #opening .op-card { animation-delay: .28s; }
-    #opening .op-new li:nth-child(2) { animation-delay: .34s; }
-    #opening .op-new li:nth-child(3) { animation-delay: .4s; }
-    #opening .echo { animation: op-pulse 2.4s calc(var(--op-i) * -.16s) ease-in-out infinite; }
-    #opening .op-chev path { animation: op-run 1.6s ease-in-out infinite; }
-    #opening .op-chev path:nth-child(2) { animation-delay: .12s; }
-    #opening .op-chev path:nth-child(3) { animation-delay: .24s; }
-    #opening .op-loopglyph g { animation: op-sway 3.2s ease-in-out infinite; }
     @keyframes op-slide { from { transform: translateX(.55em); } }
     @keyframes op-pop { from { transform: scale(.4); } }
     @keyframes op-open { from { clip-path: inset(9% 0 0 16% round var(--radius-1)); } }
@@ -522,10 +512,9 @@
     @keyframes op-lift { from { transform: translateY(18px); } }
     @keyframes op-pulse { 0%, 100% { translate: 0 0; } 50% { translate: calc(var(--op-i) * -10px) 0; } }
     @keyframes op-run { 0%, 100% { translate: 0 0; } 50% { translate: 9px 0; } }
-    #opening [data-loop].is-paused .echo, #opening [data-loop].is-paused .op-chev path, #opening [data-loop].is-paused .op-loopglyph g { animation-play-state: paused; }
     @keyframes op-sway { 0%, 100% { rotate: -9deg; } 50% { rotate: 9deg; } }
   }
-  #opening .op-second { min-height: calc(100svh - var(--op-nav, 76px)); border-radius: 0; }
+  #opening .op-second { min-height: calc(100svh - var(--nav-h, 76px)); border-radius: 0; }
   @media (max-width: 899px) {
     #opening .op-second { align-content: start; padding-block: 44px 64px; gap: 36px; }
   }
@@ -765,135 +754,214 @@
   #footer .ft-bottom .m-text-5 { color: var(--color-5); }
 }
 </style>
-<style data-8b-part="motion">
+<style data-8b-part="motion" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@property --motion-echo-fx-t { syntax: '<number>'; inherits: true; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] { --ease-expo-out: linear(0, 0.1587, 0.2915, 0.403, 0.4969, 0.576, 0.6429, 0.6996, 0.7476, 0.7883, 0.8229, 0.8523, 0.8772, 0.8983, 0.9162, 0.9312, 0.9438, 0.9544, 0.9632, 0.9705, 0.9766, 0.9815, 0.9855, 0.9887, 0.9913, 0.9933, 0.9949, 0.9962, 0.9971, 0.9979, 0.9984, 0.9989, 0.9992, 0.9994, 0.9996, 0.9997, 0.9998, 0.9999, 0.9999, 1, 1); }
-[data-8b-live] [data-8b-motion~="rise"] .line__in { animation-name: motion-rise-line-in-translate; animation-duration: 1s; animation-delay: calc(0s + 0.09s * var(--i)); animation-timing-function: var(--ease-expo-out); animation-fill-mode: both; animation-play-state: paused; transform: none; }
-[data-8b-live] [data-8b-motion~="rise"].is-in .line__in { animation-play-state: running; }
-[data-8b-live] [data-8b-motion~="echo"] { animation-name: motion-echo-translate, motion-echo---fx-t; animation-duration: 1.1s; animation-delay: 0s; animation-timing-function: var(--ease-expo-out); animation-fill-mode: both; animation-play-state: paused; transform: none; }
-[data-8b-live] [data-8b-motion~="echo"].is-in { animation-play-state: running; }
-[data-8b-live] [data-8b-motion~="draw"] path { animation-name: motion-draw-path-strokedashoffset, motion-draw-path-strokedasharray; animation-duration: 1.8s; animation-delay: 0s; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1), linear; animation-fill-mode: both; animation-play-state: paused; }
-[data-8b-live] [data-8b-motion~="draw"].is-in path { animation-play-state: running; }
+html { --ease-expo-out: linear(0, 0.086 1.3%, 0.1291 2%, 0.1702 2.7%, 0.2463 4.1%, 0.3201 5.6%, 0.3864 7.1%, 0.4501 8.7%, 0.5071 10.3%, 0.5612 12%, 0.6122 13.8%, 0.6574 15.6%, 0.7016 17.6%, 0.7404 19.6%, 0.776 21.7%, 0.8084 23.9%, 0.8376 26.2%, 0.8648 28.7%, 0.8861 31%, 0.9058 33.5%, 0.9231 36.1%, 0.9385 38.9%, 0.9516 41.8%, 0.9629 44.9%, 0.9723 48.2%, 0.98 51.7%, 0.9903 59%, 0.9964 68%, 0.9991 79.6%, 1); --ease-power2-inout: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); }
+[data-8b-motion~="rise"] .line__in { animation-name: motion-rise-line-in-translate; animation-duration: 1s; animation-delay: calc(0s + 0.09s * var(--i)); animation-timing-function: var(--ease-expo-out); animation-fill-mode: both; animation-play-state: paused; transform: none; }
+[data-8b-motion~="rise"].is-in .line__in { animation-play-state: running; }
+[data-8b-motion~="echo"] { animation-name: motion-echo-translate, motion-echo---fx-t; --fx-t: var(--motion-echo-fx-t); animation-duration: 1.1s; animation-delay: 0s; animation-timing-function: var(--ease-expo-out); animation-fill-mode: both; animation-play-state: paused; transform: none; }
+[data-8b-motion~="echo"].is-in { animation-play-state: running; }
+[data-8b-motion~="draw"] path { animation-name: motion-draw-path-strokedashoffset, motion-draw-path-strokedasharray; animation-duration: 1.8s; animation-delay: 0s; animation-timing-function: var(--ease-power2-inout), linear; animation-fill-mode: both; animation-play-state: paused; }
+[data-8b-motion~="draw"].is-in path { animation-play-state: running; }
 @keyframes motion-rise-line-in-translate { 0% { translate: 0px calc(105% + 0.126em); } 100% { translate: 0px 0px; } }
 @keyframes motion-echo-translate { 0% { translate: -80px 0px; } 100% { translate: 0px 0px; } }
-@keyframes motion-echo---fx-t { 0% { --fx-t: 1; } 100% { --fx-t: 0; } }
+@keyframes motion-echo---fx-t { 0% { --motion-echo-fx-t: 1; } 100% { --motion-echo-fx-t: 0; } }
 @keyframes motion-draw-path-strokedashoffset { 0% { stroke-dashoffset: 1px; } 100% { stroke-dashoffset: 0px; } }
-@keyframes motion-draw-path-strokedasharray { 0% { stroke-dasharray: 1px; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); } 100% { stroke-dasharray: 1px; } }
+@keyframes motion-draw-path-strokedasharray { 0% { stroke-dasharray: 1px; animation-timing-function: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); } 100% { stroke-dasharray: 1px; } }
+}
 }
 </style>
-<style data-8b-part="scene:opening">
+<style data-8b-part="scene:authors" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@property --authors-q { syntax: '<number>'; inherits: false; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] #opening .op-bigloop path { stroke-dasharray: 1; animation: opening-draw 1.8s cubic-bezier(.45, 0, .25, 1) .25s backwards; }
-[data-8b-live] #opening .plus-head > *, [data-8b-live] #opening .plus-row { animation: opening-in .8s cubic-bezier(.2, .8, .2, 1) backwards; }
-[data-8b-live] #opening .plus-head > :nth-child(2) { animation-delay: .08s; }
-[data-8b-live] #opening .plus-head > :nth-child(3) { animation-delay: .16s; }
-[data-8b-live] #opening .plus-row { animation-delay: calc(.22s + .08s * var(--i, 0)); }
-@keyframes opening-draw { from { stroke-dashoffset: 1; } }
-@keyframes opening-in { from { transform: translateX(min(12vw, 160px)); opacity: 0; } }
+  #authors .au-grid { view-timeline: --authors-t1 block; view-timeline-inset: 0; }
+  #authors .au-card { --authors-t: max(.05 * (var(--n) - 1) + 1, .72 + .015 * (3 * (var(--n) - 1) - 1) + .35); --authors-k: calc(var(--i) - (var(--n) - 1) / 2); }
+  #authors .au-face {
+    animation-name: authors-face; animation-duration: auto; animation-fill-mode: both; animation-timeline: --authors-t1;
+    animation-timing-function: linear(0 0%, 0.0001 3.13%, 0.001 6.25%, 0.0033 9.38%, 0.0078 12.5%, 0.0153 15.63%, 0.0264 18.75%, 0.0419 21.88%, 0.0625 25%, 0.089 28.13%, 0.1221 31.25%, 0.1625 34.38%, 0.2109 37.5%, 0.2682 40.63%, 0.335 43.75%, 0.412 46.88%, 0.5 50%, 0.588 53.13%, 0.665 56.25%, 0.7318 59.38%, 0.7891 62.5%, 0.8375 65.63%, 0.8779 68.75%, 0.911 71.88%, 0.9375 75%, 0.9581 78.13%, 0.9736 81.25%, 0.9847 84.38%, 0.9922 87.5%, 0.9967 90.63%, 0.999 93.75%, 0.9999 96.88%, 1 100%);
+    animation-range: cover calc(16vh + (50% - 20vh) * .05 * var(--i) / var(--authors-t)) cover calc(16vh + (50% - 20vh) * (.05 * var(--i) + 1) / var(--authors-t));
+    transform: none;
+    translate: calc((var(--authors-grid-x, 0px) + var(--authors-grid-w, 0px) / 2 + var(--authors-k) * var(--authors-face-w, 0px) * .36 - var(--authors-face-x, 0px) - var(--authors-face-w, 0px) / 2) * (1 - var(--authors-q))) calc((var(--authors-grid-y, 0px) + var(--authors-face-w, 0px) / 2 - var(--authors-face-y, 0px) - var(--authors-face-h, 0px) / 2) * (1 - var(--authors-q)));
+    rotate: calc(var(--authors-k) * 5deg * (1 - var(--authors-q)));
+  }
+  #authors .au-card > :not(.au-face) {
+    --authors-j: calc(3 * var(--i));
+    animation-name: authors-text-opacity, authors-text-translate; animation-duration: auto; animation-fill-mode: both; animation-timeline: --authors-t1;
+    animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1);
+    animation-range: cover calc(16vh + (50% - 20vh) * (.72 + .015 * var(--authors-j)) / var(--authors-t)) cover calc(16vh + (50% - 20vh) * (.72 + .015 * var(--authors-j) + .35) / var(--authors-t));
+    transform: none;
+  }
+  #authors .au-card > .au-show { --authors-j: calc(3 * var(--i) + 1); }
+  #authors .au-card > p:last-child:not(.au-show) { --authors-j: calc(3 * var(--i) + 2); }
+  @keyframes authors-face { from { --authors-q: 0; } to { --authors-q: 1; } }
+  @keyframes authors-text-opacity { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes authors-text-translate { from { translate: 0 14px; } to { translate: 0 0; } }
+}
 }
 </style>
-<style data-8b-part="scene:episode">
-@layer scenes {
-[data-8b-live] #episode .ep-grid { timeline-scope: --episode-script; }
-[data-8b-live] #episode .ep-script { view-timeline: --episode-script block; view-timeline-inset: 0; }
-[data-8b-live] #episode .ep-script .w { display: inline-block; --episode-at: calc((var(--episode-w0) + var(--i)) * var(--episode-step)); animation: episode-word linear both; animation-timeline: --episode-script; animation-range: cover calc(28vh + (100% - 84vh) * var(--episode-at)) cover calc(28vh + (100% - 84vh) * (var(--episode-at) + var(--episode-len))); }
-[data-8b-live] #episode .ep-bars--fill { animation: episode-fill linear both; animation-timeline: --episode-script; animation-range: cover 28vh cover calc(100% - 56vh); }
-@keyframes episode-word { from { opacity: .16; } to { opacity: 1; } }
-@keyframes episode-fill { from { clip-path: inset(0% 100% 0% 0%); } to { clip-path: inset(0% 0% 0% 0%); } }
-}
-</style>
-<style data-8b-part="scene:shows">
-@property --shows-spread { syntax: '<number>'; inherits: true; initial-value: 0; }
-@layer scenes {
-[data-8b-live] #shows { view-timeline: --shows block; view-timeline-inset: 0; }
-[data-8b-live] #shows::after { content: ""; display: block; height: var(--shows-distance, 0px); }
-[data-8b-live] #shows .sh-stage { position: sticky; top: 0; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; overflow: clip; padding-block: clamp(32px, 7svh, 80px); }
-[data-8b-live] #shows .sh-head { margin-bottom: clamp(24px, 4svh, 48px); }
-[data-8b-live] #shows .sh-track { display: flex; width: max-content; gap: clamp(28px, 3.6vw, 52px); transition: --shows-spread .5s cubic-bezier(.25, 1, .5, 1); animation: shows-track linear both; animation-timeline: --shows; animation-range: cover 100vh cover calc(100vh + max(1px, var(--shows-distance, 0px))); }
-[data-8b-live] #shows .sh-cell { width: clamp(236px, 21vw, 300px); flex: none; }
-[data-8b-live] #shows .sh-ghost { position: absolute; inset: 0; border-radius: var(--radius-1); pointer-events: none; transform: translateX(calc(var(--shows-spread) * var(--sh-g) * 1px)) scale(calc(1 - var(--sh-g) * .07)); opacity: calc(.72 - var(--sh-g) * .17); }
-@media (max-width: 899px) {
-  [data-8b-live] #shows .sh-cell { width: min(68vw, 300px); }
-  [data-8b-live] #shows .sh-tile img { aspect-ratio: 4 / 3.6; }
-}
-@keyframes shows-track { from { translate: 0px 0px; } to { translate: calc(var(--shows-distance, 0px) * -1) 0px; } }
-}
-</style>
-<style data-8b-part="scene:authors">
-@layer scenes {
-[data-8b-live] { --ease-power2-inout: linear(0, 0.0001, 0.0005, 0.0017, 0.004, 0.0078, 0.0135, 0.0214, 0.032, 0.0456, 0.0625, 0.0832, 0.108, 0.1373, 0.1715, 0.2109, 0.256, 0.3071, 0.3645, 0.4287, 0.5, 0.5713, 0.6355, 0.6929, 0.744, 0.7891, 0.8285, 0.8627, 0.892, 0.9168, 0.9375, 0.9544, 0.968, 0.9786, 0.9865, 0.9922, 0.996, 0.9983, 0.9995, 0.9999, 1); }
-[data-8b-live] #authors .au-grid { view-timeline: --authors-t1 block; view-timeline-inset: 0; }
-[data-8b-live] #authors .au-grid > li:nth-of-type(-n+6) > .m-text-4, [data-8b-live] #authors .au-grid > li:nth-of-type(-n+6) > .au-show, [data-8b-live] #authors .au-grid > li:nth-of-type(1) > p:nth-of-type(2), [data-8b-live] #authors .au-grid > li:nth-of-type(2) > p:nth-of-type(2), [data-8b-live] #authors .au-grid > li:nth-of-type(3) > p:nth-of-type(2), [data-8b-live] #authors .au-grid > li:nth-of-type(4) > p:nth-of-type(2), [data-8b-live] #authors .au-grid > li:nth-of-type(5) > p:nth-of-type(2), [data-8b-live] #authors .au-grid > li:nth-of-type(6) > p:nth-of-type(2) { animation-timeline: --authors-t1; animation-fill-mode: both; transform: none; }
-[data-8b-live] #authors .au-grid > li:nth-of-type(-n+6) > .m-text-4, [data-8b-live] #authors .au-grid > li:nth-of-type(-n+6) > .au-show, [data-8b-live] #authors .au-grid > li:nth-of-type(1) > p:nth-of-type(2), [data-8b-live] #authors .au-grid > li:nth-of-type(2) > p:nth-of-type(2), [data-8b-live] #authors .au-grid > li:nth-of-type(3) > p:nth-of-type(2), [data-8b-live] #authors .au-grid > li:nth-of-type(4) > p:nth-of-type(2), [data-8b-live] #authors .au-grid > li:nth-of-type(5) > p:nth-of-type(2), [data-8b-live] #authors .au-grid > li:nth-of-type(6) > p:nth-of-type(2) { animation-name: authors-h3-m-text-4-opacity, authors-h3-m-text-4-translate; animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); }
-[data-8b-live] #authors .au-grid > li:nth-of-type(1) > .m-text-4 { animation-range: cover calc(27.1698% + 5.1321vh) cover calc(40.3774% - 0.1509vh); }
-[data-8b-live] #authors .au-grid > li:nth-of-type(1) > .au-show { animation-range: cover calc(27.7358% + 4.9057vh) cover calc(40.9434% - 0.3774vh); }
-[data-8b-live] #authors .au-grid > li:nth-of-type(1) > p:nth-of-type(2) { animation-range: cover calc(28.3019% + 4.6792vh) cover calc(41.5094% - 0.6038vh); }
-[data-8b-live] #authors .au-grid > li:nth-of-type(2) > .m-text-4 { animation-range: cover calc(28.8679% + 4.4528vh) cover calc(42.0755% - 0.8302vh); }
-[data-8b-live] #authors .au-grid > li:nth-of-type(2) > .au-show { animation-range: cover calc(29.434% + 4.2264vh) cover calc(42.6415% - 1.0566vh); }
-[data-8b-live] #authors .au-grid > li:nth-of-type(2) > p:nth-of-type(2) { animation-range: cover calc(30% + 4vh) cover calc(43.2075% - 1.283vh); }
-[data-8b-live] #authors .au-grid > li:nth-of-type(3) > .m-text-4 { animation-range: cover calc(30.566% + 3.7736vh) cover calc(43.7736% - 1.5094vh); }
-[data-8b-live] #authors .au-grid > li:nth-of-type(3) > .au-show { animation-range: cover calc(31.1321% + 3.5472vh) cover calc(44.3396% - 1.7358vh); }
-[data-8b-live] #authors .au-grid > li:nth-of-type(3) > p:nth-of-type(2) { animation-range: cover calc(31.6981% + 3.3208vh) cover calc(44.9057% - 1.9623vh); }
-[data-8b-live] #authors .au-grid > li:nth-of-type(4) > .m-text-4 { animation-range: cover calc(32.2642% + 3.0943vh) cover calc(45.4717% - 2.1887vh); }
-[data-8b-live] #authors .au-grid > li:nth-of-type(4) > .au-show { animation-range: cover calc(32.8302% + 2.8679vh) cover calc(46.0377% - 2.4151vh); }
-[data-8b-live] #authors .au-grid > li:nth-of-type(4) > p:nth-of-type(2) { animation-range: cover calc(33.3962% + 2.6415vh) cover calc(46.6038% - 2.6415vh); }
-[data-8b-live] #authors .au-grid > li:nth-of-type(5) > .m-text-4 { animation-range: cover calc(33.9623% + 2.4151vh) cover calc(47.1698% - 2.8679vh); }
-[data-8b-live] #authors .au-grid > li:nth-of-type(5) > .au-show { animation-range: cover calc(34.5283% + 2.1887vh) cover calc(47.7358% - 3.0943vh); }
-[data-8b-live] #authors .au-grid > li:nth-of-type(5) > p:nth-of-type(2) { animation-range: cover calc(35.0943% + 1.9623vh) cover calc(48.3019% - 3.3208vh); }
-[data-8b-live] #authors .au-grid > li:nth-of-type(6) > .m-text-4 { animation-range: cover calc(35.6604% + 1.7358vh) cover calc(48.8679% - 3.5472vh); }
-[data-8b-live] #authors .au-grid > li:nth-of-type(6) > .au-show { animation-range: cover calc(36.2264% + 1.5094vh) cover calc(49.434% - 3.7736vh); }
-[data-8b-live] #authors .au-grid > li:nth-of-type(6) > p:nth-of-type(2) { animation-range: cover calc(36.7925% + 1.283vh) cover calc(50% - 4vh); }
-@keyframes authors-h3-m-text-4-opacity { 0% { opacity: 0; } 100% { opacity: 1; } }
-@keyframes authors-h3-m-text-4-translate { 0% { translate: 0px 14px; } 100% { translate: 0px 0px; } }
-[data-8b-live] #authors .au-face { animation-name: authors-face-translate, authors-face-rotate; animation-timeline: --authors-t1; animation-timing-function: var(--ease-power2-inout); animation-fill-mode: both; animation-range: cover calc(16vh + (1.8868% - .7547vh) * var(--i)) cover calc(37.7358% + .9057vh + (1.8868% - .7547vh) * var(--i)); transform: none; }
-@keyframes authors-face-translate { 0% { translate: var(--authors-x, 0px) var(--authors-y, 0px); } 100% { translate: 0px 0px; } }
-@keyframes authors-face-rotate { 0% { rotate: calc((var(--i) - (var(--n) - 1) / 2) * 5deg); } 100% { rotate: 0deg; } }
-}
-</style>
-<style data-8b-part="scene:submit">
-@layer scenes {
-[data-8b-live] #submit .sb-marker { position: absolute; left: 0; top: 0; z-index: 2; display: grid; place-items: center; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: var(--color-3); pointer-events: none; }
-[data-8b-live] #submit .sb-marker svg { width: 22px; height: 22px; fill: none; stroke: var(--color-2); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-[data-8b-live] #submit .sb-line path { stroke-dasharray: 1; }
-}
-</style>
-<style data-8b-part="scene:letters">
-@layer scenes {
-[data-8b-live] #letters { view-timeline: --letters block; view-timeline-inset: 0; }
-[data-8b-live] #letters::after { content: ""; display: block; height: 130vh; }
-[data-8b-live] #letters .lt-grid { position: sticky; top: calc(50vh - var(--letters-h, 0px) / 2); }
-[data-8b-live] #letters .lt-window { height: clamp(340px, 58svh, 560px); overflow: clip; -webkit-mask: linear-gradient(to bottom, transparent, var(--color-2) 14%); mask: linear-gradient(to bottom, transparent, var(--color-2) 14%); }
-[data-8b-live] #letters .lt-thread { padding-top: 40px; }
-[data-8b-live] #letters .lt-msg { --letters-x: -60px; transform-origin: 0% 100%; }
-[data-8b-live] #letters .lt-msg--out { --letters-x: 60px; transform-origin: 100% 100%; }
-[data-8b-live] #letters .lt-msg:not(:first-child) { --letters-from: calc(50vh + var(--letters-at, 0px) + 130vh * (var(--i) - .8) / (var(--n) - 1.3)); animation: letters-msg cubic-bezier(.3333, 1, .6667, 1) both; animation-timeline: --letters; animation-range: cover var(--letters-from) cover calc(var(--letters-from) + 130vh * .5 / (var(--n) - 1.3)); }
-@media (max-width: 899px) {
-  [data-8b-live] #letters .lt-grid { gap: 22px; }
-  [data-8b-live] #letters .lt-window { height: clamp(300px, 46svh, 420px); }
-}
-@keyframes letters-msg { from { opacity: 0; scale: .6; translate: var(--letters-x) 0px; } to { opacity: 1; scale: 1; translate: 0px 0px; } }
-}
-</style>
-<style data-8b-part="scene:contact">
+<style data-8b-part="scene:contact" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
 @property --contact-fx-t { syntax: '<number>'; inherits: true; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] { --ease-power3-out: linear(0, 0.0963, 0.1855, 0.2679, 0.3439, 0.4138, 0.478, 0.5367, 0.5904, 0.6392, 0.6836, 0.7237, 0.7599, 0.7924, 0.8215, 0.8474, 0.8704, 0.8907, 0.9085, 0.924, 0.9375, 0.9491, 0.959, 0.9674, 0.9744, 0.9802, 0.985, 0.9888, 0.9919, 0.9943, 0.9961, 0.9974, 0.9984, 0.9991, 0.9995, 0.9998, 0.9999, 1, 1, 1, 1); }
-[data-8b-live] #contact .ct-bands { view-timeline: --contact-t1 block; view-timeline-inset: 0; }
-[data-8b-live] #contact .ct-bands > li, [data-8b-live] #contact .ct-bands > li > a > .m-text-7 { animation-timeline: --contact-t1; animation-timing-function: var(--ease-power3-out); animation-fill-mode: both; transform: none; }
-[data-8b-live] #contact .ct-bands > li { animation-name: contact-li-ct-band-translate, contact-li-ct-band---fx-t; animation-range: cover calc(6vh - 11.7534vh * var(--i) + 15.0685% * var(--i)) cover calc(68.4932% + 15.0684% * var(--i) - 47.4247vh - 11.7534vh * var(--i)); --fx-t: var(--contact-fx-t); }
-[data-8b-live] #contact .ct-bands > li > a > .m-text-7 { animation-name: contact-span-m-text-7-translate; animation-range: cover calc(8.2192% + 15.0685% * var(--i) - 0.411vh - 11.7534vh * var(--i)) cover calc(69.863% + 15.0685% * var(--i) - 48.4932vh - 11.7534vh * var(--i)); }
+html { --ease-power3-out: linear(0, 0.0776 2%, 0.1542 4.1%, 0.2259 6.2%, 0.2929 8.3%, 0.3555 10.4%, 0.4165 12.6%, 0.4731 14.8%, 0.5277 17.1%, 0.578 19.4%, 0.626 21.8%, 0.6699 24.2%, 0.7097 26.6%, 0.7473 29.1%, 0.7824 31.7%, 0.8137 34.3%, 0.8425 37%, 0.8669 39.6%, 0.8884 42.2%, 0.9085 45%, 0.9258 47.8%, 0.9409 50.7%, 0.9544 53.8%, 0.9658 57%, 0.9752 60.3%, 0.9883 67.1%, 0.9961 75%, 0.9994 84.3%, 1); }
+#contact .ct-bands { view-timeline: --contact-t1 block; view-timeline-inset: 0; }
+#contact .ct-bands > li, #contact .ct-bands > li > a > .m-text-7 { animation-timeline: --contact-t1; animation-timing-function: var(--ease-power3-out); animation-fill-mode: both; transform: none; }
+#contact .ct-bands > li { animation-name: contact-li-ct-band-translate, contact-li-ct-band---fx-t; animation-range: cover calc(6vh - 11.7534vh * var(--i) + 15.0685% * var(--i)) cover calc(68.4932% + 15.0684% * var(--i) - 47.4247vh - 11.7534vh * var(--i)); --fx-t: var(--contact-fx-t); }
+#contact .ct-bands > li > a > .m-text-7 { animation-name: contact-span-m-text-7-translate; animation-range: cover calc(8.2192% + 15.0685% * var(--i) - 0.411vh - 11.7534vh * var(--i)) cover calc(69.863% + 15.0685% * var(--i) - 48.4932vh - 11.7534vh * var(--i)); }
 @keyframes contact-li-ct-band-translate { 0% { translate: var(--contact-li-ct-band-translate-from, -70%) 0px; } 100% { translate: 0px 0px; } }
 @keyframes contact-li-ct-band---fx-t { 0% { --contact-fx-t: 1.4; } 100% { --contact-fx-t: 0; } }
 @keyframes contact-span-m-text-7-translate { 0% { translate: var(--contact-span-m-text-7-translate-from, -120px) 0px; } 100% { translate: 0px 0px; } }
 }
+}
 </style>
-<script data-8b-part="motion-gate">
-if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.supports('animation-timeline: view()')) document.documentElement.setAttribute('data-8b-live', '');
-</script>
+<style data-8b-part="scene:opening" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer sections {
+    #opening .op-line { animation: op-slide 1s cubic-bezier(.2,.8,.2,1) backwards; }
+    #opening .op-line--2 { animation-delay: .07s; }
+    #opening .op-line--3 { animation-delay: .14s; }
+    #opening .op-chev, #opening .op-loopglyph { animation: op-pop .7s .35s cubic-bezier(.3,1.5,.5,1) backwards; }
+    #opening .op-add { animation: op-pop .7s .22s cubic-bezier(.3,1.4,.5,1) backwards; }
+    #opening .op-photo { animation: op-open 1s cubic-bezier(.2,.8,.2,1) backwards; }
+    #opening .op-cell, #opening .op-paid { animation: op-in .9s .1s cubic-bezier(.2,.8,.2,1) backwards; }
+    #opening .op-cell--star { animation-delay: .18s; }
+    #opening .op-paid { animation-delay: .26s; }
+    #opening .op-lead, #opening .op-card, #opening .op-new li { animation: op-lift .8s .2s cubic-bezier(.2,.8,.2,1) backwards; }
+    #opening .op-card { animation-delay: .28s; }
+    #opening .echo { animation: op-pulse 2.4s calc(var(--op-i) * -.16s) ease-in-out infinite; }
+    #opening .op-chev path { animation: op-run 1.6s ease-in-out infinite; }
+    #opening .op-chev path:nth-child(2) { animation-delay: .12s; }
+    #opening .op-chev path:nth-child(3) { animation-delay: .24s; }
+    #opening .op-loopglyph g { animation: op-sway 3.2s ease-in-out infinite; }
+}
+@layer scenes {
+    #opening .op-bigloop path { stroke-dasharray: 1; animation: opening-draw 1.8s cubic-bezier(.45, 0, .25, 1) .25s backwards; }
+    #opening .plus-head > *, #opening .plus-row { animation: opening-in .8s cubic-bezier(.2, .8, .2, 1) backwards; }
+    #opening .plus-head > :nth-child(2) { animation-delay: .08s; }
+    #opening .plus-head > :nth-child(3) { animation-delay: .16s; }
+    #opening .plus-row { animation-delay: calc(.22s + .08s * var(--i)); }
+    @keyframes opening-draw { from { stroke-dashoffset: 1; } }
+    @keyframes opening-in { from { transform: translateX(min(12vw, 160px)); opacity: 0; } }
+}
+}
+</style>
+<style data-8b-part="scene:episode" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer scenes {
+  #episode .ep-grid { timeline-scope: --episode-script; }
+  #episode .ep-script { view-timeline: --episode-script block; --episode-all: var(--n); }
+  #episode .ep-line { --episode-k: var(--i); }
+  #episode .ep-script blockquote .w {
+    display: inline-block;
+    --episode-g: calc(var(--i) - 3 * (var(--episode-k) + 1));
+    --episode-t: calc(.08 * (var(--episode-all) - 3 * var(--n) - 1) + .25);
+    animation-name: episode-word; animation-duration: auto; animation-timing-function: linear; animation-fill-mode: both;
+    animation-timeline: --episode-script;
+    animation-range: cover calc(28vh + (100% - 84vh) * .08 * var(--episode-g) / var(--episode-t)) cover calc(28vh + (100% - 84vh) * (.08 * var(--episode-g) + .25) / var(--episode-t));
+  }
+  #episode .ep-bars--fill {
+    animation-name: episode-fill; animation-duration: auto; animation-timing-function: linear; animation-fill-mode: both;
+    animation-timeline: --episode-script; animation-range: cover 28vh cover calc(100% - 56vh);
+  }
+  @keyframes episode-word { from { opacity: .16; } to { opacity: 1; } }
+  @keyframes episode-fill { from { clip-path: inset(0% 100% 0% 0%); } to { clip-path: inset(0% 0% 0% 0%); } }
+}
+}
+</style>
+<style data-8b-part="scene:submit" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@property --submit-run { syntax: '<number>'; inherits: false; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer scenes {
+  #submit .sb-path { view-timeline: --submit-path block; container-type: inline-size; --submit-k: calc(100cqw / 1200); --submit-top: calc(36px - 100cqw * 160 / 1200 / 2); }
+  #submit .sb-marker { position: absolute; left: 0; top: 0; z-index: 2; display: grid; place-items: center; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: var(--color-3); pointer-events: none; }
+  #submit .sb-marker svg { width: 22px; height: 22px; fill: none; stroke: var(--color-2); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  #submit .sb-marker, #submit .sb-line path, #submit .sb-rail, #submit .sb-fill, #submit .sb-text {
+    animation-duration: auto; animation-timing-function: linear; animation-fill-mode: both;
+    animation-timeline: --submit-path; animation-range: cover 26vh cover calc(100% - 58vh);
+  }
+  #submit .sb-step { --submit-p: var(--submit-at); }
+  #submit .sb-fill, #submit .sb-text { animation-name: submit-run; --submit-r: clamp(0, (var(--submit-run) - var(--submit-p) + .03) / .06, 1); }
+  #submit .sb-fill { scale: var(--submit-r); }
+  #submit .sb-text { opacity: calc(.3 + .7 * var(--submit-r)); }
+  #submit .sb-line path { stroke-dasharray: 1; animation-name: submit-draw; }
+  @media (min-width: 900px) {
+    #submit .sb-marker { offset-path: shape(from calc(-20 * var(--submit-k)) calc(var(--submit-top) + 80 * var(--submit-k)), curve to calc(200 * var(--submit-k)) calc(var(--submit-top) + 80 * var(--submit-k)) with calc(80 * var(--submit-k)) calc(var(--submit-top) + 80 * var(--submit-k)) / calc(140 * var(--submit-k)) calc(var(--submit-top) + 80 * var(--submit-k)), curve to calc(445 * var(--submit-k)) calc(var(--submit-top) + 50 * var(--submit-k)) with calc(320 * var(--submit-k)) calc(var(--submit-top) + 80 * var(--submit-k)) / calc(440 * var(--submit-k)) calc(var(--submit-top) + 80 * var(--submit-k)), curve to calc(385 * var(--submit-k)) calc(var(--submit-top) + 40 * var(--submit-k)) with calc(450 * var(--submit-k)) calc(var(--submit-top) + 20 * var(--submit-k)) / calc(395 * var(--submit-k)) calc(var(--submit-top) + 15 * var(--submit-k)), curve to calc(460 * var(--submit-k)) calc(var(--submit-top) + 85 * var(--submit-k)) with calc(375 * var(--submit-k)) calc(var(--submit-top) + 65 * var(--submit-k)) / calc(410 * var(--submit-k)) calc(var(--submit-top) + 90 * var(--submit-k)), curve to calc(600 * var(--submit-k)) calc(var(--submit-top) + 80 * var(--submit-k)) with calc(520 * var(--submit-k)) calc(var(--submit-top) + 80 * var(--submit-k)) / calc(560 * var(--submit-k)) calc(var(--submit-top) + 80 * var(--submit-k)), curve to calc(845 * var(--submit-k)) calc(var(--submit-top) + 50 * var(--submit-k)) with calc(720 * var(--submit-k)) calc(var(--submit-top) + 80 * var(--submit-k)) / calc(840 * var(--submit-k)) calc(var(--submit-top) + 80 * var(--submit-k)), curve to calc(785 * var(--submit-k)) calc(var(--submit-top) + 40 * var(--submit-k)) with calc(850 * var(--submit-k)) calc(var(--submit-top) + 20 * var(--submit-k)) / calc(795 * var(--submit-k)) calc(var(--submit-top) + 15 * var(--submit-k)), curve to calc(860 * var(--submit-k)) calc(var(--submit-top) + 85 * var(--submit-k)) with calc(775 * var(--submit-k)) calc(var(--submit-top) + 65 * var(--submit-k)) / calc(810 * var(--submit-k)) calc(var(--submit-top) + 90 * var(--submit-k)), curve to calc(1000 * var(--submit-k)) calc(var(--submit-top) + 80 * var(--submit-k)) with calc(920 * var(--submit-k)) calc(var(--submit-top) + 80 * var(--submit-k)) / calc(960 * var(--submit-k)) calc(var(--submit-top) + 80 * var(--submit-k)), curve to calc(1220 * var(--submit-k)) calc(var(--submit-top) + 80 * var(--submit-k)) with calc(1080 * var(--submit-k)) calc(var(--submit-top) + 80 * var(--submit-k)) / calc(1160 * var(--submit-k)) calc(var(--submit-top) + 80 * var(--submit-k))); offset-rotate: 0deg; animation-name: submit-ride, submit-turn; }
+  }
+  @media (max-width: 899px) {
+    #submit .sb-marker { left: 36px; rotate: 90deg; animation-name: submit-down; }
+    #submit .sb-rail { animation-name: submit-rail; }
+    #submit .sb-step { --submit-p: calc((var(--submit-step-y-n, 0) - var(--submit-path-y-n, 0)) / (var(--submit-path-h-n, 37) - 36)); }
+  }
+  @keyframes submit-ride { from { offset-distance: 0%; } to { offset-distance: 99.99%; } }
+  @keyframes submit-down { from { top: 36px; } to { top: 100%; } }
+  @keyframes submit-rail { from { scale: 1 0; } to { scale: 1 1; } }
+  @keyframes submit-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes submit-run { from { --submit-run: 0; } to { --submit-run: 1; } }
+  @keyframes submit-turn { 0% { transform: rotate(0deg); } 17.708% { transform: rotate(-0.48deg); } 22.5% { transform: rotate(-2.91deg); } 25% { transform: rotate(-6.22deg); } 26.458% { transform: rotate(-10.21deg); } 27.292% { transform: rotate(-14.33deg); } 27.917% { transform: rotate(-19.55deg); } 28.333% { transform: rotate(-25.21deg); } 28.542% { transform: rotate(-29.26deg); } 28.75% { transform: rotate(-34.63deg); } 28.958% { transform: rotate(-41.97deg); } 29.167% { transform: rotate(-52.13deg); } 29.375% { transform: rotate(-65.69deg); } 29.583% { transform: rotate(-80.34deg); } 30% { transform: rotate(-98.98deg); } 30.625% { transform: rotate(-129.75deg); } 30.833% { transform: rotate(-138.55deg); } 31.042% { transform: rotate(-146.18deg); } 31.25% { transform: rotate(-152.78deg); } 31.667% { transform: rotate(-163.67deg); } 32.5% { transform: rotate(-181.03deg); } 33.125% { transform: rotate(-194.1deg); } 33.542% { transform: rotate(-204.56deg); } 33.75% { transform: rotate(-210.73deg); } 33.958% { transform: rotate(-217.7deg); } 34.375% { transform: rotate(-234.2deg); } 34.792% { transform: rotate(-251.83deg); } 35.625% { transform: rotate(-285.49deg); } 36.042% { transform: rotate(-300.32deg); } 36.458% { transform: rotate(-312.09deg); } 36.875% { transform: rotate(-321.3deg); } 37.5% { transform: rotate(-331.84deg); } 38.333% { transform: rotate(-342.32deg); } 39.583% { transform: rotate(-354.19deg); } 41.042% { transform: rotate(-365.08deg); } 48.75% { transform: rotate(-360.17deg); } 55% { transform: rotate(-360.77deg); } 59.375% { transform: rotate(-363.54deg); } 61.667% { transform: rotate(-367.22deg); } 62.917% { transform: rotate(-371.26deg); } 63.75% { transform: rotate(-376.14deg); } 64.167% { transform: rotate(-380.07deg); } 64.583% { transform: rotate(-386.04deg); } 64.792% { transform: rotate(-390.34deg); } 65% { transform: rotate(-396.09deg); } 65.208% { transform: rotate(-403.99deg); } 65.417% { transform: rotate(-414.9deg); } 65.833% { transform: rotate(-442.72deg); } 66.042% { transform: rotate(-451.47deg); } 66.458% { transform: rotate(-471.78deg); } 66.875% { transform: rotate(-491.84deg); } 67.083% { transform: rotate(-500.38deg); } 67.292% { transform: rotate(-507.76deg); } 67.708% { transform: rotate(-519.76deg); } 68.333% { transform: rotate(-533.67deg); } 69.167% { transform: rotate(-550.53deg); } 69.583% { transform: rotate(-560.26deg); } 70% { transform: rotate(-572.23deg); } 70.208% { transform: rotate(-579.39deg); } 70.625% { transform: rotate(-596.24deg); } 70.833% { transform: rotate(-605.45deg); } 71.458% { transform: rotate(-630.4deg); } 71.875% { transform: rotate(-647.32deg); } 72.292% { transform: rotate(-661.8deg); } 72.708% { transform: rotate(-673.24deg); } 73.125% { transform: rotate(-682.21deg); } 73.75% { transform: rotate(-692.52deg); } 74.583% { transform: rotate(-702.84deg); } 75.833% { transform: rotate(-714.57deg); } 77.083% { transform: rotate(-724.07deg); } 77.292% { transform: rotate(-725.08deg); } 85% { transform: rotate(-720.17deg); } 100% { transform: rotate(-720deg); } }
+}
+}
+</style>
+<style data-8b-part="scene:shows" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer scenes {
+  #shows { view-timeline: --shows-room block; --shows-travel: round(max(0px, var(--shows-track-w, 0px) - var(--shows-stage-cw, 0px) + 2 * var(--space-1)), 1px); }
+  #shows::after { content: ""; display: block; height: var(--shows-travel); }
+  #shows .sh-stage { position: sticky; top: 0; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; overflow: clip; padding-block: clamp(32px, 7svh, 80px); container-type: inline-size; }
+  #shows .sh-head { margin-bottom: clamp(24px, 4svh, 48px); }
+  #shows .sh-track {
+    display: flex; width: max-content; gap: clamp(28px, 3.6vw, 52px);
+    animation-name: shows-slide; animation-duration: auto; animation-timing-function: linear; animation-fill-mode: both;
+    animation-timeline: --shows-room; animation-range: contain 0px contain var(--shows-travel);
+  }
+  #shows .sh-cell { width: clamp(236px, 21vw, 300px); flex: none; }
+  @media (max-width: 899px) {
+    #shows .sh-cell { width: min(68vw, 300px); }
+    #shows .sh-tile img { aspect-ratio: 4 / 3.6; }
+  }
+  @keyframes shows-slide { from { translate: 0 0; } to { translate: calc(100cqw - 100%) 0; } }
+}
+}
+</style>
+<style data-8b-part="scene:letters" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@property --letters-e { syntax: '<number>'; inherits: false; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer scenes {
+  #letters { view-timeline: --letters-room block; --letters-from: calc(var(--space-2) + var(--letters-grid-h, 0px) / 2 + 50vh); }
+  #letters::after { content: ""; display: block; height: 130vh; }
+  #letters .lt-grid { position: sticky; top: calc(50vh - var(--letters-grid-h, 0px) / 2); }
+  #letters .lt-window { display: flex; flex-direction: column; justify-content: flex-end; height: round(clamp(340px, 58svh, 560px), 1px); overflow: clip; -webkit-mask: linear-gradient(to bottom, transparent, var(--color-2) 14%); mask: linear-gradient(to bottom, transparent, var(--color-2) 14%); }
+  #letters .lt-thread { display: flex; flex-direction: column; flex: none; min-height: calc(100% - 12px); margin-bottom: 12px; padding-top: 40px; }
+  #letters .lt-msg--in { align-self: flex-start; }
+  #letters .lt-msg--out { align-self: flex-end; }
+  #letters .lt-msg + .lt-msg {
+    --letters-step: calc(130vh / (var(--n) - 1.3));
+    margin-bottom: calc((var(--letters-msg-h, 0px) + 12px) * (var(--letters-e) - 1));
+    transform-origin: 0% 100%;
+    animation-name: letters-pop-in, letters-grow; animation-duration: auto; animation-fill-mode: both;
+    animation-timing-function: linear(0 0%, 0.0909 3.13%, 0.176 6.25%, 0.2557 9.38%, 0.3301 12.5%, 0.3993 15.63%, 0.4636 18.75%, 0.5232 21.88%, 0.5781 25%, 0.6287 28.13%, 0.675 31.25%, 0.7174 34.38%, 0.7559 37.5%, 0.7907 40.63%, 0.822 43.75%, 0.8501 46.88%, 0.875 50%, 0.897 53.13%, 0.9163 56.25%, 0.933 59.38%, 0.9473 62.5%, 0.9594 65.63%, 0.9695 68.75%, 0.9778 71.88%, 0.9844 75%, 0.9895 78.13%, 0.9934 81.25%, 0.9962 84.38%, 0.998 87.5%, 0.9992 90.63%, 0.9998 93.75%, 1 96.88%, 1 100%), linear(0 0%, 0.0001 3.13%, 0.001 6.25%, 0.0033 9.38%, 0.0078 12.5%, 0.0153 15.63%, 0.0264 18.75%, 0.0419 21.88%, 0.0625 25%, 0.089 28.13%, 0.1221 31.25%, 0.1625 34.38%, 0.2109 37.5%, 0.2682 40.63%, 0.335 43.75%, 0.412 46.88%, 0.5 50%, 0.588 53.13%, 0.665 56.25%, 0.7318 59.38%, 0.7891 62.5%, 0.8375 65.63%, 0.8779 68.75%, 0.911 71.88%, 0.9375 75%, 0.9581 78.13%, 0.9736 81.25%, 0.9847 84.38%, 0.9922 87.5%, 0.9967 90.63%, 0.999 93.75%, 0.9999 96.88%, 1 100%);
+    animation-timeline: --letters-room;
+    animation-range:
+      cover calc(var(--letters-from) + var(--letters-step) * (var(--i) - .8)) cover calc(var(--letters-from) + var(--letters-step) * (var(--i) - .3)),
+      cover calc(var(--letters-from) + var(--letters-step) * (var(--i) - 1)) cover calc(var(--letters-from) + var(--letters-step) * (var(--i) - .5));
+  }
+  #letters .lt-msg--out + .lt-msg--out, #letters .lt-msg + .lt-msg--out { transform-origin: 100% 100%; animation-name: letters-pop-out, letters-grow; }
+  @media (max-width: 899px) {
+    #letters .lt-grid { gap: 22px; }
+    #letters .lt-window { height: round(clamp(300px, 46svh, 420px), 1px); }
+  }
+  @keyframes letters-pop-in { from { opacity: 0; scale: .6; translate: -60px 0; } to { opacity: 1; scale: 1; translate: 0 0; } }
+  @keyframes letters-pop-out { from { opacity: 0; scale: .6; translate: 60px 0; } to { opacity: 1; scale: 1; translate: 0 0; } }
+  @keyframes letters-grow { from { --letters-e: 0; } to { --letters-e: 1; } }
+}
+}
+</style>
 </head>
 <body>
 <!-- navigation: sticky top bar: wordmark, search field, author count with three faces, Log in, Join, a menu button; hides on scroll down; menu overlay with search and ten links -->
-<header id="nav" data-8b-section="navigation">
+<header id="nav" data-8b-section="navigation" data-8b-box="nav@html" data-8b-bar="hide" data-8b-bar-after="136px">
   <a class="nav-logo" href="#opening" aria-label="Gabble, back to the top">
     <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M9 27c7 1 14-3 14-10a6 6 0 0 0-12 0c0 7 8 12 16 12 3 0 5-1 6-3"/></svg>
     <span>gabble</span>
@@ -914,17 +982,17 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   </a>
   <a class="m-btn-2 nav-login" href="/login">Log in</a>
   <a class="m-btn-4 nav-join" href="#submit">Join</a>
-  <button class="m-icon nav-menu" type="button" aria-expanded="false" aria-controls="nav-panel" aria-label="Open menu">
+  <button class="m-icon nav-menu" type="button" aria-label="Open menu" popovertarget="nav-panel">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16M4 15h16"/></svg>
   </button>
-  <div class="nav-panel" id="nav-panel" hidden>
+  <div class="nav-panel" id="nav-panel" popover>
     <div class="nav-panel__top">
       <form data-8b-placeholder="form" class="nav-panel__search" role="search" action="/search" method="get">
         <label class="u-sr" for="nav-q2">Search shows</label>
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-        <input class="m-field" id="nav-q2" name="q" type="search" placeholder="Search shows">
+        <input class="m-field" id="nav-q2" name="q" type="search" placeholder="Search shows" autofocus>
       </form>
-      <button class="m-icon nav-close" type="button" aria-label="Close menu">
+      <button class="m-icon nav-close" type="button" aria-label="Close menu" popovertarget="nav-panel" popovertargetaction="hide">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
       </button>
     </div>
@@ -957,7 +1025,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <p class="m-text-6">Plus is our paid shelf: long, ad-free series by people who make things for a living. A type designer, a chair maker, a night photographer. Four euros a month for all of it.</p>
       <a class="m-btn-3" href="#faq"><span class="m-btn__disc" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span><span class="m-btn__label">Try Plus free for a month</span></a>
     </div>
-    <ol class="plus-list" data-8b-items=":scope > li">
+    <ol class="plus-list" data-8b-items>
       <li class="plus-row">
         <img fetchpriority="high" src="https://images.unsplash.com/photo-1776320267046-48aad358db5b?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8bGV0dGVycHJlc3MlMjB3b29kJTIwdHlwZXxlbnwxfDB8fHwxNzkxMzIxOTMzfDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=170&q=60" alt="Rows of wooden letterpress type" width="400" height="400">
         <div><h3 class="m-text-4">Kerning After Dark</h3><p class="m-text-5">with Lotte Vaal, type designer</p></div>
@@ -1002,55 +1070,55 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       </div>
       <div class="ep-times"><span class="m-text-5">00:42</span><span class="m-text-5">12:31</span></div>
     </aside>
-    <ol class="ep-script" data-8b-items=":scope > li">
-      <li class="ep-line"><p class="m-text-5 ep-who">Dan · 00:42</p><blockquote class="m-text-7"><p data-8b-split="words">So the bridge actually sings? Like, a melody?</p></blockquote></li>
-      <li class="ep-line"><p class="m-text-5 ep-who">Mira · 01:10</p><blockquote class="m-text-7"><p data-8b-split="words">Not a melody. One note, a low B flat, whenever the wind comes from the north-east faster than thirty kilometres an hour.</p></blockquote></li>
-      <li class="ep-line"><p class="m-text-5 ep-who">Dan · 03:55</p><blockquote class="m-text-7"><p data-8b-split="words">And people noticed before the engineers did.</p></blockquote></li>
-      <li class="ep-line"><p class="m-text-5 ep-who">Mira · 04:20</p><blockquote class="m-text-7"><p data-8b-split="words">A cellist who walked her dog there every morning. She wrote to the city: your bridge is out of tune.</p></blockquote></li>
-      <li class="ep-line"><p class="m-text-5 ep-who">Dan · 12:08</p><blockquote class="m-text-7"><p data-8b-split="words">Did they fix it?</p></blockquote></li>
-      <li class="ep-line"><p class="m-text-5 ep-who">Mira · 12:31</p><blockquote class="m-text-7"><p data-8b-split="words">They tuned it. Four dampers, a lot of arguing, and now it hums a perfect fifth lower. People come on windy days just to listen.</p></blockquote></li>
+    <ol class="ep-script" data-8b-items data-8b-split="words">
+      <li class="ep-line"><p class="m-text-5 ep-who">Dan · 00:42</p><blockquote class="m-text-7"><p>So the bridge actually sings? Like, a melody?</p></blockquote></li>
+      <li class="ep-line"><p class="m-text-5 ep-who">Mira · 01:10</p><blockquote class="m-text-7"><p>Not a melody. One note, a low B flat, whenever the wind comes from the north-east faster than thirty kilometres an hour.</p></blockquote></li>
+      <li class="ep-line"><p class="m-text-5 ep-who">Dan · 03:55</p><blockquote class="m-text-7"><p>And people noticed before the engineers did.</p></blockquote></li>
+      <li class="ep-line"><p class="m-text-5 ep-who">Mira · 04:20</p><blockquote class="m-text-7"><p>A cellist who walked her dog there every morning. She wrote to the city: your bridge is out of tune.</p></blockquote></li>
+      <li class="ep-line"><p class="m-text-5 ep-who">Dan · 12:08</p><blockquote class="m-text-7"><p>Did they fix it?</p></blockquote></li>
+      <li class="ep-line"><p class="m-text-5 ep-who">Mira · 12:31</p><blockquote class="m-text-7"><p>They tuned it. Four dampers, a lot of arguing, and now it hums a perfect fifth lower. People come on windy days just to listen.</p></blockquote></li>
     </ol>
   </div>
 </section>
 <!-- shows: eight show tiles in a row that scrolls sideways while the section is pinned, with colour trails behind the tiles (animation: scene:shows) -->
 <section id="shows" data-8b-section="shows">
-  <div class="sh-stage">
+  <div class="sh-stage" data-8b-box="shows-stage@section">
     <div class="sh-head">
       <h2 class="m-text-3">Shows for every odd curiosity</h2>
       <p class="m-text-6">Eight of 640. Each one made by someone who can talk about one thing for hours, and does.</p>
       <a class="m-btn-2" href="/shows">Browse all shows</a>
     </div>
-    <ul class="sh-track" data-8b-items=":scope > li">
+    <ul class="sh-track" data-8b-items data-8b-box="shows-track@section">
       <li class="sh-cell"><article class="sh-tile m-surface">
-        <img src="https://images.unsplash.com/photo-1634153508479-0ba621306b7a?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8Zm9vdGJyaWRnZXxlbnwxfDF8fHwxNzkxMzIxOTU2fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=400&q=60" alt="A long suspension footbridge crossing a forested valley" width="800" height="1000" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1634153508479-0ba621306b7a?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8Zm9vdGJyaWRnZXxlbnwxfDF8fHwxNzkxMzIxOTU2fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=270&q=60" alt="A long suspension footbridge crossing a forested valley" width="800" height="1000" loading="lazy">
         <div class="sh-text"><span class="m-badge">Engineering</span><h3 class="m-text-4">Small Bridges</h3><p class="m-text-5">with Dan Ferro · 41 episodes</p></div>
       </article></li>
       <li class="sh-cell"><article class="sh-tile m-surface-2">
-        <img src="https://images.unsplash.com/photo-1738898326912-83ec04de4ccf?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8YmFrZXJ5JTIwYnJlYWQlMjBuaWdodHxlbnwxfDF8fHwxNzkxMzIxOTU2fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=400&q=60" alt="A small bakery counter stacked with loaves and pastries" width="800" height="1000" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1738898326912-83ec04de4ccf?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8YmFrZXJ5JTIwYnJlYWQlMjBuaWdodHxlbnwxfDF8fHwxNzkxMzIxOTU2fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=270&q=60" alt="A small bakery counter stacked with loaves and pastries" width="800" height="1000" loading="lazy">
         <div class="sh-text"><span class="m-badge">Food</span><h3 class="m-text-4">Night Kitchen</h3><p class="m-text-5">with Aya Mori · 12 episodes</p></div>
       </article></li>
       <li class="sh-cell"><article class="sh-tile m-surface-3">
-        <img src="https://images.unsplash.com/photo-1724399854676-6d1e5393b5c2?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NXx8bW9vbiUyMHN1cmZhY2V8ZW58MXwxfHx8MTc5MTMyMTk1N3ww&ixlib=rb-4.1.0&auto=format&fit=crop&w=400&q=60" alt="A crescent moon close up against a black sky" width="800" height="1000" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1724399854676-6d1e5393b5c2?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NXx8bW9vbiUyMHN1cmZhY2V8ZW58MXwxfHx8MTc5MTMyMTk1N3ww&ixlib=rb-4.1.0&auto=format&fit=crop&w=270&q=60" alt="A crescent moon close up against a black sky" width="800" height="1000" loading="lazy">
         <div class="sh-text"><span class="m-badge">Space</span><h3 class="m-text-4">Odd Orbits</h3><p class="m-text-5">with Sam Achebe · 7 episodes</p></div>
       </article></li>
       <li class="sh-cell"><article class="sh-tile sh-tile--light">
-        <img src="https://images.unsplash.com/photo-1610491064924-bd5fa1c96640?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NDB8fGhvdXNlcGxhbnRzfGVufDF8MXx8fDE3OTEzMjE5NTh8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=400&q=60" alt="A large monstera leaf by a white curtain" width="800" height="1000" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1610491064924-bd5fa1c96640?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NDB8fGhvdXNlcGxhbnRzfGVufDF8MXx8fDE3OTEzMjE5NTh8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=270&q=60" alt="A large monstera leaf by a white curtain" width="800" height="1000" loading="lazy">
         <div class="sh-text"><span class="m-badge">Plants</span><h3 class="m-text-4">Leaf Talk</h3><p class="m-text-5">with Priya Nair · 26 episodes</p></div>
       </article></li>
       <li class="sh-cell"><article class="sh-tile m-surface">
-        <img src="https://images.unsplash.com/photo-1501595032458-9432edb2dbbf?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NXx8Y3ljbGlzdCUyMGNpdHl8ZW58MXwxfHx8MTc5MTMyMTk1OXww&ixlib=rb-4.1.0&auto=format&fit=crop&w=400&q=60" alt="A cyclist crossing road markings seen from above" width="800" height="1000" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1501595032458-9432edb2dbbf?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NXx8Y3ljbGlzdCUyMGNpdHl8ZW58MXwxfHx8MTc5MTMyMTk1OXww&ixlib=rb-4.1.0&auto=format&fit=crop&w=270&q=60" alt="A cyclist crossing road markings seen from above" width="800" height="1000" loading="lazy">
         <div class="sh-text"><span class="m-badge">Cities</span><h3 class="m-text-4">Two Wheels</h3><p class="m-text-5">with Jonas Berg · 33 episodes</p></div>
       </article></li>
       <li class="sh-cell"><article class="sh-tile m-surface-2">
-        <img src="https://images.unsplash.com/photo-1641756570864-dce8323a9147?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTB8fHVuZGVyd2F0ZXIlMjBvY2VhbnxlbnwxfDF8fHwxNzkxMzIxOTU5fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=400&q=60" alt="A deep blue wave seen from just below the surface" width="800" height="1000" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1641756570864-dce8323a9147?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTB8fHVuZGVyd2F0ZXIlMjBvY2VhbnxlbnwxfDF8fHwxNzkxMzIxOTU5fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=270&q=60" alt="A deep blue wave seen from just below the surface" width="800" height="1000" loading="lazy">
         <div class="sh-text"><span class="m-badge">Oceans</span><h3 class="m-text-4">The Deep End</h3><p class="m-text-5">with Kai Moana · 19 episodes</p></div>
       </article></li>
       <li class="sh-cell"><article class="sh-tile m-surface-3">
-        <img src="https://images.unsplash.com/photo-1645523906695-d33575166412?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8dmlueWwlMjByZWNvcmQlMjBwbGF5ZXJ8ZW58MXwxfHx8MTc5MTMyMTk2MHww&ixlib=rb-4.1.0&auto=format&fit=crop&w=400&q=60" alt="A red vinyl record spinning on a turntable" width="800" height="1000" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1645523906695-d33575166412?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8dmlueWwlMjByZWNvcmQlMjBwbGF5ZXJ8ZW58MXwxfHx8MTc5MTMyMTk2MHww&ixlib=rb-4.1.0&auto=format&fit=crop&w=270&q=60" alt="A red vinyl record spinning on a turntable" width="800" height="1000" loading="lazy">
         <div class="sh-text"><span class="m-badge">Music</span><h3 class="m-text-4">Side B</h3><p class="m-text-5">with Ravi Menon · 52 episodes</p></div>
       </article></li>
       <li class="sh-cell"><article class="sh-tile sh-tile--light">
-        <img src="https://images.unsplash.com/photo-1632053123075-48adab29994c?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8Y2hlc3MlMjBib2FyZHxlbnwxfDF8fHwxNzkxMzIxOTYxfDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=400&q=60" alt="Chess pieces mid-game on a red and white board" width="800" height="1000" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1632053123075-48adab29994c?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8Y2hlc3MlMjBib2FyZHxlbnwxfDF8fHwxNzkxMzIxOTYxfDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=270&q=60" alt="Chess pieces mid-game on a red and white board" width="800" height="1000" loading="lazy">
         <div class="sh-text"><span class="m-badge">Games</span><h3 class="m-text-4">Opening Moves</h3><p class="m-text-5">with Vera Lind · 15 episodes</p></div>
       </article></li>
     </ul>
@@ -1062,14 +1130,14 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <h2 class="m-text-3" data-8b-motion="rise" data-8b-split="lines">1,200 authors, one rule: be curious out loud</h2>
     <p class="m-text-6">Engineers, bakers, astronomers and one retired lighthouse keeper. Nobody here was trained to broadcast, and that is the point.</p>
   </div>
-  <ul class="au-grid" data-8b-items=":scope > li" data-8b-fixed="7">
-    <li class="au-card"><img class="m-avatar au-face" src="https://images.unsplash.com/photo-1705645930353-0e335311ef20?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8aGVhZHNob3QlMjBtYW4lMjBzbWlsaW5nfGVufDF8MXx8fDE3OTEzMjE5MzZ8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=260&h=260&q=60" alt="Dan Ferro smiling, in a blue shirt" width="500" height="500" loading="lazy"><h3 class="m-text-4">Dan Ferro</h3><p class="m-text-5 au-show">Small Bridges</p><p class="m-text-5">Former structural engineer. Still spends his holidays under bridges.</p></li>
-    <li class="au-card"><img class="m-avatar au-face au-face--high" src="https://images.unsplash.com/photo-1790575188078-ccf27d081965?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTd8fGhlYWRzaG90JTIwd29tYW4lMjBsYXVnaGluZ3xlbnwxfDF8fHwxNzkxMzIxOTM2fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=240&q=60" alt="Aya Mori laughing" width="500" height="889" loading="lazy"><h3 class="m-text-4">Aya Mori</h3><p class="m-text-5 au-show">Night Kitchen</p><p class="m-text-5">Bakes from midnight to six and records whatever the dough teaches her.</p></li>
-    <li class="au-card"><img class="m-avatar au-face" src="https://images.unsplash.com/photo-1761980958548-7babac83ef3d?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8N3x8aGVhZHNob3QlMjBtYW4lMjBzbWlsaW5nfGVufDF8MXx8fDE3OTEzMjE5MzZ8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=230&h=230&q=60" alt="Sam Achebe smiling in a collared shirt" width="500" height="500" loading="lazy"><h3 class="m-text-4">Sam Achebe</h3><p class="m-text-5 au-show">Odd Orbits</p><p class="m-text-5">Planetarium guide who reads old star charts for fun.</p></li>
-    <li class="au-card"><img class="m-avatar au-face" src="https://images.unsplash.com/photo-1714462396046-29272a3cb549?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8cG9ydHJhaXQlMjBwZXJzb24lMjBzdHVkaW8lMjBsaWdodHxlbnwxfDF8fHwxNzkxMzIxOTE2fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=210&h=210&q=60" alt="Priya Nair in a green shirt" width="500" height="500" loading="lazy"><h3 class="m-text-4">Priya Nair</h3><p class="m-text-5 au-show">Leaf Talk</p><p class="m-text-5">Botanist with 140 plants and a name for each of them.</p></li>
-    <li class="au-card"><img class="m-avatar au-face" src="https://images.unsplash.com/photo-1636486183541-83634a8dc9a7?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8cG9ydHJhaXQlMjBwZXJzb24lMjBzdHVkaW8lMjBsaWdodHxlbnwxfDF8fHwxNzkxMzIxOTE2fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=230&h=230&q=60" alt="Jonas Berg with long red hair" width="500" height="500" loading="lazy"><h3 class="m-text-4">Jonas Berg</h3><p class="m-text-5 au-show">Two Wheels</p><p class="m-text-5">Bike courier turned city planner, still faster than the bus.</p></li>
-    <li class="au-card"><img class="m-avatar au-face" src="https://images.unsplash.com/photo-1780472872612-269d68330229?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NXx8c21pbGluZyUyMHBvcnRyYWl0JTIwY29sb3JmdWwlMjBiYWNrZ3JvdW5kfGVufDF8MXx8fDE3OTEzMjE5MTV8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=240&h=240&q=60" alt="Ravi Menon smiling in a colourful scarf" width="500" height="500" loading="lazy"><h3 class="m-text-4">Ravi Menon</h3><p class="m-text-5 au-show">Side B</p><p class="m-text-5">Record collector who only plays the songs nobody asked for.</p></li>
-    <li class="au-card au-card--more"><a class="au-face au-more" href="#submit"><span class="m-text-7 au-more__num">+1,194</span><span class="m-text-5 au-more__label">authors and a chair for you</span></a></li>
+  <ul class="au-grid" data-8b-items data-8b-box="authors-grid@section" data-8b-fixed="7">
+    <li class="au-card"><img class="m-avatar au-face" data-8b-box="authors-face" src="https://images.unsplash.com/photo-1705645930353-0e335311ef20?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8aGVhZHNob3QlMjBtYW4lMjBzbWlsaW5nfGVufDF8MXx8fDE3OTEzMjE5MzZ8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=210&h=210&q=60" alt="Dan Ferro smiling, in a blue shirt" width="500" height="500" loading="lazy"><h3 class="m-text-4">Dan Ferro</h3><p class="m-text-5 au-show">Small Bridges</p><p class="m-text-5">Former structural engineer. Still spends his holidays under bridges.</p></li>
+    <li class="au-card"><img class="m-avatar au-face au-face--high" data-8b-box="authors-face" src="https://images.unsplash.com/photo-1790575188078-ccf27d081965?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTd8fGhlYWRzaG90JTIwd29tYW4lMjBsYXVnaGluZ3xlbnwxfDF8fHwxNzkxMzIxOTM2fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=210&q=60" alt="Aya Mori laughing" width="500" height="889" loading="lazy"><h3 class="m-text-4">Aya Mori</h3><p class="m-text-5 au-show">Night Kitchen</p><p class="m-text-5">Bakes from midnight to six and records whatever the dough teaches her.</p></li>
+    <li class="au-card"><img class="m-avatar au-face" data-8b-box="authors-face" src="https://images.unsplash.com/photo-1761980958548-7babac83ef3d?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8N3x8aGVhZHNob3QlMjBtYW4lMjBzbWlsaW5nfGVufDF8MXx8fDE3OTEzMjE5MzZ8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=210&h=210&q=60" alt="Sam Achebe smiling in a collared shirt" width="500" height="500" loading="lazy"><h3 class="m-text-4">Sam Achebe</h3><p class="m-text-5 au-show">Odd Orbits</p><p class="m-text-5">Planetarium guide who reads old star charts for fun.</p></li>
+    <li class="au-card"><img class="m-avatar au-face" data-8b-box="authors-face" src="https://images.unsplash.com/photo-1714462396046-29272a3cb549?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8cG9ydHJhaXQlMjBwZXJzb24lMjBzdHVkaW8lMjBsaWdodHxlbnwxfDF8fHwxNzkxMzIxOTE2fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=210&h=210&q=60" alt="Priya Nair in a green shirt" width="500" height="500" loading="lazy"><h3 class="m-text-4">Priya Nair</h3><p class="m-text-5 au-show">Leaf Talk</p><p class="m-text-5">Botanist with 140 plants and a name for each of them.</p></li>
+    <li class="au-card"><img class="m-avatar au-face" data-8b-box="authors-face" src="https://images.unsplash.com/photo-1636486183541-83634a8dc9a7?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8cG9ydHJhaXQlMjBwZXJzb24lMjBzdHVkaW8lMjBsaWdodHxlbnwxfDF8fHwxNzkxMzIxOTE2fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=210&h=210&q=60" alt="Jonas Berg with long red hair" width="500" height="500" loading="lazy"><h3 class="m-text-4">Jonas Berg</h3><p class="m-text-5 au-show">Two Wheels</p><p class="m-text-5">Bike courier turned city planner, still faster than the bus.</p></li>
+    <li class="au-card"><img class="m-avatar au-face" data-8b-box="authors-face" src="https://images.unsplash.com/photo-1780472872612-269d68330229?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NXx8c21pbGluZyUyMHBvcnRyYWl0JTIwY29sb3JmdWwlMjBiYWNrZ3JvdW5kfGVufDF8MXx8fDE3OTEzMjE5MTV8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=210&h=210&q=60" alt="Ravi Menon smiling in a colourful scarf" width="500" height="500" loading="lazy"><h3 class="m-text-4">Ravi Menon</h3><p class="m-text-5 au-show">Side B</p><p class="m-text-5">Record collector who only plays the songs nobody asked for.</p></li>
+    <li class="au-card au-card--more"><a class="au-face au-more" data-8b-box="authors-face" href="#submit"><span class="m-text-7 au-more__num">+1,194</span><span class="m-text-5 au-more__label">authors and a chair for you</span></a></li>
   </ul>
 </section>
 <!-- studio: a free recording studio for authors: heading, text, button, two photos and four fact tiles -->
@@ -1081,7 +1149,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   </div>
   <figure class="st-photo st-photo--main"><img src="https://images.unsplash.com/photo-1621542864146-46c51689f19f?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8M3x8cmVjb3JkaW5nJTIwYm9vdGglMjBhY291c3RpYyUyMHBhbmVsc3xlbnwxfDB8fHwxNzkxMzIxOTc4fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=770&q=60" alt="A small recording booth with black foam panels, a red floor and a microphone on a stand" width="1600" height="1067" loading="lazy"></figure>
   <figure class="st-photo st-photo--side"><img src="https://images.unsplash.com/photo-1638389745870-20140b3d4237?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OHx8bWFuJTIwaGVhZHBob25lcyUyMG1pY3JvcGhvbmUlMjBwb2RjYXN0fGVufDF8MHx8fDE3OTEzMjE4OTZ8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=700&q=60" alt="A host in headphones reading from a script at the microphone" width="1000" height="668" loading="lazy"></figure>
-  <ul class="st-facts" data-8b-items=":scope > li">
+  <ul class="st-facts" data-8b-items>
     <li class="st-fact st-fact--white" data-8b-motion="echo"><h3 class="m-text-4">Two rooms</h3><p class="m-text-5">A booth for two and a table for six.</p></li>
     <li class="st-fact m-surface-2" data-8b-motion="echo"><h3 class="m-text-4">Open six days</h3><p class="m-text-5">Monday to Saturday, 9:00 to 21:00.</p></li>
     <li class="st-fact m-surface-3" data-8b-motion="echo"><h3 class="m-text-4">The gear</h3><p class="m-text-5">Four microphones, a mixer and someone who knows the mixer.</p></li>
@@ -1095,14 +1163,14 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <p class="m-text-6">We take about one show in five. Not for polish: for curiosity you can hear.</p>
     <a data-8b-placeholder="email" class="m-btn" href="mailto:pitch@gabble.example"><span class="m-btn__disc" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span><span class="m-btn__label">Send a pilot</span></a>
   </div>
-  <div class="sb-path">
+  <div class="sb-path" data-8b-box="submit-path@section">
     <svg class="sb-line" viewBox="0 0 1200 160" aria-hidden="true"><path pathLength="1" d="M-20 80C80 80 140 80 200 80C320 80 440 80 445 50C450 20 395 15 385 40C375 65 410 90 460 85C520 80 560 80 600 80C720 80 840 80 845 50C850 20 795 15 785 40C775 65 810 90 860 85C920 80 960 80 1000 80C1080 80 1160 80 1220 80"/></svg>
     <span class="sb-rail" aria-hidden="true"></span>
     <span class="sb-marker" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 6l6 6-6 6M12 6l6 6-6 6"/></svg></span>
-    <ol class="sb-steps" data-8b-items=":scope > li" data-8b-fixed="3">
-      <li class="sb-step"><span class="sb-num" aria-hidden="true"><span class="sb-fill"></span><span class="m-text-7 sb-digit">1</span></span><div class="sb-text"><h3 class="m-text-7">Send a pilot</h3><p class="m-text">One episode, any length, recorded on whatever you have. A phone is fine.</p></div></li>
-      <li class="sb-step"><span class="sb-num" aria-hidden="true"><span class="sb-fill"></span><span class="m-text-7 sb-digit">2</span></span><div class="sb-text"><h3 class="m-text-7">We listen to all of it</h3><p class="m-text">Two editors listen within ten days and write back either way, with notes.</p></div></li>
-      <li class="sb-step"><span class="sb-num" aria-hidden="true"><span class="sb-fill"></span><span class="m-text-7 sb-digit">3</span></span><div class="sb-text"><h3 class="m-text-7">Launch together</h3><p class="m-text">Studio time, artwork, a producer for the first season and 70% of Plus income.</p></div></li>
+    <ol class="sb-steps" data-8b-items data-8b-fixed="3">
+      <li class="sb-step" data-8b-box="submit-step" style="--submit-at: .1375"><span class="sb-num" aria-hidden="true"><span class="sb-fill"></span><span class="m-text-7 sb-digit">1</span></span><div class="sb-text"><h3 class="m-text-7">Send a pilot</h3><p class="m-text">One episode, any length, recorded on whatever you have. A phone is fine.</p></div></li>
+      <li class="sb-step" data-8b-box="submit-step" style="--submit-at: .5"><span class="sb-num" aria-hidden="true"><span class="sb-fill"></span><span class="m-text-7 sb-digit">2</span></span><div class="sb-text"><h3 class="m-text-7">We listen to all of it</h3><p class="m-text">Two editors listen within ten days and write back either way, with notes.</p></div></li>
+      <li class="sb-step" data-8b-box="submit-step" style="--submit-at: .8625"><span class="sb-num" aria-hidden="true"><span class="sb-fill"></span><span class="m-text-7 sb-digit">3</span></span><div class="sb-text"><h3 class="m-text-7">Launch together</h3><p class="m-text">Studio time, artwork, a producer for the first season and 70% of Plus income.</p></div></li>
     </ol>
   </div>
 </section>
@@ -1114,7 +1182,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   </div>
   <div class="lv-stage">
     <figure class="lv-photo"><img src="https://images.unsplash.com/photo-1677344297888-81f04aa12a60?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTR8fGF1ZGllbmNlJTIwc21hbGwlMjB0aGVhdGVyJTIwc3RhZ2V8ZW58MXwwfHx8MTc5MTMyMTk3OXww&ixlib=rb-4.1.0&auto=format&fit=crop&w=890&q=60" alt="A theatre audience laughing in their seats, in black and white" width="1600" height="1067" loading="lazy"></figure>
-    <ul class="lv-list" data-8b-items=":scope > li">
+    <ul class="lv-list" data-8b-items>
       <li class="lv-row" data-8b-motion="echo"><time class="lv-date" datetime="2026-11-14"><span class="m-text-4">14</span><span class="m-text-5">Nov</span></time><div class="lv-what"><h3 class="m-text-4">Small Bridges + Night Kitchen</h3><p class="m-text-5">Lisbon · The Lantern Room</p></div><a class="m-link" href="/live/lisbon-november"><span class="m-link__label">Tickets</span><span class="m-link__disc" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a></li>
       <li class="lv-row" data-8b-motion="echo"><time class="lv-date" datetime="2026-11-29"><span class="m-text-4">29</span><span class="m-text-5">Nov</span></time><div class="lv-what"><h3 class="m-text-4">Odd Orbits, under a real sky</h3><p class="m-text-5">Porto · Garage Nine</p></div><a class="m-link" href="/live/porto-november"><span class="m-link__label">Tickets</span><span class="m-link__disc" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a></li>
       <li class="lv-row" data-8b-motion="echo"><time class="lv-date" datetime="2026-12-06"><span class="m-text-4">6</span><span class="m-text-5">Dec</span></time><div class="lv-what"><h3 class="m-text-4">Side B: the vinyl night</h3><p class="m-text-5">Madrid · Sala Norte</p></div><a class="m-link" href="/live/madrid-december"><span class="m-link__label">Tickets</span><span class="m-link__disc" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a></li>
@@ -1124,20 +1192,20 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 </section>
 <!-- letters: a pinned chat of three voice notes from listeners and three replies from shows (animation: scene:letters) -->
 <section id="letters" data-8b-section="letters">
-  <div class="lt-grid">
+  <div class="lt-grid" data-8b-box="letters-grid@section">
     <div class="lt-head">
       <h2 class="m-text-3">Ask a show anything</h2>
       <p class="m-text-6">Leave a voice note in the app, up to a minute long. Every Friday the hosts answer the best ones on air, name and city included.</p>
       <a class="m-btn-3" href="/voice-note"><span class="m-btn__disc" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span><span class="m-btn__label">Send a voice note</span></a>
     </div>
     <div class="lt-window">
-      <ol class="lt-thread" data-8b-items=":scope > li">
-        <li class="lt-msg lt-msg--in"><span class="lt-note" aria-hidden="true"><span class="lt-play"></span><span class="lt-wave"></span></span><p class="m-text">Why do some bridges sing and others don’t?</p><p class="m-text-5 lt-from">Marta, Ghent · 0:14</p></li>
-        <li class="lt-msg lt-msg--out"><p class="m-text">Shape and wind. Episode 41, minute twelve: we tuned one.</p><p class="m-text-5 lt-from">Small Bridges</p></li>
-        <li class="lt-msg lt-msg--in"><span class="lt-note" aria-hidden="true"><span class="lt-play"></span><span class="lt-wave"></span></span><p class="m-text">Can I bake sourdough at night without waking anyone?</p><p class="m-text-5 lt-from">Theo, Leeds · 0:09</p></li>
-        <li class="lt-msg lt-msg--out"><p class="m-text">Yes. Swap the mixer for your hands and a towel over the bowl.</p><p class="m-text-5 lt-from">Night Kitchen</p></li>
-        <li class="lt-msg lt-msg--in"><span class="lt-note" aria-hidden="true"><span class="lt-play"></span><span class="lt-wave"></span></span><p class="m-text">What is the smallest moon we know of?</p><p class="m-text-5 lt-from">Inês, Porto · 0:11</p></li>
-        <li class="lt-msg lt-msg--out"><p class="m-text">Still argued about. Friday’s episode is the argument.</p><p class="m-text-5 lt-from">Odd Orbits</p></li>
+      <ol class="lt-thread" data-8b-items>
+        <li class="lt-msg lt-msg--in" data-8b-box="letters-msg"><span class="lt-note" aria-hidden="true"><span class="lt-play"></span><span class="lt-wave"></span></span><p class="m-text">Why do some bridges sing and others don’t?</p><p class="m-text-5 lt-from">Marta, Ghent · 0:14</p></li>
+        <li class="lt-msg lt-msg--out" data-8b-box="letters-msg"><p class="m-text">Shape and wind. Episode 41, minute twelve: we tuned one.</p><p class="m-text-5 lt-from">Small Bridges</p></li>
+        <li class="lt-msg lt-msg--in" data-8b-box="letters-msg"><span class="lt-note" aria-hidden="true"><span class="lt-play"></span><span class="lt-wave"></span></span><p class="m-text">Can I bake sourdough at night without waking anyone?</p><p class="m-text-5 lt-from">Theo, Leeds · 0:09</p></li>
+        <li class="lt-msg lt-msg--out" data-8b-box="letters-msg"><p class="m-text">Yes. Swap the mixer for your hands and a towel over the bowl.</p><p class="m-text-5 lt-from">Night Kitchen</p></li>
+        <li class="lt-msg lt-msg--in" data-8b-box="letters-msg"><span class="lt-note" aria-hidden="true"><span class="lt-play"></span><span class="lt-wave"></span></span><p class="m-text">What is the smallest moon we know of?</p><p class="m-text-5 lt-from">Inês, Porto · 0:11</p></li>
+        <li class="lt-msg lt-msg--out" data-8b-box="letters-msg"><p class="m-text">Still argued about. Friday’s episode is the argument.</p><p class="m-text-5 lt-from">Odd Orbits</p></li>
       </ol>
     </div>
   </div>
@@ -1148,7 +1216,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <h2 class="m-text-3" data-8b-motion="rise" data-8b-split="lines">Questions people ask before they press play</h2>
     <p class="m-text-6">Anything else goes to the inbox below, and a person answers.</p>
   </div>
-  <div class="fq-list" data-8b-items=":scope > details">
+  <div class="fq-list" data-8b-items>
     <details class="fq-item" data-8b-motion="echo"><summary><span class="m-text-4">Is Gabble free to listen to?</span><span class="m-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary><p class="m-text">Yes. Every show outside Plus is free, in our app and in any podcast app, with one short sponsor message per episode at most.</p></details>
     <details class="fq-item" data-8b-motion="echo"><summary><span class="m-text-4">What does Plus cost?</span><span class="m-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary><p class="m-text">Four euros a month or forty a year. The first month is free and you can cancel in two taps.</p></details>
     <details class="fq-item" data-8b-motion="echo"><summary><span class="m-text-4">How do authors get paid?</span><span class="m-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary><p class="m-text">Seventy percent of Plus income goes to authors, split by minutes listened, paid every month. Free shows share sponsor income the same way.</p></details>
@@ -1162,7 +1230,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <h2 class="m-text-3">Say hello</h2>
     <p class="m-text-6">Press, partnerships and pitches all land in the same inbox. We answer within two working days.</p>
   </div>
-  <ul class="ct-bands" data-8b-items=":scope > li">
+  <ul class="ct-bands" data-8b-items>
     <li class="ct-band m-surface fx-echo" style="--contact-li-ct-band-translate-from: -70%; --contact-span-m-text-7-translate-from: -120px"><a data-8b-placeholder="email" href="mailto:hello@gabble.example"><span class="m-text-4 ct-label">Write</span><span class="m-text-7 ct-value">hello@gabble.example</span><span class="m-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a></li>
     <li class="ct-band m-surface-2 fx-echo" style="--contact-li-ct-band-translate-from: 70%; --contact-span-m-text-7-translate-from: 120px"><a data-8b-placeholder="phone" href="tel:+351210000000"><span class="m-text-4 ct-label">Call</span><span class="m-text-7 ct-value">+351 21 000 0000</span><span class="m-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a></li>
     <li class="ct-band m-surface-3 fx-echo" style="--contact-li-ct-band-translate-from: -70%; --contact-span-m-text-7-translate-from: -120px"><a data-8b-placeholder="map" href="https://maps.google.com/?q=Lisbon"><span class="m-text-4 ct-label">Visit</span><span class="m-text-7 ct-value">Example Street 1, Lisbon</span><span class="m-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a></li>
@@ -1195,89 +1263,82 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <a class="m-link" href="/privacy"><span class="m-link__label">Privacy</span><span class="m-link__disc" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a>
   </div>
 </footer>
-<script data-8b-part="section-script:nav">
-(() => {
-  const nav = document.getElementById('nav');
-  const panel = document.getElementById('nav-panel');
-  const openButton = nav.querySelector('.nav-menu');
-  const closeButton = nav.querySelector('.nav-close');
-  let last = scrollY, travel = 0;
-  const onScroll = () => {
-    const y = scrollY, d = y - last;
-    last = y;
-    if (!panel.hidden) return;
-    if (y < 120) { travel = 0; nav.classList.remove('is-hidden'); return; }
-    travel = Math.sign(d) === Math.sign(travel) ? travel + d : d;
-    if (travel > 24) nav.classList.add('is-hidden');
-    else if (travel < -24) nav.classList.remove('is-hidden');
-  };
-  addEventListener('scroll', onScroll, { passive: true });
-  nav.addEventListener('focusin', () => nav.classList.remove('is-hidden'));
-  const setOpen = open => {
-    panel.hidden = !open;
-    openButton.setAttribute('aria-expanded', String(open));
-    if (open) { nav.classList.remove('is-hidden'); window.motionKit?.wheel?.stop(); panel.querySelector('input')?.focus(); }
-    else { window.motionKit?.wheel?.start(); openButton.focus(); }
-  };
-  openButton.addEventListener('click', () => setOpen(true));
-  closeButton.addEventListener('click', () => setOpen(false));
-  panel.addEventListener('keydown', event => { if (event.key === 'Escape') setOpen(false); });
-  panel.querySelectorAll('.nav-links a, .nav-panel__foot a').forEach(link => link.addEventListener('click', () => { panel.hidden = true; openButton.setAttribute('aria-expanded', 'false'); window.motionKit?.wheel?.start(); }));
-})();
-</script>
 
-<script data-8b-part="motion-kit">
+<script data-8b-part="8b">
 (() => {
-const live = document.documentElement.hasAttribute('data-8b-live');
+const root = document.documentElement;
+const live = matchMedia('(prefers-reduced-motion: no-preference)').matches
+&& CSS.supports('animation-timeline: view()') && CSS.supports('order: sibling-index()');
+const ready = fn => document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn, { once: true }) : fn();
+const sheet = css => { const s = new CSSStyleSheet(); s.replaceSync(css); document.adoptedStyleSheets = [...document.adoptedStyleSheets, s]; };
+const guard = (name, fn) => { try { fn(); } catch (error) { console.error(`[8b] ${name} failed`, error); } };
 const measures = new Set();
 let queued = false;
-const run = fn => { try { fn(); } catch (error) { console.error('[motion-kit] measure failed', error); } };
-const remeasure = () => {
-if (queued) return;
-queued = true;
-requestAnimationFrame(() => { queued = false; measures.forEach(run); realign(); });
-};
-const realign = () => document.getAnimations().forEach(animation => {
-if (animation.timeline && animation.timeline !== document.timeline && animation.playState === 'running') { animation.pause(); animation.play(); }
-});
-window.motionKit = {
-live,
-box(element) {
+const measure = fn => { measures.add(fn); guard('measure', fn); };
+const remeasure = () => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; measures.forEach(fn => guard('measure', fn)); }); };
+const box = element => {
 if (!(element instanceof HTMLElement)) { const r = element.getBoundingClientRect(); return { x: r.left + scrollX, y: r.top + scrollY, w: r.width, h: r.height }; }
 let x = 0, y = 0, node = element;
 while (node) { x += node.offsetLeft; y += node.offsetTop; node = node.offsetParent; }
 return { x, y, w: element.offsetWidth, h: element.offsetHeight };
-},
-set(element, vars) { for (const [name, value] of Object.entries(vars)) element.style.setProperty(name, String(value)); },
-measure(fn) { if (!live) return; measures.add(fn); run(fn); },
-scene(id, fn) {
-if (!live) return;
-try { fn(); } catch (error) {
-console.error(`[motion-kit] scene ${id} failed; its section stays static`, error);
-document.querySelector(`style[data-8b-part="scene:${id}"]`)?.setAttribute('media', 'not all');
-}
-}
 };
-if (!live) { window.motionReady = Promise.resolve(); return; }
-const number = () => document.querySelectorAll('[data-8b-items]').forEach(group => {
-let items;
-try { items = [...group.querySelectorAll(group.getAttribute('data-8b-items'))]; } catch { return; }
-items.forEach((item, index) => { item.style.setProperty('--i', index); item.style.setProperty('--n', items.length); });
-});
-number();
-measures.add(number);
-requestAnimationFrame(realign);
+let settled;
+window.motionReady = new Promise(resolve => { settled = resolve; });
+
+ready(() => {
+if (live) guard('copies', () => document.querySelectorAll('[data-8b-copies]').forEach(element => {
+const [count, mode] = element.getAttribute('data-8b-copies').trim().split(/\s+/);
+const n = Math.max(0, parseInt(count, 10) || 0);
+const sources = mode === 'children' ? [...element.children] : [element];
+const clean = copy => {
+copy.removeAttribute('data-8b-copies');
+copy.setAttribute('aria-hidden', 'true');
+copy.setAttribute('inert', '');
+copy.classList.add('is-copy');
+[copy, ...copy.querySelectorAll('[id]')].forEach(node => node.removeAttribute('id'));
+[copy, ...copy.querySelectorAll('[data-8b-box]')].forEach(node => node.removeAttribute('data-8b-box'));
+copy.querySelectorAll('img').forEach(img => { img.alt = ''; img.removeAttribute('fetchpriority'); });
+if (copy.tagName === 'IMG') { copy.alt = ''; copy.removeAttribute('fetchpriority'); }
+};
+sources.forEach(source => { source.style.setProperty('--copy', 0); source.style.setProperty('--copies', n); });
+let anchor = element;
+for (let k = 1; k <= n; k++) {
+const made = sources.map(source => { const copy = source.cloneNode(true); clean(copy); copy.style.setProperty('--copy', k); return copy; });
+if (mode === 'children') element.append(...made);
+else { anchor.after(made[0]); anchor = made[0]; }
+}
+}));
+
 new ResizeObserver(remeasure).observe(document.body);
-document.fonts?.ready.then(remeasure);
+document.fonts.ready.then(remeasure);
 addEventListener('load', remeasure);
-window.motionReady = (document.fonts?.ready ?? Promise.resolve()).then(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-})();
-(() => {
-const kit = window.motionKit;
-if (!kit.live || !matchMedia('(pointer: fine)').matches) return;
-let target = scrollY, current = scrollY, last = 0, running = false, paused = false;
+
+guard('box', () => {
+const boxes = [...document.querySelectorAll('[data-8b-box]')];
+measure(() => {
+const writes = [[root, '--doc-h', root.scrollHeight + 'px']], bases = new Map();
+for (const element of boxes) {
+const section = element.closest('[data-8b-section]') || root;
+if (!bases.has(section)) bases.set(section, box(section));
+const own = box(element), base = bases.get(section);
+const values = { x: own.x - base.x, y: own.y - base.y, px: own.x, py: own.y, w: own.w, h: own.h, cw: element.clientWidth, ch: element.clientHeight, sw: element.scrollWidth, sh: element.scrollHeight };
+for (const token of element.getAttribute('data-8b-box').trim().split(/\s+/)) {
+const [name, where] = token.split('@');
+const target = where === 'section' ? section : where === 'html' ? root : element;
+for (const [key, value] of Object.entries(values)) {
+const rounded = Math.round(value * 100) / 100;
+writes.push([target, `--${name}-${key}`, rounded + 'px'], [target, `--${name}-${key}-n`, rounded]);
+}
+}
+}
+for (const [target, name, value] of writes) target.style.setProperty(name, value);
+});
+});
+
+if (live && matchMedia('(pointer: fine)').matches) guard('wheel', () => {
+let target = scrollY, current = scrollY, last = 0, running = false;
 const inner = (node, dy) => {
-for (; node && node !== document.body && node !== document.documentElement; node = node.parentElement) {
+for (; node && node !== document.body && node !== root; node = node.parentElement) {
 if (!/(auto|scroll)/.test(getComputedStyle(node).overflowY) || node.scrollHeight <= node.clientHeight) continue;
 if (dy > 0 ? node.scrollTop + node.clientHeight < node.scrollHeight - 1 : node.scrollTop > 0) return true;
 }
@@ -1291,50 +1352,35 @@ scrollTo({ top: current, behavior: 'instant' });
 if (current !== target) requestAnimationFrame(step); else running = false;
 };
 addEventListener('wheel', event => {
-if (paused || event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY) || inner(event.target, event.deltaY)) return;
+if (event.ctrlKey || document.querySelector(':popover-open') || Math.abs(event.deltaX) > Math.abs(event.deltaY) || inner(event.target, event.deltaY)) return;
 event.preventDefault();
 if (!running) target = current = scrollY;
 const unit = event.deltaMode === 1 ? 40 : event.deltaMode === 2 ? innerHeight : 1;
-target = Math.max(0, Math.min(document.documentElement.scrollHeight - innerHeight, target + event.deltaY * unit * 0.95));
+target = Math.max(0, Math.min(root.scrollHeight - innerHeight, target + event.deltaY * unit * 0.95));
 if (!running) { running = true; last = performance.now(); requestAnimationFrame(step); }
 }, { passive: false });
-kit.wheel = { stop() { paused = true; }, start() { paused = false; } };
-})();
-(() => {
-const kit = window.motionKit;
-if (!kit.live) return;
-const at = element => {
-const own = /^(\d{1,3}(?:\.\d+)?)%$/.exec((element.getAttribute('data-8b-enter') || '').trim());
-return own && +own[1] <= 100 ? own[1] / 100 : 0.88;
-};
-let pending = [...document.querySelectorAll('[data-8b-motion]')].map(element => ({ element, y: 0, at: at(element) }));
-let queued = false;
-const check = () => {
-queued = false;
-pending = pending.filter(item => {
-if (item.y > scrollY + innerHeight * item.at) return true;
-item.element.classList.add('is-in');
-return false;
 });
+
+if (live) guard('enter', () => {
+const at = element => { const own = parseFloat(element.getAttribute('data-8b-enter')); return own >= 0 && own <= 100 ? own / 100 : 0.88; };
+let pending = [...document.querySelectorAll('[data-8b-motion]')].map(element => ({ element, y: 0, at: at(element), back: /\btoggle\b/.test(element.getAttribute('data-8b-enter')) }));
+let checking = false;
+const check = () => {
+checking = false;
+pending = pending.filter(item => { const out = item.y >= scrollY + innerHeight * item.at; item.element.classList.toggle('is-in', !out); return out || item.back; });
 };
-const queue = () => { if (!queued) { queued = true; requestAnimationFrame(check); } };
-kit.measure(() => { pending.forEach(item => { item.y = kit.box(item.element).y; }); queue(); });
+const queue = () => { if (!checking) { checking = true; requestAnimationFrame(check); } };
+measure(() => { pending.forEach(item => { item.y = box(item.element).y; }); queue(); });
 addEventListener('scroll', queue, { passive: true });
-})();
-(() => {
-const kit = window.motionKit;
-if (!kit.live) return;
-const sheet = new CSSStyleSheet();
-sheet.replaceSync('.line{display:block;overflow:clip;padding-block:.12em;margin-block:-.12em}.line:not(:last-child){margin-bottom:0}.line+.line{margin-top:-.24em}.line+.line>.line__in{text-indent:0}:where(h1,h2,h3,h4,h5,h6,p,div,blockquote,figcaption,dd,dt):where([data-8b-split="lines"]:has(>.line)){display:flow-root}.line__in{display:block}.kit-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}');
-document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
-const sources = new WeakMap(), widths = new WeakMap();
-const graphemes = typeof Intl.Segmenter === 'function'
-? text => [...new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(text)].map(part => part.segment)
-: text => [...text];
+});
+
+if (live) guard('split', () => {
+sheet('[data-8b-split=lines]>.line{display:block;overflow:clip;padding-block:.12em;margin-block:-.12em}[data-8b-split=lines]>.line:not(:last-child){margin-bottom:0}[data-8b-split=lines]>.line+.line{margin-top:-.24em}.line+.line>.line__in{text-indent:0}:where(h1,h2,h3,h4,h5,h6,p,div,blockquote,figcaption,dd,dt):where([data-8b-split="lines"]:has(>.line)){display:flow-root}.line__in{display:block}.kit-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}');
+const sources = new WeakMap(), widths = new WeakMap(), segmenter = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
 const span = (className, text) => { const element = document.createElement('span'); element.className = className; if (text != null) element.textContent = text; return element; };
 const split = element => {
-const mode = element.getAttribute('data-8b-split');
-if (sources.has(element)) element.innerHTML = sources.get(element); else sources.set(element, element.innerHTML);
+const mode = element.getAttribute('data-8b-split'), again = sources.has(element);
+if (again) element.innerHTML = sources.get(element); else sources.set(element, element.innerHTML);
 const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT), texts = [];
 while (walker.nextNode()) texts.push(walker.currentNode);
 let index = 0;
@@ -1346,11 +1392,8 @@ if (/^\s+$/.test(piece)) { fragment.append(piece); continue; }
 const word = span('w');
 if (mode === 'chars') {
 word.setAttribute('aria-hidden', 'true');
-for (const character of graphemes(piece)) { const c = span('c', character); c.style.setProperty('--i', index++); word.append(c); }
-} else {
-word.textContent = piece;
-if (mode === 'words') word.style.setProperty('--i', index++);
-}
+for (const part of segmenter.segment(piece)) { const c = span('c', part.segment); c.style.setProperty('--i', index++); word.append(c); }
+} else { word.textContent = piece; if (mode === 'words') word.style.setProperty('--i', index++); }
 fragment.append(word);
 }
 node.replaceWith(fragment);
@@ -1361,22 +1404,17 @@ const lines = [];
 let top = null;
 for (const child of [...element.childNodes]) {
 const probe = child.nodeType === 1 ? child : null;
-const at = probe ? probe.getBoundingClientRect().top : top;
-if (probe && (top === null || Math.abs(at - top) > 2)) { lines.push([]); top = at; }
+const y = probe ? probe.getBoundingClientRect().top : top;
+if (probe && (top === null || Math.abs(y - top) > 2)) { lines.push([]); top = y; }
 if (!lines.length) lines.push([]);
 lines.at(-1).push(child);
 }
-lines.forEach((nodes, i) => {
-const line = span('line'), inner = span('line__in');
-line.style.setProperty('--i', i);
-nodes[0].before(line);
-inner.append(...nodes);
-line.append(inner);
-});
+lines.forEach((nodes, i) => { const line = span('line'), inner = span('line__in'); line.style.setProperty('--i', i); nodes[0].before(line); inner.append(...nodes); line.append(inner); });
 index = lines.length;
 widths.set(element, element.clientWidth);
 }
 element.style.setProperty('--n', index);
+if (again) element.getAnimations({ subtree: true }).forEach(animation => { if (animation.timeline === document.timeline) try { animation.finish(); } catch {} });
 };
 const pending = [];
 let busy = false;
@@ -1385,202 +1423,67 @@ if (busy) return;
 const element = pending.shift();
 if (!element) return;
 busy = true;
-setTimeout(() => { try { split(element); } catch (error) { console.error('[motion-kit] split failed', error); } busy = false; drain(); }, 0);
+setTimeout(() => { guard('split', () => split(element)); busy = false; drain(); }, 0);
 };
-const near = new IntersectionObserver(entries => entries.forEach(entry => {
-if (!entry.isIntersecting) return;
-near.unobserve(entry.target);
-pending.push(entry.target);
-drain();
-}), { rootMargin: '100% 0px 100% 0px' });
-(document.fonts?.ready ?? Promise.resolve()).then(() => document.querySelectorAll('[data-8b-split]').forEach(element => near.observe(element)));
-kit.measure(() => document.querySelectorAll('[data-8b-split="lines"]').forEach(element => {
-if (sources.has(element) && widths.get(element) !== element.clientWidth) { pending.push(element); drain(); }
-}));
-})();
-(() => {
-if (!window.motionKit.live) return;
-const sheet = new CSSStyleSheet();
-sheet.replaceSync('[data-8b-off],[data-8b-off]::before,[data-8b-off]::after{animation-play-state:paused!important}');
-document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
-const watch = new IntersectionObserver(entries => entries.forEach(entry => entry.target.toggleAttribute('data-8b-off', !entry.isIntersecting)));
-const watched = new WeakSet();
-const scan = () => document.getAnimations().forEach(animation => {
+const near = new IntersectionObserver(entries => entries.forEach(entry => { if (!entry.isIntersecting) return; near.unobserve(entry.target); pending.push(entry.target); drain(); }), { rootMargin: '100% 0px' });
+document.fonts.ready.then(() => document.querySelectorAll('[data-8b-split]').forEach(element => near.observe(element)));
+measures.add(() => document.querySelectorAll('[data-8b-split="lines"]').forEach(element => { if (sources.has(element) && widths.get(element) !== element.clientWidth) { pending.push(element); drain(); } }));
+});
+
+if (live) guard('loops', () => {
+sheet('[data-8b-off],[data-8b-off]::before,[data-8b-off]::after{animation-play-state:paused!important}');
+const seen = new Set(), loops = new Map(), started = new Set();
+let looking = false;
+const watch = new IntersectionObserver(entries => {
+entries.forEach(entry => entry.isIntersecting ? seen.add(entry.target) : seen.delete(entry.target));
+loops.forEach((section, element) => element.toggleAttribute('data-8b-off', !seen.has(element) && !seen.has(section)));
+});
+const look = animations => animations.forEach(animation => {
 const element = animation.effect?.target;
-if (!element || watched.has(element) || animation.effect.getTiming().iterations !== Infinity || animation.timeline !== document.timeline) return;
-watched.add(element);
-watch.observe(element);
+if (!element || loops.has(element) || animation.timeline !== document.timeline || animation.effect.getTiming().iterations !== Infinity) return;
+const section = element.closest('[data-8b-section],section,header,footer') || element;
+loops.set(element, section); watch.observe(element); watch.observe(section);
 });
-scan();
-addEventListener('load', scan);
-document.addEventListener('animationstart', scan, true);
-})();
-(() => {
-const kit = window.motionKit;
-kit.track = () => {};
-if (!kit.live) return;
-const named = { top: 0, center: 0.5, bottom: 1 };
-const point = text => text.trim().split(/\s+/).map(word => named[word] ?? parseFloat(word) / 100);
-kit.track = (element, start, end, fn) => {
-const [s0, v0] = point(start), [s1, v1] = point(end);
-let queued = false;
-const run = () => {
-queued = false;
-const box = element.getBoundingClientRect(), vh = innerHeight;
-const d0 = box.top + box.height * s0 - vh * v0, d1 = box.top + box.height * s1 - vh * v1;
-fn(d1 === d0 ? (d0 <= 0 ? 1 : 0) : Math.min(1, Math.max(0, -d0 / (d1 - d0))));
+look(document.getAnimations());
+addEventListener('load', () => look(document.getAnimations()));
+document.addEventListener('animationstart', event => {
+started.add(event.target);
+if (!looking) { looking = true; requestAnimationFrame(() => { looking = false; started.forEach(element => look(element.getAnimations({ subtree: true }))); started.clear(); }); }
+}, true);
+});
+
+document.querySelectorAll('[data-8b-bar~="hide"]').forEach(bar => guard('bar', () => {
+let after = 0, last = scrollY, travel = 0, frame = 0;
+measure(() => {
+const value = (bar.getAttribute('data-8b-bar-after') || '0px').trim();
+if (/h$/.test(value)) after = parseFloat(value) * bar.offsetHeight;
+else if (/px$|^\d/.test(value)) after = parseFloat(value);
+else { const element = document.querySelector(value); after = element ? box(element).y + element.offsetHeight - bar.offsetHeight : 0; }
+});
+const update = () => {
+frame = 0;
+const y = scrollY, dy = y - last;
+last = y;
+if (y <= after || document.querySelector(':popover-open')) { bar.removeAttribute('data-8b-hidden'); travel = 0; return; }
+if (Math.sign(dy) !== Math.sign(travel)) travel = 0;
+travel += dy;
+if (travel > 6) bar.setAttribute('data-8b-hidden', '');
+else if (travel < -6) bar.removeAttribute('data-8b-hidden');
 };
-addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(run); } }, { passive: true });
-kit.measure(run);
-};
+addEventListener('scroll', () => { if (!frame) frame = requestAnimationFrame(update); }, { passive: true });
+bar.addEventListener('focusin', () => bar.removeAttribute('data-8b-hidden'));
+update();
+}));
+
+document.addEventListener('click', event => {
+const link = event.target.closest?.('a[href]');
+const open = link?.closest(':popover-open');
+if (open) open.hidePopover();
+});
+
+if (live) document.fonts.ready.then(() => requestAnimationFrame(() => requestAnimationFrame(settled))); else settled();
+});
 })();
-</script>
-<script data-8b-part="scene-script:opening">
-motionKit.scene('opening', () => {
-const opening = document.getElementById('opening');
-  const nav = document.getElementById('nav');
-  if (nav) motionKit.measure(() => motionKit.set(opening, { '--op-nav': nav.offsetHeight + 'px' }));
-});
-</script>
-<script data-8b-part="scene-script:episode">
-motionKit.scene('episode', () => {
-const list = document.querySelector('#episode .ep-script');
-  const paragraphs = [...list.querySelectorAll('blockquote p')];
-  let words = 0;
-  paragraphs.forEach(paragraph => {
-    motionKit.set(paragraph, { '--episode-w0': words });
-    words += paragraph.textContent.trim().split(/\s+/).length;
-  });
-  const total = .25 + .08 * (words - 1);
-  motionKit.set(list, { '--episode-step': .08 / total, '--episode-len': .25 / total });
-});
-</script>
-<script data-8b-part="scene-script:shows">
-motionKit.scene('shows', () => {
-const section = document.getElementById('shows');
-  const stage = section.querySelector('.sh-stage');
-  const track = section.querySelector('.sh-track');
-  section.querySelectorAll('.sh-cell').forEach(cell => {
-    const tile = cell.querySelector('.sh-tile');
-    const colour = getComputedStyle(tile).backgroundColor;
-    [3, 2, 1].forEach(step => {
-      const ghost = document.createElement('span');
-      ghost.className = 'sh-ghost';
-      ghost.setAttribute('aria-hidden', 'true');
-      motionKit.set(ghost, { '--sh-g': step, background: colour });
-      cell.insertBefore(ghost, tile);
-    });
-  });
-  motionKit.measure(() => {
-    const style = getComputedStyle(stage);
-    const inner = stage.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
-    motionKit.set(section, { '--shows-distance': Math.max(0, track.scrollWidth - inner) + 'px' });
-  });
-  let lastY = scrollY, lastTime = performance.now(), settle = 0;
-  motionKit.track(section, 'top 0%', 'bottom 100%', progress => {
-    const now = performance.now(), moved = scrollY - lastY, time = now - lastTime;
-    lastY = scrollY;
-    lastTime = now;
-    if (!moved || !time || progress <= 0 || progress >= 1) return;
-    motionKit.set(track, { '--shows-spread': Math.max(-30, Math.min(30, moved / time * 1000 / 30)) });
-    clearTimeout(settle);
-    settle = setTimeout(() => motionKit.set(track, { '--shows-spread': 0 }), 140);
-  });
-});
-</script>
-<script data-8b-part="scene-script:authors">
-motionKit.scene('authors', () => {
-const grid = document.querySelector('#authors .au-grid');
-  const faces = [...grid.querySelectorAll('.au-face')];
-  const centre = element => {
-    let x = element.offsetWidth / 2, y = element.offsetHeight / 2;
-    for (let node = element; node && node !== grid; node = node.offsetParent) { x += node.offsetLeft; y += node.offsetTop; }
-    return { x, y };
-  };
-  motionKit.measure(() => {
-    const first = centre(faces[0]);
-    faces.forEach((face, index) => {
-      const own = centre(face), x = grid.offsetWidth / 2 + (index - (faces.length - 1) / 2) * faces[0].offsetWidth * .36;
-      motionKit.set(face, { '--authors-x': x - own.x + 'px', '--authors-y': first.y - own.y + 'px' });
-    });
-  });
-});
-</script>
-<script data-8b-part="scene-script:submit">
-motionKit.scene('submit', () => {
-const section = document.getElementById('submit');
-  const area = section.querySelector('.sb-path');
-  const svg = section.querySelector('.sb-line');
-  const path = svg.querySelector('path');
-  const rail = section.querySelector('.sb-rail');
-  const marker = section.querySelector('.sb-marker');
-  const steps = [...section.querySelectorAll('.sb-step')];
-  const fills = steps.map(step => step.querySelector('.sb-fill'));
-  const texts = steps.map(step => step.querySelector('.sb-text'));
-  const wide = matchMedia('(min-width: 900px)');
-  const total = path.getTotalLength();
-  const samples = Array.from({ length: 241 }, (_, i) => path.getPointAtLength(total * i / 240));
-  const anchors = [200, 600, 1000].map(x => {
-    let best = 0;
-    samples.forEach((point, i) => { if (Math.hypot(point.x - x, point.y - 80) < Math.hypot(samples[best].x - x, samples[best].y - 80)) best = i; });
-    return best / 240;
-  });
-  let marks = anchors, scale = 1, top = 0, railX = 0, railY = 0, railH = 1;
-  motionKit.measure(() => {
-    if (wide.matches) {
-      const outer = area.getBoundingClientRect(), box = svg.getBoundingClientRect();
-      scale = box.width / 1200; top = box.top - outer.top; marks = anchors;
-      return;
-    }
-    railX = rail.offsetLeft + 2; railY = rail.offsetTop; railH = rail.offsetHeight || 1;
-    marks = steps.map(step => (step.offsetTop + 36 - railY) / railH);
-  });
-  motionKit.track(area, 'top 74%', 'bottom 58%', progress => {
-    if (wide.matches) {
-      const point = path.getPointAtLength(progress * total);
-      const ahead = path.getPointAtLength(Math.min(total, progress * total + 3));
-      const angle = Math.atan2(ahead.y - point.y, ahead.x - point.x) * 180 / Math.PI;
-      motionKit.set(marker, { transform: 'translate(' + point.x * scale + 'px, ' + (top + point.y * scale) + 'px) rotate(' + angle + 'deg)' });
-      motionKit.set(path, { 'stroke-dashoffset': 1 - progress });
-    } else {
-      motionKit.set(marker, { transform: 'translate(' + railX + 'px, ' + (railY + progress * railH) + 'px) rotate(90deg)' });
-      motionKit.set(rail, { scale: '1 ' + progress });
-    }
-    steps.forEach((step, i) => {
-      const reached = Math.max(0, Math.min(1, (progress - marks[i] + .03) / .06));
-      motionKit.set(fills[i], { scale: reached });
-      motionKit.set(texts[i], { opacity: .3 + .7 * reached });
-    });
-  });
-});
-</script>
-<script data-8b-part="scene-script:letters">
-motionKit.scene('letters', () => {
-const section = document.getElementById('letters');
-  const grid = section.querySelector('.lt-grid');
-  const view = section.querySelector('.lt-window');
-  const thread = section.querySelector('.lt-thread');
-  const messages = [...thread.children];
-  const inOut = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(2 - 2 * t, 3) / 2;
-  let stops = [], at = 0;
-  motionKit.measure(() => {
-    const height = grid.offsetHeight;
-    at = parseFloat(getComputedStyle(section).paddingTop) + height / 2;
-    stops = messages.map(message => Math.min(0, view.clientHeight - (message.offsetTop + message.offsetHeight) - 12));
-    stops[0] = 0;
-    motionKit.set(section, { '--letters-h': height + 'px', '--letters-at': at + 'px' });
-  });
-  motionKit.track(section, 'top 100%', 'bottom 0%', progress => {
-    const screen = innerHeight;
-    const time = (progress * (section.offsetHeight + screen) - screen / 2 - at) / (screen * 1.3) * (messages.length - 1.3);
-    let y = 0;
-    for (let i = 1; i < messages.length; i++) {
-      const step = Math.min(1, (time - i + 1) / .5);
-      if (step > 0) y = stops[i - 1] + (stops[i] - stops[i - 1]) * inOut(step);
-    }
-    motionKit.set(thread, { translate: '0px ' + y + 'px' });
-  });
-});
 </script>
 </body>
 </html>

@@ -14,13 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The motion parts `motion-gate` (head: sets `data-8b-live` on `<html>` only with scroll-driven animation support and no reduced motion), `motion-kit` and `motion`, and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
-- Selectors the scripts use:
-  - `section-script:navigation`: `.nav__menu` `.menu__close` `.nav__link`
-  - `section-script:visit`: `.vi-form` `.vi-done`
-  - `scene-script:making`: `.mk-table` `.mk-item`
-  - `scene-script:kitchen`: `.kt-slab` `.kt-day` `.kt-bowl`
-  - `scene-script:fees`: `.fe-row` `.fe-plan`
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `Mallow House` is 12.
 - The rooms rise in height through four nth-child rules in the section CSS (76%, 84%, 92%, 100%) and each room has its own ground class (m-surface-6, -4, -3, -5); a fifth room also needs a fifth column in the four-column grid (.rm-list), a fifth height and width rule and a fifth --rm-i delay rule in the rooms section CSS.
 - The settling scene is written for four steps and three portraits: the parent and key person positions are keyframes in the scene CSS, the lilac step fill is timed for four steps, and the stage lines are SVG elements with their own coordinates. Edit the scene CSS if you change the step count.
@@ -35,7 +29,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 - Book a visit buttons in the top bar, the menu and the rooms intro: now #visit; owner's target: your booking page, or keep them pointing to the open-morning form.
 - Fees and funded hours link in the rooms intro and the Ask about your hours button in the fees section: now #fees and #visit; owner's target: keep them, or point the button at your enquiry page.
 - Book my place button in the visit form: now nothing is sent: the form has action="#visit" and a script shows the thank-you line; owner's target: your form endpoint (Formspree, Netlify Forms) or your booking system.
-- The form in `#visit` (fields `name`, `email`, `age`, `morning`, `notes`) sends nothing; `section-script:visit` handles its submit in the page (read it before you connect a service). Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it and the script.
+- The form in `#visit` (fields `name`, `email`, `age`, `morning`, `notes`) sends nothing. Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it.
 - The name Mallow House (any letter case); the favicon letter and colours in `<link rel="icon">`.
 - Photos (21, Unsplash: rooms 4, making 6, garden 2, settling 3, kitchen 5, visit 1): `src`, no `srcset`/`sizes`, `width`/`height` to the ratio, `alt`, CREDITS.md.
 - `<title>`, meta description, og tags.

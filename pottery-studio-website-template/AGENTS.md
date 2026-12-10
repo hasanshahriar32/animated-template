@@ -14,17 +14,10 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The motion parts `motion-gate` (head: sets `data-8b-live` on `<html>` only with scroll-driven animation support and no reduced motion), `motion-kit` and `motion`, and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - Selectors the scripts use:
-  - `section-script:nav`: `.nav__bar` `.nav__menu` `.menu__close`
-  - `section-script:opening`: `.op-screen`
-  - `section-script:contact`: `.ct-form` `.ct-status` `data-invalid` `data-sent`
-  - `scene-script:opening`: `.op-screen` `.op-photo` `.op-title` `.op-band` `.page-grid` `.op-photo__drift` `.op-statement` `.op-about` `.op-title--copy`
-  - `scene-script:commissions`: `.cm-stick` `.cm-room` `.cm-card` `.m-surface__photo`
-  - `scene-script:process`: `.pr-pin` `.pr-track` `.pr-step` `.pr-step__photo`
-  - `scene-script:glazes`: `.gl-row`
-  - `scene-script:makers`: `.mk-person` `.mk-photo` `.mk-text`
-  - `scene-script:contact`: `.ct-title` `.ct-word` `.page-grid`
+  - `scene:commissions`: `.js`
+  - `scene:contact`: `.js`
 - `style="--len:N"` = characters in that display line, spaces included: `Cobalt` is 6, `Iron red` is 8, `Celadon` is 7, `Tenmoku` is 7, `fettle` is 6.
 - The page-grid layer has five vertical lines that mark four columns, and two scenes read them by position: the opening cuts its photo into four strips at the three inner lines, and the contact heading's words scatter to the start of the first four lines, kept inside the fifth. Keep all five lines in this order if you change the layout.
 - The opening scene clones the photo block and the h1 into four strips at run time, so keep the photo, the h1 and the band inside the first screen's wrappers as they are.
@@ -43,7 +36,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 - Reserve links under the six shop pieces: now a mailto: link with the piece named in the subject; owner's target: your shop or payment link for each piece, or keep the email reservation.
 - Send message button of the contact form: now a script checks the fields and shows a thank-you line; nothing is sent (the form has action="#contact"); owner's target: a form service (Formspree, Netlify Forms) or your own handler, or remove the form and keep the email and phone.
 - Instagram and Newsletter links in the footer: now the Instagram homepage and a mailto: link; owner's target: your Instagram profile and your newsletter sign-up page.
-- The form in `#contact` (fields `name`, `email`, `topic`, `message`) sends nothing; `section-script:contact` handles its submit in the page (read it before you connect a service). Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it and the script.
+- The form in `#contact` (fields `name`, `email`, `topic`, `message`) sends nothing. Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it.
 - The name Fettle (any letter case); the favicon letter and colours in `<link rel="icon">`.
 - Photos (30, Unsplash: opening 3, commissions 6, process 6, glazes 4, classes 1, makers 3, membership 1, shop 6): `src`, no `srcset`/`sizes`, `width`/`height` to the ratio, `alt`, CREDITS.md.
 - `<title>`, meta description, og tags.

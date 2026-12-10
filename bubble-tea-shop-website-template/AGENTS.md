@@ -14,14 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The motion parts `motion-gate` (head: sets `data-8b-live` on `<html>` only with scroll-driven animation support and no reduced motion), `motion-kit` and `motion`, and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
-- Selectors the scripts use:
-  - `section-script:visit`: `.visit__form` `.visit__status`
-  - `section-script:nav`: `.nav__bar` `data-8b-sticky-under-nav`
-  - `scene-script:build`: `.build__stack` `.layer`
-  - `scene-script:pearls`: `.pearls__stage` `.pearls__frame` `.pearls__chips` `.m-badge`
-  - `scene-script:rules`: `.rules__band` `.rules__hem` `.rules__card`
-  - `scene-script:drops`: `.drops__stage` `.drops__rail` `.drop`
+- The parts `tokens`, `base`, `system`, `layers`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - The five build cards get their colours from nth-child rules in the CSS and their stacking offset from an inline --layer-i number (0 to 4); a sixth card needs its own colour rule and offset.
 - The four drop cards take their date colour from their own --drop-fill rules, and the drops scene turns the stage background through four colour steps, one per card; a fifth card needs a --drop-fill rule and a fifth step in that scene's CSS.
 - The scalloped edges of the rules band and the bumps in the visit photo are CSS shapes. The pearls scene measures each chip's distance from the frame, so keep the chips as badges inside the list items of the chips list, and keep the bumps as five empty spans: CSS moves the first five.
@@ -40,7 +33,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 - Phone and email links in the visit section and the footer: now a tel: link and a mailto: link to placeholders; owner's target: your shop phone in tel: form (+44...) and your email.
 - Instagram and TikTok links in the footer: now the home pages instagram.com and tiktok.com; owner's target: your profile URLs.
 - Send the order button of the group order form: now a script that checks name and email, shows a thank-you line and clears the form; nothing is sent; owner's target: your form endpoint (Formspree, Netlify Forms) or your ordering tool, and drop the thank-you script.
-- The form in `#visit` (fields `name`, `email`, `cups`, `when`, `message`) sends nothing; `section-script:visit` handles its submit in the page (read it before you connect a service). Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it and the script.
+- The form in `#visit` (fields `name`, `email`, `cups`, `when`, `message`) sends nothing. Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it.
 - The name Chewsday (any letter case); the favicon letter and colours in `<link rel="icon">`.
 - Photos (16, Unsplash: drinks 4, build 5, pearls 1, regulars 1, drops 4, visit 1): `src`, no `srcset`/`sizes`, `width`/`height` to the ratio, `alt`, CREDITS.md.
 - `<title>`, meta description, og tags.

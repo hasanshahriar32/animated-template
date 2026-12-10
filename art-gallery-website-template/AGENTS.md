@@ -14,13 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The motion parts `motion-gate` (head: sets `data-8b-live` on `<html>` only with scroll-driven animation support and no reduced motion), `motion-kit` and `motion`, and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
-- Selectors the scripts use:
-  - `section-script:nav`: `.nav-bar` `.nav-menu` `.nav-overlay` `.nav-close`
-  - `section-script:contact`: `.ct-form` `.ct-status` `data-sent`
-  - `scene-script:rooms`: `.rm-plan` `.rm-lamp` `.rm-room`
-  - `scene-script:screening`: `.sc-stage` `.sc-cell` `data-area` `.sc-title`
-  - `scene-script:pass`: `.ps-card`
+- The parts `tokens`, `base`, `system`, `layers`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `Art after dark` is 14, `Ines Varga` is 10, `Tomas Reyl` is 10, `Oumar Diallo` is 12, `Lev Aranda` is 10, `Ruben Hale` is 10, `Before you come` is 15.
 - The wordmarks (the footer "Noct" + "urna", the rails "Art after dark" and "Before you come") and the five artist names are sized by style="--len:N" set to their character count: if you rename the brand, the rail phrases or an artist, change N to the new length.
 - The relay row has exactly eight cities, the rooms plan four rooms and the pass row three cards; the grid columns and the motion timings are built for those counts. The programme has six rows and six arch photos, one per row: the motion CSS times photos two to six by their :nth-of-type position, and the screening grid's eight credit cells the same way.
@@ -40,7 +34,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 - Ask for the note and Ask for it links in the journal: now #contact; owner's target: the article pages, or keep #contact if the notes are sent on request.
 - Instagram link in the footer: now https://www.instagram.com/ (the Instagram home page); owner's target: your Instagram profile.
 - Newsletter link in the footer: now a mailto: link to the contact email with the subject Newsletter; owner's target: your newsletter signup page.
-- The form in `#contact` (fields `name`, `email`, `message`) sends nothing; `section-script:contact` handles its submit in the page (read it before you connect a service). Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it and the script.
+- The form in `#contact` (fields `name`, `email`, `message`) sends nothing. Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it.
 - The name Nocturna (any letter case); the favicon letter and colours in `<link rel="icon">`.
 - Photos (19, Unsplash: programme 6, rooms 4, artists 5, screening 1, journal 3): `src`, no `srcset`/`sizes`, `width`/`height` to the ratio, `alt`, CREDITS.md.
 - `<title>`, meta description, og tags.

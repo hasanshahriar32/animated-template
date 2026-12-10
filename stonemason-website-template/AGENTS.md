@@ -14,13 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The motion parts `motion-gate` (head: sets `data-8b-live` on `<html>` only with scroll-driven animation support and no reduced motion), `motion-kit` and `motion`, and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
-- Selectors the scripts use:
-  - `section-script:navigation`: `.nav-menu` `.nav-overlay` `.nav-overlay__close`
-  - `section-script:contact`: `.ct-form` `.ct-status`
-  - `scene-script:banker`: `.bk-step`
-  - `scene-script:work`: `.wk-runway` `.wk-viewport` `.wk-track` `.wk-card` `.wk-photo`
-  - `scene-script:lettering`: `.lt-inscription`
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - The footer wordmark is two spans, "Banker" and "mark", and its size comes from style="--len:10", the number of characters in the name: change both halves and the number together.
 - The seven mason marks and the footer mark carry data-8b-motion="cut" and their path length in style="--cut-length"; the mark on the process photo (.bk-sign) is drawn by scene:banker with its length fixed in the CSS. Keep these marks as stroked paths inside their svg, and give a new mark its own --cut-length (the path's getTotalLength).
 - The inscription in the lettering section is three .lt-line spans: the scene script adds two guide lines to each, the CSS times exactly three lines one after another (a fourth would stay still) and the runway is 210vh tall in CSS.
@@ -36,7 +30,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 - Call the yard link in the nav, and the phone and email links in the contact section and the footer: now a tel: link and a mailto: link with placeholder numbers; owner's target: your real phone number and email address.
 - Ask about a repair, Send us your drawings and Commission an inscription links in the three trade cards, and the Commission an inscription button in the lettering section: now #contact (the third card link goes to #lettering); owner's target: keep, or pages for each trade.
 - See recent work link in the opening: now #work; owner's target: keep, or your portfolio page.
-- The form in `#contact` (fields `name`, `contact`, `job`, `message`) sends nothing; `section-script:contact` handles its submit in the page (read it before you connect a service). Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it and the script.
+- The form in `#contact` (fields `name`, `contact`, `job`, `message`) sends nothing. Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it.
 - The name Bankermark (any letter case); the favicon letter and colours in `<link rel="icon">`.
 - Photos (17, Unsplash: opening 1, trades 3, stones 5, banker 1, work 4, lime 1, reviews 1, contact 1): `src`, no `srcset`/`sizes`, `width`/`height` to the ratio, `alt`, CREDITS.md.
 - `<title>`, meta description, og tags.

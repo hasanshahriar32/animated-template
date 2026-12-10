@@ -214,6 +214,11 @@ button, input, select, textarea { font: inherit; color: inherit; }
 @font-face { font-family: "Onest Fallback"; src: local("Arial"), local("ArialMT"), local("Helvetica"); font-weight: 100 549; size-adjust: 107%; ascent-override: 90.7%; descent-override: 29%; line-gap-override: 0%; }
 }
 </style>
+<style data-8b-part="8b-style">
+@property --i { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --n { syntax: '<number>'; inherits: true; initial-value: 0; }
+@layer base { [data-8b-items] > * { --i: calc(sibling-index() - 1); --n: sibling-count(); } }
+</style>
 <style data-8b-part="system">
 @layer atoms {
 .m-text { font-family: var(--font-3); font-size: 17px; font-weight: 400; line-height: 1.55; letter-spacing: 0; text-transform: none; font-style: normal; }
@@ -264,7 +269,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 @layer sections {
 #nav { position: fixed; inset: 0 0 auto 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px var(--space-1); pointer-events: none; transition: transform .45s cubic-bezier(.2,.8,.2,1); }
 #nav > * { pointer-events: auto; }
-#nav.is-hidden { transform: translateY(-120%); }
+:root #nav:where(#nav[data-8b-hidden]) { transform: translateY(-120%); }
 #nav .nav__logo { display: inline-flex; align-items: center; height: 50px; padding: 0 16px; border: 2px solid var(--color-2); border-radius: var(--radius-1); background: var(--color-9); box-shadow: var(--shadow-1); font-size: 22px; text-decoration: none; text-shadow: 2px 2px 0 var(--color-4); }
 #nav .nav__links { display: flex; gap: 22px; padding: 0 22px; height: 50px; align-items: center; border: 2px solid var(--color-2); border-radius: var(--radius-1); background: var(--color-9); box-shadow: var(--shadow-1); }
 #nav .nav__links a { padding-top: 6px; }
@@ -285,6 +290,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
   #nav .nav__menu { width: 46px; height: 46px; }
 }
 }
+@layer sections {
+#nav #menu[popover]:not(:popover-open) { display: none; }
+}
+@layer base { #nav :where(#menu[popover]) { position: static; inset: auto; margin: 0; border: 0; padding: 0; width: auto; height: auto; max-width: none; max-height: none; overflow: visible; color: inherit; background-color: transparent; } }
 </style>
 <style data-8b-part="section:opening">
 @layer sections {
@@ -353,20 +362,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
   #opening .op__snap--b { grid-column: 2; grid-row: 2; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  #opening .op__frame-in { animation: op-frame .9s cubic-bezier(.2,.9,.3,1.25) backwards; }
-  #opening .op__half--a .op__in { animation: op-in-a .8s cubic-bezier(.2,.8,.2,1) backwards; }
-  #opening .op__half--b .op__in { animation: op-in-b .8s cubic-bezier(.2,.8,.2,1) .08s backwards; }
-  #opening .op__pop { display: block; animation: op-pop .6s cubic-bezier(.3,1.6,.5,1) backwards; }
-  #opening .op__st--2 .op__pop { animation-delay: .12s; }
-  #opening .op__st--3 .op__pop { animation-delay: .24s; }
-  #opening .op__st--4 .op__pop { animation-delay: .36s; }
-  #opening .op__st--5 .op__pop { animation-delay: .48s; }
-  #opening .op__bob { display: block; animation: op-bob 2.6s ease-in-out infinite alternate; }
-  #opening .op__st--2 .op__bob { animation-duration: 2.2s; animation-direction: alternate-reverse; }
-  #opening .op__st--3 .op__bob { animation-name: op-bob-2; animation-duration: 2.4s; }
-  #opening .op__st--4 .op__bob { animation-duration: 3s; animation-direction: alternate-reverse; }
-  #opening .op__st--5 .op__bob { animation-name: op-bob-2; animation-duration: 2s; }
-  #opening.is-offscreen .op__bob { animation-play-state: paused; }
+  #opening .op__pop { display: block; }
+  #opening .op__bob { display: block; }
 }
 @keyframes op-frame { from { transform: rotate(-3deg) scale(.86) rotate(-9deg); } }
 @keyframes op-in-a { from { transform: translateX(-24%); } }
@@ -479,6 +476,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
 #coaches .co__card .m-text { max-width: 34ch; }
 @media (max-width: 1000px) { #coaches .co__track { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 560px) { #coaches .co__track { grid-template-columns: 1fr; } #coaches .co__head { grid-template-columns: 1fr; } }
+}
+@layer sections {
+#coaches .co__track > * { --i: calc(sibling-index() - 2); --n: calc(sibling-count() - 1); }
 }
 </style>
 <style data-8b-part="section:week">
@@ -621,50 +621,69 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 }
 </style>
-<style data-8b-part="motion">
+<style data-8b-part="motion" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] { --ease-power3-out: linear(0, 0.0963, 0.1855, 0.2679, 0.3439, 0.4138, 0.478, 0.5367, 0.5904, 0.6392, 0.6836, 0.7237, 0.7599, 0.7924, 0.8215, 0.8474, 0.8704, 0.8907, 0.9085, 0.924, 0.9375, 0.9491, 0.959, 0.9674, 0.9744, 0.9802, 0.985, 0.9888, 0.9919, 0.9943, 0.9961, 0.9974, 0.9984, 0.9991, 0.9995, 0.9998, 0.9999, 1, 1, 1, 1); }
-[data-8b-live] { --ease-back-out-2-2: linear(0, 0.1254, 0.2419, 0.3497, 0.4492, 0.5406, 0.6243, 0.7005, 0.7696, 0.8318, 0.8875, 0.9369, 0.9804, 1.0182, 1.0507, 1.0781, 1.1008, 1.119, 1.1331, 1.1433, 1.15, 1.1534, 1.1539, 1.1517, 1.1472, 1.1406, 1.1323, 1.1225, 1.1116, 1.0998, 1.0875, 1.0749, 1.0624, 1.0502, 1.0387, 1.0281, 1.0188, 1.011, 1.0051, 1.0013, 1); }
-[data-8b-live] [data-8b-motion~="spin"] { view-timeline: --motion-spin block; view-timeline-inset: 0; animation-name: motion-spin-rotate, motion-spin-translate; animation-timeline: --motion-spin; animation-range: cover 0% cover 100%; animation-timing-function: linear; animation-fill-mode: both; transform: none; }
-[data-8b-live] [data-8b-motion~="rise"][data-8b-items=":scope > span"] > span { animation-name: motion-rise-scope-span-span-translate, motion-rise-scope-span-span-opacity; animation-duration: 0.8s; animation-delay: calc(0s + 0.08s * var(--i)); animation-timing-function: var(--ease-power3-out), cubic-bezier(0.25, 1, 0.5, 1); animation-fill-mode: both; animation-play-state: paused; transform: none; }
-[data-8b-live] [data-8b-motion~="rise"][data-8b-items=":scope > span"].is-in > span { animation-play-state: running; }
-[data-8b-live] [data-8b-motion~="rise"]:not([data-8b-items=":scope > span"]) span { animation-name: motion-rise-scope-span-span-translate, motion-rise-scope-span-span-opacity; animation-duration: 0.8s; animation-delay: 0s; animation-timing-function: var(--ease-power3-out), cubic-bezier(0.25, 1, 0.5, 1); animation-fill-mode: both; animation-play-state: paused; transform: none; }
-[data-8b-live] [data-8b-motion~="rise"]:not([data-8b-items=":scope > span"]).is-in span { animation-play-state: running; }
-[data-8b-live] [data-8b-motion~="stamp"][data-8b-items] > *, [data-8b-live] [data-8b-motion~="stamp"]:not([data-8b-items]) { --motion-stamp-turn: -7deg; animation-name: motion-stamp; animation-duration: 0.55s; animation-timing-function: var(--ease-back-out-2-2); animation-fill-mode: backwards; animation-play-state: paused; }
-[data-8b-live] [data-8b-motion~="stamp"][data-8b-items] > * { animation-delay: calc(0.06s * var(--i)); }
-[data-8b-live] [data-8b-motion~="stamp"][data-8b-items] > :nth-child(even) { --motion-stamp-turn: 7deg; }
-[data-8b-live] [data-8b-motion~="stamp"][data-8b-items].is-in > *, [data-8b-live] [data-8b-motion~="stamp"]:not([data-8b-items]).is-in { animation-play-state: running; }
-@keyframes motion-stamp { from { scale: 1.18; rotate: calc(var(--motion-stamp-turn) - var(--motion-stamp-rest, 0deg)); opacity: 0; } }
+html { --ease-power3-out: linear(0, 0.0776 2%, 0.1542 4.1%, 0.2259 6.2%, 0.2929 8.3%, 0.3555 10.4%, 0.4165 12.6%, 0.4731 14.8%, 0.5277 17.1%, 0.578 19.4%, 0.626 21.8%, 0.6699 24.2%, 0.7097 26.6%, 0.7473 29.1%, 0.7824 31.7%, 0.8137 34.3%, 0.8425 37%, 0.8669 39.6%, 0.8884 42.2%, 0.9085 45%, 0.9258 47.8%, 0.9409 50.7%, 0.9544 53.8%, 0.9658 57%, 0.9752 60.3%, 0.9883 67.1%, 0.9961 75%, 0.9994 84.3%, 1); }
+[data-8b-motion~="spin"] { view-timeline: --motion-spin block; view-timeline-inset: 0; animation-name: motion-spin-rotate, motion-spin-translate; animation-timeline: --motion-spin; animation-range: cover 0% cover 100%; animation-timing-function: linear; animation-fill-mode: both; transform: none; }
+[data-8b-motion~="rise"][data-8b-items]:has(> span) > span { animation-name: motion-rise-scope-span-span-translate, motion-rise-scope-span-span-opacity; animation-duration: 0.8s; animation-delay: calc(0s + 0.08s * var(--i)); animation-timing-function: var(--ease-power3-out); animation-fill-mode: both; animation-play-state: paused; transform: none; }
+[data-8b-motion~="rise"][data-8b-items]:has(> span).is-in > span { animation-play-state: running; }
+[data-8b-motion~="rise"]:not([data-8b-items]:has(> span)) span { animation-name: motion-rise-scope-span-span-translate, motion-rise-scope-span-span-opacity; animation-duration: 0.8s; animation-delay: 0s; animation-timing-function: var(--ease-power3-out); animation-fill-mode: both; animation-play-state: paused; transform: none; }
+[data-8b-motion~="rise"]:not([data-8b-items]:has(> span)).is-in span { animation-play-state: running; }
+[data-8b-motion~="stamp"][data-8b-items] > *, [data-8b-motion~="stamp"]:not([data-8b-items]) { animation-name: motion-stamp; animation-duration: 0.55s; animation-delay: calc(0.06s * var(--i)); animation-timing-function: linear(0, 0.1254 2.5%, 0.2419 5%, 0.3497 7.5%, 0.4492 10%, 0.5406 12.5%, 0.6243 15%, 0.7005 17.5%, 0.7696 20%, 0.8318 22.5%, 0.8875 25%, 0.9369 27.5%, 0.9804 30%, 1.0182 32.5%, 1.0507 35%, 1.0781 37.5%, 1.1008 40%, 1.119 42.5%, 1.1433 47.5%, 1.1534 52.5%, 1.1517 57.5%, 1.1323 65%, 1.0875 75%, 1.0281 87.5%, 1.0051 95%, 1); animation-fill-mode: both; animation-play-state: paused; }
+[data-8b-motion~="stamp"]:not([data-8b-items]) { animation-name: motion-stamp-self; animation-delay: 0s; }
+[data-8b-motion~="stamp"].is-in[data-8b-items] > *, [data-8b-motion~="stamp"].is-in:not([data-8b-items]) { animation-play-state: running; }
+@keyframes motion-stamp { 0% { opacity: 0; transform: rotate(calc(7deg * (2 * mod(var(--i), 2) - 1))) scale(1.18); } }
+@keyframes motion-stamp-self { 0% { opacity: 0; transform: rotate(-7deg) scale(1.18); } }
 @keyframes motion-spin-rotate { 0% { rotate: var(--spin-rotate-from, -100deg); } 40% { rotate: 0deg; } 60% { rotate: 0deg; } 100% { rotate: var(--spin-rotate-to, 100deg); } }
 @keyframes motion-spin-translate { 0% { translate: 0px 30px; } 40% { translate: 0px 0px; } 60% { translate: 0px 0px; } 100% { translate: 0px -30px; } }
 @keyframes motion-rise-scope-span-span-translate { 0% { translate: 0px 70%; } 100% { translate: 0px 0px; } }
 @keyframes motion-rise-scope-span-span-opacity { 0% { opacity: 0; } 100% { opacity: 1; } }
 }
+}
 </style>
-<style data-8b-part="scene:opening">
+<style data-8b-part="scene:opening" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@property --opening-frame-p { syntax: '<number>'; inherits: false; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer sections {
+  #opening .op__frame-in { animation: op-frame .9s cubic-bezier(.2,.9,.3,1.25) backwards; }
+  #opening .op__half--a .op__in { animation: op-in-a .8s cubic-bezier(.2,.8,.2,1) backwards; }
+  #opening .op__half--b .op__in { animation: op-in-b .8s cubic-bezier(.2,.8,.2,1) .08s backwards; }
+  #opening .op__pop { animation: op-pop .6s cubic-bezier(.3,1.6,.5,1) backwards; }
+  #opening .op__st--2 .op__pop { animation-delay: .12s; }
+  #opening .op__st--3 .op__pop { animation-delay: .24s; }
+  #opening .op__st--4 .op__pop { animation-delay: .36s; }
+  #opening .op__st--5 .op__pop { animation-delay: .48s; }
+  #opening .op__bob { animation: op-bob 2.6s ease-in-out infinite alternate; }
+  #opening .op__st--2 .op__bob { animation-duration: 2.2s; animation-direction: alternate-reverse; }
+  #opening .op__st--3 .op__bob { animation-name: op-bob-2; animation-duration: 2.4s; }
+  #opening .op__st--4 .op__bob { animation-duration: 3s; animation-direction: alternate-reverse; }
+  #opening .op__st--5 .op__bob { animation-name: op-bob-2; animation-duration: 2s; }
+}
 @layer scenes {
-[data-8b-live] #opening { --opening-t: 100vh; --opening-travel: 100vh; view-timeline: --opening-t1 block; view-timeline-inset: 0; }
-[data-8b-live] #opening .op__half--a, [data-8b-live] #opening .op__half--b, [data-8b-live] #opening .op__copy, [data-8b-live] #opening .op__actions, [data-8b-live] #opening .op__frame, [data-8b-live] #opening .op__st--1, [data-8b-live] #opening .op__st--2, [data-8b-live] #opening .op__st--3, [data-8b-live] #opening .op__st--4, [data-8b-live] #opening .op__st--5, [data-8b-live] #opening .op__dusk, [data-8b-live] #opening .op__sun, [data-8b-live] #opening .op__gaps > span:nth-of-type(-n+6), [data-8b-live] #opening .op__say > .m-text-2 > span:nth-of-type(-n+3), [data-8b-live] #opening .op__snap--a, [data-8b-live] #opening .op__snap--b { animation-timeline: --opening-t1; animation-timing-function: linear; animation-fill-mode: both; }
-[data-8b-live] #opening .op__half--a { animation-name: opening-span-op-half-translate; transform: none; }
-[data-8b-live] #opening .op__half--b { animation-name: opening-span-op-half-translate-2; transform: none; }
-[data-8b-live] #opening .op__copy, [data-8b-live] #opening .op__actions, [data-8b-live] #opening .op__frame { transform: none; }
-[data-8b-live] #opening .op__st--1 { animation-name: opening-span-op-st-rotate, opening-span-op-st-translate; transform: none; }
-[data-8b-live] #opening .op__st--2 { animation-name: opening-span-op-st-rotate-2, opening-span-op-st-translate-2; transform: none; }
-[data-8b-live] #opening .op__st--3 { animation-name: opening-span-op-st-rotate, opening-span-op-st-translate-3; transform: none; }
-[data-8b-live] #opening .op__st--4 { animation-name: opening-span-op-st-rotate-2, opening-span-op-st-translate-4; transform: none; }
-[data-8b-live] #opening .op__st--5 { animation-name: opening-span-op-st-rotate, opening-span-op-st-translate-5; transform: none; }
-[data-8b-live] #opening .op__dusk { animation-name: opening-div-op-dusk-opacity; }
-[data-8b-live] #opening .op__sun { transform: none; }
-[data-8b-live] #opening .op__gaps > span:nth-of-type(-n+6) { animation-name: opening-span-op-gap-scale; transform: none; }
-[data-8b-live] #opening .op__say > .m-text-2 > span:nth-of-type(-n+3) { transform: none; }
-[data-8b-live] #opening .op__snap--a { animation-name: opening-figure-op-snap-translate, opening-figure-op-snap-rotate; transform: none; }
-[data-8b-live] #opening .op__snap--b { animation-name: opening-figure-op-snap-translate-2, opening-figure-op-snap-rotate-2; transform: none; }
+#opening { view-timeline: --opening-t1 block; view-timeline-inset: 0; }
+#opening .op__half--a, #opening .op__half--b, #opening .op__copy, #opening .op__actions, #opening .op__frame, #opening .op__st--1, #opening .op__st--2, #opening .op__st--3, #opening .op__st--4, #opening .op__st--5, #opening .op__dusk, #opening .op__sun, #opening .op__gaps > span:nth-of-type(-n+6), #opening .op__say > .m-text-2 > span:nth-of-type(-n+3), #opening .op__snap--a, #opening .op__snap--b { animation-timeline: --opening-t1; animation-timing-function: linear; animation-fill-mode: both; }
+#opening .op__half--a { animation-name: opening-span-op-half-translate; transform: none; }
+#opening .op__half--b { animation-name: opening-span-op-half-translate-2; transform: none; }
+#opening .op__copy, #opening .op__actions { transform: none; }
+#opening .op__frame { transform: none; translate: 0 calc(var(--opening-frame-p) * (var(--opening-floor-y, 0px) - var(--opening-frame-y, 0px) + 55vh)); }
+#opening .op__st--1 { animation-name: opening-span-op-st-rotate, opening-span-op-st-translate; transform: none; }
+#opening .op__st--2 { animation-name: opening-span-op-st-rotate-2, opening-span-op-st-translate-2; transform: none; }
+#opening .op__st--3 { animation-name: opening-span-op-st-rotate, opening-span-op-st-translate-3; transform: none; }
+#opening .op__st--4 { animation-name: opening-span-op-st-rotate-2, opening-span-op-st-translate-4; transform: none; }
+#opening .op__st--5 { animation-name: opening-span-op-st-rotate, opening-span-op-st-translate-5; transform: none; }
+#opening .op__dusk { animation-name: opening-div-op-dusk-opacity; }
+#opening .op__sun { transform: none; }
+#opening .op__gaps > span:nth-of-type(-n+6) { animation-name: opening-span-op-gap-scale; transform: none; }
+#opening .op__say > .m-text-2 > span:nth-of-type(-n+3) { transform: none; }
+#opening .op__snap--a { animation-name: opening-figure-op-snap-translate, opening-figure-op-snap-rotate; transform: none; }
+#opening .op__snap--b { animation-name: opening-figure-op-snap-translate-2, opening-figure-op-snap-rotate-2; transform: none; }
 @keyframes opening-span-op-half-translate { 0% { translate: 0px 0px; } 100% { translate: -45% 0px; } }
 @keyframes opening-span-op-half-translate-2 { 0% { translate: 0px 0px; } 100% { translate: 45% 0px; } }
 @keyframes opening-div-op-copy-translate-d { 0% { translate: 0px 0px; } 100% { translate: -14vw 0px; } }
 @keyframes opening-div-op-copy-translate-m { 0% { translate: 0px 0px; } 100% { translate: 0px -45vh; } }
 @keyframes opening-div-op-actions-translate { 0% { translate: 0px 0px; } 100% { translate: 14vw 0px; } }
-@keyframes opening-figure-op-frame-translate { 0% { translate: 0px 0px; } 100% { translate: 0px var(--opening-travel); } }
+@keyframes opening-frame-p { 0% { --opening-frame-p: 0; } 100% { --opening-frame-p: 1; } }
 @keyframes opening-figure-op-frame-rotate { 0% { rotate: 0deg; } 100% { rotate: 14deg; } }
 @keyframes opening-figure-op-frame-scale { 0% { scale: 1; } 100% { scale: 0.82; } }
 @keyframes opening-span-op-st-rotate { 0% { rotate: 0deg; } 100% { rotate: -160deg; } }
@@ -686,66 +705,100 @@ button, input, select, textarea { font: inherit; color: inherit; }
 @keyframes opening-figure-op-snap-rotate { 0% { rotate: -24deg; } 100% { rotate: -7deg; } }
 @keyframes opening-figure-op-snap-translate-2 { 0% { translate: 60% 0px; } 100% { translate: 0px 0px; } }
 @keyframes opening-figure-op-snap-rotate-2 { 0% { rotate: 24deg; } 100% { rotate: 6deg; } }
-[data-8b-live] #opening .op__half--a, [data-8b-live] #opening .op__half--b { animation-range: cover calc(100vh + 0 * var(--opening-t)) cover calc(100vh + 0.6 * var(--opening-t)); }
-[data-8b-live] #opening .op__frame { animation-name: opening-figure-op-frame-translate, opening-figure-op-frame-rotate, opening-figure-op-frame-scale; animation-range: cover calc(100vh + 0 * var(--opening-t)) cover calc(100vh + 1 * var(--opening-t)); }
-[data-8b-live] #opening .op__st--1, [data-8b-live] #opening .op__st--2, [data-8b-live] #opening .op__st--3, [data-8b-live] #opening .op__st--4, [data-8b-live] #opening .op__st--5 { animation-range: cover calc(100vh + 0 * var(--opening-t)) cover calc(100vh + 0.8 * var(--opening-t)); }
-[data-8b-live] #opening .op__dusk { animation-range: cover calc(100vh + 0.05 * var(--opening-t)) cover calc(100vh + 0.75 * var(--opening-t)); }
-[data-8b-live] #opening .op__sun { animation-name: opening-div-op-sun-translate, opening-div-op-sun-scale; animation-range: cover calc(100vh + 0.15 * var(--opening-t)) cover calc(100vh + 0.7 * var(--opening-t)); }
-[data-8b-live] #opening .op__gaps > span:nth-of-type(1) { animation-range: cover calc(100vh + 0.3 * var(--opening-t)) cover calc(100vh + 0.55 * var(--opening-t)); }
-[data-8b-live] #opening .op__gaps > span:nth-of-type(2) { animation-range: cover calc(100vh + 0.34 * var(--opening-t)) cover calc(100vh + 0.59 * var(--opening-t)); }
-[data-8b-live] #opening .op__gaps > span:nth-of-type(3) { animation-range: cover calc(100vh + 0.38 * var(--opening-t)) cover calc(100vh + 0.63 * var(--opening-t)); }
-[data-8b-live] #opening .op__gaps > span:nth-of-type(4) { animation-range: cover calc(100vh + 0.42 * var(--opening-t)) cover calc(100vh + 0.67 * var(--opening-t)); }
-[data-8b-live] #opening .op__gaps > span:nth-of-type(5) { animation-range: cover calc(100vh + 0.46 * var(--opening-t)) cover calc(100vh + 0.71 * var(--opening-t)); }
-[data-8b-live] #opening .op__gaps > span:nth-of-type(6) { animation-range: cover calc(100vh + 0.5 * var(--opening-t)) cover calc(100vh + 0.75 * var(--opening-t)); }
-[data-8b-live] #opening .op__say > .m-text-2 > span:nth-of-type(1) { animation-range: cover calc(100vh + 0.5 * var(--opening-t)) cover calc(100vh + 0.95 * var(--opening-t)); }
-[data-8b-live] #opening .op__say > .m-text-2 > span:nth-of-type(2) { animation-range: cover calc(100vh + 0.55 * var(--opening-t)) cover calc(100vh + 1 * var(--opening-t)); }
-[data-8b-live] #opening .op__say > .m-text-2 > span:nth-of-type(3) { animation-range: cover calc(100vh + 0.6 * var(--opening-t)) cover calc(100vh + 1.05 * var(--opening-t)); }
-[data-8b-live] #opening .op__snap--a { animation-range: cover calc(100vh + 0.55 * var(--opening-t)) cover calc(100vh + 1 * var(--opening-t)); }
-[data-8b-live] #opening .op__snap--b { animation-range: cover calc(100vh + 0.6 * var(--opening-t)) cover calc(100vh + 1.05 * var(--opening-t)); }
 @media (min-width: 761px) {
-  [data-8b-live] #opening .op__copy { animation-name: opening-div-op-copy-translate-d; animation-range: cover calc(100vh + 0 * var(--opening-t)) cover calc(100vh + 0.6 * var(--opening-t)); }
-  [data-8b-live] #opening .op__actions { animation-name: opening-div-op-actions-translate; animation-range: cover calc(100vh + 0 * var(--opening-t)) cover calc(100vh + 0.6 * var(--opening-t)); }
-  [data-8b-live] #opening .op__say > .m-text-2 > span:nth-of-type(odd) { animation-name: opening-span-op-line-translate-d; }
-  [data-8b-live] #opening .op__say > .m-text-2 > span:nth-of-type(even) { animation-name: opening-span-op-line-translate-2-d; }
+  #opening .op__half--a, #opening .op__half--b { animation-range: cover 100vh cover calc(100vh + var(--opening-s2-h, 100vh) * 0.6 / 1.05); }
+  #opening .op__copy { animation-name: opening-div-op-copy-translate-d; animation-range: cover 100vh cover calc(100vh + var(--opening-s2-h, 100vh) * 0.6 / 1.05); }
+  #opening .op__actions { animation-name: opening-div-op-actions-translate; animation-range: cover 100vh cover calc(100vh + var(--opening-s2-h, 100vh) * 0.6 / 1.05); }
+  #opening .op__frame { animation-name: opening-frame-p, opening-figure-op-frame-rotate, opening-figure-op-frame-scale; animation-range: cover 100vh cover calc(100vh + var(--opening-s2-h, 100vh) * 1 / 1.05); }
+  #opening .op__st--1, #opening .op__st--2, #opening .op__st--3, #opening .op__st--4, #opening .op__st--5 { animation-range: cover 100vh cover calc(100vh + var(--opening-s2-h, 100vh) * 0.8 / 1.05); }
+  #opening .op__dusk { animation-range: cover calc(100vh + var(--opening-s2-h, 100vh) * 0.05 / 1.05) cover calc(100vh + var(--opening-s2-h, 100vh) * 0.75 / 1.05); }
+  #opening .op__sun { animation-name: opening-div-op-sun-translate, opening-div-op-sun-scale; animation-range: cover calc(100vh + var(--opening-s2-h, 100vh) * 0.15 / 1.05) cover calc(100vh + var(--opening-s2-h, 100vh) * 0.7 / 1.05); }
+  #opening .op__gaps > span:nth-of-type(1) { animation-range: cover calc(100vh + var(--opening-s2-h, 100vh) * 0.3 / 1.05) cover calc(100vh + var(--opening-s2-h, 100vh) * 0.55 / 1.05); }
+  #opening .op__gaps > span:nth-of-type(2) { animation-range: cover calc(100vh + var(--opening-s2-h, 100vh) * 0.34 / 1.05) cover calc(100vh + var(--opening-s2-h, 100vh) * 0.59 / 1.05); }
+  #opening .op__gaps > span:nth-of-type(3) { animation-range: cover calc(100vh + var(--opening-s2-h, 100vh) * 0.38 / 1.05) cover calc(100vh + var(--opening-s2-h, 100vh) * 0.63 / 1.05); }
+  #opening .op__gaps > span:nth-of-type(4) { animation-range: cover calc(100vh + var(--opening-s2-h, 100vh) * 0.42 / 1.05) cover calc(100vh + var(--opening-s2-h, 100vh) * 0.67 / 1.05); }
+  #opening .op__gaps > span:nth-of-type(5) { animation-range: cover calc(100vh + var(--opening-s2-h, 100vh) * 0.46 / 1.05) cover calc(100vh + var(--opening-s2-h, 100vh) * 0.71 / 1.05); }
+  #opening .op__gaps > span:nth-of-type(6) { animation-range: cover calc(100vh + var(--opening-s2-h, 100vh) * 0.5 / 1.05) cover calc(100vh + var(--opening-s2-h, 100vh) * 0.75 / 1.05); }
+  #opening .op__say > .m-text-2 > span:nth-of-type(1) { animation-name: opening-span-op-line-translate-d; animation-range: cover calc(100vh + var(--opening-s2-h, 100vh) * 0.5 / 1.05) cover calc(100vh + var(--opening-s2-h, 100vh) * 0.95 / 1.05); }
+  #opening .op__say > .m-text-2 > span:nth-of-type(2) { animation-name: opening-span-op-line-translate-2-d; animation-range: cover calc(100vh + var(--opening-s2-h, 100vh) * 0.55 / 1.05) cover calc(100vh + var(--opening-s2-h, 100vh) * 1 / 1.05); }
+  #opening .op__say > .m-text-2 > span:nth-of-type(3) { animation-name: opening-span-op-line-translate-d; animation-range: cover calc(100vh + var(--opening-s2-h, 100vh) * 0.6 / 1.05) cover calc(100vh + var(--opening-s2-h, 100vh) * 1); }
+  #opening .op__snap--a { animation-range: cover calc(100vh + var(--opening-s2-h, 100vh) * 0.55 / 1.05) cover calc(100vh + var(--opening-s2-h, 100vh) * 1 / 1.05); }
+  #opening .op__snap--b { animation-range: cover calc(100vh + var(--opening-s2-h, 100vh) * 0.6 / 1.05) cover calc(100vh + var(--opening-s2-h, 100vh) * 1); }
 }
 @media (max-width: 760px) {
-  [data-8b-live] #opening .op__copy, [data-8b-live] #opening .op__actions { animation-name: opening-div-op-copy-translate-m; animation-range: cover calc(100vh + 0 * var(--opening-t)) cover calc(100vh + 0.5 * var(--opening-t)); }
-  [data-8b-live] #opening .op__say > .m-text-2 > span:nth-of-type(odd) { animation-name: opening-span-op-line-translate-m; }
-  [data-8b-live] #opening .op__say > .m-text-2 > span:nth-of-type(even) { animation-name: opening-span-op-line-translate-2-m; }
+  #opening .op__half--a, #opening .op__half--b { animation-range: cover 100vh cover calc(100vh + var(--opening-s2-h, 100vh) * 0.6 / 1.05); }
+  #opening .op__copy, #opening .op__actions { animation-name: opening-div-op-copy-translate-m; animation-range: cover 100vh cover calc(100vh + var(--opening-s2-h, 100vh) * 0.5 / 1.05); }
+  #opening .op__frame { animation-name: opening-frame-p, opening-figure-op-frame-rotate, opening-figure-op-frame-scale; animation-range: cover 100vh cover calc(100vh + var(--opening-s2-h, 100vh) * 1 / 1.05); }
+  #opening .op__st--1, #opening .op__st--2, #opening .op__st--3, #opening .op__st--4, #opening .op__st--5 { animation-range: cover 100vh cover calc(100vh + var(--opening-s2-h, 100vh) * 0.8 / 1.05); }
+  #opening .op__dusk { animation-range: cover calc(100vh + var(--opening-s2-h, 100vh) * 0.05 / 1.05) cover calc(100vh + var(--opening-s2-h, 100vh) * 0.75 / 1.05); }
+  #opening .op__sun { animation-name: opening-div-op-sun-translate, opening-div-op-sun-scale; animation-range: cover calc(100vh + var(--opening-s2-h, 100vh) * 0.15 / 1.05) cover calc(100vh + var(--opening-s2-h, 100vh) * 0.7 / 1.05); }
+  #opening .op__gaps > span:nth-of-type(1) { animation-range: cover calc(100vh + var(--opening-s2-h, 100vh) * 0.3 / 1.05) cover calc(100vh + var(--opening-s2-h, 100vh) * 0.55 / 1.05); }
+  #opening .op__gaps > span:nth-of-type(2) { animation-range: cover calc(100vh + var(--opening-s2-h, 100vh) * 0.34 / 1.05) cover calc(100vh + var(--opening-s2-h, 100vh) * 0.59 / 1.05); }
+  #opening .op__gaps > span:nth-of-type(3) { animation-range: cover calc(100vh + var(--opening-s2-h, 100vh) * 0.38 / 1.05) cover calc(100vh + var(--opening-s2-h, 100vh) * 0.63 / 1.05); }
+  #opening .op__gaps > span:nth-of-type(4) { animation-range: cover calc(100vh + var(--opening-s2-h, 100vh) * 0.42 / 1.05) cover calc(100vh + var(--opening-s2-h, 100vh) * 0.67 / 1.05); }
+  #opening .op__gaps > span:nth-of-type(5) { animation-range: cover calc(100vh + var(--opening-s2-h, 100vh) * 0.46 / 1.05) cover calc(100vh + var(--opening-s2-h, 100vh) * 0.71 / 1.05); }
+  #opening .op__gaps > span:nth-of-type(6) { animation-range: cover calc(100vh + var(--opening-s2-h, 100vh) * 0.5 / 1.05) cover calc(100vh + var(--opening-s2-h, 100vh) * 0.75 / 1.05); }
+  #opening .op__say > .m-text-2 > span:nth-of-type(1) { animation-name: opening-span-op-line-translate-m; animation-range: cover calc(100vh + var(--opening-s2-h, 100vh) * 0.5 / 1.05) cover calc(100vh + var(--opening-s2-h, 100vh) * 0.95 / 1.05); }
+  #opening .op__say > .m-text-2 > span:nth-of-type(2) { animation-name: opening-span-op-line-translate-2-m; animation-range: cover calc(100vh + var(--opening-s2-h, 100vh) * 0.55 / 1.05) cover calc(100vh + var(--opening-s2-h, 100vh) * 1 / 1.05); }
+  #opening .op__say > .m-text-2 > span:nth-of-type(3) { animation-name: opening-span-op-line-translate-m; animation-range: cover calc(100vh + var(--opening-s2-h, 100vh) * 0.6 / 1.05) cover calc(100vh + var(--opening-s2-h, 100vh) * 1); }
+  #opening .op__snap--a { animation-range: cover calc(100vh + var(--opening-s2-h, 100vh) * 0.55 / 1.05) cover calc(100vh + var(--opening-s2-h, 100vh) * 1 / 1.05); }
+  #opening .op__snap--b { animation-range: cover calc(100vh + var(--opening-s2-h, 100vh) * 0.6 / 1.05) cover calc(100vh + var(--opening-s2-h, 100vh) * 1); }
+}
 }
 }
 </style>
-<style data-8b-part="scene:classes">
+<style data-8b-part="scene:classes" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] #classes .cl__row { view-timeline: --classes-row block; view-timeline-inset: 0; }
-[data-8b-live] #classes .cl__band, [data-8b-live] #classes .cl__label, [data-8b-live] #classes .cl__pic, [data-8b-live] #classes .cl__meta { animation-timeline: --classes-row; animation-range: cover calc(135vh - 85%) cover calc(185% - 135vh); animation-timing-function: linear; animation-fill-mode: both; }
-[data-8b-live] #classes .cl__band { animation-name: classes-band; transform: none; }
-[data-8b-live] #classes .cl__label { animation-name: classes-label; }
-[data-8b-live] #classes .cl__pic { animation-name: classes-pic; transform: none; }
-[data-8b-live] #classes .cl__row:nth-child(odd) .cl__pic { --classes-pic-from: -22deg; --classes-pic-to: -5deg; }
-[data-8b-live] #classes .cl__row:nth-child(even) .cl__pic { --classes-pic-from: 22deg; --classes-pic-to: 4deg; }
-[data-8b-live] #classes .cl__meta { animation-name: classes-meta; }
-@keyframes classes-band { 0%, 13.3333% { scale: 0 1; } 33.3333%, 66.6667% { scale: 1 1; } 86.6667%, 100% { scale: 0 1; } }
+#classes .cl__row { view-timeline: --classes-row block; }
+#classes .cl__band, #classes .cl__label, #classes .cl__pic, #classes .cl__meta { animation-timeline: --classes-row; animation-range: entry calc(50vh - 85%) entry calc(50vh + 185%); animation-timing-function: linear; animation-fill-mode: both; }
+#classes .cl__band { transform: none; animation-name: classes-band; }
+#classes .cl__label { animation-name: classes-label; }
+#classes .cl__pic { --classes-pic-turn: calc(17.5deg * (2 * mod(var(--i), 2) - 1) + 0.5deg); animation-name: classes-pic; }
+#classes .cl__meta { animation-name: classes-meta; }
+@keyframes classes-band { 0%, 13.333% { scale: 0 1; } 33.333%, 66.667% { scale: 1 1; } 86.667%, 100% { scale: 0 1; } }
 @keyframes classes-label { 0% { opacity: 0.3; } 20%, 80% { opacity: 1; } 100% { opacity: 0.3; } }
-@keyframes classes-pic { 0% { scale: 0.4; opacity: 0; rotate: var(--classes-pic-from); } 10% { scale: 0.4; opacity: 0; rotate: var(--classes-pic-from); animation-timing-function: linear(0, 0.1112, 0.2148, 0.3112, 0.4006, 0.4832, 0.5593, 0.6291, 0.6928, 0.7507, 0.8031, 0.8502, 0.8922, 0.9294, 0.962, 0.9902, 1.0144, 1.0347, 1.0514, 1.0648, 1.075, 1.0824, 1.0871, 1.0894, 1.0896, 1.0879, 1.0845, 1.0797, 1.0738, 1.0669, 1.0594, 1.0514, 1.0432, 1.0351, 1.0272, 1.0199, 1.0134, 1.0079, 1.0037, 1.001, 1); } 33.3333% { scale: 1; opacity: 1; rotate: var(--classes-pic-to); } 66.6667% { scale: 1; opacity: 1; rotate: var(--classes-pic-to); animation-timing-function: linear(0, -0.001, -0.0037, -0.0079, -0.0134, -0.0199, -0.0272, -0.0351, -0.0432, -0.0514, -0.0594, -0.0669, -0.0738, -0.0797, -0.0845, -0.0879, -0.0896, -0.0894, -0.0871, -0.0824, -0.075, -0.0648, -0.0514, -0.0347, -0.0144, 0.0098, 0.038, 0.0706, 0.1078, 0.1498, 0.1969, 0.2493, 0.3072, 0.3709, 0.4407, 0.5168, 0.5994, 0.6888, 0.7852, 0.8888, 1); } 90% { scale: 0.4; opacity: 0; rotate: var(--classes-pic-from); } 100% { scale: 0.4; opacity: 0; rotate: var(--classes-pic-from); } }
-@keyframes classes-meta { 0%, 6.6667% { opacity: 0.25; translate: -36px 0px; } 26.6667%, 73.3333% { opacity: 1; translate: 0px 0px; } 93.3333%, 100% { opacity: 0.25; translate: -36px 0px; } }
+@keyframes classes-meta { 0%, 6.667% { opacity: 0.25; translate: -36px 0; } 26.667%, 73.333% { opacity: 1; translate: 0 0; } 93.333%, 100% { opacity: 0.25; translate: -36px 0; } }
+@keyframes classes-pic {
+  0%, 10% { opacity: 0; scale: 0.4; rotate: var(--classes-pic-turn); animation-timing-function: linear(0, 0.1112 2.5%, 0.2148 5%, 0.3112 7.5%, 0.4006 10%, 0.4832 12.5%, 0.5593 15%, 0.6291 17.5%, 0.6928 20%, 0.7507 22.5%, 0.8031 25%, 0.8502 27.5%, 0.8922 30%, 0.9294 32.5%, 0.962 35%, 0.9902 37.5%, 1.0347 42.5%, 1.0648 47.5%, 1.0824 52.5%, 1.0894 57.5%, 1.0845 65%, 1.0594 75%, 1.0134 90%, 1.001 97.5%, 1); }
+  33.333%, 66.667% { opacity: 1; scale: 1; rotate: 0deg; animation-timing-function: linear(0, -0.0079 7.5%, -0.0351 17.5%, -0.0738 30%, -0.0879 37.5%, -0.0894 42.5%, -0.0824 47.5%, -0.0648 52.5%, -0.0347 57.5%, 0.0098 62.5%, 0.038 65%, 0.0706 67.5%, 0.1078 70%, 0.1498 72.5%, 0.1969 75%, 0.2493 77.5%, 0.3072 80%, 0.3709 82.5%, 0.4407 85%, 0.5168 87.5%, 0.5994 90%, 0.6888 92.5%, 0.7852 95%, 0.8888 97.5%, 1); }
+  90%, 100% { opacity: 0; scale: 0.4; rotate: var(--classes-pic-turn); }
+}
+}
 }
 </style>
-<style data-8b-part="scene:arc">
+<style data-8b-part="scene:arc" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] #arc::after { content: ""; display: block; height: 150vh; }
-[data-8b-live] #arc .arc__stage { position: sticky; top: 0; }
+#arc { view-timeline: --arc-t block; }
+#arc::after { content: ""; display: block; height: 150vh; }
+#arc .arc__stage { position: sticky; top: 0; }
+#arc .arc__line, #arc .arc__sun, #arc .arc__phase { animation-timeline: --arc-t; animation-range: cover 100vh cover 250vh; animation-timing-function: linear; animation-fill-mode: both; }
+#arc .arc__line { stroke-dasharray: 1181.46px; animation-name: arc-draw; }
+#arc .arc__sun { offset-path: shape(from 0% 88.889%, curve to 20% 66.667% with 8% 88.333% / 14% 75%, curve to 50% 25.556% with 26% 58.333% / 38% 33.333%, curve to 65% 16.111% with 56% 21.667% / 60% 11.111%, curve to 80% 19.444% with 70% 21.111% / 74% 11.111%, curve to 100% 86.667% with 88% 30.556% / 93% 77.778%); offset-rotate: 0deg; offset-anchor: 50% 50%; animation-name: arc-sun; }
+#arc .arc__phase:nth-child(1) { animation-name: arc-phase-1; }
+#arc .arc__phase:nth-child(2) { animation-name: arc-phase-2; }
+#arc .arc__phase:nth-child(3) { animation-name: arc-phase-3; }
+#arc .arc__phase:nth-child(4) { animation-name: arc-phase-4; }
+@keyframes arc-draw { 0% { stroke-dashoffset: 1181.46px; } 100% { stroke-dashoffset: 0px; } }
+@keyframes arc-sun { 0% { offset-distance: 0%; } 100% { offset-distance: 99.999%; } }
+@keyframes arc-phase-1 { 0%, 19.89% { color: var(--color-9); } 19.9%, 100% { color: color-mix(in oklab, var(--color-9) 58%, var(--color-2)); } }
+@keyframes arc-phase-2 { 0%, 19.89% { color: color-mix(in oklab, var(--color-9) 58%, var(--color-2)); } 19.9%, 49.89% { color: var(--color-9); } 49.9%, 100% { color: color-mix(in oklab, var(--color-9) 58%, var(--color-2)); } }
+@keyframes arc-phase-3 { 0%, 49.89% { color: color-mix(in oklab, var(--color-9) 58%, var(--color-2)); } 49.9%, 79.89% { color: var(--color-9); } 79.9%, 100% { color: color-mix(in oklab, var(--color-9) 58%, var(--color-2)); } }
+@keyframes arc-phase-4 { 0%, 79.89% { color: color-mix(in oklab, var(--color-9) 58%, var(--color-2)); } 79.9%, 100% { color: var(--color-9); } }
+}
 }
 </style>
-<style data-8b-part="scene:room">
+<style data-8b-part="scene:room"data-8b-scene-sections="room" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] #room .rm__pile { view-timeline: --room-t1 block; view-timeline-inset: 0; }
-[data-8b-live] #room .rm__shot--1, [data-8b-live] #room .rm__shot--2, [data-8b-live] #room .rm__shot--3, [data-8b-live] #room .rm__shot--4, [data-8b-live] #room .rm__shot--5 { animation-timeline: --room-t1; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; transform: none; }
-[data-8b-live] #room .rm__shot--1 { animation-range: cover 10vh cover calc(16.6667% + 6.6667vh); }
-[data-8b-live] #room .rm__shot--2 { animation-range: cover calc(8.3333% + 8.3333vh) cover calc(25% + 5vh); }
-[data-8b-live] #room .rm__shot--3 { animation-range: cover calc(16.6667% + 6.6667vh) cover calc(33.3333% + 3.3333vh); }
-[data-8b-live] #room .rm__shot--4 { animation-range: cover calc(25% + 5vh) cover calc(41.6667% + 1.6667vh); }
-[data-8b-live] #room .rm__shot--5 { animation-range: cover calc(33.3333% + 3.3333vh) cover 50%; }
+#room .rm__pile { view-timeline: --room-t1 block; view-timeline-inset: 0; }
+#room .rm__shot--1, #room .rm__shot--2, #room .rm__shot--3, #room .rm__shot--4, #room .rm__shot--5 { animation-timeline: --room-t1; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; transform: none; }
+#room .rm__shot--1 { animation-range: cover 10vh cover calc(16.6667% + 6.6667vh); }
+#room .rm__shot--2 { animation-range: cover calc(8.3333% + 8.3333vh) cover calc(25% + 5vh); }
+#room .rm__shot--3 { animation-range: cover calc(16.6667% + 6.6667vh) cover calc(33.3333% + 3.3333vh); }
+#room .rm__shot--4 { animation-range: cover calc(25% + 5vh) cover calc(41.6667% + 1.6667vh); }
+#room .rm__shot--5 { animation-range: cover calc(33.3333% + 3.3333vh) cover 50%; }
 @keyframes room-div-rm-shot-translate { 0% { translate: -55vw -30vh; } 100% { translate: 0px 0px; } }
 @keyframes room-div-rm-shot-rotate { 0% { rotate: -48deg; } 100% { rotate: -6deg; } }
 @keyframes room-div-rm-shot-scale { 0% { scale: 1.15; } 100% { scale: 1; } }
@@ -754,87 +807,90 @@ button, input, select, textarea { font: inherit; color: inherit; }
 @keyframes room-div-rm-shot-rotate-3 { 0% { rotate: -48deg; } 100% { rotate: 2deg; } }
 @keyframes room-div-rm-shot-rotate-4 { 0% { rotate: 48deg; } 100% { rotate: -4deg; } }
 @keyframes room-div-rm-shot-rotate-5 { 0% { rotate: -48deg; } 100% { rotate: 7deg; } }
-[data-8b-live] #room .rm__shot--1 { animation-name: room-div-rm-shot-translate, room-div-rm-shot-rotate, room-div-rm-shot-scale; }
-[data-8b-live] #room .rm__shot--2 { animation-name: room-div-rm-shot-translate-2, room-div-rm-shot-rotate-2, room-div-rm-shot-scale; }
-[data-8b-live] #room .rm__shot--3 { animation-name: room-div-rm-shot-translate, room-div-rm-shot-rotate-3, room-div-rm-shot-scale; }
-[data-8b-live] #room .rm__shot--4 { animation-name: room-div-rm-shot-translate-2, room-div-rm-shot-rotate-4, room-div-rm-shot-scale; }
-[data-8b-live] #room .rm__shot--5 { animation-name: room-div-rm-shot-translate, room-div-rm-shot-rotate-5, room-div-rm-shot-scale; }
+#room .rm__shot--1 { animation-name: room-div-rm-shot-translate, room-div-rm-shot-rotate, room-div-rm-shot-scale; }
+#room .rm__shot--2 { animation-name: room-div-rm-shot-translate-2, room-div-rm-shot-rotate-2, room-div-rm-shot-scale; }
+#room .rm__shot--3 { animation-name: room-div-rm-shot-translate, room-div-rm-shot-rotate-3, room-div-rm-shot-scale; }
+#room .rm__shot--4 { animation-name: room-div-rm-shot-translate-2, room-div-rm-shot-rotate-4, room-div-rm-shot-scale; }
+#room .rm__shot--5 { animation-name: room-div-rm-shot-translate, room-div-rm-shot-rotate-5, room-div-rm-shot-scale; }
+}
 }
 </style>
-<style data-8b-part="scene:coaches">
+<style data-8b-part="scene:coaches" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@property --coaches-p { syntax: '<number>'; inherits: false; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] #coaches { view-timeline: --coaches-t block; view-timeline-inset: 0; }
-[data-8b-live] #coaches::after { content: ""; display: block; height: var(--coaches-distance, 0px); }
-[data-8b-live] #coaches .co__stage { position: sticky; top: 0; min-height: 100svh; display: grid; align-content: center; padding-block: 96px 48px; }
-[data-8b-live] #coaches .co__track { display: flex; align-items: center; gap: 4vw; width: max-content; animation-name: coaches-slide; animation-timeline: --coaches-t; animation-range: cover 100vh cover calc(100vh + max(1px, var(--coaches-distance, 1px))); animation-timing-function: linear; animation-fill-mode: both; }
-[data-8b-live] #coaches .co__head { display: grid; grid-template-columns: 1fr; width: min(30vw, 420px); margin: 0; }
-[data-8b-live] #coaches .co__card { width: min(28vw, 400px, calc((100svh - 330px) * 1.05)); }
-[data-8b-live] #coaches .co__sun, [data-8b-live] #coaches .co__photo { animation-timeline: --coaches-t; animation-range: cover calc(100vh + var(--coaches-from, 0px)) cover calc(100vh + var(--coaches-to, 1px)); animation-timing-function: linear; animation-fill-mode: both; }
-[data-8b-live] #coaches .co__sun { animation-name: coaches-sun; }
-[data-8b-live] #coaches .co__photo { animation-name: coaches-photo; transform: none; }
-[data-8b-live] #coaches .co__card:nth-child(even) .co__photo { --coaches-photo-from: -16deg; --coaches-photo-to: 4deg; }
-[data-8b-live] #coaches .co__card:nth-child(odd) .co__photo { --coaches-photo-from: 16deg; --coaches-photo-to: -4deg; }
-@keyframes coaches-slide { 0% { translate: 0px 0px; } 100% { translate: calc(-1 * var(--coaches-distance, 0px)) 0px; } }
-@keyframes coaches-sun { 0% { rotate: calc(-220deg * var(--coaches-left, 1)); } 100% { rotate: 0deg; } }
-@keyframes coaches-photo { 0% { rotate: calc(var(--coaches-photo-to) + (var(--coaches-photo-from) - var(--coaches-photo-to)) * var(--coaches-left, 1)); translate: calc(30% * var(--coaches-left, 1)) 0px; } 100% { rotate: var(--coaches-photo-to); translate: 0px 0px; } }
+#coaches { view-timeline: --coaches-t block; --coaches-run-n: max(0, var(--coaches-track-w-n, 0) + 2 * var(--coaches-track-x-n, 0) - var(--coaches-stage-w-n, 0) + 0.1621 * var(--coaches-card-w-n, 0)); }
+#coaches::after { content: ""; display: block; height: calc(var(--coaches-run-n) * 1px); }
+#coaches .co__stage { position: sticky; top: 0; min-height: 100svh; display: grid; align-content: center; padding-block: 96px 48px; }
+#coaches .co__track { display: flex; align-items: center; gap: 4vw; width: max-content; }
+#coaches .co__head { display: grid; grid-template-columns: 1fr; width: min(30vw, 420px); margin: 0; }
+#coaches .co__card { width: min(28vw, 400px, calc((100svh - 330px) * 1.05)); }
 @media (max-width: 760px) {
-  [data-8b-live] #coaches .co__stage { padding-block: 80px 32px; }
-  [data-8b-live] #coaches .co__head { width: 82vw; }
-  [data-8b-live] #coaches .co__card { width: 74vw; }
-  [data-8b-live] #coaches .co__visual { width: 100%; }
+  #coaches .co__stage { padding-block: 80px 32px; }
+  #coaches .co__head { width: 82vw; }
+  #coaches .co__card { width: 74vw; }
+  #coaches .co__visual { width: 100%; }
+}
+#coaches .co__track, #coaches .co__sun, #coaches .co__photo { animation-name: coaches-p; animation-timeline: --coaches-t; animation-range: cover 100vh cover calc(100vh + max(1px, var(--coaches-run-n) * 1px)); animation-timing-function: linear; animation-fill-mode: both; }
+#coaches .co__track { translate: calc(var(--coaches-p) * var(--coaches-run-n) * -1px) 0; }
+#coaches .co__sun, #coaches .co__photo { --coaches-q: clamp(0, (var(--coaches-p) * var(--coaches-run-n) - var(--coaches-card-x-n, 0) + var(--coaches-stage-w-n, 0)) / (0.32 * var(--coaches-stage-w-n, 1)), 1); }
+#coaches .co__sun { rotate: calc(-220deg * (1 - var(--coaches-q))); }
+#coaches .co__photo { rotate: calc(20deg * (2 * mod(var(--i), 2) - 1) * (1 - var(--coaches-q))); translate: calc(30% * (1 - var(--coaches-q))) 0; }
+@keyframes coaches-p { 0% { --coaches-p: 0; } 100% { --coaches-p: 1; } }
 }
 }
 </style>
-<style data-8b-part="scene:rewind">
+<style data-8b-part="scene:rewind"data-8b-scene-sections="rewind" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
 @property --rewind-rw-ax { syntax: '<length>'; inherits: true; initial-value: 63.75000000000001px; }
 @property --rewind-rw-ay { syntax: '<length>'; inherits: true; initial-value: 0px; }
 @property --rewind-rw-bx { syntax: '<length>'; inherits: true; initial-value: 127.50000000000001px; }
 @property --rewind-rw-by { syntax: '<length>'; inherits: true; initial-value: 0px; }
 @property --rewind-rw-cx { syntax: '<length>'; inherits: true; initial-value: 191.25000000000003px; }
 @property --rewind-rw-cy { syntax: '<length>'; inherits: true; initial-value: 0px; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] #rewind .rw__word, [data-8b-live] #rewind .rw__pic--1, [data-8b-live] #rewind .rw__pic--2 { animation-range: cover 0% cover 100%; animation-timing-function: linear; animation-fill-mode: both; transform: none; }
-[data-8b-live] #rewind .rw__word { view-timeline: --rewind-t1 block; view-timeline-inset: 0; animation-timeline: --rewind-t1; --rw-ax: var(--rewind-rw-ax); --rw-ay: var(--rewind-rw-ay); --rw-bx: var(--rewind-rw-bx); --rw-by: var(--rewind-rw-by); --rw-cx: var(--rewind-rw-cx); --rw-cy: var(--rewind-rw-cy); }
-[data-8b-live] #rewind .rw__pics { view-timeline: --rewind-t2 block; view-timeline-inset: 0; }
-[data-8b-live] #rewind .rw__pic--1 { animation-name: rewind-div-rw-pic-translate, rewind-div-rw-pic-rotate; animation-timeline: --rewind-t2; }
-[data-8b-live] #rewind .rw__pic--2 { animation-name: rewind-div-rw-pic-translate-2, rewind-div-rw-pic-rotate-2; animation-timeline: --rewind-t2; }
+#rewind .rw__word, #rewind .rw__pic--1, #rewind .rw__pic--2 { animation-range: cover 0% cover 100%; animation-timing-function: linear; animation-fill-mode: both; transform: none; }
+#rewind .rw__word { view-timeline: --rewind-t1 block; view-timeline-inset: 0; animation-timeline: --rewind-t1; --rw-ax: var(--rewind-rw-ax); --rw-ay: var(--rewind-rw-ay); --rw-bx: var(--rewind-rw-bx); --rw-by: var(--rewind-rw-by); --rw-cx: var(--rewind-rw-cx); --rw-cy: var(--rewind-rw-cy); }
+#rewind .rw__pics { view-timeline: --rewind-t2 block; view-timeline-inset: 0; }
+#rewind .rw__pic--1 { animation-name: rewind-div-rw-pic-translate, rewind-div-rw-pic-rotate; animation-timeline: --rewind-t2; }
+#rewind .rw__pic--2 { animation-name: rewind-div-rw-pic-translate-2, rewind-div-rw-pic-rotate-2; animation-timeline: --rewind-t2; }
 @keyframes rewind-span-rw-word---rw-ax { 0% { --rewind-rw-ax: min(17vw, 250px); animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); } 54% { --rewind-rw-ax: 7px; } 70% { --rewind-rw-ax: 7px; animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0.3333); } 100% { --rewind-rw-ax: min(17vw, 250px); } }
 @keyframes rewind-span-rw-word---rw-ay { 0% { --rewind-rw-ay: 0px; } 0.002% { --rewind-rw-ay: 0.0026px; animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); } 54% { --rewind-rw-ay: 7px; } 70% { --rewind-rw-ay: 7px; animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0.3333); } 99.998% { --rewind-rw-ay: 0.0047px; } 100% { --rewind-rw-ay: 0px; } }
-@keyframes rewind-span-rw-word---rw-bx { 0% { --rewind-rw-bx: min(34vw, 500px); animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); } 54% { --rewind-rw-bx: 0px; } 70% { --rewind-rw-bx: 0px; animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0.3333); } 100% { --rewind-rw-bx: min(34vw, 500px); } }
+@keyframes rewind-span-rw-word---rw-bx { 0% { --rewind-rw-bx: calc(2 * min(17vw, 250px)); animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); } 54% { --rewind-rw-bx: 0px; } 70% { --rewind-rw-bx: 0px; animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0.3333); } 100% { --rewind-rw-bx: calc(2 * min(17vw, 250px)); } }
 @keyframes rewind-span-rw-word---rw-by { 0% { --rewind-rw-by: 0px; animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); } 54% { --rewind-rw-by: 0px; } 70% { --rewind-rw-by: 0px; animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0.3333); } 100% { --rewind-rw-by: 0px; } }
-@keyframes rewind-span-rw-word---rw-cx { 0% { --rewind-rw-cx: min(51vw, 750px); animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); } 54% { --rewind-rw-cx: 0px; } 70% { --rewind-rw-cx: 0px; animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0.3333); } 100% { --rewind-rw-cx: min(51vw, 750px); } }
+@keyframes rewind-span-rw-word---rw-cx { 0% { --rewind-rw-cx: calc(3 * min(17vw, 250px)); animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); } 54% { --rewind-rw-cx: 0px; } 70% { --rewind-rw-cx: 0px; animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0.3333); } 100% { --rewind-rw-cx: calc(3 * min(17vw, 250px)); } }
 @keyframes rewind-span-rw-word---rw-cy { 0% { --rewind-rw-cy: 0px; animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); } 54% { --rewind-rw-cy: 0px; } 70% { --rewind-rw-cy: 0px; animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0.3333); } 100% { --rewind-rw-cy: 0px; } }
 @keyframes rewind-span-rw-word-translate { 0% { translate: 35vw 0px; animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); } 54% { translate: 0px 0px; } 70% { translate: 0px 0px; animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0.3333); } 100% { translate: -35vw 0px; } }
 @keyframes rewind-div-rw-pic-translate { 0% { translate: 0px 140px; } 40% { translate: 0px 0px; } 60% { translate: 0px 0px; } 100% { translate: 0px -120px; } }
 @keyframes rewind-div-rw-pic-rotate { 0% { rotate: -14deg; } 40% { rotate: -6deg; } 60% { rotate: -6deg; } 100% { rotate: 2deg; } }
 @keyframes rewind-div-rw-pic-translate-2 { 0% { translate: 0px -100px; } 40% { translate: 0px 0px; } 60% { translate: 0px 0px; } 100% { translate: 0px 120px; } }
 @keyframes rewind-div-rw-pic-rotate-2 { 0% { rotate: 12deg; } 40% { rotate: 5deg; } 60% { rotate: 5deg; } 100% { rotate: -3deg; } }
-[data-8b-live] #rewind .rw__word { animation-name: rewind-span-rw-word---rw-ax, rewind-span-rw-word---rw-ay, rewind-span-rw-word---rw-bx, rewind-span-rw-word---rw-by, rewind-span-rw-word---rw-cx, rewind-span-rw-word---rw-cy, rewind-span-rw-word-translate; }
+#rewind .rw__word { animation-name: rewind-span-rw-word---rw-ax, rewind-span-rw-word---rw-ay, rewind-span-rw-word---rw-bx, rewind-span-rw-word---rw-by, rewind-span-rw-word---rw-cx, rewind-span-rw-word---rw-cy, rewind-span-rw-word-translate; }
+}
 }
 </style>
-<style data-8b-part="scene:regulars">
+<style data-8b-part="scene:regulars" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] { --ease-49796a: linear(0, 0.1159, 0.2239, 0.3241, 0.4168, 0.5023, 0.581, 0.6529, 0.7184, 0.7778, 0.8313, 0.8791, 0.9216, 0.959, 0.9916, 1.0195, 1.0432, 1.0628, 1.0787, 1.091, 1.1, 1.106, 1.1094, 1.1102, 1.1088, 1.1055, 1.1004, 1.094, 1.0864, 1.0779, 1.0688, 1.0592, 1.0496, 1.0401, 1.0311, 1.0227, 1.0152, 1.0089, 1.0042, 1.0011, 1); }
-[data-8b-live] #regulars .rg__board { view-timeline: --regulars-t1 block; view-timeline-inset: 0; animation-timeline: --regulars-t1; animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); animation-fill-mode: both; transform: none; }
-[data-8b-live] #regulars .rg__board > .rg__quote { animation-name: regulars-li-rg-quote-translate, regulars-li-rg-quote-rotate; animation-timeline: --regulars-t1; animation-timing-function: var(--ease-49796a); animation-fill-mode: both; transform: none; }
+html { --ease-1f6764: linear(0, 0.1024 2.2%, 0.1987 4.4%, 0.2889 6.6%, 0.3732 8.8%, 0.4519 11%, 0.5282 13.3%, 0.5988 15.6%, 0.6665 18%, 0.7283 20.4%, 0.7845 22.8%, 0.8353 25.2%, 0.8827 27.7%, 0.9248 30.2%, 0.9632 32.8%, 0.9963 35.4%, 1.0246 38%, 1.0458 40.3%, 1.0642 42.7%, 1.0792 45.1%, 1.0914 47.6%, 1.1006 50.2%, 1.1066 52.8%, 1.1097 55.5%, 1.11 58.3%, 1.1044 63.1%, 1.0914 68.4%, 1.0747 73.4%, 1.0311 85%, 1.0136 90.6%, 1.0034 95.5%, 1); }
+#regulars .rg__board { view-timeline: --regulars-t1 block; view-timeline-inset: 0; animation-timeline: --regulars-t1; animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); animation-fill-mode: both; transform: none; }
+#regulars .rg__board > .rg__quote { animation-name: regulars-li-rg-quote-translate, regulars-li-rg-quote-rotate; animation-timeline: --regulars-t1; animation-timing-function: var(--ease-1f6764); animation-fill-mode: both; transform: none; }
 @keyframes regulars-ul-rg-board-rotatex-d { 0% { rotate: x 64deg; } 100% { rotate: x 0deg; } }
 @keyframes regulars-ul-rg-board-rotatex-m { 0% { rotate: x 48deg; } 100% { rotate: x 0deg; } }
 @keyframes regulars-ul-rg-board-translate { 0% { translate: 0px 60px; } 100% { translate: 0px 0px; } }
 @keyframes regulars-li-rg-quote-translate { 0% { translate: 0px 70px; } 100% { translate: 0px 0px; } }
 @keyframes regulars-li-rg-quote-rotate { 0% { rotate: var(--regulars-li-rg-quote-rotate-from, -9deg); } 100% { rotate: var(--regulars-li-rg-quote-rotate-to, -1.5deg); } }
 @media (min-width: 861px) {
-  [data-8b-live] #regulars .rg__board { animation-name: regulars-ul-rg-board-rotatex-d, regulars-ul-rg-board-translate; animation-range: cover 5vh cover calc(39.0625% - 2.8125vh); }
-  [data-8b-live] #regulars .rg__board > .rg__quote { animation-range: cover calc(11.7188% + 4.6875% * var(--i) + 2.6563vh - 0.9375vh * var(--i)) cover calc(31.25% + 4.6875% * var(--i) - 1.25vh - 0.9375vh * var(--i)); }
+  #regulars .rg__board { animation-name: regulars-ul-rg-board-rotatex-d, regulars-ul-rg-board-translate; animation-range: cover 5vh cover calc(39.0625% - 2.8125vh); }
+  #regulars .rg__board > .rg__quote { animation-range: cover calc(11.7188% + 4.6875% * var(--i) + 2.6563vh - 0.9375vh * var(--i)) cover calc(31.25% + 4.6875% * var(--i) - 1.25vh - 0.9375vh * var(--i)); }
 }
 @media (max-width: 860px) {
-  [data-8b-live] #regulars .rg__board { animation-name: regulars-ul-rg-board-rotatex-m, regulars-ul-rg-board-translate; animation-range: cover 5vh cover 59.6875vh; }
-  [data-8b-live] #regulars .rg__board > .rg__quote { animation-range: cover calc(21.4063vh + 6.5625vh * var(--i)) cover calc(48.75vh + 6.5625vh * var(--i)); }
+  #regulars .rg__board { animation-name: regulars-ul-rg-board-rotatex-m, regulars-ul-rg-board-translate; animation-range: cover 5vh cover 59.6875vh; }
+  #regulars .rg__board > .rg__quote { animation-range: cover calc(21.4063vh + 6.5625vh * var(--i)) cover calc(48.75vh + 6.5625vh * var(--i)); }
+}
 }
 }
 </style>
-<script data-8b-part="motion-gate">
-if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.supports('animation-timeline: view()')) document.documentElement.setAttribute('data-8b-live', '');
-</script>
 </head>
 <body>
 <svg class="sprite" aria-hidden="true" focusable="false">
@@ -873,7 +929,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 </svg>
 
 <!-- navigation: wordmark, five links in a pill, a free-class button; a round menu button and full-screen menu on small screens -->
-<header id="nav" data-8b-section="navigation">
+<header id="nav" data-8b-section="navigation" data-8b-bar="hide" data-8b-bar-after="120px">
   <a class="nav__logo m-text-4" href="#opening" aria-label="Highkick, back to the top">Highkick</a>
   <nav aria-label="Main">
     <ul class="nav__links m-text-3">
@@ -886,10 +942,10 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   </nav>
   <div class="nav__end">
     <a class="m-btn" href="#contact"><span class="m-btn__label">Free class</span></a>
-    <button class="m-btn-3 nav__menu" type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" style="fill:none;stroke:currentColor;stroke-width:2.4"/></svg><span class="sr-only">Open the menu</span></button>
+    <button class="m-btn-3 nav__menu" type="button" popovertarget="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" style="fill:none;stroke:currentColor;stroke-width:2.4"/></svg><span class="sr-only">Open the menu</span></button>
   </div>
-  <div id="menu" class="menu" hidden>
-    <button class="m-btn-3 menu__close" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" style="fill:none;stroke:currentColor;stroke-width:2.4"/></svg><span class="sr-only">Close the menu</span></button>
+  <div id="menu" class="menu" popover>
+    <button class="m-btn-3 menu__close" type="button" popovertarget="menu" popovertargetaction="hide" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" style="fill:none;stroke:currentColor;stroke-width:2.4"/></svg><span class="sr-only">Close the menu</span></button>
     <a class="m-text-2" href="#classes">Classes</a>
     <a class="m-text-2" href="#week">Timetable</a>
     <a class="m-text-2" href="#coaches">Coaches</a>
@@ -914,7 +970,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <a class="m-btn" href="#contact"><span class="m-btn__label">Book a free class</span></a>
       <a class="m-btn-2" href="#week"><span class="m-btn__label">See the timetable</span></a>
     </div>
-    <figure class="op__frame">
+    <figure class="op__frame" data-8b-box="opening-frame">
       <div class="op__frame-in m-photo"><img src="https://images.unsplash.com/photo-1634788699152-8456796c14eb?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OXx8d29tYW4lMjBqdW1waW5nJTIwd29ya291dCUyMGNvbG9yZnVsfGVufDF8MXx8fDE3OTEzNjU1MjR8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=400&q=60" alt="A smiling woman in black workout kit mid-jump, knees tucked, against a pale pink backdrop" width="2673" height="4009" fetchpriority="high"></div>
     </figure>
     <div class="op__stickers" aria-hidden="true">
@@ -925,9 +981,9 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <span class="op__st op__st--5"><span class="op__pop"><span class="op__bob"><svg class="m-sticker" aria-hidden="true" focusable="false"><use href="#st-tri"/></svg></span></span></span>
     </div>
   </div>
-  <div class="op__s2">
+  <div class="op__s2" data-8b-box="opening-s2@section">
     <div class="op__sky" aria-hidden="true"><div class="op__sun"></div></div>
-    <div class="op__floor">
+    <div class="op__floor" data-8b-box="opening-floor@section">
       <div class="op__gaps" aria-hidden="true"><span class="op__gap"></span><span class="op__gap"></span><span class="op__gap"></span><span class="op__gap"></span><span class="op__gap"></span><span class="op__gap"></span></div>
       <div class="op__say">
         <h2 class="m-text-2"><span class="op__line">Fifty minutes.</span><span class="op__line">One loud room.</span><span class="op__line">Zero judgement.</span></h2>
@@ -939,11 +995,11 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
         </ul>
       </div>
       <figure class="op__snap op__snap--a">
-        <div class="m-photo"><img src="https://images.unsplash.com/photo-1790015527740-747a94ef34d3?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OHx8ODBzJTIwYWVyb2JpY3N8ZW58MXwxfHx8MTc5MTM2NTUzOXww&ixlib=rb-4.1.0&auto=format&fit=crop&w=370&q=60" alt="A woman in a red leotard, purple leggings and yellow leg warmers crouching" width="3493" height="4657" loading="lazy"></div>
+        <div class="m-photo"><img src="https://images.unsplash.com/photo-1790015527740-747a94ef34d3?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OHx8ODBzJTIwYWVyb2JpY3N8ZW58MXwxfHx8MTc5MTM2NTUzOXww&ixlib=rb-4.1.0&auto=format&fit=crop&w=300&q=60" alt="A woman in a red leotard, purple leggings and yellow leg warmers crouching" width="3493" height="4657" loading="lazy"></div>
         <figcaption class="m-text-3">Leg warmers optional</figcaption>
       </figure>
       <figure class="op__snap op__snap--b">
-        <div class="m-photo"><img src="https://images.unsplash.com/photo-1661977597031-19b569b7e5ab?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTd8fHJvbGxlciUyMHNrYXRpbmd8ZW58MXwxfHx8MTc5MTM2NTU0NHww&ixlib=rb-4.1.0&auto=format&fit=crop&w=370&q=60" alt="Legs in white roller skates with pink wheels and laces kicked up against a lilac wall" width="3840" height="5760" loading="lazy"></div>
+        <div class="m-photo"><img src="https://images.unsplash.com/photo-1661977597031-19b569b7e5ab?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTd8fHJvbGxlciUyMHNrYXRpbmd8ZW58MXwxfHx8MTc5MTM2NTU0NHww&ixlib=rb-4.1.0&auto=format&fit=crop&w=290&q=60" alt="Legs in white roller skates with pink wheels and laces kicked up against a lilac wall" width="3840" height="5760" loading="lazy"></div>
         <figcaption class="m-text-3">Skates to borrow</figcaption>
       </figure>
     </div>
@@ -954,44 +1010,44 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   <span class="cl__st cl__st--1" data-8b-motion="spin" data-turn="200" aria-hidden="true" style="--spin-rotate-from: -100deg; --spin-rotate-to: 100deg"><svg class="m-sticker-4" aria-hidden="true" focusable="false"><use href="#st-arc"/></svg></span>
   <span class="cl__st cl__st--2" data-8b-motion="spin" data-turn="-160" aria-hidden="true" style="--spin-rotate-from: 80deg; --spin-rotate-to: -80deg"><svg class="m-sticker-3" aria-hidden="true" focusable="false"><use href="#st-bolt"/></svg></span>
   <div class="cl__head">
-    <h2 class="m-text-2" id="classes-title" data-8b-motion="rise" data-8b-items=":scope > span"><span>Seven classes.</span> <span>Pick your noise.</span></h2>
+    <h2 class="m-text-2" id="classes-title" data-8b-motion="rise" data-8b-items><span>Seven classes.</span> <span>Pick your noise.</span></h2>
     <p class="m-text-5">Every class runs fifty minutes or less, every level is welcome, and every coach will show you the easy version first.</p>
   </div>
-  <ol class="cl__list" data-8b-items=":scope > .cl__row">
+  <ol class="cl__list" data-8b-items>
     <li class="cl__row">
       <div class="cl__meta"><p class="m-text-3">50 min · All levels</p><p class="m-text">The original: a low platform, eight-count combos and the songs your parents danced to.</p></div>
       <h3 class="cl__name m-text-2"><span class="cl__band" aria-hidden="true"></span><span class="cl__label">Step &amp; Sweat</span></h3>
-      <div class="cl__pic m-photo"><img src="https://images.unsplash.com/photo-1619107372089-9b05ed524774?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NXx8YWVyb2JpY3MlMjBjbGFzc3xlbnwxfDB8fHwxNzkxMzY1NTIxfDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=130&q=60" alt="A group of women stepping forward together across a sunlit wooden studio floor" width="3089" height="2048" loading="lazy"></div>
+      <div class="cl__pic m-photo"><img src="https://images.unsplash.com/photo-1619107372089-9b05ed524774?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NXx8YWVyb2JpY3MlMjBjbGFzc3xlbnwxfDB8fHwxNzkxMzY1NTIxfDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=260&q=60" alt="A group of women stepping forward together across a sunlit wooden studio floor" width="3089" height="2048" loading="lazy"></div>
     </li>
     <li class="cl__row">
       <div class="cl__meta"><p class="m-text-3">45 min · Medium</p><p class="m-text">Simple routines built up four moves at a time. Nobody’s watching; everyone’s grinning.</p></div>
       <h3 class="cl__name m-text-2"><span class="cl__band" aria-hidden="true"></span><span class="cl__label">Dance Cardio</span></h3>
-      <div class="cl__pic m-photo"><img src="https://images.unsplash.com/photo-1787647090390-890c94512cee?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8Z3JvdXAlMjBmaXRuZXNzJTIwaGlnaCUyMGZpdmV8ZW58MXwwfHx8MTc5MTM2NTY0OXww&ixlib=rb-4.1.0&auto=format&fit=crop&w=160&q=60" alt="A class holding a balance pose in front of a wall painted with orange and teal triangles" width="3840" height="2160" loading="lazy"></div>
+      <div class="cl__pic m-photo"><img src="https://images.unsplash.com/photo-1787647090390-890c94512cee?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8Z3JvdXAlMjBmaXRuZXNzJTIwaGlnaCUyMGZpdmV8ZW58MXwwfHx8MTc5MTM2NTY0OXww&ixlib=rb-4.1.0&auto=format&fit=crop&w=290&q=60" alt="A class holding a balance pose in front of a wall painted with orange and teal triangles" width="3840" height="2160" loading="lazy"></div>
     </li>
     <li class="cl__row">
       <div class="cl__meta"><p class="m-text-3">50 min · High</p><p class="m-text">Pads, gloves and three-minute rounds. Hit hard, breathe out, repeat.</p></div>
       <h3 class="cl__name m-text-2"><span class="cl__band" aria-hidden="true"></span><span class="cl__label">Box Burn</span></h3>
-      <div class="cl__pic m-photo"><img src="https://images.unsplash.com/photo-1583187856683-dddad0e87f79?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTR8fGJveGluZyUyMGNsYXNzfGVufDF8MHx8fDE3OTEzNjU1NDJ8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=130&q=60" alt="Two women working on boxing pads, one in blue gloves laughing" width="3000" height="2000" loading="lazy"></div>
+      <div class="cl__pic m-photo"><img src="https://images.unsplash.com/photo-1583187856683-dddad0e87f79?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTR8fGJveGluZyUyMGNsYXNzfGVufDF8MHx8fDE3OTEzNjU1NDJ8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=250&q=60" alt="Two women working on boxing pads, one in blue gloves laughing" width="3000" height="2000" loading="lazy"></div>
     </li>
     <li class="cl__row">
       <div class="cl__meta"><p class="m-text-3">60 min · Medium</p><p class="m-text">Balance, glide and core work on quad skates. Skates and pads to borrow at the desk.</p></div>
       <h3 class="cl__name m-text-2"><span class="cl__band" aria-hidden="true"></span><span class="cl__label">Skate Fit</span></h3>
-      <div class="cl__pic m-photo"><img src="https://images.unsplash.com/photo-1612643152502-ed3e2ec346bd?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTJ8fHJvbGxlciUyMHNrYXRpbmd8ZW58MXwxfHx8MTc5MTM2NTU0NHww&ixlib=rb-4.1.0&auto=format&fit=crop&w=100&q=60" alt="A quad roller skate seen from below against a wall of bright stripes" width="2316" height="3088" loading="lazy"></div>
+      <div class="cl__pic m-photo"><img src="https://images.unsplash.com/photo-1612643152502-ed3e2ec346bd?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTJ8fHJvbGxlciUyMHNrYXRpbmd8ZW58MXwxfHx8MTc5MTM2NTU0NHww&ixlib=rb-4.1.0&auto=format&fit=crop&w=220&q=60" alt="A quad roller skate seen from below against a wall of bright stripes" width="2316" height="3088" loading="lazy"></div>
     </li>
     <li class="cl__row">
       <div class="cl__meta"><p class="m-text-3">45 min · Medium</p><p class="m-text">Light dumbbells, lots of reps and a beat that keeps you honest.</p></div>
       <h3 class="cl__name m-text-2"><span class="cl__band" aria-hidden="true"></span><span class="cl__label">Pump</span></h3>
-      <div class="cl__pic m-photo"><img src="https://images.unsplash.com/photo-1597460970331-f3e7c941f4e0?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8N3x8cmV0cm8lMjB3b3Jrb3V0fGVufDF8MHx8fDE3OTEzNjU1NDB8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=130&q=60" alt="A woman in blue leggings pressing two pink dumbbells forward by a big window" width="5760" height="3840" loading="lazy"></div>
+      <div class="cl__pic m-photo"><img src="https://images.unsplash.com/photo-1597460970331-f3e7c941f4e0?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8N3x8cmV0cm8lMjB3b3Jrb3V0fGVufDF8MHx8fDE3OTEzNjU1NDB8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=250&q=60" alt="A woman in blue leggings pressing two pink dumbbells forward by a big window" width="5760" height="3840" loading="lazy"></div>
     </li>
     <li class="cl__row">
       <div class="cl__meta"><p class="m-text-3">30 min · High</p><p class="m-text">Ropes, hops and short sprints. Half an hour that feels like a full set.</p></div>
       <h3 class="cl__name m-text-2"><span class="cl__band" aria-hidden="true"></span><span class="cl__label">Jump</span></h3>
-      <div class="cl__pic m-photo"><img src="https://images.unsplash.com/photo-1682531024622-e3eb89bc6fb9?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8anVtcCUyMHJvcGV8ZW58MXwxfHx8MTc5MTM2NTU0NXww&ixlib=rb-4.1.0&auto=format&fit=crop&w=100&q=60" alt="A woman skipping with a rope in front of a blue gym wall" width="4000" height="6000" loading="lazy"></div>
+      <div class="cl__pic m-photo"><img src="https://images.unsplash.com/photo-1682531024622-e3eb89bc6fb9?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8anVtcCUyMHJvcGV8ZW58MXwxfHx8MTc5MTM2NTU0NXww&ixlib=rb-4.1.0&auto=format&fit=crop&w=220&q=60" alt="A woman skipping with a rope in front of a blue gym wall" width="4000" height="6000" loading="lazy"></div>
     </li>
     <li class="cl__row">
       <div class="cl__meta"><p class="m-text-3">40 min · Easy</p><p class="m-text">Long holds and slow breathing to put everything back where it was.</p></div>
       <h3 class="cl__name m-text-2"><span class="cl__band" aria-hidden="true"></span><span class="cl__label">Stretch &amp; Unwind</span></h3>
-      <div class="cl__pic m-photo"><img src="https://images.unsplash.com/photo-1599447421321-1c96150f0f6b?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8c3RyZXRjaGluZyUyMGNsYXNzfGVufDF8MHx8fDE3OTEzNjU1NDR8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=130&q=60" alt="Three women in a triangle pose on pink mats in a bright wooden studio" width="5616" height="3744" loading="lazy"></div>
+      <div class="cl__pic m-photo"><img src="https://images.unsplash.com/photo-1599447421321-1c96150f0f6b?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8c3RyZXRjaGluZyUyMGNsYXNzfGVufDF8MHx8fDE3OTEzNjU1NDR8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=250&q=60" alt="Three women in a triangle pose on pink mats in a bright wooden studio" width="5616" height="3744" loading="lazy"></div>
     </li>
   </ol>
 </section>
@@ -1010,7 +1066,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       </svg>
       <span class="arc__sun"></span>
     </div>
-    <ol class="arc__phases" data-8b-items=":scope > .arc__phase" data-8b-fixed="4">
+    <ol class="arc__phases" data-8b-items data-8b-fixed="4">
       <li class="arc__phase"><p class="m-text-3">0–10 min</p><h3 class="m-text-2">Warm-up</h3><p class="m-text">Marching, step-touches, big arm circles. Your heart rate climbs slowly.</p></li>
       <li class="arc__phase"><p class="m-text-3">10–25 min</p><h3 class="m-text-2">Build</h3><p class="m-text">The combinations stack up: four moves, then eight, then the whole routine.</p></li>
       <li class="arc__phase"><p class="m-text-3">25–40 min</p><h3 class="m-text-2">Peak</h3><p class="m-text">The chorus: top tempo, biggest moves, the song everyone shouts.</p></li>
@@ -1023,7 +1079,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 <section id="room" data-8b-section="room" aria-labelledby="room-title">
   <div class="rm__grid">
     <div class="rm__text">
-      <h2 class="m-text-2" id="room-title" data-8b-motion="rise" data-8b-items=":scope > span"><span>One big</span> <span>loud room</span></h2>
+      <h2 class="m-text-2" id="room-title" data-8b-motion="rise" data-8b-items><span>One big</span> <span>loud room</span></h2>
       <p class="m-text-5">The whole first floor of an old wool mill, painted in triangles and built for jumping.</p>
       <dl class="rm__facts">
         <div><dt class="m-text-3">Floor</dt><dd class="m-text">Sprung maple, kind to knees and ankles.</dd></div>
@@ -1035,43 +1091,43 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       </dl>
     </div>
     <div class="rm__pile">
-      <div class="rm__shot rm__shot--1 m-photo"><img src="https://images.unsplash.com/photo-1787724691140-94b3f9867e67?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTJ8fGRhbmNlJTIwc3R1ZGlvJTIwd29vZGVuJTIwZmxvb3J8ZW58MXwwfHx8MTc5MTM2NTY0OHww&ixlib=rb-4.1.0&auto=format&fit=crop&w=880&q=60" alt="A dance class moving across the studio in front of the triangle-painted wall" width="3840" height="2160" loading="lazy"></div>
-      <div class="rm__shot rm__shot--2 m-photo"><img src="https://images.unsplash.com/photo-1758526387683-dc34df1e7ae6?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OXx8ZGFuY2UlMjBzdHVkaW8lMjB3b29kZW4lMjBmbG9vcnxlbnwxfDB8fHwxNzkxMzY1NjQ4fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=880&q=60" alt="A dancer in black holding a low lunge on the wooden floor" width="3840" height="2160" loading="lazy"></div>
-      <div class="rm__shot rm__shot--3 m-photo"><img src="https://images.unsplash.com/photo-1787647089633-37e49ee2e054?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8Z3JvdXAlMjBmaXRuZXNzJTIwaGlnaCUyMGZpdmV8ZW58MXwwfHx8MTc5MTM2NTY0OXww&ixlib=rb-4.1.0&auto=format&fit=crop&w=880&q=60" alt="A class reaching both arms up on mats under tall windows" width="3840" height="2160" loading="lazy"></div>
-      <div class="rm__shot rm__shot--4 m-photo"><img src="https://images.unsplash.com/photo-1787647089799-e0c0a582e947?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Mnx8Z3JvdXAlMjBmaXRuZXNzJTIwaGlnaCUyMGZpdmV8ZW58MXwwfHx8MTc5MTM2NTY0OXww&ixlib=rb-4.1.0&auto=format&fit=crop&w=880&q=60" alt="Students holding a warrior pose with their arms stretched wide" width="3840" height="2160" loading="lazy"></div>
-      <div class="rm__shot rm__shot--5 m-photo"><img src="https://images.unsplash.com/photo-1787724691026-60cfd8b2e255?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8N3x8ZGFuY2UlMjBzdHVkaW8lMjB3b29kZW4lMjBmbG9vcnxlbnwxfDB8fHwxNzkxMzY1NjQ4fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=880&q=60" alt="Feet in silver trainers mid-step on the maple floor" width="3840" height="2160" loading="lazy"></div>
+      <div class="rm__shot rm__shot--1 m-photo"><img src="https://images.unsplash.com/photo-1787724691140-94b3f9867e67?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTJ8fGRhbmNlJTIwc3R1ZGlvJTIwd29vZGVuJTIwZmxvb3J8ZW58MXwwfHx8MTc5MTM2NTY0OHww&ixlib=rb-4.1.0&auto=format&fit=crop&w=500&q=60" alt="A dance class moving across the studio in front of the triangle-painted wall" width="3840" height="2160" loading="lazy"></div>
+      <div class="rm__shot rm__shot--2 m-photo"><img src="https://images.unsplash.com/photo-1758526387683-dc34df1e7ae6?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OXx8ZGFuY2UlMjBzdHVkaW8lMjB3b29kZW4lMjBmbG9vcnxlbnwxfDB8fHwxNzkxMzY1NjQ4fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=490&q=60" alt="A dancer in black holding a low lunge on the wooden floor" width="3840" height="2160" loading="lazy"></div>
+      <div class="rm__shot rm__shot--3 m-photo"><img src="https://images.unsplash.com/photo-1787647089633-37e49ee2e054?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8Z3JvdXAlMjBmaXRuZXNzJTIwaGlnaCUyMGZpdmV8ZW58MXwwfHx8MTc5MTM2NTY0OXww&ixlib=rb-4.1.0&auto=format&fit=crop&w=450&q=60" alt="A class reaching both arms up on mats under tall windows" width="3840" height="2160" loading="lazy"></div>
+      <div class="rm__shot rm__shot--4 m-photo"><img src="https://images.unsplash.com/photo-1787647089799-e0c0a582e947?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Mnx8Z3JvdXAlMjBmaXRuZXNzJTIwaGlnaCUyMGZpdmV8ZW58MXwwfHx8MTc5MTM2NTY0OXww&ixlib=rb-4.1.0&auto=format&fit=crop&w=480&q=60" alt="Students holding a warrior pose with their arms stretched wide" width="3840" height="2160" loading="lazy"></div>
+      <div class="rm__shot rm__shot--5 m-photo"><img src="https://images.unsplash.com/photo-1787724691026-60cfd8b2e255?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8N3x8ZGFuY2UlMjBzdHVkaW8lMjB3b29kZW4lMjBmbG9vcnxlbnwxfDB8fHwxNzkxMzY1NjQ4fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=510&q=60" alt="Feet in silver trainers mid-step on the maple floor" width="3840" height="2160" loading="lazy"></div>
     </div>
   </div>
 </section>
 
 <!-- coaches: a held screen where four coach cards roll past sideways with striped suns (animation: scene:coaches) -->
 <section id="coaches" data-8b-section="coaches" aria-labelledby="coaches-title">
-  <div class="co__stage">
-    <div class="co__track" data-8b-items=":scope > .co__card">
+  <div class="co__stage" data-8b-box="coaches-stage@section">
+    <div class="co__track" data-8b-items data-8b-box="coaches-track@section">
       <div class="co__head">
         <h2 class="m-text-2" id="coaches-title">Your coaches</h2>
         <p class="m-text-5">Four people who will learn your name in the first class and shout it, kindly, in the second.</p>
       </div>
-      <article class="co__card">
-        <div class="co__visual"><span class="co__sun" aria-hidden="true"></span><div class="co__photo m-photo"><img src="https://images.unsplash.com/photo-1683848644078-f339179c4ff6?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8M3x8Z3ltJTIwcG9ydHJhaXQlMjB3b21hbnxlbnwxfDF8fHwxNzkxMzY1NTQ4fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=330&q=60" alt="Dani, arms crossed in a training top against a blue backdrop" width="2624" height="3936" loading="lazy"></div></div>
+      <article class="co__card" data-8b-box="coaches-card coaches-card@section">
+        <div class="co__visual"><span class="co__sun" aria-hidden="true"></span><div class="co__photo m-photo"><img src="https://images.unsplash.com/photo-1683848644078-f339179c4ff6?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8M3x8Z3ltJTIwcG9ydHJhaXQlMjB3b21hbnxlbnwxfDF8fHwxNzkxMzY1NTQ4fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=360&q=60" alt="Dani, arms crossed in a training top against a blue backdrop" width="2624" height="3936" loading="lazy"></div></div>
         <h3 class="m-text-2">Dani Reyes</h3>
         <p class="m-text-3">Box Burn · Jump</p>
         <p class="m-text">Boxed for Yorkshire at nineteen. Counts in fours, cheers in capitals.</p>
       </article>
-      <article class="co__card">
+      <article class="co__card" data-8b-box="coaches-card coaches-card@section">
         <div class="co__visual"><span class="co__sun" aria-hidden="true"></span><div class="co__photo m-photo"><img src="https://images.unsplash.com/photo-1609858922226-d8e75c4502e4?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTF8fGZpdG5lc3MlMjBjb2FjaCUyMHNtaWxpbmd8ZW58MXwxfHx8MTc5MTM2NTY0Nnww&ixlib=rb-4.1.0&auto=format&fit=crop&w=360&q=60" alt="Marco grinning and holding a weight plate out in front of him" width="4000" height="6000" loading="lazy"></div></div>
         <h3 class="m-text-2">Marco Bell</h3>
         <p class="m-text-3">Pump · Step &amp; Sweat</p>
         <p class="m-text">Builds strength one rep at a time and picks every song himself.</p>
       </article>
-      <article class="co__card">
+      <article class="co__card" data-8b-box="coaches-card coaches-card@section">
         <div class="co__visual"><span class="co__sun" aria-hidden="true"></span><div class="co__photo m-photo"><img src="https://images.unsplash.com/photo-1755549477030-5642e66b6847?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTR8fGZpdG5lc3MlMjBjb2FjaCUyMHNtaWxpbmd8ZW58MXwxfHx8MTc5MTM2NTY0Nnww&ixlib=rb-4.1.0&auto=format&fit=crop&w=360&q=60" alt="Bev in glasses and a coral T-shirt, laughing" width="4000" height="6000" loading="lazy"></div></div>
         <h3 class="m-text-2">Bev Okafor</h3>
         <p class="m-text-3">Stretch &amp; Unwind · Step &amp; Sweat</p>
         <p class="m-text">Has taught step since 1986 and still does the best grapevine in Leeds.</p>
       </article>
-      <article class="co__card">
-        <div class="co__visual"><span class="co__sun" aria-hidden="true"></span><div class="co__photo m-photo"><img src="https://images.unsplash.com/photo-1619361814016-4acc36025fa9?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8cGVyc29uYWwlMjB0cmFpbmVyJTIwcG9ydHJhaXR8ZW58MXwxfHx8MTc5MTM2NTU0OHww&ixlib=rb-4.1.0&auto=format&fit=crop&w=360&q=60" alt="Theo standing outdoors in a red and black training T-shirt" width="4000" height="5000" loading="lazy"></div></div>
+      <article class="co__card" data-8b-box="coaches-card coaches-card@section">
+        <div class="co__visual"><span class="co__sun" aria-hidden="true"></span><div class="co__photo m-photo"><img src="https://images.unsplash.com/photo-1619361814016-4acc36025fa9?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8cGVyc29uYWwlMjB0cmFpbmVyJTIwcG9ydHJhaXR8ZW58MXwxfHx8MTc5MTM2NTU0OHww&ixlib=rb-4.1.0&auto=format&fit=crop&w=370&q=60" alt="Theo standing outdoors in a red and black training T-shirt" width="4000" height="5000" loading="lazy"></div></div>
         <h3 class="m-text-2">Theo Lund</h3>
         <p class="m-text-3">Skate Fit · Dance Cardio</p>
         <p class="m-text">Learned to skate at a roller disco aged nine and never really stopped.</p>
@@ -1084,46 +1140,46 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 <section id="week" data-8b-section="week" aria-labelledby="week-title">
   <span class="wk__st wk__st--1" data-8b-motion="spin" data-turn="180" aria-hidden="true" style="--spin-rotate-from: -90deg; --spin-rotate-to: 90deg"><svg class="m-sticker-2" aria-hidden="true" focusable="false"><use href="#st-disc"/></svg></span>
   <div class="wk__head">
-    <h2 class="m-text-2" id="week-title" data-8b-motion="rise" data-8b-items=":scope > span"><span>This week</span> <span>on the floor</span></h2>
+    <h2 class="m-text-2" id="week-title" data-8b-motion="rise" data-8b-items><span>This week</span> <span>on the floor</span></h2>
     <div>
       <p class="m-text-5">Twenty-four classes, early, at lunch and after work. Book up to seven days ahead; cancel up to two hours before.</p>
       <div class="wk__cta"><a class="m-btn" href="#contact"><span class="m-btn__label">Book a class</span></a><a class="m-link m-text-3" href="#passes">See the passes</a></div>
     </div>
   </div>
   <div class="wk__days">
-    <div class="wk__day"><h3 class="m-text-2">Mon</h3><ul class="wk__list" data-8b-items=":scope > li" data-8b-motion="stamp">
+    <div class="wk__day"><h3 class="m-text-2">Mon</h3><ul class="wk__list" data-8b-items data-8b-motion="stamp">
       <li class="wk__slot m-surface"><span class="m-text-3">07:00</span><span class="m-text"><strong>Step &amp; Sweat</strong> with Bev</span></li>
       <li class="wk__slot m-surface"><span class="m-text-3">12:15</span><span class="m-text"><strong>Pump</strong> with Marco</span></li>
       <li class="wk__slot m-surface"><span class="m-text-3">18:00</span><span class="m-text"><strong>Box Burn</strong> with Dani</span></li>
       <li class="wk__slot m-surface"><span class="m-text-3">19:15</span><span class="m-text"><strong>Dance Cardio</strong> with Theo</span></li>
     </ul></div>
-    <div class="wk__day"><h3 class="m-text-2">Tue</h3><ul class="wk__list" data-8b-items=":scope > li" data-8b-motion="stamp">
+    <div class="wk__day"><h3 class="m-text-2">Tue</h3><ul class="wk__list" data-8b-items data-8b-motion="stamp">
       <li class="wk__slot m-surface"><span class="m-text-3">07:00</span><span class="m-text"><strong>Jump</strong> with Dani</span></li>
       <li class="wk__slot m-surface"><span class="m-text-3">18:00</span><span class="m-text"><strong>Skate Fit</strong> with Theo</span></li>
       <li class="wk__slot m-surface"><span class="m-text-3">19:15</span><span class="m-text"><strong>Stretch &amp; Unwind</strong> with Bev</span></li>
     </ul></div>
-    <div class="wk__day"><h3 class="m-text-2">Wed</h3><ul class="wk__list" data-8b-items=":scope > li" data-8b-motion="stamp">
+    <div class="wk__day"><h3 class="m-text-2">Wed</h3><ul class="wk__list" data-8b-items data-8b-motion="stamp">
       <li class="wk__slot m-surface"><span class="m-text-3">07:00</span><span class="m-text"><strong>Pump</strong> with Marco</span></li>
       <li class="wk__slot m-surface"><span class="m-text-3">12:15</span><span class="m-text"><strong>Step &amp; Sweat</strong> with Bev</span></li>
       <li class="wk__slot m-surface"><span class="m-text-3">18:00</span><span class="m-text"><strong>Dance Cardio</strong> with Theo</span></li>
       <li class="wk__slot m-surface"><span class="m-text-3">19:15</span><span class="m-text"><strong>Box Burn</strong> with Dani</span></li>
     </ul></div>
-    <div class="wk__day"><h3 class="m-text-2">Thu</h3><ul class="wk__list" data-8b-items=":scope > li" data-8b-motion="stamp">
+    <div class="wk__day"><h3 class="m-text-2">Thu</h3><ul class="wk__list" data-8b-items data-8b-motion="stamp">
       <li class="wk__slot m-surface"><span class="m-text-3">07:00</span><span class="m-text"><strong>Box Burn</strong> with Dani</span></li>
       <li class="wk__slot m-surface"><span class="m-text-3">18:00</span><span class="m-text"><strong>Pump</strong> with Marco</span></li>
       <li class="wk__slot m-surface"><span class="m-text-3">19:15</span><span class="m-text"><strong>Skate Fit</strong> with Theo</span></li>
     </ul></div>
-    <div class="wk__day"><h3 class="m-text-2">Fri</h3><ul class="wk__list" data-8b-items=":scope > li" data-8b-motion="stamp">
+    <div class="wk__day"><h3 class="m-text-2">Fri</h3><ul class="wk__list" data-8b-items data-8b-motion="stamp">
       <li class="wk__slot m-surface"><span class="m-text-3">07:00</span><span class="m-text"><strong>Step &amp; Sweat</strong> with Bev</span></li>
       <li class="wk__slot m-surface"><span class="m-text-3">12:15</span><span class="m-text"><strong>Jump</strong> with Dani</span></li>
       <li class="wk__slot m-surface"><span class="m-text-3">17:30</span><span class="m-text"><strong>Dance Cardio</strong> with Theo</span></li>
     </ul></div>
-    <div class="wk__day"><h3 class="m-text-2">Sat</h3><ul class="wk__list" data-8b-items=":scope > li" data-8b-motion="stamp">
+    <div class="wk__day"><h3 class="m-text-2">Sat</h3><ul class="wk__list" data-8b-items data-8b-motion="stamp">
       <li class="wk__slot m-surface"><span class="m-text-3">09:00</span><span class="m-text"><strong>Step &amp; Sweat</strong> with Bev</span></li>
       <li class="wk__slot m-surface"><span class="m-text-3">10:15</span><span class="m-text"><strong>Box Burn</strong> with Dani</span></li>
       <li class="wk__slot m-surface"><span class="m-text-3">11:30</span><span class="m-text"><strong>Skate Fit</strong> with Theo</span></li>
     </ul></div>
-    <div class="wk__day"><h3 class="m-text-2">Sun</h3><ul class="wk__list" data-8b-items=":scope > li" data-8b-motion="stamp">
+    <div class="wk__day"><h3 class="m-text-2">Sun</h3><ul class="wk__list" data-8b-items data-8b-motion="stamp">
       <li class="wk__slot m-surface"><span class="m-text-3">10:00</span><span class="m-text"><strong>Stretch &amp; Unwind</strong> with Bev</span></li>
       <li class="wk__slot m-surface"><span class="m-text-3">11:15</span><span class="m-text"><strong>Pump</strong> with Marco</span></li>
     </ul></div>
@@ -1135,8 +1191,8 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   <h2 class="m-text-4" id="rewind-title"><span class="rw__word" style="--len:6">Rewind</span><span class="rw__sub">Fridays</span></h2>
   <div class="rw__body">
     <div class="rw__pics">
-      <div class="rw__pic rw__pic--1"><div class="m-photo"><img src="https://images.unsplash.com/photo-1680107011433-4b8d7d88cef7?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTR8fHJvbGxlciUyMHNrYXRpbmd8ZW58MXwxfHx8MTc5MTM2NTU0NHww&ixlib=rb-4.1.0&auto=format&fit=crop&w=390&q=60" alt="A skater lacing up roller skates beside the rink under blue disco lights" width="2832" height="4240" loading="lazy"></div></div>
-      <div class="rw__pic rw__pic--2"><div class="m-photo"><img src="https://images.unsplash.com/photo-1671118045619-45fc5f1fa2ed?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTd8fGRpc2NvJTIwYmFsbHxlbnwxfDB8fHwxNzkxMzY1NTQ5fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=440&q=60" alt="A mirror ball throwing pink and violet light across a dark room" width="5901" height="3934" loading="lazy"></div></div>
+      <div class="rw__pic rw__pic--1"><div class="m-photo"><img src="https://images.unsplash.com/photo-1680107011433-4b8d7d88cef7?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTR8fHJvbGxlciUyMHNrYXRpbmd8ZW58MXwxfHx8MTc5MTM2NTU0NHww&ixlib=rb-4.1.0&auto=format&fit=crop&w=340&q=60" alt="A skater lacing up roller skates beside the rink under blue disco lights" width="2832" height="4240" loading="lazy"></div></div>
+      <div class="rw__pic rw__pic--2"><div class="m-photo"><img src="https://images.unsplash.com/photo-1671118045619-45fc5f1fa2ed?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTd8fGRpc2NvJTIwYmFsbHxlbnwxfDB8fHwxNzkxMzY1NTQ5fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=380&q=60" alt="A mirror ball throwing pink and violet light across a dark room" width="5901" height="3934" loading="lazy"></div></div>
     </div>
     <div class="rw__text">
       <p class="m-text-5">On the last Friday of every month the mats go to the wall, the mirror ball comes out and the studio turns into a roller rink, with an aerobics break every half hour.</p>
@@ -1158,16 +1214,16 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <h2 class="m-text-2" id="passes-title" data-8b-motion="rise"><span>Pay your way</span></h2>
     <p class="m-text-5">No joining fee, no contracts and nothing in small print. Your first class is on us, whichever pass you pick after it.</p>
   </div>
-  <ol class="ps__list" data-8b-items=":scope > .ps__ticket" data-8b-motion="stamp">
-    <li style="--motion-stamp-rest: -2deg" class="ps__ticket m-surface">
+  <ol class="ps__list" data-8b-items data-8b-motion="stamp">
+    <li class="ps__ticket m-surface">
       <div class="ps__stub"><p class="ps__price m-text-4">£12</p><p class="m-text-3">per class</p></div>
       <div class="ps__body"><h3 class="m-text-2">Drop-in</h3><p class="m-text">One class, any class. Pay when you book or at the desk.</p><a class="m-btn-2" href="#contact"><span class="m-btn__label">Book a class</span></a></div>
     </li>
-    <li style="--motion-stamp-rest: 1.5deg" class="ps__ticket m-surface-2">
+    <li class="ps__ticket m-surface-2">
       <div class="ps__stub"><p class="ps__price m-text-4">£95</p><p class="m-text-3">ten classes</p></div>
       <div class="ps__body"><h3 class="m-text-2">Ten-pack</h3><p class="m-text">Ten classes to use within four months. Share them with a friend if you like.</p><a class="m-btn-2" href="#contact"><span class="m-btn__label">Get the ten-pack</span></a></div>
     </li>
-    <li style="--motion-stamp-rest: -1deg" class="ps__ticket m-surface-3">
+    <li class="ps__ticket m-surface-3">
       <div class="ps__stub"><p class="ps__price m-text-4">£59</p><p class="m-text-3">a month</p></div>
       <div class="ps__body"><h3 class="m-text-2">Unlimited</h3><p class="m-text">Every class, every week, and Rewind Fridays at half price. Stop any month.</p><a class="m-btn-2" href="#contact"><span class="m-btn__label">Go unlimited</span></a></div>
     </li>
@@ -1182,7 +1238,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <p class="m-text-5">Some of them came for one free class. Some of them now have keys. What they tell us at the desk:</p>
   </div>
   <div class="rg__stage">
-    <ul class="rg__board" data-8b-items=":scope > .rg__quote">
+    <ul class="rg__board" data-8b-items>
       <li class="rg__quote m-surface" style="--regulars-li-rg-quote-rotate-from: -9deg; --regulars-li-rg-quote-rotate-to: -1.5deg"><blockquote><p class="m-text-5">“I came for the free class in 2019 and I haven’t missed a Tuesday since.”</p></blockquote><p class="m-text-3">Priya · Skate Fit</p></li>
       <li class="rg__quote m-surface-2" style="--regulars-li-rg-quote-rotate-from: 9deg; --regulars-li-rg-quote-rotate-to: 1.5deg"><blockquote><p class="m-text-5">“The only gym where I laugh more than I swear.”</p></blockquote><p class="m-text-3">Joe · Box Burn</p></li>
       <li class="rg__quote m-surface" style="--regulars-li-rg-quote-rotate-from: -9deg; --regulars-li-rg-quote-rotate-to: -1.5deg"><blockquote><p class="m-text-5">“Bev’s warm-up is harder than most people’s whole workout.”</p></blockquote><p class="m-text-3">Hannah · Step &amp; Sweat</p></li>
@@ -1196,7 +1252,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 <section id="contact" data-8b-section="contact" aria-labelledby="contact-title">
   <span class="ct__st ct__st--1" data-8b-motion="spin" data-turn="200" aria-hidden="true" style="--spin-rotate-from: -100deg; --spin-rotate-to: 100deg"><svg class="m-sticker-2" aria-hidden="true" focusable="false"><use href="#st-arc"/></svg></span>
   <div class="ct__head">
-    <h2 class="m-text-2" id="contact-title" data-8b-motion="rise" data-8b-items=":scope > span"><span>Your first class</span> <span>is on us</span></h2>
+    <h2 class="m-text-2" id="contact-title" data-8b-motion="rise" data-8b-items><span>Your first class</span> <span>is on us</span></h2>
     <p class="m-text-5">Tell us which class you fancy and when. We’ll text you within a day to save your spot and tell you what to bring (water, trainers, nothing else).</p>
   </div>
   <div class="ct__grid">
@@ -1210,7 +1266,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <div class="ct__send ct__full"><button class="m-btn" type="submit"><span class="m-btn__label">Book my free class</span></button><p class="m-text">We never share your number.</p></div>
       <p class="ct__done m-surface-2 m-text" role="status" hidden>Thanks! We’ll text you within a day to confirm your spot.</p>
     </form>
-    <ul class="ct__info" data-8b-items=":scope > .ct__item" data-8b-motion="stamp">
+    <ul class="ct__info" data-8b-items data-8b-motion="stamp">
       <li class="ct__item m-surface-3"><p class="m-text-3">Find us</p><p class="m-text">First floor, Calder Mill<br>1 Example Street, Leeds</p><p class="m-text">Five minutes from the station, bike racks in the yard.</p></li>
       <li class="ct__item m-surface"><p class="m-text-3">Desk hours</p><p class="m-text">Mon–Fri 6:30–21:00<br>Sat 8:30–13:00 · Sun 9:30–12:30</p></li>
       <li class="ct__item m-surface-2"><p class="m-text-3">Talk to us</p><p class="m-text"><a data-8b-placeholder="phone" class="m-link" href="tel:+441130000000">0113 000 0000</a><br><a data-8b-placeholder="email" class="m-link" href="mailto:hello@highkick.example">hello@highkick.example</a></p></li>
@@ -1250,102 +1306,81 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   <div class="ft__base m-text-3"><p>© 2026 Highkick Studio Ltd · Design: <a href="https://8b.com/" style="color:inherit" data-8b-credit>8B</a></p><p>Made loud in Leeds</p></div>
 </footer>
 
-<script data-8b-part="section-script:nav">
+<script data-8b-part="8b">
 (() => {
-  const nav = document.getElementById('nav');
-  const menu = document.getElementById('menu');
-  const open = nav.querySelector('.nav__menu');
-  const close = menu.querySelector('.menu__close');
-  let last = window.scrollY;
-  window.addEventListener('scroll', () => {
-    const y = window.scrollY;
-    if (y > last + 2 && y > 120) nav.classList.add('is-hidden');
-    else if (y < last - 2) nav.classList.remove('is-hidden');
-    last = y;
-  }, { passive: true });
-  nav.addEventListener('focusin', () => nav.classList.remove('is-hidden'));
-  const setMenu = state => {
-    menu.hidden = !state;
-    open.setAttribute('aria-expanded', String(state));
-    if (state) { window.motionKit?.wheel?.stop(); close.focus(); } else { window.motionKit?.wheel?.start(); open.focus(); }
-  };
-  open.addEventListener('click', () => setMenu(true));
-  close.addEventListener('click', () => setMenu(false));
-  menu.addEventListener('keydown', event => { if (event.key === 'Escape') setMenu(false); });
-  menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => { menu.hidden = true; open.setAttribute('aria-expanded', 'false'); window.motionKit?.wheel?.start(); }));
-})();
-</script>
-<script data-8b-part="section-script:opening">
-(() => {
-  const section = document.getElementById('opening');
-  const first = section.querySelector('.op__s1');
-  new IntersectionObserver(([entry]) => section.classList.toggle('is-offscreen', !entry.isIntersecting)).observe(first);
-})();
-</script>
-<script data-8b-part="section-script:contact">
-(() => {
-  const form = document.querySelector('#contact .ct__form');
-  const done = form.querySelector('.ct__done');
-  form.addEventListener('submit', event => {
-    event.preventDefault();
-    if (!form.reportValidity()) return;
-    done.hidden = false;
-    form.reset();
-  });
-})();
-</script>
-<script data-8b-part="motion-kit">
-(() => {
-const live = document.documentElement.hasAttribute('data-8b-live');
+const root = document.documentElement;
+const live = matchMedia('(prefers-reduced-motion: no-preference)').matches
+&& CSS.supports('animation-timeline: view()') && CSS.supports('order: sibling-index()');
+const ready = fn => document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn, { once: true }) : fn();
+const sheet = css => { const s = new CSSStyleSheet(); s.replaceSync(css); document.adoptedStyleSheets = [...document.adoptedStyleSheets, s]; };
+const guard = (name, fn) => { try { fn(); } catch (error) { console.error(`[8b] ${name} failed`, error); } };
 const measures = new Set();
 let queued = false;
-const run = fn => { try { fn(); } catch (error) { console.error('[motion-kit] measure failed', error); } };
-const remeasure = () => {
-if (queued) return;
-queued = true;
-requestAnimationFrame(() => { queued = false; measures.forEach(run); realign(); });
-};
-const realign = () => document.getAnimations().forEach(animation => {
-if (animation.timeline && animation.timeline !== document.timeline && animation.playState === 'running') { animation.pause(); animation.play(); }
-});
-window.motionKit = {
-live,
-box(element) {
+const measure = fn => { measures.add(fn); guard('measure', fn); };
+const remeasure = () => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; measures.forEach(fn => guard('measure', fn)); }); };
+const box = element => {
 if (!(element instanceof HTMLElement)) { const r = element.getBoundingClientRect(); return { x: r.left + scrollX, y: r.top + scrollY, w: r.width, h: r.height }; }
 let x = 0, y = 0, node = element;
 while (node) { x += node.offsetLeft; y += node.offsetTop; node = node.offsetParent; }
 return { x, y, w: element.offsetWidth, h: element.offsetHeight };
-},
-set(element, vars) { for (const [name, value] of Object.entries(vars)) element.style.setProperty(name, String(value)); },
-measure(fn) { if (!live) return; measures.add(fn); run(fn); },
-scene(id, fn) {
-if (!live) return;
-try { fn(); } catch (error) {
-console.error(`[motion-kit] scene ${id} failed; its section stays static`, error);
-document.querySelector(`style[data-8b-part="scene:${id}"]`)?.setAttribute('media', 'not all');
-}
-}
 };
-if (!live) { window.motionReady = Promise.resolve(); return; }
-const number = () => document.querySelectorAll('[data-8b-items]').forEach(group => {
-let items;
-try { items = [...group.querySelectorAll(group.getAttribute('data-8b-items'))]; } catch { return; }
-items.forEach((item, index) => { item.style.setProperty('--i', index); item.style.setProperty('--n', items.length); });
-});
-number();
-measures.add(number);
-requestAnimationFrame(realign);
+let settled;
+window.motionReady = new Promise(resolve => { settled = resolve; });
+
+ready(() => {
+if (live) guard('copies', () => document.querySelectorAll('[data-8b-copies]').forEach(element => {
+const [count, mode] = element.getAttribute('data-8b-copies').trim().split(/\s+/);
+const n = Math.max(0, parseInt(count, 10) || 0);
+const sources = mode === 'children' ? [...element.children] : [element];
+const clean = copy => {
+copy.removeAttribute('data-8b-copies');
+copy.setAttribute('aria-hidden', 'true');
+copy.setAttribute('inert', '');
+copy.classList.add('is-copy');
+[copy, ...copy.querySelectorAll('[id]')].forEach(node => node.removeAttribute('id'));
+[copy, ...copy.querySelectorAll('[data-8b-box]')].forEach(node => node.removeAttribute('data-8b-box'));
+copy.querySelectorAll('img').forEach(img => { img.alt = ''; img.removeAttribute('fetchpriority'); });
+if (copy.tagName === 'IMG') { copy.alt = ''; copy.removeAttribute('fetchpriority'); }
+};
+sources.forEach(source => { source.style.setProperty('--copy', 0); source.style.setProperty('--copies', n); });
+let anchor = element;
+for (let k = 1; k <= n; k++) {
+const made = sources.map(source => { const copy = source.cloneNode(true); clean(copy); copy.style.setProperty('--copy', k); return copy; });
+if (mode === 'children') element.append(...made);
+else { anchor.after(made[0]); anchor = made[0]; }
+}
+}));
+
 new ResizeObserver(remeasure).observe(document.body);
-document.fonts?.ready.then(remeasure);
+document.fonts.ready.then(remeasure);
 addEventListener('load', remeasure);
-window.motionReady = (document.fonts?.ready ?? Promise.resolve()).then(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-})();
-(() => {
-const kit = window.motionKit;
-if (!kit.live || !matchMedia('(pointer: fine)').matches) return;
-let target = scrollY, current = scrollY, last = 0, running = false, paused = false;
+
+guard('box', () => {
+const boxes = [...document.querySelectorAll('[data-8b-box]')];
+measure(() => {
+const writes = [[root, '--doc-h', root.scrollHeight + 'px']], bases = new Map();
+for (const element of boxes) {
+const section = element.closest('[data-8b-section]') || root;
+if (!bases.has(section)) bases.set(section, box(section));
+const own = box(element), base = bases.get(section);
+const values = { x: own.x - base.x, y: own.y - base.y, px: own.x, py: own.y, w: own.w, h: own.h, cw: element.clientWidth, ch: element.clientHeight, sw: element.scrollWidth, sh: element.scrollHeight };
+for (const token of element.getAttribute('data-8b-box').trim().split(/\s+/)) {
+const [name, where] = token.split('@');
+const target = where === 'section' ? section : where === 'html' ? root : element;
+for (const [key, value] of Object.entries(values)) {
+const rounded = Math.round(value * 100) / 100;
+writes.push([target, `--${name}-${key}`, rounded + 'px'], [target, `--${name}-${key}-n`, rounded]);
+}
+}
+}
+for (const [target, name, value] of writes) target.style.setProperty(name, value);
+});
+});
+
+if (live && matchMedia('(pointer: fine)').matches) guard('wheel', () => {
+let target = scrollY, current = scrollY, last = 0, running = false;
 const inner = (node, dy) => {
-for (; node && node !== document.body && node !== document.documentElement; node = node.parentElement) {
+for (; node && node !== document.body && node !== root; node = node.parentElement) {
 if (!/(auto|scroll)/.test(getComputedStyle(node).overflowY) || node.scrollHeight <= node.clientHeight) continue;
 if (dy > 0 ? node.scrollTop + node.clientHeight < node.scrollHeight - 1 : node.scrollTop > 0) return true;
 }
@@ -1359,131 +1394,138 @@ scrollTo({ top: current, behavior: 'instant' });
 if (current !== target) requestAnimationFrame(step); else running = false;
 };
 addEventListener('wheel', event => {
-if (paused || event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY) || inner(event.target, event.deltaY)) return;
+if (event.ctrlKey || document.querySelector(':popover-open') || Math.abs(event.deltaX) > Math.abs(event.deltaY) || inner(event.target, event.deltaY)) return;
 event.preventDefault();
 if (!running) target = current = scrollY;
 const unit = event.deltaMode === 1 ? 40 : event.deltaMode === 2 ? innerHeight : 1;
-target = Math.max(0, Math.min(document.documentElement.scrollHeight - innerHeight, target + event.deltaY * unit * 0.95));
+target = Math.max(0, Math.min(root.scrollHeight - innerHeight, target + event.deltaY * unit * 0.95));
 if (!running) { running = true; last = performance.now(); requestAnimationFrame(step); }
 }, { passive: false });
-kit.wheel = { stop() { paused = true; }, start() { paused = false; } };
-})();
-(() => {
-const kit = window.motionKit;
-if (!kit.live) return;
-const at = element => {
-const own = /^(\d{1,3}(?:\.\d+)?)%$/.exec((element.getAttribute('data-8b-enter') || '').trim());
-return own && +own[1] <= 100 ? own[1] / 100 : 0.88;
-};
-let pending = [...document.querySelectorAll('[data-8b-motion]')].map(element => ({ element, y: 0, at: at(element) }));
-let queued = false;
+});
+
+if (live) guard('enter', () => {
+const at = element => { const own = parseFloat(element.getAttribute('data-8b-enter')); return own >= 0 && own <= 100 ? own / 100 : 0.88; };
+let pending = [...document.querySelectorAll('[data-8b-motion]')].map(element => ({ element, y: 0, at: at(element), back: /\btoggle\b/.test(element.getAttribute('data-8b-enter')) }));
+let checking = false;
 const check = () => {
-queued = false;
-pending = pending.filter(item => {
-if (item.y > scrollY + innerHeight * item.at) return true;
-item.element.classList.add('is-in');
-return false;
-});
+checking = false;
+pending = pending.filter(item => { const out = item.y >= scrollY + innerHeight * item.at; item.element.classList.toggle('is-in', !out); return out || item.back; });
 };
-const queue = () => { if (!queued) { queued = true; requestAnimationFrame(check); } };
-kit.measure(() => { pending.forEach(item => { item.y = kit.box(item.element).y; }); queue(); });
+const queue = () => { if (!checking) { checking = true; requestAnimationFrame(check); } };
+measure(() => { pending.forEach(item => { item.y = box(item.element).y; }); queue(); });
 addEventListener('scroll', queue, { passive: true });
-})();
-(() => {
-if (!window.motionKit.live) return;
-const sheet = new CSSStyleSheet();
-sheet.replaceSync('[data-8b-off],[data-8b-off]::before,[data-8b-off]::after{animation-play-state:paused!important}');
-document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
-const watch = new IntersectionObserver(entries => entries.forEach(entry => entry.target.toggleAttribute('data-8b-off', !entry.isIntersecting)));
-const watched = new WeakSet();
-const scan = () => document.getAnimations().forEach(animation => {
+});
+
+if (live) guard('split', () => {
+sheet('[data-8b-split=lines]>.line{display:block;overflow:clip;padding-block:.12em;margin-block:-.12em}[data-8b-split=lines]>.line:not(:last-child){margin-bottom:0}[data-8b-split=lines]>.line+.line{margin-top:-.24em}.line+.line>.line__in{text-indent:0}:where(h1,h2,h3,h4,h5,h6,p,div,blockquote,figcaption,dd,dt):where([data-8b-split="lines"]:has(>.line)){display:flow-root}.line__in{display:block}.kit-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}');
+const sources = new WeakMap(), widths = new WeakMap(), segmenter = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
+const span = (className, text) => { const element = document.createElement('span'); element.className = className; if (text != null) element.textContent = text; return element; };
+const split = element => {
+const mode = element.getAttribute('data-8b-split'), again = sources.has(element);
+if (again) element.innerHTML = sources.get(element); else sources.set(element, element.innerHTML);
+const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT), texts = [];
+while (walker.nextNode()) texts.push(walker.currentNode);
+let index = 0;
+for (const node of texts) {
+const fragment = document.createDocumentFragment();
+for (const piece of node.data.split(/(\s+)/)) {
+if (!piece) continue;
+if (/^\s+$/.test(piece)) { fragment.append(piece); continue; }
+const word = span('w');
+if (mode === 'chars') {
+word.setAttribute('aria-hidden', 'true');
+for (const part of segmenter.segment(piece)) { const c = span('c', part.segment); c.style.setProperty('--i', index++); word.append(c); }
+} else { word.textContent = piece; if (mode === 'words') word.style.setProperty('--i', index++); }
+fragment.append(word);
+}
+node.replaceWith(fragment);
+}
+if (mode === 'chars') element.append(span('kit-sr', element.textContent.replace(/\s+/g, ' ').trim()));
+if (mode === 'lines') {
+const lines = [];
+let top = null;
+for (const child of [...element.childNodes]) {
+const probe = child.nodeType === 1 ? child : null;
+const y = probe ? probe.getBoundingClientRect().top : top;
+if (probe && (top === null || Math.abs(y - top) > 2)) { lines.push([]); top = y; }
+if (!lines.length) lines.push([]);
+lines.at(-1).push(child);
+}
+lines.forEach((nodes, i) => { const line = span('line'), inner = span('line__in'); line.style.setProperty('--i', i); nodes[0].before(line); inner.append(...nodes); line.append(inner); });
+index = lines.length;
+widths.set(element, element.clientWidth);
+}
+element.style.setProperty('--n', index);
+if (again) element.getAnimations({ subtree: true }).forEach(animation => { if (animation.timeline === document.timeline) try { animation.finish(); } catch {} });
+};
+const pending = [];
+let busy = false;
+const drain = () => {
+if (busy) return;
+const element = pending.shift();
+if (!element) return;
+busy = true;
+setTimeout(() => { guard('split', () => split(element)); busy = false; drain(); }, 0);
+};
+const near = new IntersectionObserver(entries => entries.forEach(entry => { if (!entry.isIntersecting) return; near.unobserve(entry.target); pending.push(entry.target); drain(); }), { rootMargin: '100% 0px' });
+document.fonts.ready.then(() => document.querySelectorAll('[data-8b-split]').forEach(element => near.observe(element)));
+measures.add(() => document.querySelectorAll('[data-8b-split="lines"]').forEach(element => { if (sources.has(element) && widths.get(element) !== element.clientWidth) { pending.push(element); drain(); } }));
+});
+
+if (live) guard('loops', () => {
+sheet('[data-8b-off],[data-8b-off]::before,[data-8b-off]::after{animation-play-state:paused!important}');
+const seen = new Set(), loops = new Map(), started = new Set();
+let looking = false;
+const watch = new IntersectionObserver(entries => {
+entries.forEach(entry => entry.isIntersecting ? seen.add(entry.target) : seen.delete(entry.target));
+loops.forEach((section, element) => element.toggleAttribute('data-8b-off', !seen.has(element) && !seen.has(section)));
+});
+const look = animations => animations.forEach(animation => {
 const element = animation.effect?.target;
-if (!element || watched.has(element) || animation.effect.getTiming().iterations !== Infinity || animation.timeline !== document.timeline) return;
-watched.add(element);
-watch.observe(element);
+if (!element || loops.has(element) || animation.timeline !== document.timeline || animation.effect.getTiming().iterations !== Infinity) return;
+const section = element.closest('[data-8b-section],section,header,footer') || element;
+loops.set(element, section); watch.observe(element); watch.observe(section);
 });
-scan();
-addEventListener('load', scan);
-document.addEventListener('animationstart', scan, true);
-})();
-(() => {
-const kit = window.motionKit;
-kit.track = () => {};
-if (!kit.live) return;
-const named = { top: 0, center: 0.5, bottom: 1 };
-const point = text => text.trim().split(/\s+/).map(word => named[word] ?? parseFloat(word) / 100);
-kit.track = (element, start, end, fn) => {
-const [s0, v0] = point(start), [s1, v1] = point(end);
-let queued = false;
-const run = () => {
-queued = false;
-const box = element.getBoundingClientRect(), vh = innerHeight;
-const d0 = box.top + box.height * s0 - vh * v0, d1 = box.top + box.height * s1 - vh * v1;
-fn(d1 === d0 ? (d0 <= 0 ? 1 : 0) : Math.min(1, Math.max(0, -d0 / (d1 - d0))));
+look(document.getAnimations());
+addEventListener('load', () => look(document.getAnimations()));
+document.addEventListener('animationstart', event => {
+started.add(event.target);
+if (!looking) { looking = true; requestAnimationFrame(() => { looking = false; started.forEach(element => look(element.getAnimations({ subtree: true }))); started.clear(); }); }
+}, true);
+});
+
+document.querySelectorAll('[data-8b-bar~="hide"]').forEach(bar => guard('bar', () => {
+let after = 0, last = scrollY, travel = 0, frame = 0;
+measure(() => {
+const value = (bar.getAttribute('data-8b-bar-after') || '0px').trim();
+if (/h$/.test(value)) after = parseFloat(value) * bar.offsetHeight;
+else if (/px$|^\d/.test(value)) after = parseFloat(value);
+else { const element = document.querySelector(value); after = element ? box(element).y + element.offsetHeight - bar.offsetHeight : 0; }
+});
+const update = () => {
+frame = 0;
+const y = scrollY, dy = y - last;
+last = y;
+if (y <= after || document.querySelector(':popover-open')) { bar.removeAttribute('data-8b-hidden'); travel = 0; return; }
+if (Math.sign(dy) !== Math.sign(travel)) travel = 0;
+travel += dy;
+if (travel > 6) bar.setAttribute('data-8b-hidden', '');
+else if (travel < -6) bar.removeAttribute('data-8b-hidden');
 };
-addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(run); } }, { passive: true });
-kit.measure(run);
-};
+addEventListener('scroll', () => { if (!frame) frame = requestAnimationFrame(update); }, { passive: true });
+bar.addEventListener('focusin', () => bar.removeAttribute('data-8b-hidden'));
+update();
+}));
+
+document.addEventListener('click', event => {
+const link = event.target.closest?.('a[href]');
+const open = link?.closest(':popover-open');
+if (open) open.hidePopover();
+});
+
+if (live) document.fonts.ready.then(() => requestAnimationFrame(() => requestAnimationFrame(settled))); else settled();
+});
 })();
-</script>
-<script data-8b-part="scene-script:opening">
-motionKit.scene('opening', () => {
-  const section = document.getElementById('opening');
-  const second = section.querySelector('.op__s2');
-  const sky = section.querySelector('.op__sky');
-  const frame = section.querySelector('.op__frame');
-  motionKit.measure(() => motionKit.set(section, {
-    '--opening-t': second.offsetHeight / 1.05 + 'px',
-    '--opening-travel': second.offsetTop + sky.offsetHeight - frame.offsetTop + innerHeight * .55 + 'px'
-  }));
-});
-</script>
-<script data-8b-part="scene-script:arc">
-motionKit.scene('arc', () => {
-  const section = document.getElementById('arc');
-  const graph = section.querySelector('.arc__graph');
-  const path = section.querySelector('.arc__line');
-  const sun = section.querySelector('.arc__sun');
-  const phases = [...section.querySelectorAll('.arc__phase')];
-  const starts = [0, .2, .5, .8];
-  const length = path.getTotalLength();
-  const first = path.getPointAtLength(0);
-  const across = path.ownerSVGElement.viewBox.baseVal.width;
-  section.setAttribute('data-arc', '');
-  motionKit.set(path, { 'stroke-dasharray': length });
-  motionKit.track(section, 'top top', 'top -150%', progress => {
-    const point = path.getPointAtLength(progress * length);
-    const unit = graph.offsetWidth / across;
-    motionKit.set(path, { 'stroke-dashoffset': length * (1 - progress) });
-    motionKit.set(sun, { translate: (point.x - first.x) * unit + 'px ' + (point.y - first.y) * unit + 'px' });
-    const held = Math.round(progress * innerHeight * 1.5) / (innerHeight * 1.5);
-    phases.forEach((phase, index) => phase.classList.toggle('is-on', held >= starts[index] && (index === phases.length - 1 || held < starts[index + 1])));
-  });
-});
-</script>
-<script data-8b-part="scene-script:coaches">
-motionKit.scene('coaches', () => {
-  const section = document.getElementById('coaches');
-  const stage = section.querySelector('.co__stage');
-  const track = section.querySelector('.co__track');
-  const cards = [...section.querySelectorAll('.co__card')];
-  motionKit.measure(() => {
-    const last = cards[cards.length - 1];
-    const left = card => motionKit.box(card).x;
-    const width = left(last) - left(track) + last.offsetWidth * 1.162;
-    const room = stage.clientWidth - parseFloat(getComputedStyle(stage).paddingLeft) * 2;
-    motionKit.set(section, { '--coaches-distance': Math.max(0, width - room) + 'px' });
-    cards.forEach(card => {
-      const from = left(card) - innerWidth;
-      const to = left(card) - innerWidth * .68;
-      motionKit.set(card, {
-        '--coaches-from': Math.max(0, from) + 'px',
-        '--coaches-to': Math.max(1, to) + 'px',
-        '--coaches-left': Math.min(1, Math.max(0, to / (to - from)))
-      });
-    });
-  });
-});
 </script>
 </body>
 </html>

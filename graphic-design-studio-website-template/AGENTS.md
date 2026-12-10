@@ -14,14 +14,10 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The motion parts `motion-gate` (head: sets `data-8b-live` on `<html>` only with scroll-driven animation support and no reduced motion), `motion-kit` and `motion`, and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits.
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - Selectors the scripts use:
-  - `section-script:nav`: `.nav__menu` `.nav__close`
-  - `section-script:contact`: `.contact__form` `.contact__status` `data-sent`
-  - `scene-script:opening`: `.opening__stage` `.opening__face` `data-focus`
-  - `scene-script:work`: `.work__track` `.work__pin` `.work__item`
-  - `scene-script:process`: `.process__list` `.process__step`
-  - `scene-script:studio`: `.studio__table` `.studio__proof`
+  - `scene:work`: `.js`
+  - `scene:studio`: `.js`
 - `style="--len:N"` = characters in that display line, spaces included: `oops` is 4, `identities` is 10, `posters` is 7, `books` is 5, `packaging` is 9, `signage` is 7, `hello@misprint.example` is 22, `misprint` is 8.
 - The giant words ("oops", the question mark, "misprint") are SVG text with eight stacked copies for the extruded depth; change the word in the text element, keep the eight stacked <use> copies, and set --len to the new letter count where the markup carries it. The opening scene measures the counter of the character whose index data-focus gives, counted from 0 (data-focus="1" is the second letter, the second "o" of "oops"), so a new word needs a round letter with a counter at that index, or a new data-focus value.
 - The second ink, the plates behind the prints and the discs are CSS, not images: recolour them through the --color variables in :root. The work row, the rates table rows and the studio cards are laid out by CSS grid, flex and the scene scripts that measure them, so adding a card works; the discipline words in "what leaves the room" need a --len equal to their letter count.
@@ -38,7 +34,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 - Book a slot button in the print room section: now #contact; owner's target: your print-room booking page or calendar, or keep #contact.
 - Write to us link in the hiring line of the studio section: now #contact; owner's target: a mailto for jobs or your careers page.
 - How we print link in the second screen of the opening: now #method; owner's target: keep #method, or a page about your print process.
-- The form in `#contact` (fields `name`, `email`, `message`) sends nothing; `section-script:contact` handles its submit in the page (read it before you connect a service). Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it and the script.
+- The form in `#contact` (fields `name`, `email`, `message`) sends nothing. Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it.
 - The name Misprint (any letter case); the favicon letter and colours in `<link rel="icon">`.
 - Photos (12, Unsplash: opening 1, work 5, method 1, print-room 1, studio 4): `src`, no `srcset`/`sizes`, `width`/`height` to the ratio, `alt`, CREDITS.md.
 - `<title>`, meta description, og tags.

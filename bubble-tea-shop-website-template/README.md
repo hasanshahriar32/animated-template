@@ -1,6 +1,6 @@
 # Free HTML bubble tea shop website template with scroll animations and no libraries
 
-This bubble tea shop website template is one free HTML file for a bar with a signature menu, a build-your-own guide and weekly limited drinks. Candy colours sit on white under navy capitals, with stacked cards and scalloped edges. Scroll motion runs on CSS with no JavaScript libraries; Claude Code can swap in your menu.
+This bubble tea shop website template ships as just one HTML file, free, made for a bar with a signature menu, a build-your-own guide and weekly limited drinks. Candy colours sit on white under navy capitals, with stacked cards and scalloped edges. Scrolling is animated by CSS alone, without any JavaScript library; Claude Code can swap in your menu.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE) ![one HTML file: no build](https://img.shields.io/badge/one%20HTML%20file-no%20build-orange) ![dependencies: none](https://img.shields.io/badge/dependencies-none-brightgreen)
 
@@ -27,14 +27,14 @@ Then fill in the angle brackets and give your agent this prompt:
 Read AGENTS.md, then edit index.html. Make this the site for <my drinks shop: name, city, signature cups with prices, build options with extras, weekly drop names and dates, opening hours, address, phone, email, allergen and vegan facts, and how groups order>. Replace the demo menu, drops, messages and name puns first. Motion is CSS scroll-driven animation plus the inline motion kit: keep the gate script, the ids, the data-8b-section, data-8b-motion and data-8b-items attributes and listed classes; add no animation library. Never invent prices, allergens, hours or contacts; ask me.
 ```
 
-For a bubble tea shop website template for Claude Code, Cursor or Codex, give the agent index.html and AGENTS.md and start with the menu: four signature cups, five build layers with four options each and four dated weekly drops. Keep the ids and the data-8b-section, data-8b-motion and data-8b-items attributes, since the CSS animations and the inline motion kit read them. The agent must ask the owner for real prices, vegan and allergen claims, hours, the address and the drop dates, and rewrite the name puns.
+Working with Claude Code, Cursor or Codex on a bubble tea shop website template? Give the agent both index.html and AGENTS.md, then start on the drinks: four signature cups, five build layers with four options each and four dated weekly drops. Never rename the ids or the attributes data-8b-items, data-8b-motion and data-8b-section; the CSS animations and the inline motion kit look them up by name. Your agent should ask the owner for true prices, vegan and allergen claims, hours, the address and the drop dates, and rewrite the name puns.
 
 No agent? Click **[Use this template](https://github.com/new?template_name=bubble-tea-shop-website-template&template_owner=8bsite)**, edit `index.html` on GitHub and turn on **Settings > Pages**.
 
 ## Sections and motion
 
-- **Navigation**: floating pill bar with the wordmark and four colour-outlined links. The pill bar tucks away when you scroll down past 160 px and returns on scroll up or keyboard focus, also with reduced motion.
-- **Signature cups**: the page's opening: where-line, h1, lede and two buttons above four signature cups in staggered columns. Smooth wheel scrolling throughout; on load the heading rises and scales in and the where-line, lede and buttons fade up, then on scroll each cup flies in from alternating edges and settles straight.
+- **Navigation**: floating pill bar with the wordmark and four colour-outlined links. The pill bar hides itself once you have scrolled down 160 px, and comes back on any scroll up or on keyboard focus, reduced motion included.
+- **Signature cups**: the page's opening: where-line, h1, lede and two buttons above four signature cups in staggered columns. Wheel scrolling glides on every part of the page. At load the heading rises and scales in while the where-line, lede and buttons fade up; after that, each cup flies in from alternating edges and settles straight as you scroll.
 - **Build your cup**: five stacked colour cards (Tea, Milk or fruit, Pearls and toppings, Sweetness, Ice and shake), each with its options and a photo. Each colour card sticks below the previous one so the bands stack, and from the second card on it grows from 84% scale while the covered card recedes, tied to the scroll.
 - **Cooked every two hours**: a scalloped photo frame with eight texture chips and a paragraph about the pearls. The scalloped photo frame grows from 55% scale while eight chips fly out from behind it and land at their tilted places, tied to the scroll.
 - **How to order**: three ordering steps as big words: Pick, Shake, Sip. Each step card hangs from its top edge and swings from a tilt to rest once as it comes into view.
@@ -61,17 +61,17 @@ No agent? Click **[Use this template](https://github.com/new?template_name=bubbl
 ## Questions
 
 **Does the group order form send anything?**  
-No. A script checks the required name and email and the cup count (10 to 200), shows a thank-you line and clears the fields. Without JavaScript the browser posts it back to the page and nothing is sent. Connect Formspree, Netlify Forms or your ordering tool before you publish, whether [from a GitHub Pages copy](https://8b.com/templates/github/) or another host.
+No. A script validates the required name and email and the cup count (10 to 200), then shows a line of thanks and wipes the form. With JavaScript off the browser posts it back to the page and nothing is sent. Wire up Formspree, Netlify Forms or your ordering tool first, whether [from a GitHub Pages copy](https://8b.com/templates/github/) or another host.
 
-**What happens in Firefox or with reduced motion?**  
-Without CSS scroll-driven animations (Firefox today) or with reduced motion, [scroll-linked motion](https://8b.com/templates/animated/) and the smooth wheel are off; cups, chips, bubbles and bumps rest and the drops section is a normal block. The build cards still stick and stack, the nav bar tucks away and button fills run; Firefox also plays the opening load-in.
+**How do the cups and drops behave in Firefox or with reduced motion?**  
+If the browser has no CSS scroll-driven animations (Firefox today) or the visitor picks reduced motion, the [scroll-linked motion](https://8b.com/templates/animated/) and the smooth wheel switch off; cups, chips, bubbles and bumps stay put and drops turns into an ordinary block. Build cards still stick and stack, the nav bar still hides, button fills still run; Firefox also plays the opening load-in.
 
-**Can I get a site like this without editing code?**  
-Yes, with [8B's AI website builder](https://8b.com/). You describe the site in a sentence and its engine designs a new site, with its own design, not this template. Designing and restyling are free. Publishing with hosting and SSL, HTML export and AI edits in chat are on Pro at $9 a month billed yearly. It also runs inside Claude and ChatGPT.
+**Can my tea bar get a site like this with no code to edit?**  
+Yes, using [8B's AI website builder](https://8b.com/). Say what the shop does in a sentence and the engine builds a fresh site in its own style, never this template. Restyling and designing are free. Pro ($9 a month billed yearly) adds hosting with SSL for publishing, plus HTML export and AI edits in chat. Claude and ChatGPT run it too.
 
 ## Is it the right base?
 
-Pick this when a drinks business sells from a short signature menu and wants personality: a tea bar, a juice stand or a small cafe with weekly specials. A sit-down place with a long menu fits the [grill restaurant](https://8b.com/templates/hwaro/) template better. This build keeps the look and motion with no animation library: about 25 KB of code gzipped against 71 KB and three requests for the GSAP version. The weak spots are the dense first view and the missing checkout.
+Pick this when a drinks business sells from a short signature menu and wants personality: a tea bar, a juice stand or a small cafe with weekly specials. A sit-down place with a long menu fits the [grill restaurant](https://8b.com/templates/hwaro/) template better. Here the look and the movement come without any animation library: about 25 KB of gzipped code, whereas the GSAP variant costs 71 KB spread over three requests. Two weak spots: a crowded opening view and no checkout.
 
 ## Before you publish
 
@@ -80,7 +80,7 @@ Pick this when a drinks business sells from a short signature menu and wants per
 
 ## Tech
 
-No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 97 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 121+ (it uses color-mix(), container query units, :has(), cascade layers, small/dynamic viewport units). Without scroll-driven animations (Firefox today) the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
+No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 109 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 121+ (it uses color-mix(), container query units, :has(), cascade layers, small/dynamic viewport units). Without scroll-driven animations (Firefox today) the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
 
 A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, Lenis 1.3.27 from jsDelivr, 88 KB; its scroll motion also plays in Firefox. Use one of the two files.
 

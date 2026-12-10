@@ -14,14 +14,8 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The motion parts `motion-gate` (head: sets `data-8b-live` on `<html>` only with scroll-driven animation support and no reduced motion), `motion-kit` and `motion`, and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
-- Selectors the scripts use:
-  - `section-script:navigation`: `.nav__menu` `.nav__overlay` `.nav__close` `data-ground`
-  - `section-script:opening`: `.opening__first`
-  - `section-script:contact`: `.contact__form` `.contact__status` `data-error` `data-sent`
-  - `scene-script:rule`: `.rule__line` `.rule__word`
-  - `scene-script:pies`: `.pies__list` `.pie`
-- `style="--len:N"` = characters in that display line, spaces included: `Pizza for the` is 13, `Whole block` is 11, `Monella` is 7.
+- The parts `tokens`, `base`, `system`, `layers`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
+- `style="--len:N"` = characters in that display line, spaces included: `Pizza for the` is 13, `Whole block` is 11, `One more slice` is 14, `Monella` is 7.
 - The opening heading lines, the house rule line and the footer wordmark are sized from an inline style="--len:N" (the number of characters): "Pizza for the" 13, "Whole block" 11, "One more slice" 14, "Monella" 7. Set N to the length of each new text.
 - The street number 14 in Find me is a big drawn element circled by an SVG ellipse that shrinks onto it as you scroll; change the number inside the same wrapper, and keep the ellipse proportions in mind for long numbers. The ellipse keeps pathLength="1": its stroke draws through a CSS stroke-dashoffset animation measured in that length.
 - Words wrapped in the m-lift class (underlined words that pop up) carry the personality of the copy; wrap one to three words per sentence the same way.
@@ -41,7 +35,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 - Get directions button in the Find me section: now a Google Maps search for the street; owner's target: the Google Maps link of your shop.
 - Round send button of the request form: now a script checks the name and a phone or email and shows a line; nothing is sent (the form has action="#"); owner's target: a form service (Formspree, Netlify Forms) or your booking system, or remove the form and keep the phone.
 - Instagram links in the header and the footer: now the Instagram homepage; owner's target: your Instagram profile.
-- The form in `#contact` (fields `reason`, `name`, `reach`, `date`, `guests`, `note`) sends nothing; `section-script:contact` handles its submit in the page (read it before you connect a service). Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it and the script.
+- The form in `#contact` (fields `reason`, `name`, `reach`, `date`, `guests`, `note`) sends nothing. Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it.
 - The name Monella (any letter case); the favicon letter and colours in `<link rel="icon">`.
 - Photos (21, Unsplash: opening 2, dough 5, rule 1, pies 4, slices 1, people 4, nights 3, corner 1): `src`, no `srcset`/`sizes`, `width`/`height` to the ratio, `alt`, CREDITS.md.
 - `<title>`, meta description, og tags.

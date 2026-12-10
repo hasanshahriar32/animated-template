@@ -14,12 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The motion parts `motion-gate` (head: sets `data-8b-live` on `<html>` only with scroll-driven animation support and no reduced motion), `motion-kit` and `motion`, and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
-- Selectors the scripts use:
-  - `section-script:nav`: `.nav__menu` `.menu__close` `.menu__links`
-  - `section-script:contact`: `.contact__form` `.contact__status`
-  - `scene-script:seasons`: `.seasons__viewport`
-  - `scene-script:handover`: `.handover__stage` `.handover__item`
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `Spring` is 6, `Summer` is 6, `Autumn` is 6, `Winter` is 6, `Aubade` is 6.
 - The logo in the top bar is a round chip (.nav__logo, black at the top of the page, orange once scrolled) holding a small inline SVG plus mark, not the name; the name appears as text only in the menu and the footer. Replace the chip with your own logo or a text link.
 - The season words and the footer wordmark use style="--len:N" (the number of characters) to size the type. Update it when you rename them.
@@ -36,7 +31,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 - Read the note links under the three journal posts: now relative addresses journal/sweet-peas-in-september, journal/a-rain-plan-is-not-a-marquee and journal/a-run-sheet-your-aunt-can-read, which do not exist in this file; owner's target: your own blog post addresses, or remove the links and the journal section.
 - Instagram and Pinterest links in the footer: now the home pages instagram.com and pinterest.com; owner's target: your studio's profiles.
 - Send the enquiry button in the contact form: now nothing is sent: the form has action="#contact" and a script shows the thank-you line; owner's target: your form endpoint (Formspree, Netlify Forms) or your own handler.
-- The form in `#contact` (fields `names`, `email`, `date`, `place`, `guests`, `source`, `message`) sends nothing; `section-script:contact` handles its submit in the page (read it before you connect a service). Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it and the script.
+- The form in `#contact` (fields `names`, `email`, `date`, `place`, `guests`, `source`, `message`) sends nothing. Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it.
 - The name Aubade (any letter case); the favicon letter and colours in `<link rel="icon">`.
 - Photos (23, Unsplash: opening 1, seasons 4, day 8, weddings 4, planners 2, journal 3, contact 1): `src`, no `srcset`/`sizes`, `width`/`height` to the ratio, `alt`, CREDITS.md.
 - `<title>`, meta description, og tags.

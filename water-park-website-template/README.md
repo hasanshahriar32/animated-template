@@ -1,6 +1,6 @@
 # Free HTML water park website template with scroll animations and no libraries
 
-Water park website template: a free one-page site for a water park or leisure pool with four full-screen ride sheets, day and season prices, a Friday night session and a swim school. A giant orange wordmark on black shrinks into the header. It is one HTML file with no animation libraries that Claude Code can edit.
+This water park website template is a free single page for a water park or leisure pool: four full-screen ride sheets, day and season prices, a Friday night session and a swim school. A giant orange wordmark on black shrinks into the header. It is one HTML file with no animation libraries that Claude Code can edit.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE) ![one HTML file: no build](https://img.shields.io/badge/one%20HTML%20file-no%20build-orange) ![dependencies: none](https://img.shields.io/badge/dependencies-none-brightgreen)
 
@@ -27,13 +27,13 @@ Then fill in the angle brackets and give your agent this prompt:
 Read AGENTS.md, then edit index.html. Make it the site for <my water park: name, address, opening hours and late nights, rides with heights and lengths, zones, day and season prices, swim school classes with ages, party packages, lifeguard and water facts>. Replace the name, copy, photos and contacts first. Keep the section ids, the classes AGENTS.md lists, four evening hours, lanes and lifeguards, and set each --len to its line's character count; add no animation library. Ask for any missing fact; never invent prices, heights, hours or safety claims.
 ```
 
-Give Claude Code, Cursor or Codex the facts only the park has: ticket and season prices, height limits, the ride list, opening hours, the Friday session and the swim school classes. The demo invents all of them, including the lifeguards. Replace the name, then set --len on the opening and footer wordmarks to its character count, the ® included. This is the light build: about 27 KB gzipped with no script from a CDN, against 73 KB for the GSAP version.
+Claude Code, Cursor or Codex need what only the park knows: ticket and season prices, height limits, the ride list, opening hours, the Friday session and the swim school classes, which can follow [a children's swim school site with six levels](https://8b.com/templates/bloop/). The demo invents all of them, lifeguards included. Replace the name, then set --len on the opening and footer wordmarks to its character count, the ® included. The light build is about 27 KB gzipped, no script from a CDN, against 73 KB for the GSAP version.
 
 No agent? Click **[Use this template](https://github.com/new?template_name=water-park-website-template&template_owner=8bsite)**, edit `index.html` on GitHub and turn on **Settings > Pages**.
 
 ## Sections and motion
 
-- **Navigation**: top bar: four small black social tags, the Cannonball logo tab (appears after the first section), a Tickets button and a menu button; full-screen menu overlay. The logo tab stays hidden until you reach the end of the opening, where the wordmark lands on it, and the menu button opens a full-screen overlay at every width that Escape closes.
+- **Navigation**: top bar: four small black social tags, the Cannonball logo tab (appears after the first section), a Tickets button and a menu button; full-screen menu overlay. The logo tab stays hidden until you reach the end of the opening, where the wordmark lands on it; the menu button, at every width, brings up a full-screen overlay that Escape closes.
 - **One wristband, unlimited drops.**: two screens: a full-bleed underwater photo with headline, lead, buttons and a serif tagline over a giant orange wordmark strap, then a black screen with a framed photo, a statement and five floating photo cards (four on phones). On load the photo eases in, the wordmark lifts and the copy rises; tied to scroll, the orange wordmark then shrinks and lands on the header's logo tab while the framed photo settles and five cards rise past the statement at different speeds.
 - **The big four**: four full-screen ride sheets that stack as you scroll, each with a photo, name, zone, spec and one line. Four full-screen sheets stack with CSS sticky, each photo settling from larger to its frame while the sheet it covers shrinks, rounds its corners and darkens.
 - **what's in the water**: a huge lowercase heading that pool-blue water rises through, a lead, three zone rows with ride lists and a closing serif line with two links. Pool-blue water rises through the giant lowercase heading, arriving tilted and settling level, until white letters sit on blue; each zone row rises and its hairline spreads.
@@ -64,17 +64,17 @@ No agent? Click **[Use this template](https://github.com/new?template_name=water
 ## Questions
 
 **Do the ticket buttons and the party form work?**  
-Not as shipped. Tickets, Buy online and Book a trial only scroll to the prices or visit section, and the party form posts to # and sends nothing. Point the buttons at your ticket shop and connect Formspree or Netlify Forms, or remove the form.
+Not as shipped. Tickets, Buy online and Book a trial only scroll to the prices or visit section; the party form posts to # and delivers nothing. Point the buttons at your ticket shop and connect Formspree or Netlify Forms, or drop the form. A park that teaches waves can look at [a surf school site with beach levels](https://8b.com/templates/longshore-surf-school/).
 
-**Can I get a site like this without editing code?**  
-Yes, in a different way. [8B's AI website builder](https://8b.com/) designs a new site from a sentence describing your park; it will not be this template. Designing and restyling are free. Publishing with hosting and SSL, full HTML export and AI edits in chat are on Pro at $9 a month billed yearly. It also runs inside Claude and ChatGPT.
+**Is there a way to get a park site like this without touching code?**  
+Yes, by another route: tell [8B's AI website builder](https://8b.com/) about your park in a sentence and it returns a fresh site, never this template. Designing and restyling cost nothing. Chat edits, full HTML export and publishing on hosting with SSL belong to Pro, billed yearly at $9 a month. It runs inside Claude and ChatGPT too.
 
-**Does it need GSAP, and what happens in Firefox, with reduced motion or with scripts off?**  
-No libraries: the scenes are CSS scroll-driven animations plus a short inline script. In Firefox today the opening still plays its load-in, but nothing moves with the scroll: rides still stack, the strap wraps into panels. Reduced motion turns the load-in off too. Without JavaScript the menu button does nothing and the Season band tab stays hidden.
+**Do the ride sheets rely on GSAP, and how does the page behave in Firefox, under reduced motion or with JavaScript blocked?**  
+No libraries: a short inline script and CSS scroll-driven animations drive every animation. Firefox today still plays the opening load-in, yet nothing follows the scroll: rides still stack and the strap wraps into panels. Reduced motion turns the load-in off as well. If JavaScript is blocked, the Season band tab stays hidden and the menu button is dead.
 
 ## Is it the right base?
 
-This is the right base for one venue that sells tickets at its gate or through a single shop, with rides as the draw. A [lido or swim club](https://8b.com/templates/splosh/) that sells timed sessions fits a pool template better. Weak spots: the ticket buttons jump to a section instead of a checkout, there is no live queue or capacity, and the party form sends nothing until connected. Without code, 8B's builder is the other route.
+Choose this for a single venue that sells tickets at its gate or through one shop, with rides as the draw. A [lido or swim club](https://8b.com/templates/splosh/) that sells timed sessions fits a pool template better. Weak spots: the ticket buttons jump to a section instead of a checkout, there is no live queue or capacity, and the party form sends nothing until connected. Without code, 8B's builder is the other route.
 
 ## Before you publish
 
@@ -83,9 +83,9 @@ This is the right base for one venue that sells tickets at its gate or through a
 
 ## Tech
 
-No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 111 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 113+ (it uses color-mix(), cascade layers, small/dynamic viewport units). Without scroll-driven animations (Firefox today) the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
+No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 114 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 121+ (it uses color-mix(), container query units, :has(), cascade layers, small/dynamic viewport units). Without scroll-driven animations (Firefox today) the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
 
-A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, Lenis 1.3.27 from jsDelivr, 101 KB; its scroll motion also plays in Firefox. Use one of the two files.
+A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, Lenis 1.3.27 from jsDelivr, 100 KB; its scroll motion also plays in Firefox. Use one of the two files.
 
 ## License
 

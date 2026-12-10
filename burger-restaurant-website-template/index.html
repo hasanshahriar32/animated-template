@@ -855,6 +855,7 @@
   --radius-1: 999px;
   --shadow-1: 3px 4px 0 var(--color-4);
   --shadow-2: 6px 8px 0 var(--color-4);
+  --shadow-3: 3px 4px 0 var(--color-1);
   --space-1: clamp(20px, 5vw, 64px);
 }
 }
@@ -879,6 +880,11 @@ button, input, select, textarea { font: inherit; color: inherit; }
 :focus-visible { outline: 3px solid var(--color-2); outline-offset: 3px; }
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 }
+</style>
+<style data-8b-part="8b-style">
+@property --i { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --n { syntax: '<number>'; inherits: true; initial-value: 0; }
+@layer base { [data-8b-items] > * { --i: calc(sibling-index() - 1); --n: sibling-count(); } }
 </style>
 <style data-8b-part="system">
 @layer atoms {
@@ -935,7 +941,7 @@ textarea.m-field__control { min-height: 104px; resize: vertical; }
 @layer sections {
 #nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; }
 #nav .nav__bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 76px; padding: 0 var(--space-1); background: var(--color-1); border-bottom: 1.5px solid var(--color-2); transition: transform .45s cubic-bezier(.3,.7,.2,1); }
-#nav.is-tucked .nav__bar { transform: translateY(calc(-100% - 2px)); }
+:root #nav:where(#nav[data-8b-hidden]) .nav__bar { transform: translateY(calc(-100% - 2px)); }
 #nav .nav__links { display: flex; gap: 26px; }
 #nav .nav__brand { justify-self: center; font-family: var(--font-2); font-size: 38px; font-weight: 800; font-style: italic; line-height: 1; letter-spacing: -.02em; text-decoration: none; padding: 4px 6px; }
 #nav .nav__tools { justify-self: end; display: flex; align-items: center; gap: 14px; }
@@ -956,6 +962,10 @@ textarea.m-field__control { min-height: 104px; resize: vertical; }
   #nav .nav__more { display: inline-grid; }
 }
 }
+@layer sections {
+#nav #nav-sheet[popover]:not(:popover-open) { display: none; }
+}
+@layer base { #nav :where(#nav-sheet[popover]) { position: static; inset: auto; margin: 0; border: 0; padding: 0; width: auto; height: auto; max-width: none; max-height: none; overflow: visible; color: inherit; background-color: transparent; } }
 </style>
 <style data-8b-part="section:opening">
 @layer sections {
@@ -1033,39 +1043,20 @@ textarea.m-field__control { min-height: 104px; resize: vertical; }
   @keyframes op-stamp { from { transform: scale(.45) rotate(-38deg); opacity: 0; } 70% { transform: scale(1.06) rotate(4deg); opacity: 1; } }
   @keyframes op-turn { to { transform: rotate(1turn); } }
   @keyframes op-drift { from { transform: scale(1.09) translate(1.6%, 1.4%); } to { transform: scale(1.09) translate(-1.6%, -1.8%); } }
-  #opening .op-line__in { animation: op-rise .86s cubic-bezier(.2,.75,.25,1) backwards; }
-  #opening .op-line:nth-child(2) .op-line__in { animation-delay: .07s; }
-  #opening .op-line:nth-child(3) .op-line__in { animation-delay: .14s; }
-  #opening .op-photo--a .op-photo__frame { animation: op-zoom 1.1s cubic-bezier(.2,.7,.2,1) backwards; }
-  #opening .op-lede { animation: op-up .7s .22s cubic-bezier(.2,.7,.2,1) backwards; }
-  #opening .op-actions { animation: op-up .7s .32s cubic-bezier(.2,.7,.2,1) backwards; }
-  #opening .op-band { animation: op-slide .8s .2s cubic-bezier(.2,.7,.2,1) backwards; }
-  #opening .op-sticker { animation: op-stamp .72s .38s cubic-bezier(.3,.8,.4,1) backwards; }
-  #opening .op-sticker .m-badge__back, #opening .op-sticker .m-badge__edge { animation: op-turn 16s linear infinite; }
-  #opening .op-photo--a .op-photo__img { animation: op-drift 5s ease-in-out infinite alternate; }
-  #opening [data-idle] .m-badge__back, #opening [data-idle] .m-badge__edge, #opening [data-idle].op-photo__img { animation-play-state: paused; }
 }
 #opening .op-photo--b { top: 0; height: 100%; }
-#opening .op-field--2 { --shadow-1: 3px 4px 0 var(--color-1); }
 #opening .op-field--2 .op-actions { align-items: center; margin-top: 0; }
 #opening .op-field--2 .op-actions .m-link { align-self: center; }
+#opening .op-field--2 .m-btn { box-shadow: var(--shadow-3); }
+@media (hover: hover) { #opening .op-field--2 .m-btn:hover { box-shadow: none; } }
 @media (max-width: 767px) {
   #opening { --cut-2: max(60%, 500px); }
   #opening .op-field--2 { padding-top: 84px; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  #opening .op-photo--b .op-photo__frame { animation: op-zoom 1.1s cubic-bezier(.2,.7,.2,1) backwards; }
-  #opening .op-field--2 > * { animation: op-up .7s cubic-bezier(.2,.7,.2,1) backwards; }
-  #opening .op-field--2 > :nth-child(2) { animation-delay: .1s; }
-  #opening .op-field--2 > :nth-child(3) { animation-delay: .18s; }
-  #opening .op-field--2 > :nth-child(4) { animation-delay: .26s; }
 }
 }
 </style>
 
 <style data-8b-part="layout">
-@layer layout {
-}
 </style>
 <style data-8b-part="section:menu">
 @layer sections {
@@ -1162,6 +1153,9 @@ textarea.m-field__control { min-height: 104px; resize: vertical; }
   #room .rm-copy { padding: 22px 20px 52px; border-bottom: 0; }
   #room .rm-seam { display: none; }
 }
+}
+@layer sections {
+#room .rm-grid > * { --n: calc(sibling-count() - 1); }
 }
 </style>
 <style data-8b-part="section:nights">
@@ -1275,40 +1269,37 @@ textarea.m-field__control { min-height: 104px; resize: vertical; }
 @media (max-width: 899px) { #footer .ft-main { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } #footer .ft-intro { grid-column: 1 / -1; } }
 }
 </style>
-<style data-8b-part="motion">
-@property --motion-checks-a { syntax: '<number>'; inherits: true; initial-value: 1; }
-@property --motion-checks-b { syntax: '<number>'; inherits: true; initial-value: 1; }
+<style data-8b-part="motion" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@property --motion-checks-a { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --motion-checks-b { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --motion-checks-done { syntax: '<integer>'; inherits: false; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] { --ease-cb0991: linear(0, 0.1207, 0.2329, 0.3369, 0.433, 0.5215, 0.6026, 0.6767, 0.744, 0.8048, 0.8594, 0.908, 0.951, 0.9886, 1.0211, 1.0488, 1.072, 1.0909, 1.1059, 1.1171, 1.125, 1.1297, 1.1316, 1.131, 1.128, 1.123, 1.1164, 1.1083, 1.099, 1.0889, 1.0781, 1.0671, 1.056, 1.0452, 1.0349, 1.0254, 1.017, 1.01, 1.0046, 1.0012, 1); }
-[data-8b-live] [data-8b-motion~="slam"] { animation-name: motion-slam-translate, motion-slam-scale, motion-slam-opacity, motion-slam-visibility; animation-duration: 0.42s, 0.76s, 0.42s, 0.42s; animation-delay: 0s; animation-timing-function: cubic-bezier(0.5, 0, 0.75, 0), linear, cubic-bezier(0.5, 0, 0.75, 0), linear; animation-fill-mode: both; animation-play-state: paused; transform: none; transform-origin: 50% 100%; }
-[data-8b-live] [data-8b-motion~="slam"].is-in { animation-play-state: running; }
-[data-8b-live] [data-8b-motion~="stamp"] { animation-name: motion-stamp-scale, motion-stamp-rotate, motion-slam-opacity, motion-stamp-visibility; animation-duration: 0.6s; animation-delay: 0s; animation-timing-function: var(--ease-cb0991), var(--ease-cb0991), var(--ease-cb0991), linear; animation-fill-mode: both; animation-play-state: paused; transform: none; }
-[data-8b-live] [data-8b-motion~="stamp"].is-in { animation-play-state: running; }
-[data-8b-live] [data-8b-motion~="checks"] { mask-image: conic-gradient(color-mix(in srgb, var(--color-2) calc(var(--motion-checks-a) * 100%), transparent) 0 25%, color-mix(in srgb, var(--color-2) calc(var(--motion-checks-b) * 100%), transparent) 0 50%, color-mix(in srgb, var(--color-2) calc(var(--motion-checks-a) * 100%), transparent) 0 75%, color-mix(in srgb, var(--color-2) calc(var(--motion-checks-b) * 100%), transparent) 0); mask-size: 25% 25%; mask-repeat: repeat; animation-name: motion-checks-a, motion-checks-b, motion-checks-mask; animation-duration: 0.5s, 0.5s, 0.001s; animation-delay: 0s, 0.38s, 0.88s; animation-timing-function: linear(0, 0.0013, 0.005, 0.0112, 0.02, 0.0313, 0.045, 0.0612, 0.08, 0.1013, 0.125, 0.1512, 0.18, 0.2112, 0.245, 0.2813, 0.32, 0.3613, 0.405, 0.4512, 0.5, 0.5487, 0.595, 0.6388, 0.68, 0.7188, 0.755, 0.7887, 0.82, 0.8488, 0.875, 0.8988, 0.92, 0.9387, 0.955, 0.9688, 0.98, 0.9888, 0.995, 0.9988, 1), linear(0, 0.0013, 0.005, 0.0112, 0.02, 0.0313, 0.045, 0.0612, 0.08, 0.1013, 0.125, 0.1512, 0.18, 0.2112, 0.245, 0.2813, 0.32, 0.3613, 0.405, 0.4512, 0.5, 0.5487, 0.595, 0.6388, 0.68, 0.7188, 0.755, 0.7887, 0.82, 0.8488, 0.875, 0.8988, 0.92, 0.9387, 0.955, 0.9688, 0.98, 0.9888, 0.995, 0.9988, 1), linear; animation-fill-mode: both, both, forwards; animation-play-state: paused; }
-[data-8b-live] [data-8b-motion~="checks"].is-in { animation-play-state: running; }
+html { --ease-power3-in: linear(0, 0.0006 15.7%, 0.0039 25%, 0.0117 32.9%, 0.0248 39.7%, 0.0342 43%, 0.0456 46.2%, 0.0591 49.3%, 0.0742 52.2%, 0.0915 55%, 0.1116 57.8%, 0.1331 60.4%, 0.1575 63%, 0.1863 65.7%, 0.2176 68.3%, 0.2527 70.9%, 0.2903 73.4%, 0.3301 75.8%, 0.374 78.2%, 0.422 80.6%, 0.4723 82.9%, 0.5269 85.2%, 0.5835 87.4%, 0.6445 89.6%, 0.7071 91.7%, 0.7741 93.8%, 0.8458 95.9%, 0.9224 98%, 1); --ease-616f6c: linear(0, 0.1066 2.2%, 0.2067 4.4%, 0.3004 6.6%, 0.3878 8.8%, 0.4693 11%, 0.5482 13.3%, 0.621 15.6%, 0.6879 17.9%, 0.7491 20.2%, 0.8071 22.6%, 0.8594 25%, 0.908 27.5%, 0.951 30%, 0.9886 32.5%, 1.0223 35.1%, 1.0508 37.7%, 1.072 40%, 1.0896 42.3%, 1.1043 44.7%, 1.116 47.2%, 1.1242 49.7%, 1.1295 52.3%, 1.1316 54.9%, 1.1308 57.7%, 1.1233 62.4%, 1.1076 67.7%, 1.088 72.7%, 1.0377 84.3%, 1.017 90%, 1.0043 95.2%, 1.0011 97.6%, 1); }
+[data-8b-motion~="slam"] { animation-name: motion-slam-translate, motion-slam-scale, motion-slam-opacity, motion-slam-visibility; animation-duration: 0.42s, 0.76s, 0.42s, 0.42s; animation-delay: 0s; animation-timing-function: var(--ease-power3-in), linear, var(--ease-power3-in), linear; animation-fill-mode: both; animation-play-state: paused; transform: none; transform-origin: 50% 100%; }
+[data-8b-motion~="slam"].is-in { animation-play-state: running; }
+[data-8b-motion~="stamp"] { animation-name: motion-stamp-scale, motion-stamp-rotate, motion-slam-opacity, motion-stamp-visibility; animation-duration: 0.6s; animation-delay: 0s; animation-timing-function: var(--ease-616f6c), var(--ease-616f6c), var(--ease-616f6c), linear; animation-fill-mode: both; animation-play-state: paused; transform: none; }
+[data-8b-motion~="stamp"].is-in { animation-play-state: running; }
+[data-8b-motion~="checks"] { animation-name: motion-checks-a, motion-checks-b, motion-checks-done; animation-duration: 0.5s, 0.5s, 0.88s; animation-delay: 0s, 0.38s, 0s; animation-timing-function: linear(0, 0.0019 3.1%, 0.0077 6.2%, 0.0173 9.3%, 0.0313 12.5%, 0.0487 15.6%, 0.0699 18.7%, 0.095 21.8%, 0.125 25%, 0.1602 28.3%, 0.201 31.7%, 0.2464 35.1%, 0.2964 38.5%, 0.3478 41.7%, 0.4032 44.9%, 0.4551 47.7%, 0.5713 53.7%, 0.6163 56.2%, 0.6589 58.7%, 0.7066 61.7%, 0.7508 64.7%, 0.7913 67.7%, 0.8295 70.8%, 0.8689 74.4%, 0.9041 78.1%, 0.933 81.7%, 0.9574 85.4%, 0.9758 89%, 0.9893 92.7%, 0.9973 96.3%, 1), linear(0, 0.0019 3.1%, 0.0077 6.2%, 0.0173 9.3%, 0.0313 12.5%, 0.0487 15.6%, 0.0699 18.7%, 0.095 21.8%, 0.125 25%, 0.1602 28.3%, 0.201 31.7%, 0.2464 35.1%, 0.2964 38.5%, 0.3478 41.7%, 0.4032 44.9%, 0.4551 47.7%, 0.5713 53.7%, 0.6163 56.2%, 0.6589 58.7%, 0.7066 61.7%, 0.7508 64.7%, 0.7913 67.7%, 0.8295 70.8%, 0.8689 74.4%, 0.9041 78.1%, 0.933 81.7%, 0.9574 85.4%, 0.9758 89%, 0.9893 92.7%, 0.9973 96.3%, 1), linear; animation-fill-mode: both; animation-play-state: paused; -webkit-mask-image: if(style(--motion-checks-done: 1): none; else: conic-gradient(color-mix(in srgb, var(--color-2) calc(var(--motion-checks-a) * 100%), transparent) 0 25%, color-mix(in srgb, var(--color-2) calc(var(--motion-checks-b) * 100%), transparent) 0 50%, color-mix(in srgb, var(--color-2) calc(var(--motion-checks-a) * 100%), transparent) 0 75%, color-mix(in srgb, var(--color-2) calc(var(--motion-checks-b) * 100%), transparent) 0)); mask-image: if(style(--motion-checks-done: 1): none; else: conic-gradient(color-mix(in srgb, var(--color-2) calc(var(--motion-checks-a) * 100%), transparent) 0 25%, color-mix(in srgb, var(--color-2) calc(var(--motion-checks-b) * 100%), transparent) 0 50%, color-mix(in srgb, var(--color-2) calc(var(--motion-checks-a) * 100%), transparent) 0 75%, color-mix(in srgb, var(--color-2) calc(var(--motion-checks-b) * 100%), transparent) 0)); -webkit-mask-size: if(style(--motion-checks-done: 1): auto; else: 25% 25%); mask-size: if(style(--motion-checks-done: 1): auto; else: 25% 25%); -webkit-mask-repeat: repeat; mask-repeat: repeat; }
+[data-8b-motion~="checks"].is-in { animation-play-state: running; }
 @keyframes motion-checks-a { 0% { --motion-checks-a: 0; } 100% { --motion-checks-a: 1; } }
 @keyframes motion-checks-b { 0% { --motion-checks-b: 0; } 100% { --motion-checks-b: 1; } }
-@keyframes motion-checks-mask { 0%, 100% { mask-image: none; mask-size: auto; } }
+@keyframes motion-checks-done { 0%, 99.998% { --motion-checks-done: 0; } 100% { --motion-checks-done: 1; } }
 @keyframes motion-slam-translate { 0% { translate: 0px -48px; } 100% { translate: 0px 0px; } }
-@keyframes motion-slam-scale { 0% { scale: 1 1.14; animation-timing-function: cubic-bezier(0.5, 0, 0.75, 0); } 55.2632% { scale: 1; animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); } 65.7895% { scale: 1 0.93; animation-timing-function: linear(0, 0.1444, 0.278, 0.4011, 0.514, 0.6172, 0.711, 0.7958, 0.872, 0.9399, 1, 1.0526, 1.098, 1.1367, 1.169, 1.1953, 1.216, 1.2314, 1.242, 1.2481, 1.25, 1.2482, 1.243, 1.2348, 1.224, 1.2109, 1.196, 1.1796, 1.162, 1.1437, 1.125, 1.1063, 1.088, 1.0704, 1.054, 1.0391, 1.026, 1.0152, 1.007, 1.0018, 1); } 100% { scale: 1; } }
+@keyframes motion-slam-scale { 0% { scale: 1 1.14; animation-timing-function: linear(0, 0.0006 15.7%, 0.0039 25%, 0.0117 32.9%, 0.0248 39.7%, 0.0342 43%, 0.0456 46.2%, 0.0591 49.3%, 0.0742 52.2%, 0.0915 55%, 0.1116 57.8%, 0.1331 60.4%, 0.1575 63%, 0.1863 65.7%, 0.2176 68.3%, 0.2527 70.9%, 0.2903 73.4%, 0.3301 75.8%, 0.374 78.2%, 0.422 80.6%, 0.4723 82.9%, 0.5269 85.2%, 0.5835 87.4%, 0.6445 89.6%, 0.7071 91.7%, 0.7741 93.8%, 0.8458 95.9%, 0.9224 98%, 1); } 55.2632% { scale: 1; animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); } 65.7895% { scale: 1 0.93; animation-timing-function: linear(0, 0.1221 2.1%, 0.2364 4.2%, 0.3433 6.3%, 0.4474 8.5%, 0.5439 10.7%, 0.6328 12.9%, 0.7146 15.1%, 0.7926 17.4%, 0.8633 19.7%, 0.927 22%, 0.9863 24.4%, 1.0386 26.8%, 1.0842 29.2%, 1.125 31.7%, 1.1593 34.2%, 1.1885 36.8%, 1.2084 39%, 1.224 41.2%, 1.2358 43.4%, 1.2441 45.7%, 1.2489 48.1%, 1.2499 50.5%, 1.2474 53%, 1.2413 55.6%, 1.2336 57.8%, 1.2235 60.1%, 1.1954 65.1%, 1.1627 69.9%, 1.0753 81.8%, 1.0534 85.1%, 1.0357 88.1%, 1.0196 91.4%, 1.0087 94.4%, 1.0021 97.3%, 1); } 100% { scale: 1; } }
 @keyframes motion-slam-opacity { 0% { opacity: 0; } 100% { opacity: 1; } }
-@keyframes motion-slam-visibility { 0% { visibility: hidden; } 0.002% { visibility: visible; animation-timing-function: cubic-bezier(0.5, 0, 0.75, 0); } 100% { visibility: visible; } }
+@keyframes motion-slam-visibility { 0% { visibility: hidden; } 0.002% { visibility: visible; animation-timing-function: linear(0, 0.0006 15.7%, 0.0039 25%, 0.0117 32.9%, 0.0248 39.7%, 0.0342 43%, 0.0456 46.2%, 0.0591 49.3%, 0.0742 52.2%, 0.0915 55%, 0.1116 57.8%, 0.1331 60.4%, 0.1575 63%, 0.1863 65.7%, 0.2176 68.3%, 0.2527 70.9%, 0.2903 73.4%, 0.3301 75.8%, 0.374 78.2%, 0.422 80.6%, 0.4723 82.9%, 0.5269 85.2%, 0.5835 87.4%, 0.6445 89.6%, 0.7071 91.7%, 0.7741 93.8%, 0.8458 95.9%, 0.9224 98%, 1); } 100% { visibility: visible; } }
 @keyframes motion-stamp-scale { 0% { scale: 1.7; } 100% { scale: 1; } }
 @keyframes motion-stamp-rotate { 0% { rotate: -26deg; } 100% { rotate: 0deg; } }
-@keyframes motion-stamp-visibility { 0% { visibility: hidden; } 0.002% { visibility: visible; animation-timing-function: linear(0, 0.1207, 0.2329, 0.3369, 0.433, 0.5215, 0.6026, 0.6767, 0.744, 0.8048, 0.8594, 0.908, 0.951, 0.9886, 1.0211, 1.0488, 1.072, 1.0909, 1.1059, 1.1171, 1.125, 1.1297, 1.1316, 1.131, 1.128, 1.123, 1.1164, 1.1083, 1.099, 1.0889, 1.0781, 1.0671, 1.056, 1.0452, 1.0349, 1.0254, 1.017, 1.01, 1.0046, 1.0012, 1); } 100% { visibility: visible; } }
+@keyframes motion-stamp-visibility { 0% { visibility: hidden; } 0.002% { visibility: visible; animation-timing-function: linear(0, 0.1066 2.2%, 0.2067 4.4%, 0.3004 6.6%, 0.3878 8.8%, 0.4693 11%, 0.5482 13.3%, 0.621 15.6%, 0.6879 17.9%, 0.7491 20.2%, 0.8071 22.6%, 0.8594 25%, 0.908 27.5%, 0.951 30%, 0.9886 32.5%, 1.0223 35.1%, 1.0508 37.7%, 1.072 40%, 1.0896 42.3%, 1.1043 44.7%, 1.116 47.2%, 1.1242 49.7%, 1.1295 52.3%, 1.1316 54.9%, 1.1308 57.7%, 1.1233 62.4%, 1.1076 67.7%, 1.088 72.7%, 1.0377 84.3%, 1.017 90%, 1.0043 95.2%, 1.0011 97.6%, 1); } 100% { visibility: visible; } }
+}
 }
 </style>
-<style data-8b-part="scene:opening">
+<style data-8b-part="scene:menu" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-@keyframes opening-drift { from { transform: scale(1.09) translate(1.6%, 1.4%); } to { transform: scale(1.09) translate(-1.6%, -1.8%); } }
-[data-8b-live] #opening .op-photo--b .op-photo__img { animation: opening-drift 5s ease-in-out infinite alternate; }
-[data-8b-live] #opening .op-photo--b .op-photo__img[data-idle] { animation-play-state: paused; }
-}
-</style>
-<style data-8b-part="scene:menu">
-@layer scenes {
-[data-8b-live] #menu .mn-board > .mn-item, [data-8b-live] #menu .mn-board > .mn-item > .mn-item__photo > img { animation-timeline: --menu-item; animation-range: cover 0% cover 48vh; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; transform: none; }
-[data-8b-live] #menu .mn-board > .mn-item { view-timeline: --menu-item block; view-timeline-inset: 0; }
+#menu .mn-board > .mn-item, #menu .mn-board > .mn-item > .mn-item__photo > img { animation-timeline: --menu-item; animation-range: cover 0% cover 48vh; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; transform: none; }
+#menu .mn-board > .mn-item { view-timeline: --menu-item block; view-timeline-inset: 0; }
 @keyframes menu-article-mn-item-translate-d { 0% { translate: var(--menu-article-mn-item-translate-from, -50%) 0px; } 100% { translate: 0px 0px; } }
 @keyframes menu-article-mn-item-translate-m { 0% { translate: -50% 0px; } 100% { translate: 0px 0px; } }
 @keyframes menu-figure-mn-item-photo-img-translate-d { 0% { translate: var(--menu-figure-mn-item-photo-img-translate-from, 11%) 0px; } 100% { translate: 0px 0px; } }
@@ -1317,35 +1308,37 @@ textarea.m-field__control { min-height: 104px; resize: vertical; }
 @keyframes menu-article-mn-item-translate-2 { 0% { translate: 50% 0px; } 100% { translate: 0px 0px; } }
 @keyframes menu-figure-mn-item-photo-img-translate-2 { 0% { translate: -11% 0px; } 100% { translate: 0px 0px; } }
 @media (min-width: 900px) {
-  [data-8b-live] #menu .mn-board > .mn-item { animation-name: menu-article-mn-item-translate-d; }
-  [data-8b-live] #menu .mn-board > .mn-item > .mn-item__photo > img { animation-name: menu-figure-mn-item-photo-img-translate-d, menu-figure-mn-item-photo-img-scale; }
+  #menu .mn-board > .mn-item { animation-name: menu-article-mn-item-translate-d; }
+  #menu .mn-board > .mn-item > .mn-item__photo > img { animation-name: menu-figure-mn-item-photo-img-translate-d, menu-figure-mn-item-photo-img-scale; }
 }
 @media (max-width: 899px) {
-  [data-8b-live] #menu .mn-board > article:nth-of-type(2n+1) { animation-name: menu-article-mn-item-translate-m; }
-  [data-8b-live] #menu .mn-board > article:nth-of-type(2n+2) { animation-name: menu-article-mn-item-translate-2; }
-  [data-8b-live] #menu .mn-board > article:nth-of-type(2n+1) > .mn-item__photo > img { animation-name: menu-figure-mn-item-photo-img-translate-m, menu-figure-mn-item-photo-img-scale; }
-  [data-8b-live] #menu .mn-board > article:nth-of-type(2n+2) > .mn-item__photo > img { animation-name: menu-figure-mn-item-photo-img-translate-2, menu-figure-mn-item-photo-img-scale; }
+  #menu .mn-board > article:nth-of-type(2n+1) { animation-name: menu-article-mn-item-translate-m; }
+  #menu .mn-board > article:nth-of-type(2n+2) { animation-name: menu-article-mn-item-translate-2; }
+  #menu .mn-board > article:nth-of-type(2n+1) > .mn-item__photo > img { animation-name: menu-figure-mn-item-photo-img-translate-m, menu-figure-mn-item-photo-img-scale; }
+  #menu .mn-board > article:nth-of-type(2n+2) > .mn-item__photo > img { animation-name: menu-figure-mn-item-photo-img-translate-2, menu-figure-mn-item-photo-img-scale; }
+}
 }
 }
 </style>
-<style data-8b-part="scene:smash">
+<style data-8b-part="scene:smash" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@property --smash-p { syntax: '<number>'; inherits: true; initial-value: 1; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
 @media (prefers-reduced-motion: no-preference) and (min-width: 900px) and (min-height: 640px) {
   @media (min-width: 900px) {
-  [data-8b-live] #smash { height: 250svh; }
+  #smash { height: 250svh; }
 }
   @media (min-width: 900px) {
-  [data-8b-live] #smash .sm-stage { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: 48px 0 40px; }
+  #smash .sm-stage { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: 48px 0 40px; }
 }
 }
 }
 @layer scenes {
-[data-8b-live] { --ease-power2-inout: linear(0, 0.0001, 0.0005, 0.0017, 0.004, 0.0078, 0.0135, 0.0214, 0.032, 0.0456, 0.0625, 0.0832, 0.108, 0.1373, 0.1715, 0.2109, 0.256, 0.3071, 0.3645, 0.4287, 0.5, 0.5713, 0.6355, 0.6929, 0.744, 0.7891, 0.8285, 0.8627, 0.892, 0.9168, 0.9375, 0.9544, 0.968, 0.9786, 0.9865, 0.9922, 0.996, 0.9983, 0.9995, 0.9999, 1); }
-[data-8b-live] #smash .sm-photo, [data-8b-live] #smash .sm-photo > img { animation-timeline: --smash-t1; animation-timing-function: var(--ease-power2-inout); animation-fill-mode: both; transform: none; }
-[data-8b-live] #smash .sm-moves > li { animation-fill-mode: both; transform: none; }
-@keyframes smash-figure-sm-photo-scale-d { 0% { scale: 1 var(--smash-squeeze, 3); } 100% { scale: 1; } }
+html { --ease-power2-inout: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); }
+#smash .sm-photo, #smash .sm-photo > img { animation-timeline: --smash-t1; animation-timing-function: var(--ease-power2-inout); animation-fill-mode: both; transform: none; }
+#smash .sm-moves > li { animation-fill-mode: both; transform: none; }
+@keyframes smash-press { 0% { --smash-p: 0; } 100% { --smash-p: 1; } }
 @keyframes smash-figure-sm-photo-scale-m { 0% { scale: 1 2.3; } 100% { scale: 1; } }
-@keyframes smash-figure-sm-photo-img-scale-d { 0% { scale: 1 calc(1 / var(--smash-squeeze, 3)); } 100% { scale: 1; } }
 @keyframes smash-figure-sm-photo-img-scale-m { 0% { scale: 1 0.4348; } 100% { scale: 1; } }
 @keyframes smash-div-sm-head-translate { 0% { translate: 0px -70px; } 100% { translate: 0px 0px; } }
 @keyframes smash-div-sm-head-opacity { 0% { opacity: 0; } 100% { opacity: 1; } }
@@ -1355,94 +1348,129 @@ textarea.m-field__control { min-height: 104px; resize: vertical; }
 @keyframes smash-li-sm-move-opacity { 0% { opacity: 0; } 100% { opacity: 1; } }
 @keyframes smash-li-sm-move-visibility { 0% { visibility: hidden; } 0.002% { visibility: visible; } 100% { visibility: visible; } }
 @media (min-width: 900px) and (min-height: 640px) {
-  [data-8b-live] #smash { view-timeline: --smash-t1 block; view-timeline-inset: 0; }
-  [data-8b-live] #smash .sm-photo { animation-name: smash-figure-sm-photo-scale-d; animation-range: cover calc(4% + 92vh) cover calc(54% - 8vh); }
-  [data-8b-live] #smash .sm-photo > img { animation-name: smash-figure-sm-photo-img-scale-d; animation-range: cover calc(4% + 92vh) cover calc(54% - 8vh); }
-  [data-8b-live] #smash .sm-head, [data-8b-live] #smash .sm-moves > li { animation-timeline: --smash-t1; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1), cubic-bezier(0.3333, 1, 0.6667, 1), linear; }
-  [data-8b-live] #smash .sm-head { animation-name: smash-div-sm-head-translate, smash-div-sm-head-opacity, smash-div-sm-head-visibility; animation-range: cover calc(30% + 40vh) cover calc(56% - 12vh); animation-fill-mode: both; transform: none; }
-  [data-8b-live] #smash .sm-moves > li { animation-name: smash-li-sm-move-translate-d, smash-div-sm-head-opacity, smash-div-sm-head-visibility; animation-range: cover calc(42% + 8% * var(--i) + 16vh - 16vh * var(--i)) cover calc(68% + 8% * var(--i) - 36vh - 16vh * var(--i)); }
+  #smash { view-timeline: --smash-t1 block; view-timeline-inset: 0; --smash-c: calc(var(--smash-photo-y-n) - var(--smash-stage-y-n) + var(--smash-photo-h-n) / 2); --smash-sq: min(3.9, calc(2 * max(var(--smash-c), var(--smash-stage-h-n) - var(--smash-c)) / var(--smash-photo-h-n) + 0.04)); }
+  #smash .sm-photo { animation-name: smash-press; animation-range: cover calc(4% + 92vh) cover calc(54% - 8vh); scale: 1 calc(var(--smash-sq) + (1 - var(--smash-sq)) * var(--smash-p)); }
+  #smash .sm-photo > img { scale: 1 calc(1 / var(--smash-sq) + (1 - 1 / var(--smash-sq)) * var(--smash-p)); }
+  #smash .sm-head, #smash .sm-moves > li { animation-timeline: --smash-t1; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1), cubic-bezier(0.3333, 1, 0.6667, 1), linear; }
+  #smash .sm-head { animation-name: smash-div-sm-head-translate, smash-div-sm-head-opacity, smash-div-sm-head-visibility; animation-range: cover calc(30% + 40vh) cover calc(56% - 12vh); animation-fill-mode: both; transform: none; }
+  #smash .sm-moves > li { animation-name: smash-li-sm-move-translate-d, smash-div-sm-head-opacity, smash-div-sm-head-visibility; animation-range: cover calc(42% + 8% * var(--i) + 16vh - 16vh * var(--i)) cover calc(68% + 8% * var(--i) - 36vh - 16vh * var(--i)); }
 }
 @media (max-width: 899px), (max-height: 639px) {
-  [data-8b-live] #smash .sm-photo { view-timeline: --smash-t1 block; view-timeline-inset: 0; animation-name: smash-figure-sm-photo-scale-m; animation-range: cover 0% cover calc(50% + 8vh); }
-  [data-8b-live] #smash .sm-photo > img { animation-name: smash-figure-sm-photo-img-scale-m; animation-range: cover 0% cover calc(50% + 8vh); }
-  [data-8b-live] #smash .sm-moves > li { view-timeline: --smash-item block; view-timeline-inset: 0; animation-name: smash-li-sm-move-translate-m, smash-li-sm-move-opacity, smash-li-sm-move-visibility; animation-timeline: --smash-item; animation-range: cover 4vh cover 28vh; animation-timing-function: linear; }
+  #smash .sm-photo { view-timeline: --smash-t1 block; view-timeline-inset: 0; animation-name: smash-figure-sm-photo-scale-m; animation-range: cover 0% cover calc(50% + 8vh); }
+  #smash .sm-photo > img { animation-name: smash-figure-sm-photo-img-scale-m; animation-range: cover 0% cover calc(50% + 8vh); }
+  #smash .sm-moves > li { view-timeline: --smash-item block; view-timeline-inset: 0; animation-name: smash-li-sm-move-translate-m, smash-li-sm-move-opacity, smash-li-sm-move-visibility; animation-timeline: --smash-item; animation-range: cover 4vh cover 28vh; animation-timing-function: linear; }
+}
 }
 }
 </style>
-<style data-8b-part="scene:room">
-@property --room-a { syntax: '<number>'; inherits: true; initial-value: 1; }
-@property --room-b { syntax: '<number>'; inherits: true; initial-value: 1; }
+<style data-8b-part="scene:room" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@property --room-a { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --room-b { syntax: '<number>'; inherits: false; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
 @media (prefers-reduced-motion: no-preference) and (min-width: 900px) {
   @media (min-width: 900px) {
-  [data-8b-live] #room .rm-grid { grid-template-rows: repeat(3, auto); }
+  #room .rm-grid { grid-template-rows: repeat(3, auto); }
 }
   @media (min-width: 900px) {
-  [data-8b-live] #room .rm-photo { grid-column: 1; grid-row: 1 / span 3; min-height: 0; overflow: visible; background: transparent; }
+  #room .rm-photo { grid-column: 1; grid-row: 1 / span 3; min-height: 0; overflow: visible; background: transparent; }
 }
   @media (min-width: 900px) {
-  [data-8b-live] #room .rm-photo__frame { position: sticky; inset: auto; top: 0; height: 100svh; }
+  #room .rm-photo__frame { position: sticky; inset: auto; top: 0; height: 100svh; }
 }
   @media (min-width: 900px) {
-  [data-8b-live] #room .rm-copy { grid-column: 2; min-height: 100svh; }
+  #room .rm-copy { grid-column: 2; min-height: 100svh; }
 }
 }
 }
 @layer scenes {
-[data-8b-live] { --ease-power1-inout: linear(0, 0.0013, 0.005, 0.0112, 0.02, 0.0313, 0.045, 0.0612, 0.08, 0.1013, 0.125, 0.1512, 0.18, 0.2112, 0.245, 0.2813, 0.32, 0.3613, 0.405, 0.4512, 0.5, 0.5487, 0.595, 0.6388, 0.68, 0.7188, 0.755, 0.7887, 0.82, 0.8488, 0.875, 0.8988, 0.92, 0.9387, 0.955, 0.9688, 0.98, 0.9888, 0.995, 0.9988, 1); }
+html { --ease-power1-inout: linear(0, 0.0019 3.1%, 0.0077 6.2%, 0.0173 9.3%, 0.0313 12.5%, 0.0487 15.6%, 0.0699 18.7%, 0.095 21.8%, 0.125 25%, 0.1602 28.3%, 0.201 31.7%, 0.2464 35.1%, 0.2964 38.5%, 0.3478 41.7%, 0.4032 44.9%, 0.4551 47.7%, 0.5713 53.7%, 0.6163 56.2%, 0.6589 58.7%, 0.7066 61.7%, 0.7508 64.7%, 0.7913 67.7%, 0.8295 70.8%, 0.8689 74.4%, 0.9041 78.1%, 0.933 81.7%, 0.9574 85.4%, 0.9758 89%, 0.9893 92.7%, 0.9973 96.3%, 1); }
+#room .rm-grid > div:nth-of-type(2) > .rm-photo { animation-timeline: --room-t2; }
+#room .rm-grid > div:nth-of-type(3) > .rm-photo { animation-timeline: --room-t3; }
 @keyframes room-span-rm-seam-scale { 0% { scale: 1 0; } 100% { scale: 1; } }
 @keyframes room-figure-rm-photo---a { 0% { --room-a: 0; } 100% { --room-a: 1; } }
-@keyframes room-figure-rm-photo---b { 0% { --room-b: 0; } 100% { --room-b: 1; } }
-[data-8b-live] #room .rm-story { timeline-scope: --room-story; }
+@keyframes room-figure-rm-photo---b { 0% { --room-b: 0; } 43.3333% { --room-b: 0.000014; } 45% { --room-b: 0.002048; } 46.6667% { --room-b: 0.007524; } 48.3333% { --room-b: 0.016441; } 50% { --room-b: 0.0288; } 51.6667% { --room-b: 0.044601; } 53.3333% { --room-b: 0.063843; } 55% { --room-b: 0.086528; } 56.8295% { --room-b: 0.115392; } 58.3333% { --room-b: 0.142222; } 60% { --room-b: 0.175232; } 61.6667% { --room-b: 0.211684; } 63.3333% { --room-b: 0.251576; } 65% { --room-b: 0.294912; } 66.6667% { --room-b: 0.34169; } 68.3333% { --room-b: 0.391906; } 70% { --room-b: 0.445568; } 73.3333% { --room-b: 0.559451; } 75% { --room-b: 0.6128; } 76.6667% { --room-b: 0.662707; } 78.3333% { --room-b: 0.709169; } 80% { --room-b: 0.752192; } 81.6667% { --room-b: 0.791773; } 83.3333% { --room-b: 0.82791; } 85% { --room-b: 0.860608; } 86.6667% { --room-b: 0.889864; } 88.3333% { --room-b: 0.915676; } 90% { --room-b: 0.938048; } 91.6667% { --room-b: 0.956978; } 93.3333% { --room-b: 0.972465; } 95% { --room-b: 0.984512; } 96.6667% { --room-b: 0.993117; } 98.3333% { --room-b: 0.998279; } 100% { --room-b: 1; } }
 @media (min-width: 900px) {
-  [data-8b-live] #room .rm-grid { view-timeline: --room-t1 block; view-timeline-inset: 0; }
-  [data-8b-live] #room .rm-story > .rm-copy { view-timeline: --room-story block; view-timeline-inset: 0; }
-  [data-8b-live] #room .rm-seam { animation-name: room-span-rm-seam-scale; animation-timeline: --room-t1; animation-range: cover 30vh cover calc(100% - 100vh); animation-timing-function: linear; animation-fill-mode: both; transform: none; }
-  [data-8b-live] #room .rm-story + .rm-story > .rm-photo { mask-image: conic-gradient(color-mix(in srgb, var(--color-2) calc(var(--room-a) * 100%), transparent) 0 25%, color-mix(in srgb, var(--color-2) calc(var(--room-b) * 100%), transparent) 0 50%, color-mix(in srgb, var(--color-2) calc(var(--room-a) * 100%), transparent) 0 75%, color-mix(in srgb, var(--color-2) calc(var(--room-b) * 100%), transparent) 0); mask-size: 25% 25%; mask-repeat: repeat; animation-name: room-figure-rm-photo---a, room-figure-rm-photo---b; animation-timeline: --room-story; animation-range: cover 18vh cover 47.5455vh, cover 40.4545vh cover 70vh; animation-timing-function: var(--ease-power1-inout); animation-fill-mode: both; }
+  #room { timeline-scope: --room-t2, --room-t3; }
+  #room .rm-grid { view-timeline: --room-t1 block; view-timeline-inset: 0; }
+  #room .rm-grid > div:nth-of-type(2) > .rm-copy { view-timeline: --room-t2 block; view-timeline-inset: 0; }
+  #room .rm-grid > div:nth-of-type(3) > .rm-copy { view-timeline: --room-t3 block; view-timeline-inset: 0; }
+  #room .rm-seam { animation-name: room-span-rm-seam-scale; animation-timeline: --room-t1; animation-range: cover 30vh cover calc(100% - 100vh); animation-timing-function: linear; animation-fill-mode: both; transform: none; }
+  #room .rm-grid > div:is(:nth-of-type(2), :nth-of-type(3)) > .rm-photo { animation-name: room-figure-rm-photo---a, room-figure-rm-photo---b; animation-range: cover 18vh cover 47.5455vh, cover 18vh cover 70vh; animation-timing-function: var(--ease-power1-inout), linear; animation-fill-mode: both; }
+  #room .rm-grid > .rm-story:not(:first-of-type) > .rm-photo { -webkit-mask-image: conic-gradient(color-mix(in srgb, var(--color-2) calc(var(--room-a) * 100%), transparent) 0 25%, color-mix(in srgb, var(--color-2) calc(var(--room-b) * 100%), transparent) 0 50%, color-mix(in srgb, var(--color-2) calc(var(--room-a) * 100%), transparent) 0 75%, color-mix(in srgb, var(--color-2) calc(var(--room-b) * 100%), transparent) 0); mask-image: conic-gradient(color-mix(in srgb, var(--color-2) calc(var(--room-a) * 100%), transparent) 0 25%, color-mix(in srgb, var(--color-2) calc(var(--room-b) * 100%), transparent) 0 50%, color-mix(in srgb, var(--color-2) calc(var(--room-a) * 100%), transparent) 0 75%, color-mix(in srgb, var(--color-2) calc(var(--room-b) * 100%), transparent) 0); -webkit-mask-size: 25% 25%; mask-size: 25% 25%; -webkit-mask-repeat: repeat; mask-repeat: repeat; }
 }
 @media (max-width: 899px) {
-  [data-8b-live] #room .rm-story > .rm-photo { mask-image: conic-gradient(color-mix(in srgb, var(--color-2) calc(var(--room-a) * 100%), transparent) 0 25%, color-mix(in srgb, var(--color-2) calc(var(--room-b) * 100%), transparent) 0 50%, color-mix(in srgb, var(--color-2) calc(var(--room-a) * 100%), transparent) 0 75%, color-mix(in srgb, var(--color-2) calc(var(--room-b) * 100%), transparent) 0); mask-size: 25% 25%; mask-repeat: repeat; view-timeline: --room-story block; view-timeline-inset: 0; animation-name: room-figure-rm-photo---a, room-figure-rm-photo---b; animation-timeline: --room-story; animation-range: cover 4vh cover 35.8182vh, cover 28.1818vh cover 60vh; animation-timing-function: var(--ease-power1-inout); animation-fill-mode: both; }
+  #room .rm-grid > div:nth-of-type(2) > .rm-photo { view-timeline: --room-t2 block; }
+  #room .rm-grid > div:nth-of-type(3) > .rm-photo { view-timeline: --room-t3 block; }
+  #room .rm-grid > .rm-story > .rm-photo { view-timeline-inset: 0; animation-name: room-figure-rm-photo---a, room-figure-rm-photo---b; animation-range: cover 4vh cover 35.8182vh, cover 4vh cover 60vh; animation-timing-function: var(--ease-power1-inout), linear; animation-fill-mode: both; -webkit-mask-image: conic-gradient(color-mix(in srgb, var(--color-2) calc(var(--room-a) * 100%), transparent) 0 25%, color-mix(in srgb, var(--color-2) calc(var(--room-b) * 100%), transparent) 0 50%, color-mix(in srgb, var(--color-2) calc(var(--room-a) * 100%), transparent) 0 75%, color-mix(in srgb, var(--color-2) calc(var(--room-b) * 100%), transparent) 0); mask-image: conic-gradient(color-mix(in srgb, var(--color-2) calc(var(--room-a) * 100%), transparent) 0 25%, color-mix(in srgb, var(--color-2) calc(var(--room-b) * 100%), transparent) 0 50%, color-mix(in srgb, var(--color-2) calc(var(--room-a) * 100%), transparent) 0 75%, color-mix(in srgb, var(--color-2) calc(var(--room-b) * 100%), transparent) 0); -webkit-mask-size: 25% 25%; mask-size: 25% 25%; -webkit-mask-repeat: repeat; mask-repeat: repeat; }
+  #room .rm-grid > div:nth-of-type(1) > .rm-photo { view-timeline: --room-t1 block; animation-timeline: --room-t1; }
+}
+}
+}
+</style>
+<style data-8b-part="scene:rules" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@property --rules-p { syntax: '<number>'; inherits: false; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer scenes {
+#rules .ru-wrap { padding-top: calc(var(--band-h) + 6svh); }
+#rules .ru-list.is-copy { position: absolute; z-index: 2; top: calc(var(--band-h) + 6svh); left: calc(-1 * var(--space-1)); right: calc(-1 * var(--space-1)); padding: 0 var(--space-1) var(--band-h); background: var(--color-2); color: var(--color-1); pointer-events: none; --rules-t: clamp(0px, calc(50svh - var(--band-h) / 2 - 100vh + var(--rules-p) * (100vh + var(--rules-list-h) + var(--band-h))), var(--rules-list-h)); clip-path: inset(var(--rules-t) 0px calc(var(--rules-list-h) - var(--rules-t)) 0px); animation-name: rules-lens; animation-duration: auto; animation-timeline: view(); animation-range: cover 0% cover 100%; animation-timing-function: linear; animation-fill-mode: both; }
+@keyframes rules-lens { 0% { --rules-p: 0; } 100% { --rules-p: 1; } }
 }
 }
 </style>
-<style data-8b-part="scene:rules">
+<style data-8b-part="scene:talk" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-@keyframes rules-copy { 0% { translate: 0 0; } 100% { translate: 0 -100%; } }
-[data-8b-live] #rules .ru-wrap { padding: calc(var(--band-h) + 6svh) 0 0; view-timeline: --rules-wrap block; view-timeline-inset: 0; }
-[data-8b-live] #rules .ru-band { position: sticky; top: calc(50svh - var(--band-h) / 2); z-index: 2; height: var(--band-h); margin: 0 calc(-1 * var(--space-1)) calc(-1 * var(--band-h)); overflow: hidden; background: var(--color-2); color: var(--color-1); pointer-events: none; }
-[data-8b-live] #rules .ru-band__inner { position: absolute; left: var(--space-1); right: var(--space-1); top: 0; animation-name: rules-copy; animation-timeline: --rules-wrap; animation-range: cover calc(56svh + 1.5 * var(--band-h)) cover calc(100% - 50svh + var(--band-h) / 2); animation-timing-function: linear; animation-fill-mode: both; }
-}
-</style>
-<style data-8b-part="scene:talk">
-@layer scenes {
-[data-8b-live] #talk .tk-board { view-timeline: --talk-t1 block; view-timeline-inset: 0; }
-[data-8b-live] #talk .tk-board > .tk-quote { animation-timeline: --talk-t1; animation-range: cover calc(4vh - 0.6857vh * var(--i) + 2.8571% * var(--i)) cover calc(35.7143% + 2.8571% * var(--i) - 4.5714vh - 0.6857vh * var(--i)); animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; transform: none; }
+#talk .tk-board { view-timeline: --talk-t1 block; view-timeline-inset: 0; }
+#talk .tk-board > .tk-quote { animation-timeline: --talk-t1; animation-range: cover calc(4vh - 0.6857vh * var(--i) + 2.8571% * var(--i)) cover calc(35.7143% + 2.8571% * var(--i) - 4.5714vh - 0.6857vh * var(--i)); animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; transform: none; }
 @keyframes talk-figure-tk-quote-translate-d { 0% { translate: var(--talk-figure-tk-quote-translate-from, -190px) var(--talk-figure-tk-quote-translate-from-2, 90px); } 100% { translate: 0px 0px; } }
 @keyframes talk-figure-tk-quote-translate-m { 0% { translate: var(--talk-figure-tk-quote-translate-from-m, -57px) var(--talk-figure-tk-quote-translate-from-2-m, 27px); } 100% { translate: 0px 0px; } }
 @keyframes talk-figure-tk-quote-rotate-d { 0% { rotate: var(--talk-figure-tk-quote-rotate-from, -13deg); } 100% { rotate: 0deg; } }
 @keyframes talk-figure-tk-quote-rotate-m { 0% { rotate: var(--talk-figure-tk-quote-rotate-from-m, -7.8deg); } 100% { rotate: 0deg; } }
 @media (min-width: 768px) {
-  [data-8b-live] #talk .tk-board > .tk-quote { animation-name: talk-figure-tk-quote-translate-d, talk-figure-tk-quote-rotate-d; }
+  #talk .tk-board > .tk-quote { animation-name: talk-figure-tk-quote-translate-d, talk-figure-tk-quote-rotate-d; }
 }
 @media (max-width: 767px) {
-  [data-8b-live] #talk .tk-board > .tk-quote { animation-name: talk-figure-tk-quote-translate-m, talk-figure-tk-quote-rotate-m; }
+  #talk .tk-board > .tk-quote { animation-name: talk-figure-tk-quote-translate-m, talk-figure-tk-quote-rotate-m; }
+}
 }
 }
 </style>
-<style data-8b-part="scene:footer-strip">
+<style data-8b-part="scene:footer-strip" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] #footer { view-timeline: --footer-t1 block; view-timeline-inset: 0; }
-[data-8b-live] #footer .ft-strip__track { animation-name: footer-div-ft-strip-track-translate; animation-timeline: --footer-t1; animation-range: cover 0% cover calc(100% - 100vh); animation-timing-function: linear; animation-fill-mode: both; transform: none; }
+#footer { view-timeline: --footer-t1 block; view-timeline-inset: 0; }
+#footer .ft-strip__track { animation-name: footer-div-ft-strip-track-translate; animation-timeline: --footer-t1; animation-range: cover 0% cover calc(100% - 100vh); animation-timing-function: linear; animation-fill-mode: both; transform: none; }
 @keyframes footer-div-ft-strip-track-translate { 0% { translate: -25% 0px; } 100% { translate: 0px 0px; } }
 }
+}
 </style>
-<script data-8b-part="motion-gate">
-if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.supports('animation-timeline: view()')) document.documentElement.setAttribute('data-8b-live', '');
-</script>
+<style data-8b-part="scene:opening" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer sections {
+  #opening .op-line__in { animation: op-rise .86s cubic-bezier(.2,.75,.25,1) backwards; }
+  #opening .op-line:nth-child(2) .op-line__in { animation-delay: .07s; }
+  #opening .op-line:nth-child(3) .op-line__in { animation-delay: .14s; }
+  #opening .op-photo--a .op-photo__frame { animation: op-zoom 1.1s cubic-bezier(.2,.7,.2,1) backwards; }
+  #opening .op-lede { animation: op-up .7s .22s cubic-bezier(.2,.7,.2,1) backwards; }
+  #opening .op-actions { animation: op-up .7s .32s cubic-bezier(.2,.7,.2,1) backwards; }
+  #opening .op-band { animation: op-slide .8s .2s cubic-bezier(.2,.7,.2,1) backwards; }
+  #opening .op-sticker { animation: op-stamp .72s .38s cubic-bezier(.3,.8,.4,1) backwards; }
+  #opening .op-sticker .m-badge__back, #opening .op-sticker .m-badge__edge { animation: op-turn 16s linear infinite; }
+  #opening .op-photo--a .op-photo__img { animation: op-drift 5s ease-in-out infinite alternate; }
+  #opening .op-photo--b .op-photo__frame { animation: op-zoom 1.1s cubic-bezier(.2,.7,.2,1) backwards; }
+  #opening .op-photo--b .op-photo__img { animation: op-drift 5s ease-in-out infinite alternate; }
+  #opening .op-field--2 > * { animation: op-up .7s cubic-bezier(.2,.7,.2,1) backwards; }
+  #opening .op-field--2 > :nth-child(2) { animation-delay: .1s; }
+  #opening .op-field--2 > :nth-child(3) { animation-delay: .18s; }
+  #opening .op-field--2 > :nth-child(4) { animation-delay: .26s; }
+}
+}
+</style>
 </head>
 <body>
 <!-- navigation: lime top bar with four links, the wordmark, a map pin, a phone button and a booking link; full-screen phone menu -->
-<header id="nav" class="nav" data-8b-section="navigation">
+<header id="nav" class="nav" data-8b-section="navigation" data-8b-bar="hide" data-8b-bar-after="136px">
   <nav class="nav__bar" aria-label="Main">
     <ul class="nav__links">
       <li><a class="m-link-2" href="#menu">Menu</a></li>
@@ -1455,13 +1483,13 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <a class="m-btn-3" href="#visit" aria-label="Find the bar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></a>
       <a data-8b-placeholder="phone" class="m-btn-3" href="tel:+441410000000" aria-label="Call the bar on 0141 000 0000"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h3l1.5 4.2-2 1.5a11 11 0 0 0 5.7 5.7l1.5-2 4.2 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/></svg></a>
       <a class="nav__book m-link-2" href="#book">Book a booth (6+)</a>
-      <button class="m-btn-3 nav__more" type="button" aria-expanded="false" aria-controls="nav-sheet" aria-label="Open the menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <button class="m-btn-3 nav__more" type="button" aria-label="Open the menu" popovertarget="nav-sheet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
   </nav>
-  <div id="nav-sheet" class="nav__sheet" hidden>
+  <div id="nav-sheet" class="nav__sheet" popover>
     <div class="nav__sheet-top">
       <span class="nav__sheet-brand">Dilly's</span>
-      <button class="m-btn-3 nav__close" type="button" aria-label="Close the menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <button class="m-btn-3 nav__close" type="button" aria-label="Close the menu" popovertarget="nav-sheet" popovertargetaction="hide" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
     <ul class="nav__sheet-links">
       <li><a href="#menu">Menu</a></li>
@@ -1481,7 +1509,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <div class="op-view">
     <div class="op-ground" aria-hidden="true"></div>
     
-    <figure class="op-photo op-photo--b"><div class="op-photo__frame"><img srcset="https://images.unsplash.com/photo-1625711499589-90b9a5a5ad11?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Mnx8ZnJpZW5kcyUyMGVhdGluZyUyMGJ1cmdlcnN8ZW58MXwwfHx8MTc5MTU3MDM2NXww&ixlib=rb-4.1.0&auto=format&fit=crop&w=850&q=60 850w, https://images.unsplash.com/photo-1625711499589-90b9a5a5ad11?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Mnx8ZnJpZW5kcyUyMGVhdGluZyUyMGJ1cmdlcnN8ZW58MXwwfHx8MTc5MTU3MDM2NXww&ixlib=rb-4.1.0&auto=format&fit=crop&w=1400&q=60 1400w" sizes="(max-width: 767px) 283px, 109vw" class="op-photo__img" src="https://images.unsplash.com/photo-1625711499589-90b9a5a5ad11?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Mnx8ZnJpZW5kcyUyMGVhdGluZyUyMGJ1cmdlcnN8ZW58MXwwfHx8MTc5MTU3MDM2NXww&ixlib=rb-4.1.0&auto=format&fit=crop&w=1400&q=60" alt="Hands lifting burgers in black-and-white check paper over a yellow board, one a tall double with cheese" width="1600" height="1067" fetchpriority="high"></div></figure>
+    <figure class="op-photo op-photo--b"><div class="op-photo__frame"><img srcset="https://images.unsplash.com/photo-1625711499589-90b9a5a5ad11?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Mnx8ZnJpZW5kcyUyMGVhdGluZyUyMGJ1cmdlcnN8ZW58MXwwfHx8MTc5MTU3MDM2NXww&ixlib=rb-4.1.0&auto=format&fit=crop&w=780&q=60 780w, https://images.unsplash.com/photo-1625711499589-90b9a5a5ad11?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Mnx8ZnJpZW5kcyUyMGVhdGluZyUyMGJ1cmdlcnN8ZW58MXwwfHx8MTc5MTU3MDM2NXww&ixlib=rb-4.1.0&auto=format&fit=crop&w=1280&q=60 1280w" sizes="(max-width: 767px) 260px, 100vw" class="op-photo__img" src="https://images.unsplash.com/photo-1625711499589-90b9a5a5ad11?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Mnx8ZnJpZW5kcyUyMGVhdGluZyUyMGJ1cmdlcnN8ZW58MXwwfHx8MTc5MTU3MDM2NXww&ixlib=rb-4.1.0&auto=format&fit=crop&w=1280&q=60" alt="Hands lifting burgers in black-and-white check paper over a yellow board, one a tall double with cheese" width="1600" height="1067" fetchpriority="high"></div></figure>
     </div>
   </div>
   
@@ -1504,14 +1532,14 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <h2 id="menu-title" class="m-text-2" data-8b-motion="slam" data-8b-enter="82%">Six burgers. That's the menu.</h2>
     <p class="m-text-3">Every burger comes on a steamed potato bun with pickles from upstairs. Swap any patty for the Green Room's at no charge.</p>
   </div>
-  <div class="mn-board" data-8b-items=":scope > .mn-item">
+  <div class="mn-board" data-8b-items>
     <article class="mn-item" style="--menu-article-mn-item-translate-from: -50%; --menu-figure-mn-item-photo-img-translate-from: 11%">
       <div class="mn-item__copy">
         <h3 class="m-text-4">Little Smash</h3>
         <p class="m-text-5">One thin patty, American cheese, griddled onions, dill pickles and Dilly sauce.</p>
         <p class="m-text-6 mn-item__price">£7.50</p>
       </div>
-      <figure class="mn-item__photo"><img src="https://images.unsplash.com/photo-1670237734838-821685a738b2?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTd8fGNoZWVzZWJ1cmdlciUyMGNsb3NlJTIwdXB8ZW58MXwyfHx8MTc5MTU3MDQ5Mnww&ixlib=rb-4.1.0&auto=format&fit=crop&w=410&q=60" alt="A single cheeseburger with a glossy bun on a dark stone slab" width="1600" height="1600" loading="lazy"></figure>
+      <figure class="mn-item__photo"><img src="https://images.unsplash.com/photo-1670237734838-821685a738b2?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTd8fGNoZWVzZWJ1cmdlciUyMGNsb3NlJTIwdXB8ZW58MXwyfHx8MTc5MTU3MDQ5Mnww&ixlib=rb-4.1.0&auto=format&fit=crop&w=320&q=60" alt="A single cheeseburger with a glossy bun on a dark stone slab" width="1600" height="1600" loading="lazy"></figure>
     </article>
     <article class="mn-item" style="--menu-article-mn-item-translate-from: -50%; --menu-figure-mn-item-photo-img-translate-from: 11%">
       <div class="mn-item__copy">
@@ -1519,7 +1547,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
         <p class="m-text-5">Two patties, two slices of cheese, smoked streaky bacon, dill pickles and mustard mayo.</p>
         <p class="m-text-6 mn-item__price">£10.50</p>
       </div>
-      <figure class="mn-item__photo"><img src="https://images.unsplash.com/photo-1551360021-0ff7982d13dc?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8N3x8ZG91YmxlJTIwY2hlZXNlYnVyZ2VyfGVufDF8Mnx8fDE3OTE1NzA0OTN8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=430&q=60" alt="A double cheeseburger with crisp bacon and melted cheese on white paper" width="1600" height="1523" loading="lazy"></figure>
+      <figure class="mn-item__photo"><img src="https://images.unsplash.com/photo-1551360021-0ff7982d13dc?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8N3x8ZG91YmxlJTIwY2hlZXNlYnVyZ2VyfGVufDF8Mnx8fDE3OTE1NzA0OTN8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=340&q=60" alt="A double cheeseburger with crisp bacon and melted cheese on white paper" width="1600" height="1523" loading="lazy"></figure>
     </article>
     <article class="mn-item" style="--menu-article-mn-item-translate-from: 50%; --menu-figure-mn-item-photo-img-translate-from: -11%">
       <div class="mn-item__copy">
@@ -1527,7 +1555,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
         <p class="m-text-5">Buttermilk chicken thigh in a hot honey glaze, slaw and bread and butter pickles.</p>
         <p class="m-text-6 mn-item__price">£10</p>
       </div>
-      <figure class="mn-item__photo"><img src="https://images.unsplash.com/photo-1726082735259-a3f2233ef98d?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8M3x8ZnJpZWQlMjBjaGlja2VuJTIwYnVyZ2VyfGVufDF8Mnx8fDE3OTE1NzA0OTR8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=410&q=60" alt="A crispy fried chicken burger in a sticky glaze on a paper sheet" width="1600" height="1600" loading="lazy"></figure>
+      <figure class="mn-item__photo"><img src="https://images.unsplash.com/photo-1726082735259-a3f2233ef98d?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8M3x8ZnJpZWQlMjBjaGlja2VuJTIwYnVyZ2VyfGVufDF8Mnx8fDE3OTE1NzA0OTR8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=320&q=60" alt="A crispy fried chicken burger in a sticky glaze on a paper sheet" width="1600" height="1600" loading="lazy"></figure>
     </article>
     <article class="mn-item" style="--menu-article-mn-item-translate-from: 50%; --menu-figure-mn-item-photo-img-translate-from: -11%">
       <div class="mn-item__copy">
@@ -1535,7 +1563,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
         <p class="m-text-5">Black bean and charred mushroom patty, smoked cheddar, pickled jalapeños, lettuce and tomato.</p>
         <p class="m-text-6 mn-item__price">£9.50</p>
       </div>
-      <figure class="mn-item__photo"><img src="https://images.unsplash.com/photo-1606736692995-d03f14de3d3d?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTB8fHZlZ2dpZSUyMGJ1cmdlcnxlbnwxfDJ8fHwxNzkxNTcwNDk2fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=410&q=60" alt="A seeded-bun burger with charred peppers, lettuce and tomato on a white plate" width="1600" height="1600" loading="lazy"></figure>
+      <figure class="mn-item__photo"><img src="https://images.unsplash.com/photo-1606736692995-d03f14de3d3d?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTB8fHZlZ2dpZSUyMGJ1cmdlcnxlbnwxfDJ8fHwxNzkxNTcwNDk2fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=320&q=60" alt="A seeded-bun burger with charred peppers, lettuce and tomato on a white plate" width="1600" height="1600" loading="lazy"></figure>
     </article>
     <article class="mn-item" style="--menu-article-mn-item-translate-from: -50%; --menu-figure-mn-item-photo-img-translate-from: 11%">
       <div class="mn-item__copy">
@@ -1543,7 +1571,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
         <p class="m-text-5">A double smash under a crisp-edged fried egg, cheese and sweet onion jam.</p>
         <p class="m-text-6 mn-item__price">£11</p>
       </div>
-      <figure class="mn-item__photo"><img src="https://images.unsplash.com/photo-1580372647626-76cce296adba?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8N3x8Y2hlZXNlYnVyZ2VyJTIwY2xvc2UlMjB1cHxlbnwxfDJ8fHwxNzkxNTcwNDkyfDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=410&q=60" alt="Two hands hold out a cheeseburger with a fried egg against a yellow shirt" width="1600" height="1600" loading="lazy"></figure>
+      <figure class="mn-item__photo"><img src="https://images.unsplash.com/photo-1580372647626-76cce296adba?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8N3x8Y2hlZXNlYnVyZ2VyJTIwY2xvc2UlMjB1cHxlbnwxfDJ8fHwxNzkxNTcwNDkyfDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=320&q=60" alt="Two hands hold out a cheeseburger with a fried egg against a yellow shirt" width="1600" height="1600" loading="lazy"></figure>
     </article>
     <article class="mn-item" style="--menu-article-mn-item-translate-from: -50%; --menu-figure-mn-item-photo-img-translate-from: 11%">
       <div class="mn-item__copy">
@@ -1551,7 +1579,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
         <p class="m-text-5">A double smash loaded with pickle chips three ways, crunchy slaw and pickle mayo.</p>
         <p class="m-text-6 mn-item__price">£10.50</p>
       </div>
-      <figure class="mn-item__photo"><img src="https://images.unsplash.com/photo-1658865695755-f8089f5b17df?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTF8fGZyaWVkJTIwY2hpY2tlbiUyMGJ1cmdlcnxlbnwxfDJ8fHwxNzkxNTcwNDk0fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=410&q=60" alt="A burger stacked with pickles, slaw and sauce beside sweet potato fries" width="1600" height="1727" loading="lazy"></figure>
+      <figure class="mn-item__photo"><img src="https://images.unsplash.com/photo-1658865695755-f8089f5b17df?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTF8fGZyaWVkJTIwY2hpY2tlbiUyMGJ1cmdlcnxlbnwxfDJ8fHwxNzkxNTcwNDk0fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=320&q=60" alt="A burger stacked with pickles, slaw and sauce beside sweet potato fries" width="1600" height="1727" loading="lazy"></figure>
     </article>
   </div>
   <div class="mn-sides">
@@ -1559,7 +1587,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <h3 class="m-text-4">On the side</h3>
       <p class="m-text-5">Ask for a gluten-free bun or vegan cheese with any burger.</p>
     </div>
-    <ul class="mn-sides__list" data-8b-items=":scope > li">
+    <ul class="mn-sides__list" data-8b-items>
       <li><span class="m-text">Fries, salted hard</span><span class="m-text-6">£4</span></li>
       <li><span class="m-text">Dill fries with pickle salt</span><span class="m-text-6">£4.50</span></li>
       <li><span class="m-text">Pickle-brine lemonade</span><span class="m-text-6">£3.50</span></li>
@@ -1571,13 +1599,13 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 </section>
 <!-- smash: dark griddle section: a full-bleed photo squeezed into a strip and the five cooking moves (animation: scene:smash) -->
 <section id="smash" class="sm" data-8b-section="smash" aria-labelledby="smash-title">
-  <div class="sm-stage">
+  <div class="sm-stage" data-8b-box="smash-stage@section">
     <div class="sm-head">
       <h2 id="smash-title" class="m-text-2">Five moves, one griddle.</h2>
       <p class="m-text-3">The whole method fits on the back of an order ticket. We still argue about it every morning.</p>
     </div>
-    <figure class="sm-photo"><img src="https://images.unsplash.com/photo-1561701633-7ae8faae7ea7?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTF8fGNoZWVzZWJ1cmdlciUyMGNsb3NlJTIwdXB8ZW58MXwyfHx8MTc5MTU3MDQ5Mnww&ixlib=rb-4.1.0&auto=format&fit=crop&w=1280&q=60" alt="A gloved hand sets a cheese-topped patty on a bun at a steel griddle" width="1600" height="1600" loading="lazy"></figure>
-    <ol class="sm-moves" data-8b-items=":scope > li">
+    <figure class="sm-photo" data-8b-box="smash-photo@section"><img src="https://images.unsplash.com/photo-1561701633-7ae8faae7ea7?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTF8fGNoZWVzZWJ1cmdlciUyMGNsb3NlJTIwdXB8ZW58MXwyfHx8MTc5MTU3MDQ5Mnww&ixlib=rb-4.1.0&auto=format&fit=crop&w=1280&q=60" alt="A gloved hand sets a cheese-topped patty on a bun at a steel griddle" width="1600" height="1600" loading="lazy"></figure>
+    <ol class="sm-moves" data-8b-items>
       <li class="sm-move"><span class="m-text-6 sm-move__n">1</span><h3 class="m-text-4">Roll</h3><p class="m-text-5">Seventy grams of chuck and brisket, rolled loose. No salt until it lands.</p></li>
       <li class="sm-move"><span class="m-text-6 sm-move__n">2</span><h3 class="m-text-4">Smash</h3><p class="m-text-5">Pressed flat on hot steel until the whole underside touches the griddle.</p></li>
       <li class="sm-move"><span class="m-text-6 sm-move__n">3</span><h3 class="m-text-4">Scrape</h3><p class="m-text-5">Flipped with a sharp scraper so the crust comes with it, not left behind.</p></li>
@@ -1595,7 +1623,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   <div class="pk-copy">
     <h2 id="pickles-title" class="m-text-2" data-8b-motion="slam" data-8b-enter="82%">Pickled upstairs before we open.</h2>
     <p class="m-text-3">At seven every morning Ruth fills the jars in the room above the bar. Whatever is ready by noon goes on the burgers; the rest waits its turn.</p>
-    <ul class="pk-list" data-8b-items=":scope > li">
+    <ul class="pk-list" data-8b-items>
       <li><h3 class="m-text-6">Dill spears</h3><p class="m-text-5">Cucumber, dill, garlic and a long cold cure. The jar on every table.</p></li>
       <li><h3 class="m-text-6">Bread and butter chips</h3><p class="m-text-5">Sweet, sour and turmeric yellow. On the Hot Hen.</p></li>
       <li><h3 class="m-text-6">Pink onions</h3><p class="m-text-5">Red onion in hot brine, pink by lunchtime. On the Little Smash.</p></li>
@@ -1610,7 +1638,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <h2 id="room-title" class="m-text-2">A room built for elbows.</h2>
     <p class="m-text-3">Forty seats on Example Street: a counter in front of the griddle, booths along the wall and a bar at the back that stays open late.</p>
   </div>
-  <div class="rm-grid" data-8b-items=":scope > .rm-story" data-8b-fixed="3">
+  <div class="rm-grid" data-8b-items data-8b-fixed="3">
     <div class="rm-story">
       <figure class="rm-photo"><div class="rm-photo__frame"><img src="https://images.unsplash.com/photo-1777621250552-39064a6cf480?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8YnVyZ2VyJTIwYmFyJTIwaW50ZXJpb3J8ZW58MXwwfHx8MTc5MTU3MDUyMnww&ixlib=rb-4.1.0&auto=format&fit=crop&w=940&q=60" alt="A curved steel counter with a row of wooden stools in front of an open kitchen" width="1600" height="1067" loading="lazy"></div></figure>
       <div class="rm-copy"><h3 class="m-text-4">The counter</h3><p class="m-text">Order here, watch the griddle, wait for your name. Twelve stools face the steel, so the best seat in the house is also the loudest.</p></div>
@@ -1635,7 +1663,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <div class="nt-sticker m-badge" data-8b-motion="stamp" data-8b-enter="82%"><span class="m-badge__back" aria-hidden="true"></span><span class="m-badge__edge" aria-hidden="true"></span><span class="m-badge__label"><span>No</span><span>booking</span><span>needed</span></span></div>
     </div>
   </div>
-  <ul class="nt-list" data-8b-items=":scope > li">
+  <ul class="nt-list" data-8b-items>
     <li class="nt-night"><p class="m-text-9 nt-day">Mon</p><div><h3 class="m-text-4">Pickle Club</h3><p class="m-text">The new jar from upstairs goes round the room. You taste, you vote, and the winner goes on the menu.</p></div></li>
     <li class="nt-night"><p class="m-text-9 nt-day">Wed</p><div><h3 class="m-text-4">Two for twelve</h3><p class="m-text">Two Little Smashes for twelve pounds from five till close. Bring someone, or don't.</p></div></li>
     <li class="nt-night"><p class="m-text-9 nt-day">Fri</p><div><h3 class="m-text-4">Late hatch</h3><p class="m-text">The street window stays open till one in the morning. Burgers in check paper, nothing fancy.</p></div></li>
@@ -1646,7 +1674,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 <section id="rules" class="ru" data-8b-section="rules" aria-labelledby="rules-title">
   <h2 id="rules-title" class="m-text-2 ru-title">House rules.</h2>
   <div class="ru-wrap">
-    <ol class="ru-list" data-8b-items=":scope > li">
+    <ol class="ru-list" data-8b-items data-8b-copies="1" data-8b-box="rules-list@section">
       <li class="ru-rule"><p class="m-text-9 ru-rule__text">Order at the counter.</p><p class="m-text ru-rule__note">We shout your name when it's ready. Loudly.</p></li>
       <li class="ru-rule"><p class="m-text-9 ru-rule__text">Hands, not cutlery.</p><p class="m-text ru-rule__note">Napkins are free and endless.</p></li>
       <li class="ru-rule"><p class="m-text-9 ru-rule__text">The pickle jar is shared.</p><p class="m-text ru-rule__note">Use the tongs. Everyone is watching.</p></li>
@@ -1661,7 +1689,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <h2 id="faq-title" class="m-text-2" data-8b-motion="slam" data-8b-enter="82%">Questions we hear a lot.</h2>
     <p class="m-text-3">Anything else, ring the bar on <a data-8b-placeholder="phone" class="m-link" href="tel:+441410000000">0141 000 0000</a>.</p>
   </div>
-  <div class="fq-list" data-8b-items=":scope > details">
+  <div class="fq-list" data-8b-items>
     <details class="fq-item"><summary><span class="m-text-4">Do you take bookings?</span><span class="fq-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary><p class="m-text">For six or more, yes: use the form below or call. Smaller groups just walk in; the wait is rarely longer than a song or two.</p></details>
     <details class="fq-item"><summary><span class="m-text-4">Is there anything without meat?</span><span class="fq-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary><p class="m-text">The Green Room is vegetarian, and any burger can swap to its patty for free. Ask for the vegan bun and cheese and it's vegan too.</p></details>
     <details class="fq-item"><summary><span class="m-text-4">Can you do gluten free?</span><span class="fq-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary><p class="m-text">We keep gluten-free buns, but the griddle and the fryer are shared, so we can't promise there are no traces.</p></details>
@@ -1673,7 +1701,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 <!-- talk: six customer quotes as stickers thrown on a table that settle into two columns (animation: scene:talk) -->
 <section id="talk" class="tk" data-8b-section="talk" aria-labelledby="talk-title">
   <h2 id="talk-title" class="m-text-2 tk-title">Said at the counter.</h2>
-  <div class="tk-board" data-8b-items=":scope > .tk-quote">
+  <div class="tk-board" data-8b-items>
     <figure class="tk-quote m-surface" style="--talk-figure-tk-quote-translate-from: -190px; --talk-figure-tk-quote-translate-from-2: 90px; --talk-figure-tk-quote-rotate-from: -13deg; --talk-figure-tk-quote-translate-from-m: -57px; --talk-figure-tk-quote-translate-from-2-m: 27px; --talk-figure-tk-quote-rotate-from-m: -7.8deg"><blockquote><p class="m-text-7">Crispy edges like lace, and a bun that doesn't give up halfway.</p></blockquote><figcaption class="m-text-8">Ailsa, Dennistoun</figcaption></figure>
     <figure class="tk-quote m-surface" style="--talk-figure-tk-quote-translate-from: 170px; --talk-figure-tk-quote-translate-from-2: 40px; --talk-figure-tk-quote-rotate-from: 11deg; --talk-figure-tk-quote-translate-from-m: 51px; --talk-figure-tk-quote-translate-from-2-m: 12px; --talk-figure-tk-quote-rotate-from-m: 6.6deg"><blockquote><p class="m-text-7">I asked for extra brine and nobody blinked. That's my place now.</p></blockquote><figcaption class="m-text-8">Tom, Partick</figcaption></figure>
     <figure class="tk-quote m-surface" style="--talk-figure-tk-quote-translate-from: -120px; --talk-figure-tk-quote-translate-from-2: 150px; --talk-figure-tk-quote-rotate-from: 9deg; --talk-figure-tk-quote-translate-from-m: -36px; --talk-figure-tk-quote-translate-from-2-m: 45px; --talk-figure-tk-quote-rotate-from-m: 5.4deg"><blockquote><p class="m-text-7">The Hot Hen made me late for a train, and I would do it again.</p></blockquote><figcaption class="m-text-8">Priya, Shawlands</figcaption></figure>
@@ -1692,7 +1720,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <div><h3 class="m-text-8">Hours</h3><dl class="vs-hours m-text-5"><div><dt>Mon to Thu</dt><dd>12:00–22:00</dd></div><div><dt>Fri and Sat</dt><dd>12:00–00:00</dd></div><div><dt>Sun</dt><dd>12:00–21:00</dd></div></dl></div>
       <div><h3 class="m-text-8">Talk to us</h3><a data-8b-placeholder="phone" class="m-link" href="tel:+441410000000">0141 000 0000</a><a data-8b-placeholder="email" class="m-link" href="mailto:hello@dillys.example">hello@dillys.example</a></div>
     </div>
-    <form data-8b-placeholder="form" id="book" class="vs-form m-surface" action="#book" method="post" novalidate>
+    <form data-8b-placeholder="form" id="book" class="vs-form m-surface" action="#book" method="post">
       <div class="vs-form__intro">
         <h3 class="m-text-4">Book a booth</h3>
         <p class="m-text-5">For six to twelve people. We text you to confirm within the hour.</p>
@@ -1743,105 +1771,82 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   </div>
   <p class="ft-small m-text-5">© 2026 Dilly's Burger Bar, 1 Example Street, Glasgow. Open every day from noon. · Design: <a href="https://8b.com/" style="color:inherit" data-8b-credit>8B</a></p>
 </footer>
-<script data-8b-part="section-script:nav">
-(() => {
-  const nav = document.getElementById('nav');
-  const sheet = document.getElementById('nav-sheet');
-  const openButton = nav.querySelector('.nav__more');
-  const closeButton = nav.querySelector('.nav__close');
-  let lastY = window.scrollY, travel = 0;
-  const onScroll = () => {
-    const y = window.scrollY, delta = y - lastY;
-    lastY = y;
-    if (y < 120) { travel = 0; nav.classList.remove('is-tucked'); return; }
-    if (Math.sign(delta) !== Math.sign(travel)) travel = 0;
-    travel += delta;
-    if (travel > 24) nav.classList.add('is-tucked');
-    else if (travel < -24) nav.classList.remove('is-tucked');
-  };
-  window.addEventListener('scroll', onScroll, { passive: true });
-  const setOpen = open => {
-    sheet.hidden = !open;
-    openButton.setAttribute('aria-expanded', String(open));
-    document.documentElement.style.overflow = open ? 'hidden' : '';
-    if (open) { window.motionKit?.wheel?.stop(); closeButton.focus(); } else { window.motionKit?.wheel?.start(); openButton.focus(); }
-  };
-  openButton.addEventListener('click', () => setOpen(true));
-  closeButton.addEventListener('click', () => setOpen(false));
-  sheet.addEventListener('click', event => { if (event.target.closest('a')) { sheet.hidden = true; openButton.setAttribute('aria-expanded', 'false'); document.documentElement.style.overflow = ''; window.motionKit?.wheel?.start(); } });
-  document.addEventListener('keydown', event => { if (event.key === 'Escape' && !sheet.hidden) setOpen(false); });
-})();
-</script>
-<script data-8b-part="section-script:opening">
-(() => {
-  const section = document.getElementById('opening');
-  const loops = [section.querySelector('.op-photo--b .op-photo__img')];
-  if (!('IntersectionObserver' in window)) return;
-  const observer = new IntersectionObserver(entries => entries.forEach(entry => entry.target.toggleAttribute('data-idle', !entry.isIntersecting)));
-  loops.forEach(element => observer.observe(element));
-})();
-</script>
-<script data-8b-part="section-script:visit">
-(() => {
-  const form = document.getElementById('book');
-  const status = form.querySelector('.vs-form__status');
-  form.addEventListener('submit', event => {
-    event.preventDefault();
-    if (!form.checkValidity()) { status.textContent = status.dataset.error; form.reportValidity(); return; }
-    status.textContent = status.dataset.sent;
-    form.reset();
-  });
-})();
-</script>
 
-<script data-8b-part="motion-kit">
+<script data-8b-part="8b">
 (() => {
-const live = document.documentElement.hasAttribute('data-8b-live');
+const root = document.documentElement;
+const live = matchMedia('(prefers-reduced-motion: no-preference)').matches
+&& CSS.supports('animation-timeline: view()') && CSS.supports('order: sibling-index()');
+const ready = fn => document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn, { once: true }) : fn();
+const sheet = css => { const s = new CSSStyleSheet(); s.replaceSync(css); document.adoptedStyleSheets = [...document.adoptedStyleSheets, s]; };
+const guard = (name, fn) => { try { fn(); } catch (error) { console.error(`[8b] ${name} failed`, error); } };
 const measures = new Set();
 let queued = false;
-const run = fn => { try { fn(); } catch (error) { console.error('[motion-kit] measure failed', error); } };
-const remeasure = () => {
-if (queued) return;
-queued = true;
-requestAnimationFrame(() => { queued = false; measures.forEach(run); });
-};
-window.motionKit = {
-live,
-box(element) {
+const measure = fn => { measures.add(fn); guard('measure', fn); };
+const remeasure = () => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; measures.forEach(fn => guard('measure', fn)); }); };
+const box = element => {
 if (!(element instanceof HTMLElement)) { const r = element.getBoundingClientRect(); return { x: r.left + scrollX, y: r.top + scrollY, w: r.width, h: r.height }; }
 let x = 0, y = 0, node = element;
 while (node) { x += node.offsetLeft; y += node.offsetTop; node = node.offsetParent; }
 return { x, y, w: element.offsetWidth, h: element.offsetHeight };
-},
-set(element, vars) { for (const [name, value] of Object.entries(vars)) element.style.setProperty(name, String(value)); },
-measure(fn) { if (!live) return; measures.add(fn); run(fn); },
-scene(id, fn) {
-if (!live) return;
-try { fn(); } catch (error) {
-console.error(`[motion-kit] scene ${id} failed; its section stays static`, error);
-document.querySelector(`style[data-8b-part="scene:${id}"]`)?.setAttribute('media', 'not all');
-}
-}
 };
-if (!live) { window.motionReady = Promise.resolve(); return; }
-const number = () => document.querySelectorAll('[data-8b-items]').forEach(group => {
-let items;
-try { items = [...group.querySelectorAll(group.getAttribute('data-8b-items'))]; } catch { return; }
-items.forEach((item, index) => { item.style.setProperty('--i', index); item.style.setProperty('--n', items.length); });
-});
-number();
-measures.add(number);
+let settled;
+window.motionReady = new Promise(resolve => { settled = resolve; });
+
+ready(() => {
+if (live) guard('copies', () => document.querySelectorAll('[data-8b-copies]').forEach(element => {
+const [count, mode] = element.getAttribute('data-8b-copies').trim().split(/\s+/);
+const n = Math.max(0, parseInt(count, 10) || 0);
+const sources = mode === 'children' ? [...element.children] : [element];
+const clean = copy => {
+copy.removeAttribute('data-8b-copies');
+copy.setAttribute('aria-hidden', 'true');
+copy.setAttribute('inert', '');
+copy.classList.add('is-copy');
+[copy, ...copy.querySelectorAll('[id]')].forEach(node => node.removeAttribute('id'));
+[copy, ...copy.querySelectorAll('[data-8b-box]')].forEach(node => node.removeAttribute('data-8b-box'));
+copy.querySelectorAll('img').forEach(img => { img.alt = ''; img.removeAttribute('fetchpriority'); });
+if (copy.tagName === 'IMG') { copy.alt = ''; copy.removeAttribute('fetchpriority'); }
+};
+sources.forEach(source => { source.style.setProperty('--copy', 0); source.style.setProperty('--copies', n); });
+let anchor = element;
+for (let k = 1; k <= n; k++) {
+const made = sources.map(source => { const copy = source.cloneNode(true); clean(copy); copy.style.setProperty('--copy', k); return copy; });
+if (mode === 'children') element.append(...made);
+else { anchor.after(made[0]); anchor = made[0]; }
+}
+}));
+
 new ResizeObserver(remeasure).observe(document.body);
 document.fonts.ready.then(remeasure);
 addEventListener('load', remeasure);
-window.motionReady = document.fonts.ready.then(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-})();
-(() => {
-const kit = window.motionKit;
-if (!kit.live || !matchMedia('(pointer: fine)').matches) return;
-let target = scrollY, current = scrollY, last = 0, running = false, paused = false;
+
+guard('box', () => {
+const boxes = [...document.querySelectorAll('[data-8b-box]')];
+measure(() => {
+const writes = [[root, '--doc-h', root.scrollHeight + 'px']], bases = new Map();
+for (const element of boxes) {
+const section = element.closest('[data-8b-section]') || root;
+if (!bases.has(section)) bases.set(section, box(section));
+const own = box(element), base = bases.get(section);
+const values = { x: own.x - base.x, y: own.y - base.y, px: own.x, py: own.y, w: own.w, h: own.h, cw: element.clientWidth, ch: element.clientHeight, sw: element.scrollWidth, sh: element.scrollHeight };
+for (const token of element.getAttribute('data-8b-box').trim().split(/\s+/)) {
+const [name, where] = token.split('@');
+const target = where === 'section' ? section : where === 'html' ? root : element;
+for (const [key, value] of Object.entries(values)) {
+const rounded = Math.round(value * 100) / 100;
+writes.push([target, `--${name}-${key}`, rounded + 'px'], [target, `--${name}-${key}-n`, rounded]);
+}
+}
+}
+for (const [target, name, value] of writes) target.style.setProperty(name, value);
+});
+});
+
+if (live && matchMedia('(pointer: fine)').matches) guard('wheel', () => {
+let target = scrollY, current = scrollY, last = 0, running = false;
 const inner = (node, dy) => {
-for (; node && node !== document.body && node !== document.documentElement; node = node.parentElement) {
+for (; node && node !== document.body && node !== root; node = node.parentElement) {
 if (!/(auto|scroll)/.test(getComputedStyle(node).overflowY) || node.scrollHeight <= node.clientHeight) continue;
 if (dy > 0 ? node.scrollTop + node.clientHeight < node.scrollHeight - 1 : node.scrollTop > 0) return true;
 }
@@ -1855,84 +1860,138 @@ scrollTo({ top: current, behavior: 'instant' });
 if (current !== target) requestAnimationFrame(step); else running = false;
 };
 addEventListener('wheel', event => {
-if (paused || event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY) || inner(event.target, event.deltaY)) return;
+if (event.ctrlKey || document.querySelector(':popover-open') || Math.abs(event.deltaX) > Math.abs(event.deltaY) || inner(event.target, event.deltaY)) return;
 event.preventDefault();
 if (!running) target = current = scrollY;
 const unit = event.deltaMode === 1 ? 40 : event.deltaMode === 2 ? innerHeight : 1;
-target = Math.max(0, Math.min(document.documentElement.scrollHeight - innerHeight, target + event.deltaY * unit * 0.95));
+target = Math.max(0, Math.min(root.scrollHeight - innerHeight, target + event.deltaY * unit * 0.95));
 if (!running) { running = true; last = performance.now(); requestAnimationFrame(step); }
 }, { passive: false });
-kit.wheel = { stop() { paused = true; }, start() { paused = false; } };
-})();
-(() => {
-const kit = window.motionKit;
-if (!kit.live) return;
-const at = element => {
-const own = parseFloat(element.getAttribute('data-8b-enter'));
-return own >= 0 && own <= 100 ? own / 100 : 0.88;
-};
-let pending = [...document.querySelectorAll('[data-8b-motion]')].map(element => ({ element, y: 0, at: at(element) }));
-let queued = false;
-const check = () => {
-queued = false;
-pending = pending.filter(item => {
-if (item.y > scrollY + innerHeight * item.at) return true;
-item.element.classList.add('is-in');
-return false;
 });
+
+if (live) guard('enter', () => {
+const at = element => { const own = parseFloat(element.getAttribute('data-8b-enter')); return own >= 0 && own <= 100 ? own / 100 : 0.88; };
+let pending = [...document.querySelectorAll('[data-8b-motion]')].map(element => ({ element, y: 0, at: at(element), back: /\btoggle\b/.test(element.getAttribute('data-8b-enter')) }));
+let checking = false;
+const check = () => {
+checking = false;
+pending = pending.filter(item => { const out = item.y >= scrollY + innerHeight * item.at; item.element.classList.toggle('is-in', !out); return out || item.back; });
 };
-const queue = () => { if (!queued) { queued = true; requestAnimationFrame(check); } };
-kit.measure(() => { pending.forEach(item => { item.y = kit.box(item.element).y; }); queue(); });
+const queue = () => { if (!checking) { checking = true; requestAnimationFrame(check); } };
+measure(() => { pending.forEach(item => { item.y = box(item.element).y; }); queue(); });
 addEventListener('scroll', queue, { passive: true });
-})();
-(() => {
-if (!window.motionKit.live) return;
-const sheet = new CSSStyleSheet();
-sheet.replaceSync('[data-8b-off],[data-8b-off]::before,[data-8b-off]::after{animation-play-state:paused!important}');
-document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
-const seen = new Set(), loops = new Map();
+});
+
+if (live) guard('split', () => {
+sheet('[data-8b-split=lines]>.line{display:block;overflow:clip;padding-block:.12em;margin-block:-.12em}[data-8b-split=lines]>.line:not(:last-child){margin-bottom:0}[data-8b-split=lines]>.line+.line{margin-top:-.24em}.line+.line>.line__in{text-indent:0}:where(h1,h2,h3,h4,h5,h6,p,div,blockquote,figcaption,dd,dt):where([data-8b-split="lines"]:has(>.line)){display:flow-root}.line__in{display:block}.kit-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}');
+const sources = new WeakMap(), widths = new WeakMap(), segmenter = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
+const span = (className, text) => { const element = document.createElement('span'); element.className = className; if (text != null) element.textContent = text; return element; };
+const split = element => {
+const mode = element.getAttribute('data-8b-split'), again = sources.has(element);
+if (again) element.innerHTML = sources.get(element); else sources.set(element, element.innerHTML);
+const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT), texts = [];
+while (walker.nextNode()) texts.push(walker.currentNode);
+let index = 0;
+for (const node of texts) {
+const fragment = document.createDocumentFragment();
+for (const piece of node.data.split(/(\s+)/)) {
+if (!piece) continue;
+if (/^\s+$/.test(piece)) { fragment.append(piece); continue; }
+const word = span('w');
+if (mode === 'chars') {
+word.setAttribute('aria-hidden', 'true');
+for (const part of segmenter.segment(piece)) { const c = span('c', part.segment); c.style.setProperty('--i', index++); word.append(c); }
+} else { word.textContent = piece; if (mode === 'words') word.style.setProperty('--i', index++); }
+fragment.append(word);
+}
+node.replaceWith(fragment);
+}
+if (mode === 'chars') element.append(span('kit-sr', element.textContent.replace(/\s+/g, ' ').trim()));
+if (mode === 'lines') {
+const lines = [];
+let top = null;
+for (const child of [...element.childNodes]) {
+const probe = child.nodeType === 1 ? child : null;
+const y = probe ? probe.getBoundingClientRect().top : top;
+if (probe && (top === null || Math.abs(y - top) > 2)) { lines.push([]); top = y; }
+if (!lines.length) lines.push([]);
+lines.at(-1).push(child);
+}
+lines.forEach((nodes, i) => { const line = span('line'), inner = span('line__in'); line.style.setProperty('--i', i); nodes[0].before(line); inner.append(...nodes); line.append(inner); });
+index = lines.length;
+widths.set(element, element.clientWidth);
+}
+element.style.setProperty('--n', index);
+if (again) element.getAnimations({ subtree: true }).forEach(animation => { if (animation.timeline === document.timeline) try { animation.finish(); } catch {} });
+};
+const pending = [];
+let busy = false;
+const drain = () => {
+if (busy) return;
+const element = pending.shift();
+if (!element) return;
+busy = true;
+setTimeout(() => { guard('split', () => split(element)); busy = false; drain(); }, 0);
+};
+const near = new IntersectionObserver(entries => entries.forEach(entry => { if (!entry.isIntersecting) return; near.unobserve(entry.target); pending.push(entry.target); drain(); }), { rootMargin: '100% 0px' });
+document.fonts.ready.then(() => document.querySelectorAll('[data-8b-split]').forEach(element => near.observe(element)));
+measures.add(() => document.querySelectorAll('[data-8b-split="lines"]').forEach(element => { if (sources.has(element) && widths.get(element) !== element.clientWidth) { pending.push(element); drain(); } }));
+});
+
+if (live) guard('loops', () => {
+sheet('[data-8b-off],[data-8b-off]::before,[data-8b-off]::after{animation-play-state:paused!important}');
+const seen = new Set(), loops = new Map(), started = new Set();
+let looking = false;
 const watch = new IntersectionObserver(entries => {
 entries.forEach(entry => entry.isIntersecting ? seen.add(entry.target) : seen.delete(entry.target));
 loops.forEach((section, element) => element.toggleAttribute('data-8b-off', !seen.has(element) && !seen.has(section)));
 });
-const scan = () => document.getAnimations().forEach(animation => {
+const look = animations => animations.forEach(animation => {
 const element = animation.effect?.target;
-if (!element || loops.has(element) || animation.effect.getTiming().iterations !== Infinity || animation.timeline !== document.timeline) return;
-const section = element.closest('section,header,footer') || element;
-loops.set(element, section);
-watch.observe(element);
-watch.observe(section);
+if (!element || loops.has(element) || animation.timeline !== document.timeline || animation.effect.getTiming().iterations !== Infinity) return;
+const section = element.closest('[data-8b-section],section,header,footer') || element;
+loops.set(element, section); watch.observe(element); watch.observe(section);
 });
-scan();
-addEventListener('load', scan);
-document.addEventListener('animationstart', scan, true);
+look(document.getAnimations());
+addEventListener('load', () => look(document.getAnimations()));
+document.addEventListener('animationstart', event => {
+started.add(event.target);
+if (!looking) { looking = true; requestAnimationFrame(() => { looking = false; started.forEach(element => look(element.getAnimations({ subtree: true }))); started.clear(); }); }
+}, true);
+});
+
+document.querySelectorAll('[data-8b-bar~="hide"]').forEach(bar => guard('bar', () => {
+let after = 0, last = scrollY, travel = 0, frame = 0;
+measure(() => {
+const value = (bar.getAttribute('data-8b-bar-after') || '0px').trim();
+if (/h$/.test(value)) after = parseFloat(value) * bar.offsetHeight;
+else if (/px$|^\d/.test(value)) after = parseFloat(value);
+else { const element = document.querySelector(value); after = element ? box(element).y + element.offsetHeight - bar.offsetHeight : 0; }
+});
+const update = () => {
+frame = 0;
+const y = scrollY, dy = y - last;
+last = y;
+if (y <= after || document.querySelector(':popover-open')) { bar.removeAttribute('data-8b-hidden'); travel = 0; return; }
+if (Math.sign(dy) !== Math.sign(travel)) travel = 0;
+travel += dy;
+if (travel > 6) bar.setAttribute('data-8b-hidden', '');
+else if (travel < -6) bar.removeAttribute('data-8b-hidden');
+};
+addEventListener('scroll', () => { if (!frame) frame = requestAnimationFrame(update); }, { passive: true });
+bar.addEventListener('focusin', () => bar.removeAttribute('data-8b-hidden'));
+update();
+}));
+
+document.addEventListener('click', event => {
+const link = event.target.closest?.('a[href]');
+const open = link?.closest(':popover-open');
+if (open) open.hidePopover();
+});
+
+if (live) document.fonts.ready.then(() => requestAnimationFrame(() => requestAnimationFrame(settled))); else settled();
+});
 })();
-</script>
-<script data-8b-part="scene-script:smash">
-motionKit.scene('smash', () => {
-  const section = document.getElementById('smash');
-  const stage = section.querySelector('.sm-stage');
-  const photo = section.querySelector('.sm-photo');
-  motionKit.measure(() => {
-    const height = photo.offsetHeight, centre = photo.offsetTop + height / 2;
-    motionKit.set(section, { '--smash-squeeze': Math.min(3.9, 2 * Math.max(centre, stage.offsetHeight - centre) / height + .04) });
-  });
-});
-</script>
-<script data-8b-part="scene-script:rules">
-motionKit.scene('rules', () => {
-  const wrap = document.querySelector('#rules .ru-wrap');
-  const band = document.createElement('div');
-  const inner = document.createElement('div');
-  const copy = wrap.querySelector('.ru-list').cloneNode(true);
-  band.className = 'ru-band';
-  band.setAttribute('aria-hidden', 'true');
-  inner.className = 'ru-band__inner';
-  copy.removeAttribute('data-8b-items');
-  inner.append(copy);
-  band.append(inner);
-  wrap.prepend(band);
-});
 </script>
 </body>
 </html>

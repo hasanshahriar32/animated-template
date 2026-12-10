@@ -14,11 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The motion parts `motion-gate` (head: sets `data-8b-live` on `<html>` only with scroll-driven animation support and no reduced motion), `motion-kit` and `motion`, and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
-- Selectors the scripts use:
-  - `section-script:nav`: `.nav-menu` `.menu__close` `.op-hero`
-  - `scene-script:app`: `.ap-stage` `.ap-notes` `.ap-note` `.ap-view`
-  - `scene-script:challenge`: `.ch-map` `.ch-dot` `.ch-points` `.ch-route` `.ch-svg--wide` `.ch-svg--tall`
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `Strength` is 8, `Cycling` is 7, `HIIT` is 4, `Yoga` is 4, `Kurvo` is 5.
 - The week chart is set by hand in two places: each day's bar height is its inline style="--cv-h" (minutes divided by the longest day's 75), and the line over the bars is an SVG polyline with seven points (x = 50 + 100 per day, y = 400 × (1 minus --cv-h)). Change the minutes, --cv-h and the points together; the grid has seven columns and the motion CSS computes the bars' flat start from --cv-h.
 - The five challenge checkpoints are tied to the route: each label sits on it by inline --ch-x and --ch-y (percent of the 700 × 360 drawing), the dot's rest place is the route's end (.ch-dot in the CSS), and the challenge scene script lights each label where the route passes nearest to it on wide screens, and in list order on phones. A moved checkpoint needs its --ch-x and --ch-y on the path.

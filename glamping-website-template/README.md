@@ -1,6 +1,6 @@
 # Free HTML glamping website template with scroll animations and no libraries
 
-Glamping website template: one free HTML file for a glamping or remote cabin business that rents a handful of stays on a few sites. It has a stay finder, ridge and stay windows, supper, hosts and a booking request form. Indigo dusk, ember orange and frosted cards sit over photos, and the scroll motion is CSS with no JavaScript libraries.
+Glamping website template: a single free HTML file for a glamping or remote cabin business with a few stays across a few sites. Inside are a stay finder, ridge and stay windows, supper, hosts and a booking request form. Indigo dusk, ember orange and frosted cards lie over photos; scroll motion comes from CSS, and no JavaScript libraries are used.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE) ![one HTML file: no build](https://img.shields.io/badge/one%20HTML%20file-no%20build-orange) ![dependencies: none](https://img.shields.io/badge/dependencies-none-brightgreen)
 
@@ -27,17 +27,17 @@ Then fill in the angle brackets and give your agent this prompt:
 Read AGENTS.md, then edit index.html. Make this the site for <my glamping or cabin business: site names, kinds of stay with nightly prices, supper or extras, hosts, how guests arrive, cancellation policy, phone, email, address, how bookings are taken>. Replace first the name, ridges, stays, prices, hosts and guest notes. Motion is CSS scroll-driven animation plus the inline kit: keep the gate script, section ids, data-8b attributes and listed classes, set the wordmark's --len, add no library. Never invent prices, reviews or contacts.
 ```
 
-As a glamping website template for Claude Code or Cursor, the [vibe coding routine](https://8b.com/templates/vibe-coding/) starts with the owner's facts: site names, altitudes, drive times, nightly prices, the supper price, policies, hosts and contacts. Replace those first, then the 23 photos and six invented guest notes. Keep the gate script, ids, data-8b attributes and listed classes, and set the footer wordmark's --len to the new name's length. A new hero photo needs its own cut-out outline in the opening script.
+As a glamping website template for Claude Code or Cursor, the [vibe coding routine](https://8b.com/templates/vibe-coding/) starts with the owner's facts: site names, altitudes, drive times, nightly prices, the supper price, policies, hosts and contacts. Replace those first, then the 23 photos and six invented guest notes. Leave the gate script, the ids, the listed classes and every data-8b attribute untouched, and give the footer wordmark a --len that matches how long your new name is. A new hero photo needs its own cut-out outline in the opening script.
 
 No agent? Click **[Use this template](https://github.com/new?template_name=glamping-website-template&template_owner=8bsite)**, edit `index.html` on GitHub and turn on **Settings > Pages**.
 
 ## Sections and motion
 
-- **Navigation**: a floating pill with the logo mark and name, a Book a stay pill and a menu button; a full-screen menu panel with eight section links, hours and phone. The bar slides away when you scroll down and returns on a scroll up; the menu opens as a full-screen panel and Escape closes it.
-- **Out Past The Lights**: a dusk photo window with the heading set behind a cabin, a stay finder pill, floating cards and a rail; below it the sentence "Lights Out. Sky On.". Smooth wheel scrolling throughout; on load the heading rises, the photo settles and the controls slide in, then the photo drifts sideways and a pink glow breathes in loops. The first screen holds still while you scroll: the window widens to full bleed, the floating controls drift off, the heading sinks behind the cabin and the night sky photo takes over under the second screen's words.
+- **Navigation**: a floating pill with the logo mark and name, a Book a stay pill and a menu button; a full-screen menu panel with eight section links, hours and phone. Scrolling down sends the pill bar out of sight and scrolling back up brings it home; the menu opens as a full-screen panel and Escape closes it.
+- **Out Past The Lights**: a dusk photo window with the heading set behind a cabin, a stay finder pill, floating cards and a rail; below it the sentence "Lights Out. Sky On.". The wheel scrolls smoothly across the whole page; once loaded, the cabin heading climbs, the photo settles and the controls slide in, then the photo drifts sideways and a pink glow breathes in loops. The first screen holds still while you scroll: the window widens to full bleed, the floating controls drift off, the heading sinks behind the cabin and the night sky photo takes over under the second screen's words.
 - **Four Ridges, One Rule**: four ridge windows, each with a card of name, place and facts; with scroll motion on they share one frame and each opens from a horizon slit over the last. The four windows are held in one place for about three screens of scrolling: each next ridge opens from a horizon slit over the last while the previous one shrinks and dims, and the cards swap.
 - **Four Ways To Sleep Outside**: four stay windows, each with a frosted spec card gliding across the photo. Each stay's card glides across its photo from the far side with your scroll while the photo pans a few percent; on phones the card rises instead.
-- **One Night, Five Lights**: one night in five stages; the section ground follows the sky from last light to first light. The section ground blends between the colours of the five moments as each reaches the middle of the screen, and each photo rises a little into place.
+- **One Night, Five Lights**: one night in five stages; the section ground follows the sky from last light to first light. The section ground blends between the colours of the five moments while each one crosses halfway up the viewport, and each photo rises a little into place.
 - **Supper Comes Up The Ridge**: the supper box: a photo, a frosted Fire Kitchen card and a Tonight's Box list with a price. The heading rises line by line, the photo window opens from a horizon slit and the two cards glide in from their sides, once, as they arrive.
 - **One Host Per Ridge**: four hosts, one per ridge, as tall pill portraits. Each portrait grows from a small round shape into a tall pill with your scroll, one after another, and its name and ridge line rise in.
 - **We Keep It Dark**: five dark-sky rules as large lines that, with scroll motion on, burn ember and switch off as they pass the middle of the screen. Each rule burns ember with a glow below the middle of the screen and fades to periwinkle as it crosses it, while its note turns from white to periwinkle.
@@ -70,11 +70,11 @@ Yes, as a base. The file is MIT and free for client work. Swap the four ridges f
 Yes, for a handful of units. Four stay types with nightly prices, a supper add-on, hosts and a request form cover a small owner. It has no availability calendar, payment or channel manager, so a larger portfolio needs a booking system that the buttons link to.
 
 **Does the stay finder or the booking form book anything?**  
-No. Check dates copies the chosen ridge, stay and nights into the booking form and scrolls to it. The form checks name and email, shows a thank-you line and sends nothing. Connect Formspree or Netlify Forms, or point the buttons at your own booking page.
+No. Check dates carries the ridge, stay and nights you picked into the booking form and scrolls down to it. On submit the form tests that a name and an email were typed, answers with a thank-you line and sends nothing. Hook it to Formspree or Netlify Forms, or aim the buttons at your booking page.
 
 ## Is it the right base?
 
-It suits a calm, nocturnal business with a few special places, including a vacation rental website template for a handful of cabins. An [e-bike hire](https://8b.com/templates/kickstand/) shop with hourly and weekly prices fits a price-table layout better. The page loads no animation library: about 34 KB of code gzipped against 80 KB and four more requests for the GSAP version. The weak spot is booking: there is no availability calendar or payment, and the form sends nothing yet.
+It suits a calm, nocturnal business with a few special places, including a vacation rental website template for a handful of cabins. An [e-bike hire](https://8b.com/templates/kickstand/) shop with hourly and weekly prices fits a price-table layout better. No animation library loads here: the code is about 34 KB gzipped, where the GSAP build weighs 80 KB and adds four requests. Booking is where it falls short, since there is no availability calendar or payment and the form sends nothing yet.
 
 ## Before you publish
 
@@ -83,9 +83,9 @@ It suits a calm, nocturnal business with a few special places, including a vacat
 
 ## Tech
 
-No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 142 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 113+ (it uses color-mix(), cascade layers, small/dynamic viewport units). Without scroll-driven animations (Firefox today) the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
+No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 147 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 113+ (it uses color-mix(), cascade layers, small/dynamic viewport units). Without scroll-driven animations (Firefox today) the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
 
-A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, SplitText, Lenis 1.3.4 from jsDelivr, 127 KB; its scroll motion also plays in Firefox. Use one of the two files.
+A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, SplitText, Lenis 1.3.4 from jsDelivr, 125 KB; its scroll motion also plays in Firefox. Use one of the two files.
 
 ## License
 

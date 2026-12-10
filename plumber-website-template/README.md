@@ -1,6 +1,6 @@
 # Free HTML plumber website template with scroll animations and no libraries
 
-Plumber website template: one free HTML page for a plumbing and heating firm, with seven services, eight prices, a five-step visit, recent jobs, the engineers, boiler or heat pump advice, an emergency number and a call-back form. Condensed capitals fill the width, blue for cold work, orange for hot. Its scroll motion is CSS, with no JavaScript libraries.
+Plumber website template, free, built as a single HTML page for a plumbing and heating firm: seven services, eight prices, a five-step visit, recent jobs, the engineers, boiler or heat pump advice, an emergency number and a call-back form. Condensed capitals fill the width; blue marks cold work, orange marks hot. CSS drives the scrolling, so no JavaScript library loads.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE) ![one HTML file: no build](https://img.shields.io/badge/one%20HTML%20file-no%20build-orange) ![dependencies: none](https://img.shields.io/badge/dependencies-none-brightgreen)
 
@@ -27,16 +27,16 @@ Then fill in the angle brackets and give your agent this prompt:
 Read AGENTS.md, then edit index.html. Make this the site for <my plumbing and heating firm: trading and legal name, towns, services, fixed and emergency prices, hours, engineers and registration numbers, jobs, reviews, guarantees, phone, email, address>. Start with the prices, area select and emergency number. Motion is CSS scroll-driven animation plus the inline motion kit: keep the gate script, ids, data-8b attributes except data-8b-placeholder, the listed classes and the data-area-text span; reset each giant line's --len. Add no library. Never invent prices, hours, Gas Safe numbers, reviews or contacts.
 ```
 
-As a plumber website template for Claude Code and Cursor, or if you vibe code the firm's site by hand, start with the eight prices, the call-back and 90 minute emergency promises, guarantees and zeroed Gas Safe numbers. Each giant line's --len must equal its character count. Keep the ids, data-8b attributes except data-8b-placeholder, the listed classes and the data-area-text span. Every specific is demo content: ask the owner, since real prices keep it from reading as [filler a model made up](https://8b.com/templates/not-ai-generated/).
+Used as a plumber website template with Claude Code and Cursor, or when you vibe code the firm's site by hand, begin with the eight prices, the 90 minute emergency and call-back promises, the guarantees and the zeroed Gas Safe numbers. Each giant line's --len must equal its character count. Keep the ids, data-8b attributes except data-8b-placeholder, the listed classes and the data-area-text span. Every specific is demo content: ask the owner, since real prices keep it from reading as [filler a model made up](https://8b.com/templates/not-ai-generated/).
 
 No agent? Click **[Use this template](https://github.com/new?template_name=plumber-website-template&template_owner=8bsite)**, edit `index.html` on GitHub and turn on **Settings > Pages**.
 
 ## Sections and motion
 
-- **Navigation**: fixed row of outlined pills: wordmark, area select, four section links, phone and a black Book a visit; Menu pill and full-screen overlay on phones; hides on scroll down. The bar slides away as you scroll down and returns as you scroll up, and a hovered pill fills from a thin horizontal slit, dark on the white pills and orange on the black one.
-- **Plumbing and heating engineers for Sheffield**: two screens: a wide rounded photo band over a three-line staggered uppercase headline with an orange tagline, a note, the asterisk and a Book a visit button, then a dark screen with a statement and the cold side and hot side lists. Smooth wheel scrolling throughout; on load the photo band opens from a slightly smaller frame and the headline lines rise while the photo drifts and the asterisk spins. As you scroll the first screen holds still: the band widens to the screen edges under a dark shade, the headline lines slide out to alternating sides, and the second screen's statement slides in over the photo.
-- **What we fix and fit**: index of seven services as giant words, each with a note, a price tag and a panoramic photo strip. The heading's two lines slide in from opposite sides with your scroll. As each service row crosses the middle of the screen its photo opens from a slit and settles from a zoom while the word darkens from grey and steps right, then the photo closes again as the row leaves.
-- **Prices we put in writing**: fixed price board of eight jobs with dotted leaders, beside a heading, a lead and a note marked with the asterisk. The heading lines slide in from opposite sides and each dotted leader draws from left to right once as its row arrives, while on wide screens the heading column stays in place as the board scrolls past.
+- **Navigation**: fixed row of outlined pills: wordmark, area select, four section links, phone and a black Book a visit; Menu pill and full-screen overlay on phones; hides on scroll down. Going down the page the bar slides off the top, coming back up it returns, and a hovered pill fills from a thin horizontal slit, dark on the white pills and orange on the black one.
+- **Plumbing and heating engineers for Sheffield**: two screens: a wide rounded photo band over a three-line staggered uppercase headline with an orange tagline, a note, the asterisk and a Book a visit button, then a dark screen with a statement and the cold side and hot side lists. Wheel scrolling glides down the whole page; at load the photo band opens from a slightly smaller frame and the headline lines rise while the photo drifts and the asterisk spins. As you scroll the first screen holds still: the band widens to the screen edges under a dark shade, the headline lines slide out to alternating sides, and the second screen's statement slides in over the photo.
+- **What we fix and fit**: index of seven services as giant words, each with a note, a price tag and a panoramic photo strip. With your scroll the heading's two lines come in from opposite edges. When a service row reaches the centre of the screen, the photo beside it opens from a slit and settles from a zoom while the word darkens from grey and steps right, then the photo closes again as the row leaves.
+- **Prices we put in writing**: fixed price board of eight jobs with dotted leaders, beside a heading, a lead and a note marked with the asterisk. Both heading lines enter from opposite edges and each dotted leader draws from left to right once as its row arrives, while on wide screens the heading column stays in place as the board scrolls past.
 - **How a visit goes**: five steps of a visit zig-zagging either side of a vertical line that fills from blue to orange. A vertical line fills downward with a blue to orange gradient as you scroll, and each step's number pill fills black and its title darkens as the fill reaches it.
 - **Recent jobs**: four recent jobs as panoramic photo cards that stack as you scroll, each with a title, three tags and a line. The four job cards stick at stepped heights and stack as you scroll, each covered card shrinking slightly and dimming as the next slides over it with its photo drifting inside the frame.
 - **Who turns up**: four engineers in tall capsule portraits on a staggered row, each with a name, two tags and a line. Each tall portrait opens from a horizontal slit while its photo settles from a zoom, once, as it scrolls into view.
@@ -63,17 +63,17 @@ No agent? Click **[Use this template](https://github.com/new?template_name=plumb
 ## Questions
 
 **Where do call-back requests go when someone presses Send request?**  
-Nowhere yet. A script stops the submit, checks that name and phone are filled, shows a thank-you line and clears the form. Connect Formspree or Netlify Forms as AGENTS.md describes, or delete the form and its script. The thank-you line promises a call within the working hour and the hours say Monday to Saturday: match both to the office.
+Nowhere for now. A script halts the submit, confirms name and phone hold something, then thanks the visitor and clears them. Wire up Formspree or Netlify Forms as AGENTS.md explains, or strip out the form and its script. Its thank-you line promises a callback within the working hour, and the hours read Monday to Saturday: match both to the office.
 
 **Can it serve as an HVAC website template?**  
 Partly. The hot side covers boilers, radiators, underfloor heating, heat pumps, flues and smart controls, but the page never mentions air conditioning or ventilation. For HVAC website design in the US, the services and the price board need rewriting for cooling work, and the pounds, VAT, Gas Safe and CP12 references need local equivalents.
 
 **Can I get a plumbing site without editing any code?**  
-Yes: [8B's AI website builder](https://8b.com/) turns a one-sentence description into a new site with its own design, not this template. Designing and restyling are free; publishing with hosting and SSL, full HTML export and AI edits in chat are on Pro at $9 a month billed yearly. It also runs inside Claude and ChatGPT through the 8B connector.
+Say in one sentence what your boiler and pipework business does and [8B's AI website builder](https://8b.com/) makes a site with its own look, not this template. Nothing is charged for designing or restyling. Pro, $9 a month billed yearly, covers AI edits in chat, full HTML export and SSL hosting. The 8B connector lets it run inside Claude and ChatGPT.
 
 ## Is it the right base?
 
-Pick it when one firm does both trades and wants the split to show: plumbing in blue, heating in orange, prices in writing and a line that answers at night. A builder who measures before pricing extensions is better served by the [home renovation](https://8b.com/templates/ashlar/) template. The motion needs no animation library: about 27 KB of code gzipped against 72 KB and three requests for the GSAP version. The weak spot: the area select rewrites one line only, while the rest keeps saying Sheffield.
+Pick it when one firm does both trades and wants the split to show: plumbing in blue, heating in orange, prices in writing and a line that answers at night. A builder who measures before pricing extensions is better served by the [home renovation](https://8b.com/templates/ashlar/) template. No animation library moves it: the gzipped code is about 27 KB, against 72 KB over three requests for a GSAP build. Its weak point is the area select, which rewrites a single line while everything else still says Sheffield.
 
 ## Before you publish
 
@@ -82,9 +82,9 @@ Pick it when one firm does both trades and wants the split to show: plumbing in 
 
 ## Tech
 
-No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 110 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 113+ (it uses color-mix(), container query units, cascade layers, small/dynamic viewport units). Without scroll-driven animations (Firefox today) the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
+No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 116 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 121+ (it uses color-mix(), container query units, :has(), cascade layers, small/dynamic viewport units). Without scroll-driven animations (Firefox today) the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
 
-A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, Lenis 1.3.4 from jsDelivr, 103 KB; its scroll motion also plays in Firefox. Use one of the two files.
+A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, Lenis 1.3.4 from jsDelivr, 102 KB; its scroll motion also plays in Firefox. Use one of the two files.
 
 ## License
 

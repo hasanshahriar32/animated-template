@@ -1,6 +1,6 @@
 # Free HTML coffee roaster website template with scroll animations and no libraries
 
-Coffee roaster website template: one free HTML file for a micro-roastery with a counter, built like a printed roast-day ticket. Cream paper, indigo ink, rust accents and round stamps frame five bean listings, a drinks board, tin refills, monthly tastings and visit details. Its scroll motion is CSS with no libraries, about 23 KB gzipped, with AGENTS.md for Claude Code.
+Coffee roaster website template for a counter-front micro-roastery, free as one HTML file and styled like a printed roast-day ticket. Cream paper, indigo ink, rust accents and round stamps surround five bean listings, a drinks board, tin refills, monthly tastings and visit details. Scroll motion is plain CSS, no libraries, about 23 KB gzipped, with AGENTS.md for Claude Code.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE) ![one HTML file: no build](https://img.shields.io/badge/one%20HTML%20file-no%20build-orange) ![dependencies: none](https://img.shields.io/badge/dependencies-none-brightgreen)
 
@@ -62,12 +62,12 @@ Yes, if the cafe also sells beans or has a roasting story. Most cafe websites st
 **Can I sell beans online with it?**  
 Not as shipped. The Add to bag buttons link to the visit section, and the 0 beside the bag icon is plain text, not a cart. Point each button at a Shopify, Stripe or Square checkout link. The Book a seat links on the tasting dates are email links with a subject per date.
 
-**Can I get a site like this without editing code?**  
-Yes, with a different tool than this file. [8B's AI website builder](https://8b.com/) designs a new site from a sentence, in its own design; designing and restyling are free. Publishing with hosting and SSL, full HTML export and AI edits in chat are on Pro at $9 a month billed yearly. It also runs inside Claude and ChatGPT.
+**What has to stay intact when I edit it?**  
+Do not touch the gate script, any id, the data-8b attributes or AGENTS.md's selectors. CSS timing by position needs five coffees, one photo each, four ticket cells for four steps; a sixth would show its photo from the start. Delete data-8b-placeholder once real values are in, before you [switch on GitHub Pages](https://8b.com/templates/github/) in your copy.
 
 ## Is it the right base?
 
-This is the right base for a small roastery or a cafe that sells its own beans and wants a warm, printed look. It is the light build: the same look and scroll behaviour with no animation library and no script from a CDN, about 23 KB of code gzipped against 69 KB for the GSAP version. Among coffee shop websites it has no real shop: Add to bag jumps to the visit section. A taproom with events fits the [taproom-and-events](https://8b.com/templates/loud-kettle/) template better.
+Pick it for a small roastery, or a cafe selling its own bags, that wants a warm look like a printed ticket. Compared with the GSAP version at 69 KB, this lighter edition looks and scrolls the same yet ships about 23 KB gzipped, free of animation libraries and CDN scripts. As coffee shop websites go, it has no working shop: Add to bag only jumps down to the visit section. For a taproom with events, the [taproom-and-events](https://8b.com/templates/loud-kettle/) template suits better.
 
 ## Before you publish
 
@@ -75,7 +75,7 @@ This is the right base for a small roastery or a cafe that sells its own beans a
 
 ## Tech
 
-No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 100 KB, no build step. Chrome and Edge 108+, Safari 15.4+, Firefox 101+ (it uses cascade layers, small/dynamic viewport units). Without scroll-driven animations (Firefox today) the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
+No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 106 KB, no build step. Chrome and Edge 108+, Safari 16+, Firefox 121+ (it uses container query units, :has(), cascade layers, small/dynamic viewport units). Without scroll-driven animations (Firefox today) the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
 
 A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, Lenis 1.3.4 from jsDelivr, 88 KB; its scroll motion also plays in Firefox. Use one of the two files.
 

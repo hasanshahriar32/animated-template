@@ -14,13 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The motion parts `motion-gate` (head: sets `data-8b-live` on `<html>` only with scroll-driven animation support and no reduced motion), `motion-kit` and `motion`, and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
-- Selectors the scripts use:
-  - `section-script:site-nav`: `.nav__tabs` `data-tab`
-  - `section-script:shop`: `.shop__row`
-  - `section-script:contact`: `.contact__status`
-  - `scene-script:packs`: `.packs__week` `.packs__seal`
-  - `scene-script:delivery`: `.delivery__runway` `.delivery__stage` `.delivery__track`
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `HALE` is 4.
 - Each section carries data-tab with the position of its header tab (1 to 5; tab 0, Hale, is the fallback before any section reaches the header); a new part needs its tab in the strip and that number.
 - The clinic photos are stacked in reverse order: the last figure (data-step 0) belongs to the first condition and is the one shown without motion, the first figure (data-step 3) to the last. Keep the data-step numbers and that order when you swap photos. Each shop button opens the panel named in its aria-controls.
@@ -38,7 +32,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 - The tab strip in the header (Hale, Repeats, Clinic, Shop, People, Visit): now #packs, #packs, #clinic, #shop, #people and #contact (the first two tabs both go to #packs); owner's target: keep as anchors.
 - Ask us to order something links under each of the four shop shelves: now #contact; owner's target: your shop enquiry page or email.
 - Send to the counter button of the repeat form: now the form has action="#order" and method="post"; section-script:contact checks the fields, shows the thank-you line and clears the form, nothing is sent; owner's target: your form handler or prescription system, over HTTPS, with a privacy notice (the form asks for name, date of birth, phone and medicines).
-- The form in `#contact` (fields `name`, `birthdate`, `phone`, `medicines`, `handover`) sends nothing; `section-script:contact` handles its submit in the page (read it before you connect a service). Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it and the script.
+- The form in `#contact` (fields `name`, `birthdate`, `phone`, `medicines`, `handover`) sends nothing. Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it.
 - The name Hale (any letter case); the favicon letter and colours in `<link rel="icon">`.
 - Photos (20, Unsplash: weekly-packs 1, walk-in-clinic 4, vaccinations 1, shop 4, bike-delivery 5, pharmacists 3, independent-since-1987 1, contact 1): `src`, no `srcset`/`sizes`, `width`/`height` to the ratio, `alt`, CREDITS.md.
 - `<title>`, meta description, og tags.

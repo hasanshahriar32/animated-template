@@ -14,17 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The motion parts `motion-gate` (head: sets `data-8b-live` on `<html>` only with scroll-driven animation support and no reduced motion), `motion-kit` and `motion`, and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
-- Selectors the scripts use:
-  - `section-script:header`: `.hd-menu` `.mn-close`
-  - `section-script:arrival`: `.op-veil`
-  - `section-script:saunas`: `.sa-row`
-  - `section-script:passes`: `.ps-pass` `data-from` `data-to`
-  - `section-script:visit`: `.vs-form` `.vs-status` `data-ok` `data-error`
-  - `scene-script:arrival`: `.op-first`
-  - `scene-script:day-light`: `.dy-hours`
-  - `scene-script:house-slats`: `.m-photo`
-  - `scene-script:passes-hours`: `.ps-board` `.ps-axis` `.ps-pass` `data-from` `data-to`
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `Water on the stones.` is 20, `A breath of heat` is 16, `rolls off the ceiling` is 21, `and the room` is 12, `goes quiet.` is 11, `Brume` is 5.
 - Each sauna row's line has two lengths: at rest it comes from the temperature's data value (value as a percent of the track, set by section-script:saunas), and while the motion plays the line runs to the row's inline --saunas-span-sa-line-clippath-to-2, which is 100 minus that value in percent. Change both, keep values between 0 and 100, and keep the visible text in step.
 - The five statement lines each carry style="--len:N", the number of characters with spaces and punctuation, which sets the font size so the line fits the width. Change N when you change a line.

@@ -14,14 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The motion parts `motion-gate` (head: sets `data-8b-live` on `<html>` only with scroll-driven animation support and no reduced motion), `motion-kit` and `motion`, and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
-- Selectors the scripts use:
-  - `section-script:nav`: `.nav__menu` `.menu__close`
-  - `section-script:opening`: `.op__s1`
-  - `section-script:contact`: `.ct__form` `.ct__done`
-  - `scene-script:opening`: `.op__s2` `.op__sky` `.op__frame`
-  - `scene-script:arc`: `.arc__graph` `.arc__line` `.arc__sun` `.arc__phase`
-  - `scene-script:coaches`: `.co__stage` `.co__track` `.co__card`
+- The parts `tokens`, `base`, `system`, `layers`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `Rewind` is 6, `Highkick` is 8.
 - The wordmark in the footer and the word "Rewind" are sized from an inline --len on the element (8 and 6, the number of characters); set it to the length of your own word so it keeps filling the width.
 - The stickers, the striped suns, the curve and the sun in the arc section are inline SVG and CSS shapes, not images: recolour them through the colour variables. The arc curve is one SVG path that the sun follows, so a new curve must be a single path.
@@ -38,7 +31,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 - Phone and email links in the contact section and footer: now a tel: link and a mailto: link to the demo values; owner's target: your studio's phone as tel:+44... and your email.
 - Instagram and TikTok links in the footer: now the instagram.com and tiktok.com home pages; owner's target: your profile addresses.
 - Book my free class button in the contact form: now validates the form, shows a thank-you line and resets it; nothing is sent; owner's target: a form service (Formspree, Netlify Forms) or your booking system.
-- The form in `#contact` (fields `name`, `phone`, `email`, `class`, `day`, `note`) sends nothing; `section-script:contact` handles its submit in the page (read it before you connect a service). Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it and the script.
+- The form in `#contact` (fields `name`, `phone`, `email`, `class`, `day`, `note`) sends nothing. Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it.
 - The name Highkick (any letter case); the favicon letter and colours in `<link rel="icon">`.
 - Photos (21, Unsplash: opening 3, classes 7, room 5, coaches 4, rewind 2): `src`, no `srcset`/`sizes`, `width`/`height` to the ratio, `alt`, CREDITS.md.
 - `<title>`, meta description, og tags.

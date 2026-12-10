@@ -14,16 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The motion parts `motion-gate` (head: sets `data-8b-live` on `<html>` only with scroll-driven animation support and no reduced motion), `motion-kit` and `motion`, and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
-- Selectors the scripts use:
-  - `section-script:navigation`: `.nav__toggle` `.menu__close`
-  - `section-script:visit`: `.vs__form` `.vs__status`
-  - `section-script:footer`: `.ft__news` `.ft__status`
-  - `scene-script:scissor`: `.rv__band` `.rv__track`
-  - `scene-script:oven-dial`: `.ov__item`
-  - `scene-script:deal`: `.st__fan` `.st__card`
-  - `scene-script:stickers`: `.wy__mark` `.wy__sticker`
-  - `scene-script:frame`: `.ck__frame` `.ck__fill` `.ck__card` `.ck__quote` `.ck__platter`
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `Okapi` is 5.
 - The footer wordmark "Okapi" is sized from style="--len:5", the number of characters: update it when the name changes length.
 - The reviews script clones each row once and aria-hides the clone: edit quotes in the original rows only, and keep three per row so the loop fills the ribbon.
@@ -43,7 +34,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 - Instagram and TikTok icons in the footer: now the home pages https://www.instagram.com/ and https://www.tiktok.com/; owner's target: your own profile addresses.
 - The two forms (the order form in the visit section and the email list form in the footer): now nothing is sent: a script checks the fields, shows a thank-you line and clears the form; owner's target: a form service or your own endpoint in the form action, and remove the preventDefault in the section scripts.
 - The form in `#visit` (fields `name`, `email`, `what`, `note`) sends nothing. Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it.
-- The form in `#footer` (fields `email`) sends nothing; `section-script:footer` handles its submit in the page (read it before you connect a service). Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it and the script.
+- The form in `#footer` (fields `email`) sends nothing. Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it.
 - The name Okapi Bakehouse (any letter case); the favicon letter and colours in `<link rel="icon">`.
 - Photos (22, Unsplash: opening 6, steps 4, bake-of-the-year 4, morning-shift 4, cakes-and-catering 2, gift-boxes 1, contact 1): `src`, no `srcset`/`sizes`, `width`/`height` to the ratio, `alt`, CREDITS.md.
 - `<title>`, meta description, og tags.

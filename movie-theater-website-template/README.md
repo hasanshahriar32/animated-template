@@ -1,6 +1,6 @@
 # Free HTML movie theater website template with scroll animations and no libraries
 
-Movie theater website template: one free HTML file for an independent cinema, film club or small screening venue that runs a weekly programme, a bar and a membership. It has a near-black page with white, mint and lavender tiles, film-edge perforation strips and photo windows turned in perspective. The motion is CSS with no JavaScript libraries, 26 KB gzipped.
+Movie theater website template: a free single-file HTML page for an independent cinema, film club or small screening venue with a weekly programme, a bar and a membership. The page is near-black, with white, mint and lavender tiles, film-edge perforation strips and photo windows turned in perspective. It moves through CSS alone, no JavaScript libraries, and weighs 26 KB gzipped.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE) ![one HTML file: no build](https://img.shields.io/badge/one%20HTML%20file-no%20build-orange) ![dependencies: none](https://img.shields.io/badge/dependencies-none-brightgreen)
 
@@ -27,21 +27,21 @@ Then fill in the angle brackets and give your agent this prompt:
 Read AGENTS.md, then edit index.html. Make this the site for <my cinema or club: name, screens and seat counts, this week's films with times, ticket and member prices, membership terms, bar menu and hours, programmers, address, ticketing link>. Replace films, showings, prices and photos first. Motion is CSS plus the inline kit: keep the gate script, section ids, data-8b attributes, one still per programme day and four booth frames; add no library. Set the wordmark's len to the name's length. Never invent showtimes, prices, ratings, reviews or contacts.
 ```
 
-A movie theater website template for Claude Code, Cursor or Codex goes fastest, as in any [agent-led build](https://8b.com/templates/vibe-coding/), when you supply the facts only the venue has: film titles and times, screen sizes, ticket and member prices, the bar menu and hours. The demo invents all of it, including the 12A rating, the Leith address and both programmers. Point each of the 14 showing links at its booking page. Keep one still per programme day, paired by position, and four frames in the film gate, whose steps the CSS counts.
+A movie theater website template pays off with Claude Code, Cursor or Codex, as in any [agent-led build](https://8b.com/templates/vibe-coding/), once you hand over what only the venue knows: film titles and times, screen sizes, ticket and member prices, the bar menu and hours. The demo's 12A rating, Leith address and both programmers are made up too. Aim each of the 14 showing links at its booking page. Keep one still for each programme day, paired by position, and four frames in the film gate, whose steps the CSS counts.
 
 No agent? Click **[Use this template](https://github.com/new?template_name=movie-theater-website-template&template_owner=8bsite)**, edit `index.html` on GitHub and turn on **Settings > Pages**.
 
 ## Sections and motion
 
-- **Navigation**: fixed rounded white bar: wordmark, three links, Book tickets button; hides on scroll down; phone menu overlay. Mouse-wheel scrolling is smoothed page-wide, and the nav bar slides up and away on a scroll down after the first 140px and returns on any scroll up.
-- **Waltz for an Empty Flat**: one screen: tonight's film title with three pills, a wide photo window, door and show times, credits, ticket price and Book a seat button. On load the heading block rises, the photo window opens from a smaller size and the three tiles rise one after another.
+- **Navigation**: fixed rounded white bar: wordmark, three links, Book tickets button; hides on scroll down; phone menu overlay. The wheel glides across the whole page; once you pass the first 140px the nav bar retreats upward on each scroll down and drops back as soon as you scroll up.
+- **Waltz for an Empty Flat**: one screen: tonight's film title with three pills, a wide photo window, door and show times, credits, ticket price and Book a seat button. Once the page has loaded, the heading block rises, the photo window grows open from a small size, and the three tiles come up in turn.
 - **This week at Halide**: "This week at Halide": a sticky photo screen beside six day tiles with times, titles and screen notes. The photo screen stays beside the list while each day tile turns white as it reaches the reading line and the screen wipes in that day's still from the right edge with a small swing.
 - **Still on film**: "Still on film": text about 35mm projection beside a film gate that steps four captioned frames between running sprocket columns. The section holds for about two screens of scroll while the gate steps through four frames in three moves, with a dark shutter flash and jumping sprocket columns at each move.
 - **Two rooms, one booth**: "Two rooms, one booth": two photo windows turned in perspective with a description and a row of facts each. The perforation divider slides sideways as it rises, each room photo turns from a steep angle to its resting tilt, and the fact pills rise one after another.
-- **Picked by people**: "Picked by people": two programmer tiles and six note tiles, each a film with a line from one programmer. Six note tiles start as one tilted pile and are dealt into the grid as you scroll, each straightening as it lands.
+- **Picked by people**: "Picked by people": two programmer tiles and six note tiles, each a film with a line from one programmer. Six note tiles begin stacked in a single tilted pile, then get dealt out into the grid while you scroll, each one straightening as it lands.
 - **The bar opens an hour early**: "The bar opens an hour early": two tilted bar photos and a five-line menu with sizes and prices. Both bar photos turn from a steep angle to their resting tilt, and the five menu rows rise one after another.
 - **Become a member**: "Become a member": one ticket with a benefits sheet of five points and a stub with the price that tears off along a perforation. The price stub starts joined to the sheet and is pulled away along the perforation, swinging to rest sideways on wide screens and downward on phones.
-- **Every month, whatever is on**: "Every month, whatever is on": four panels on a horizontal track, each with a tilted photo, title, when and a paragraph. The section holds while the four panels slide sideways, about two and a half screens of scroll at 1440 by 900 and a little over one on a phone, and each photo turns from a steep angle to its resting tilt as its panel arrives.
+- **Every month, whatever is on**: "Every month, whatever is on": four panels on a horizontal track, each with a tilted photo, title, when and a paragraph. The section holds while the four panels slide sideways, across a stretch of page about two and a half screens tall at 1440 by 900 and a little over one on a phone, and each photo turns from a steep angle to its resting tilt as its panel arrives.
 - **Before you come**: "Before you come": six questions as native details elements beside a heading tile with the email. The six question tiles rise one after another the first time the list comes into view.
 - **Lights up. Come and visit.**: "Lights up. Come and visit.": night photo, address, opening hours, contacts and a message form; the section brightens from dark to white. The section brightens from near-black to white as it arrives, the heading turns dark and the photo window turns square on.
 - **Footer**: dark footer: six links, address and phone, a pill row of Instagram, Letterboxd, YouTube and Newsletter, a wide wordmark, copyright with the Design: 8B credit.
@@ -61,17 +61,17 @@ No agent? Click **[Use this template](https://github.com/new?template_name=movie
 ## Questions
 
 **Is it a cinema booking website template that sells tickets?**  
-No. Nothing checks seats or takes payment. The Book tickets and Book a seat buttons scroll to the programme and the 14 showing links scroll to the visit section until you point them at your ticketing page. The visit form shows a thank-you line and sends nothing until you connect Formspree or Netlify Forms.
+No. Seats are never checked and no payment is taken. Until you link your ticketing page, the Book tickets and Book a seat buttons jump to the programme and the 14 film time links jump to the visit section. Whoever fills in the visit form sees a thank-you line, but nothing is delivered until Formspree or Netlify Forms is connected.
 
-**Can I get a site like this without editing code?**  
-Yes, in another form. [8B's AI website builder](https://8b.com/) designs a new site from a sentence about your cinema, in its own design rather than this template. Designing and restyling are free. Publishing with hosting and SSL, full HTML export and AI edits in chat are on Pro at $9 a month billed yearly. It also runs in Claude and ChatGPT.
+**Is there a way to launch a cinema site like this without touching code?**  
+Yes. Write one sentence about your cinema, and [8B's AI website builder](https://8b.com/) returns a design of its own, not this template's. Designing and restyling cost nothing. On Pro you get chat-based AI edits and hosting with SSL for publishing, plus a full HTML export, for $9 a month billed yearly. Prefer Claude or ChatGPT? The builder works inside both.
 
-**Does this version need GSAP, and what do Firefox and reduced motion show?**  
-No. The motion is CSS scroll-driven animation and a small inline script: 26 KB gzipped against 71 KB for the GSAP build. In Firefox today and with reduced motion the scroll motion and smooth wheel are off: the gate shows four frames in a column and the seasons a grid. The load-in still plays in Firefox.
+**Is GSAP needed here, and what happens to the film gate and seasons in Firefox or with reduced motion?**  
+No. A small inline script and scroll-driven CSS animation do the moving, at 26 KB gzipped versus 71 KB for the GSAP build. Firefox today and reduced motion both lose the scroll motion and smooth wheel: the film gate stacks its four frames in a column, the seasons a grid. The opening load-in animation still plays in Firefox.
 
 ## Is it the right base?
 
-Choose it when the content is a changing timetable plus a few steady offers, and you want a dark, film-edge look. It is the light build: the same look and scroll behaviour with no animation library, 26 KB gzipped against 71 KB for the GSAP version. The weak spot is the timetable: six day tiles edited by hand each week, with no listing feed, seat map or payment. A [podcast](https://8b.com/templates/gabble/) network is better served by a template built around shows.
+Pick it for a changing timetable plus a few steady offers, in a dark film-edge look. This is the lighter of the two builds, with identical styling and scrolling and no animation library; the GSAP edition weighs 71 KB gzipped, this one 26 KB. Its limit is the timetable: six day tiles edited by hand each week, with no listings feed, seat map or payment. A [podcast](https://8b.com/templates/gabble/) network is better served by a template built around shows.
 
 ## Before you publish
 
@@ -80,7 +80,7 @@ Choose it when the content is a changing timetable plus a few steady offers, and
 
 ## Tech
 
-No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 106 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 113+ (it uses color-mix(), cascade layers, small/dynamic viewport units). Without scroll-driven animations (Firefox today) the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
+No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 113 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 113+ (it uses color-mix(), container query units, cascade layers, small/dynamic viewport units). Without scroll-driven animations (Firefox today) the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
 
 A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, Lenis 1.3.4 from jsDelivr, 102 KB; its scroll motion also plays in Firefox. Use one of the two files.
 
