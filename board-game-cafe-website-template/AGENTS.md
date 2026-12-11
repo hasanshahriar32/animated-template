@@ -10,14 +10,11 @@ curl -LO https://raw.githubusercontent.com/8bsite/board-game-cafe-website-templa
 curl -LO https://raw.githubusercontent.com/8bsite/board-game-cafe-website-template/main/LICENSE
 curl -LO https://raw.githubusercontent.com/8bsite/board-game-cafe-website-template/main/CREDITS.md
 ```
-Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previews/`.
+Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews/` or `nextjs/`. `nextjs/` is the same page as a Next.js project with Tailwind CSS v4 set up, for a React app or an AI builder such as Lovable, v0 or Bolt; it has its own README.md and AGENTS.md. Work in one of the two.
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The motion parts `motion-gate` (head: sets `data-8b-live` on `<html>` only with scroll-driven animation support and no reduced motion), `motion-kit` and `motion`, and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
-- Selectors the scripts use:
-  - `section-script:navigation`: `.nav-bar` `.nav-menu` `.nav-close`
-  - `section-script:visit`: `.vs-form` `.vs-status` `data-error` `data-done`
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `Board game café` is 15, `The library` is 11, `Table guides` is 12, `The week` is 8, `The kitchen` is 11, `Private hire` is 12, `The long table` is 14, `Prototype night` is 15, `Regulars' card` is 14, `Questions` is 9, `Visit` is 5, `Quarter Turn` is 12.
 - The labels ("Board game café", "The library" and so on) are copied twice into sliced echoes by atom-script:m-echo, and carry style="--len:N", but no live CSS reads it on the labels (only rules of the removed first screen). The --len that sizes the type is on the heading "The long table" (one for the whole and one for each line) and on the footer name: update it whenever that text changes, or the line overflows or shrinks.
 - The CSS animates fixed counts by class and position: four shelf cards (lb-card--1 to lb-card--4), seven days plus the booking cell in the week (wk-day--1 to wk-day--7, each with its own path) and ten cells in the regulars' card (:nth-of-type rules). Extra items do not move in step; change the scene CSS too if you change those numbers. The game lists inside the shelves and the menu items can be changed freely.
@@ -36,7 +33,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 - Get directions link in the visit section: now a Google Maps search for the city (query=Sheffield); owner's target: a map search for your address.
 - Instagram link in the footer: now the home page https://www.instagram.com/; owner's target: your profile address.
 - Send the request button of the table form: now the form has action="#" and method="post"; section-script:visit checks it and shows a thank-you line, nothing is sent; owner's target: your form handler (Formspree, Netlify Forms or your booking system), or remove the form and keep the phone and email.
-- The form in `#visit` (fields `name`, `email`, `date`, `time`, `players`, `note`) sends nothing; `section-script:visit` handles its submit in the page (read it before you connect a service). Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it and the script.
+- The form in `#visit` (fields `name`, `email`, `date`, `time`, `players`, `note`) sends nothing. Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it.
 - The name Quarter Turn (any letter case); the favicon letter and colours in `<link rel="icon">`.
 - Photos (9, Unsplash: library 4, guides 1, kitchen 2, long-table 1, playtest 1): `src`, no `srcset`/`sizes`, `width`/`height` to the ratio, `alt`, CREDITS.md.
 - `<title>`, meta description, og tags.

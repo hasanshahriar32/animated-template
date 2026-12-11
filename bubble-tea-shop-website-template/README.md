@@ -61,10 +61,10 @@ No agent? Click **[Use this template](https://github.com/new?template_name=bubbl
 ## Questions
 
 **Does the group order form send anything?**  
-No. A script validates the required name and email and the cup count (10 to 200), then shows a line of thanks and wipes the form. With JavaScript off the browser posts it back to the page and nothing is sent. Wire up Formspree, Netlify Forms or your ordering tool first, whether [from a GitHub Pages copy](https://8b.com/templates/github/) or another host.
+No. A script validates the required name and email and the cup count (10 to 200), then shows a line of thanks and wipes the form. With JavaScript off the browser posts it back to the page and nothing is sent. Wire up Formspree, Netlify Forms or your ordering tool first, whether from a [github.io website template](https://8b.com/templates/github/) copy or another host.
 
 **How do the cups and drops behave in Firefox or with reduced motion?**  
-If the browser has no CSS scroll-driven animations (Firefox today) or the visitor picks reduced motion, the [scroll-linked motion](https://8b.com/templates/animated/) and the smooth wheel switch off; cups, chips, bubbles and bumps stay put and drops turns into an ordinary block. Build cards still stick and stack, the nav bar still hides, button fills still run; Firefox also plays the opening load-in.
+If the browser has no CSS scroll-driven animations (Firefox today) or the visitor picks reduced motion, the scroll-linked [website animation](https://8b.com/templates/animated/) for a bubble tea bar and the smooth wheel switch off; cups, chips, bubbles and bumps stay put and drops turns into an ordinary block. Build cards still stick and stack, the nav bar still hides, button fills still run; Firefox also plays the opening load-in.
 
 **Can my tea bar get a site like this with no code to edit?**  
 Yes, using [8B's AI website builder](https://8b.com/). Say what the shop does in a sentence and the engine builds a fresh site in its own style, never this template. Restyling and designing are free. Pro ($9 a month billed yearly) adds hosting with SSL for publishing, plus HTML export and AI edits in chat. Claude and ChatGPT run it too.
@@ -77,6 +77,15 @@ Pick this when a drinks business sells from a short signature menu and wants per
 
 - Replace what is marked `data-8b-placeholder` (social preview image, favicon, phone, email, map, form, social) and the invented demo facts; [AGENTS.md](AGENTS.md) lists them.
 - The form sends nothing yet: connect it to Formspree or Netlify Forms, or remove it.
+
+## Next.js version
+
+The same page as a Next.js 16 project (React 19, TypeScript, Tailwind CSS v4 set up, static export) is in [`nextjs/`](nextjs/), with its own README.md and AGENTS.md:
+
+```bash
+npx degit 8bsite/bubble-tea-shop-website-template/nextjs my-site
+cd my-site && npm install && npm run dev
+```
 
 ## Tech
 

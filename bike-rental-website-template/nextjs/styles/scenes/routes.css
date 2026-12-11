@@ -1,0 +1,26 @@
+/* scene:routes: from the HTML version's <style data-8b-part="scene:routes"> block */
+@layer template.scenes {
+@media (prefers-reduced-motion: no-preference) {
+  [data-8b-live] #routes .routes__track { height: calc(100svh + var(--routes-run, 0px)); }
+  [data-8b-live] #routes .routes__stage { position: sticky; top: 0; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); height: 100svh; padding-top: clamp(96px, 13svh, 120px); padding-bottom: clamp(24px, 5svh, 48px); overflow: hidden; }
+  [data-8b-live] #routes .routes__row { display: flex; gap: clamp(20px, 3vw, 40px); width: max-content; }
+  [data-8b-live] #routes .routes__panel { width: min(62vw, 1000px); grid-template-rows: minmax(0, 1fr) auto; }
+  [data-8b-live] #routes .routes__photo { aspect-ratio: auto; height: 100%; }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 760px) {
+  [data-8b-live] #routes .routes__stage { padding-top: 84px; }
+  [data-8b-live] #routes .routes__panel { width: 84vw; }
+  [data-8b-live] #routes .routes__text .m-text { font-size: 15px; line-height: 1.4; }
+}
+}
+@layer template.scenes {
+[data-8b-live] #routes .routes__track { view-timeline: --routes-t1 block; view-timeline-inset: 0; }
+[data-8b-live] #routes .routes__row, [data-8b-live] #routes .routes__fill, [data-8b-live] #routes .routes__wheel { animation-timeline: --routes-t1; animation-range: cover 100vh cover calc(100% - 100vh); animation-timing-function: linear; animation-fill-mode: both; transform: none; }
+[data-8b-live] #routes .routes__fill { animation-name: routes-span-routes-fill-scale; }
+[data-8b-live] #routes .routes__row { animation-name: routes-div-routes-row-translate; }
+[data-8b-live] #routes .routes__wheel { animation-name: routes-span-routes-wheel-translate, routes-span-routes-wheel-rotate; }
+@keyframes routes-div-routes-row-translate { 0% { translate: 0px 0px; } 100% { translate: calc(var(--routes-run, 0px) * -1) 0px; } }
+@keyframes routes-span-routes-fill-scale { 0% { scale: 0 1; } 100% { scale: 1; } }
+@keyframes routes-span-routes-wheel-translate { 0% { translate: 0px 0px; } 100% { translate: var(--routes-roll, 0px) 0px; } }
+@keyframes routes-span-routes-wheel-rotate { 0% { rotate: 0deg; } 100% { rotate: var(--routes-turn, 0deg); } }
+}

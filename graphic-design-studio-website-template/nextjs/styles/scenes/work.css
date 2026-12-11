@@ -1,0 +1,17 @@
+/* scene:work: from the HTML version's <style data-8b-part="scene:work"> block */
+@layer template.scenes {
+@property --work-x { syntax: "<number>"; inherits: true; initial-value: 0; }
+[data-8b-live] #work .m-text-2 { --register-y: .04em; --register-x: .045em; }
+[data-8b-live] #work { --work-run: 0; --work-w: 1; }
+[data-8b-live] #work .work-pin-room { view-timeline: --work-t1 block; view-timeline-inset: 0; }
+[data-8b-live] #work .work-pin-room > .work-pin-room-space { height: calc(var(--work-run) * 1px); }
+[data-8b-live] #work .work__pin { position: sticky; top: 0%; }
+[data-8b-live] #work .work__track { animation-name: work-run; animation-timeline: --work-t1; animation-range: cover 100vh cover calc(100vh + max(1px, var(--work-run) * 1px)); animation-timing-function: linear; animation-fill-mode: both; translate: calc(var(--work-x) * 1px) 0; }
+[data-8b-live] #work .work__plate {
+  --work-d: calc((var(--work-c, 0) + var(--work-x) - var(--work-w) / 2) / var(--work-w));
+  --work-off: min(.8, max(0, max(var(--work-d), -1 * var(--work-d)) - .14));
+  transform: none;
+  translate: var(--8b-keep, calc(14px + clamp(-1, var(--work-d) * 1000000, 1) * var(--work-off) * 32%) calc(14px + var(--work-off) * 20%));
+}
+@keyframes work-run { 0% { --work-x: 0; } 100% { --work-x: calc(-1 * var(--work-run)); } }
+}

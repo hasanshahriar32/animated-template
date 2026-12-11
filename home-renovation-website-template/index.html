@@ -231,6 +231,11 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 }
 </style>
+<style data-8b-part="8b-style">
+@property --i { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --n { syntax: '<number>'; inherits: true; initial-value: 0; }
+@layer base { [data-8b-items] > * { --i: calc(sibling-index() - 1); --n: sibling-count(); } }
+</style>
 <style data-8b-part="system">
 @layer atoms {
 .m-text { font-family: var(--font-1); font-size: 17px; font-weight: 400; line-height: 1.55; letter-spacing: 0; text-transform: none; font-style: normal; }
@@ -277,7 +282,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 <style data-8b-part="section:nav">
 @layer sections {
 #nav { position: fixed; inset: 0 0 auto; z-index: 50; pointer-events: none; transition: transform 0.5s cubic-bezier(0.3, 0.7, 0.2, 1); }
-#nav.is-hidden { transform: translateY(calc(-100% - 20px)); }
+:root #nav:where(#nav[data-8b-hidden]) { transform: translateY(calc(-100% - 20px)); }
 #nav .nv-bar { pointer-events: auto; position: relative; z-index: 1; display: flex; align-items: center; gap: 22px; width: min(820px, calc(100% - 32px)); margin: 14px auto 0; padding: 7px 7px 7px 14px; }
 #nav .nv-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
 #nav .nv-mark { display: grid; grid-template-columns: repeat(2, 14px); gap: 2px; }
@@ -292,14 +297,18 @@ button, input, select, textarea { font: inherit; color: inherit; }
 #nav .nv-overlay ul { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
 #nav .nv-overlay li a { font-size: 34px; letter-spacing: -0.03em; }
 #nav .nv-close { position: absolute; top: 22px; right: 24px; }
-#nav .nv-corner { padding: 5px 9px 3px; background: var(--color-7); border: 1px solid color-mix(in srgb, var(--color-2) 20%, transparent); border-radius: var(--radius-1); box-shadow: var(--shadow-1); }
 @media (max-width: 1180px) { #nav .nv-corner { display: none; } }
 @media (max-width: 860px) {
   #nav .nv-links, #nav .nv-cta { display: none; }
   #nav .nv-menu { display: inline-grid; }
   #nav .nv-bar { margin-top: 10px; width: calc(100% - 20px); }
 }
+#nav .nv-corner { padding: 5px 9px 3px; background: var(--color-7); border: 1px solid color-mix(in srgb, var(--color-2) 20%, transparent); border-radius: var(--radius-1); box-shadow: var(--shadow-1); }
 }
+@layer sections {
+#nav #nv-overlay[popover]:not(:popover-open) { display: none; }
+}
+@layer base { #nav :where(#nv-overlay[popover]) { position: static; inset: auto; margin: 0; border: 0; padding: 0; width: auto; height: auto; max-width: none; max-height: none; overflow: visible; color: inherit; background-color: transparent; } }
 </style>
 <style data-8b-part="section:opening">
 @layer sections {
@@ -331,16 +340,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
 #opening .op-plan path { stroke-dasharray: 1; stroke-dashoffset: 0; }
 #opening .op-sheet h2 { margin-bottom: 14px; }
 #opening .op-sheet .m-note { margin-top: 16px; color: var(--color-8); }
-@media (prefers-reduced-motion: no-preference) {
-  #opening .op-line { animation: op-rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
-  #opening .op-line + .op-line { animation-delay: 0.08s; }
-  #opening .op-note { animation: op-write 0.75s 0.35s ease-out backwards; }
-  #opening .op-actions { animation: op-rise 0.8s 0.18s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
-  #opening .op-print { animation: op-lift 1s 0.06s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
-}
 @keyframes op-rise { from { transform: translateY(0.4em); } }
 @keyframes op-lift { from { transform: translateY(56px); } }
 @keyframes op-write { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes op-sweep { from { transform: skewX(-16deg) translateX(0); } to { transform: skewX(-16deg) translateX(min(48vw, 560px)); } }
 @media (max-width: 1180px) { #opening .op-note { width: auto; white-space: nowrap; } #opening .op-note--a { right: auto; left: 0.2em; top: -1.6em; } #opening .op-note--b { left: auto; right: 0; bottom: -1.7em; } }
 @media (max-width: 860px) {
   #opening { --op-top: max(44svh, 340px); --op-side: 12px; }
@@ -355,6 +358,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 /* Flicker fix (2026-10-29, checked on the user's phone): the parts the intro and the opening scene move hold their own layers from load on, and the scene keeps 3D transforms at its ends, so neither the end of the intro nor the return to the top repaints the first screen. */
 #opening .op-photo, #opening .op-grid, #opening .op-sheet { will-change: transform; } #opening .op-dim { will-change: opacity; }
+/* The first screen as reworked (2026-10): the sheet over the photo, the photo's frame open. */
 #opening .op-second { margin-top: -100svh; }
 #opening .op-frame { --op-k: 0; }
 #opening .op-photo { transform: translateX(5%) scale(1.5); }
@@ -364,18 +368,6 @@ button, input, select, textarea { font: inherit; color: inherit; }
 @media (max-width: 860px) {
   #opening .op-actions { margin-top: 18px; }
 }
-@media (prefers-reduced-motion: no-preference) {
-  #opening .op-print { animation: rw-fade .9s ease backwards; }
-  #opening .op-sheet { animation: rw-drop .8s .2s cubic-bezier(.2, .7, .2, 1) backwards; }
-  #opening .op-plan path { animation: rw-draw .7s ease-out backwards; animation-delay: calc(.6s + var(--i, 0) * .06s); }
-  #opening .op-plan path:nth-child(2) { --i: 1; } #opening .op-plan path:nth-child(3) { --i: 2; }
-  #opening .op-plan path:nth-child(4) { --i: 3; } #opening .op-plan path:nth-child(5) { --i: 4; }
-  #opening .op-plan path:nth-child(6) { --i: 5; } #opening .op-plan path:nth-child(7) { --i: 6; }
-  #opening .op-plan path:nth-child(8) { --i: 7; }
-}
-@keyframes rw-fade { from { opacity: 0; } }
-@keyframes rw-drop { from { transform: translateY(-24px) rotate(2.5deg); opacity: 0; } }
-@keyframes rw-draw { from { stroke-dashoffset: 1; } }
 }
 </style>
 <style data-8b-part="section:method">
@@ -394,7 +386,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 #method .mt-steps { margin: 0; padding: 4svh 0 18svh; list-style: none; }
 #method .mt-step { min-height: 60svh; padding: 26px 0 40px; border-top: 1px solid color-mix(in srgb, var(--color-2) 25%, transparent); }
 #method .mt-num { display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 18px; border: 2px solid var(--color-3); color: var(--color-3); font-weight: 600; font-size: 18px; transition: background-color 0.4s, color 0.4s; }
-#method .mt-step.is-active .mt-num { background: var(--color-3); color: var(--color-7); }
+:root #method .mt-step:where(:has(> .method-mark-1):has(> .method-mark-1.is-in):not(:has(> .method-mark-2.is-in)), :has(> .method-mark-3):has(> .method-mark-3.is-in):not(:has(> .method-mark-4.is-in)), :has(> .method-mark-5):has(> .method-mark-5.is-in):not(:has(> .method-mark-6.is-in)), :has(> .method-mark-7):has(> .method-mark-7.is-in):not(:has(> .method-mark-8.is-in))) .mt-num { background: var(--color-3); color: var(--color-7); }
 #method .mt-step h3 { margin-bottom: 12px; }
 #method .mt-step .m-text { max-width: 30em; }
 #method .mt-step .m-note { margin-top: 14px; color: var(--color-8); }
@@ -453,7 +445,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 #pricing .pr-sheets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 0; padding: 0; list-style: none; }
 #pricing .pr-sheet { display: flex; flex-direction: column; gap: 18px; padding: 28px 26px 26px; border-radius: var(--radius-1); box-shadow: var(--shadow-1); }
 #pricing .pr-sheet:nth-child(3n + 1) { background: var(--color-6); color: var(--color-2); transform: rotate(-1.2deg); }
-#pricing .pr-sheet:nth-child(3n + 2) { background: var(--color-5); color: var(--color-7); transform: rotate(0.8deg) translateY(18px); }
+#pricing .pr-sheet:nth-child(3n + 2) { background: var(--color-5); color: var(--color-7); transform: rotate(0.8deg) translateY(18px); --snap-y: 18px; }
 #pricing .pr-sheet:nth-child(3n + 3) { background: var(--color-3); color: var(--color-7); transform: rotate(-0.5deg); }
 #pricing .pr-price { font-size: clamp(40px, 4.4vw, 58px); font-weight: 500; letter-spacing: -0.04em; line-height: 1; }
 #pricing .pr-price small { display: block; margin-top: 6px; font-size: 15px; font-weight: 500; letter-spacing: 0; }
@@ -464,7 +456,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 @media (max-width: 960px) {
   #pricing .pr-sheets { grid-template-columns: 1fr; gap: 22px; width: calc(100% - 32px); }
   #pricing .pr-head, #pricing .pr-foot { width: calc(100% - 32px); }
-  #pricing .pr-sheet:nth-child(3n + 2) { transform: rotate(0.8deg); }
+  #pricing .pr-sheet:nth-child(3n + 2) { transform: rotate(0.8deg); --snap-y: 0px; }
 }
 }
 </style>
@@ -583,15 +575,15 @@ button, input, select, textarea { font: inherit; color: inherit; }
 #reviews .rv-slips { display: grid; grid-template-columns: 1.1fr 0.9fr 1fr; gap: 36px; align-items: start; margin-top: 0; padding: 0; list-style: none; }
 #reviews .rv-slip { position: relative; padding: 30px 28px 24px; }
 #reviews .rv-slip:nth-child(3n + 1) { transform: rotate(-1.6deg); }
-#reviews .rv-slip:nth-child(3n + 2) { transform: rotate(1.2deg) translateY(40px); }
-#reviews .rv-slip:nth-child(3n + 3) { transform: rotate(-0.6deg) translateY(-10px); }
+#reviews .rv-slip:nth-child(3n + 2) { transform: rotate(1.2deg) translateY(40px); --snap-y: 40px; }
+#reviews .rv-slip:nth-child(3n + 3) { transform: rotate(-0.6deg) translateY(-10px); --snap-y: -10px; }
 #reviews .rv-slip::before { content: ""; position: absolute; top: -11px; left: 28px; width: 74px; height: 22px; background: color-mix(in srgb, var(--color-3) 30%, transparent); transform: rotate(-4deg); }
 #reviews blockquote p { font-size: 21px; line-height: 1.35; letter-spacing: -0.01em; }
 #reviews figcaption { margin-top: 18px; color: var(--color-8); }
 @media (max-width: 860px) {
   #reviews .rv-head, #reviews .rv-slips { width: calc(100% - 32px); }
   #reviews .rv-slips { grid-template-columns: 1fr; gap: 30px; }
-  #reviews .rv-slip:nth-child(3n + 2), #reviews .rv-slip:nth-child(3n + 3) { transform: rotate(1deg); }
+  #reviews .rv-slip:nth-child(3n + 2), #reviews .rv-slip:nth-child(3n + 3) { transform: rotate(1deg); --snap-y: 0px; }
 }
 }
 </style>
@@ -630,7 +622,6 @@ button, input, select, textarea { font: inherit; color: inherit; }
 #contact .ct-rule { grid-column: 1 / -1; height: 2px; background: color-mix(in srgb, var(--color-2) 40%, transparent); transform-origin: 0 50%; }
 #contact .ct-send { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; }
 #contact .ct-send .m-note { color: var(--color-8); }
-#contact .ct-status { grid-column: 1 / -1; color: var(--color-3); font-weight: 500; }
 #contact .ct-side { display: grid; align-content: start; gap: 28px; }
 #contact .ct-photo { position: relative; }
 #contact .ct-photo .m-duo { aspect-ratio: 5 / 4; border: 6px solid var(--color-7); box-shadow: var(--shadow-1); }
@@ -668,85 +659,99 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 }
 </style>
-<style data-8b-part="motion">
+<style data-8b-part="motion" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] { --ease-power2-inout: linear(0, 0.0001, 0.0005, 0.0017, 0.004, 0.0078, 0.0135, 0.0214, 0.032, 0.0456, 0.0625, 0.0832, 0.108, 0.1373, 0.1715, 0.2109, 0.256, 0.3071, 0.3645, 0.4287, 0.5, 0.5713, 0.6355, 0.6929, 0.744, 0.7891, 0.8285, 0.8627, 0.892, 0.9168, 0.9375, 0.9544, 0.968, 0.9786, 0.9865, 0.9922, 0.996, 0.9983, 0.9995, 0.9999, 1); }
-[data-8b-live] [data-8b-motion~="pencil"] { animation-name: motion-pencil-clippath; animation-duration: 0.9s; animation-delay: 0s; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; animation-play-state: paused; }
-[data-8b-live] [data-8b-motion~="pencil"].is-in { animation-play-state: running; }
-[data-8b-live] [data-8b-motion~="snap"] { animation-name: motion-snap-drop; animation-duration: 0.75s; animation-delay: var(--motion-snap-delay, calc(mod(var(--i, 0), 3) * 0.08s)); animation-timing-function: linear(0, 0.1159, 0.2239, 0.3241, 0.4168, 0.5023, 0.581, 0.6529, 0.7184, 0.7778, 0.8313, 0.8791, 0.9216, 0.959, 0.9916, 1.0195, 1.0432, 1.0628, 1.0787, 1.091, 1.1, 1.106, 1.1094, 1.1102, 1.1088, 1.1055, 1.1004, 1.094, 1.0864, 1.0779, 1.0688, 1.0592, 1.0496, 1.0401, 1.0311, 1.0227, 1.0152, 1.0089, 1.0042, 1.0011, 1); animation-fill-mode: both; animation-play-state: paused; }
-[data-8b-live] [data-8b-motion~="snap"].is-in { animation-play-state: running; }
-[data-8b-live] [data-8b-motion~="rule"] { animation-name: motion-rule-scale; animation-duration: 0.8s; animation-delay: 0s; animation-timing-function: var(--ease-power2-inout); animation-fill-mode: both; animation-play-state: paused; transform: none; }
-[data-8b-live] [data-8b-motion~="rule"].is-in { animation-play-state: running; }
+html { --ease-power2-inout: linear(0 0%, 0 2%, 0.0003 4%, 0.0009 6%, 0.002 8%, 0.004 10%, 0.0069 12%, 0.011 14%, 0.0164 16%, 0.0233 18%, 0.032 20%, 0.0426 22%, 0.0553 24%, 0.0703 26%, 0.0878 28%, 0.108 30%, 0.1311 32%, 0.1572 34%, 0.1866 36%, 0.2195 38%, 0.256 40%, 0.2964 42%, 0.3407 44%, 0.3893 46%, 0.4424 48%, 0.5 50%, 0.5576 52%, 0.6107 54%, 0.6593 56%, 0.7036 58%, 0.744 60%, 0.7805 62%, 0.8134 64%, 0.8428 66%, 0.8689 68%, 0.892 70%, 0.9122 72%, 0.9297 74%, 0.9447 76%, 0.9574 78%, 0.968 80%, 0.9767 82%, 0.9836 84%, 0.989 86%, 0.9931 88%, 0.996 90%, 0.998 92%, 0.9991 94%, 0.9997 96%, 1 98%, 1 100%); }
+[data-8b-motion~="pencil"] { animation-name: motion-pencil-clippath; animation-duration: 0.9s; animation-delay: 0s; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; animation-play-state: paused; }
+[data-8b-motion~="pencil"].is-in { animation-play-state: running; }
+[data-8b-motion~="rule"] { animation-name: motion-rule-scale; animation-duration: 0.8s; animation-delay: 0s; animation-timing-function: var(--ease-power2-inout); animation-fill-mode: both; animation-play-state: paused; transform: none; }
+[data-8b-motion~="rule"].is-in { animation-play-state: running; }
 @keyframes motion-pencil-clippath { 0% { clip-path: inset(0% 100% 0% 0%); } 99.998% { clip-path: inset(0%); } 100% { clip-path: none; } }
-@keyframes motion-snap-drop { 0% { translate: 0 -24px; rotate: 4deg; opacity: 0; visibility: hidden; } 100% { translate: 0 0; rotate: 0deg; opacity: 1; } }
 @keyframes motion-rule-scale { 0% { scale: 0 1; } 100% { scale: 1; } }
+[data-8b-motion~="snap"] { animation-name: motion-snap; animation-duration: 0.75s; animation-delay: calc(mod(var(--snap-n, var(--i)), 3) * 0.08s); animation-timing-function: linear(0 0%, 0.0782 1.67%, 0.1528 3.33%, 0.2239 5%, 0.2915 6.67%, 0.3558 8.33%, 0.4168 10%, 0.4746 11.67%, 0.5293 13.33%, 0.581 15%, 0.6296 16.67%, 0.6754 18.33%, 0.7184 20%, 0.7586 21.67%, 0.7962 23.33%, 0.8313 25%, 0.8638 26.67%, 0.8939 28.33%, 0.9216 30%, 0.9471 31.67%, 0.9704 33.33%, 0.9916 35%, 1.0107 36.67%, 1.0279 38.33%, 1.0432 40%, 1.0567 41.67%, 1.0685 43.33%, 1.0787 45%, 1.0872 46.67%, 1.0943 48.33%, 1.1 50%, 1.1043 51.67%, 1.1074 53.33%, 1.1094 55%, 1.1102 56.67%, 1.11 58.33%, 1.1088 60%, 1.1068 61.67%, 1.104 63.33%, 1.1004 65%, 1.0963 66.67%, 1.0916 68.33%, 1.0864 70%, 1.0808 71.67%, 1.0749 73.33%, 1.0688 75%, 1.0624 76.67%, 1.056 78.33%, 1.0496 80%, 1.0432 81.67%, 1.037 83.33%, 1.0311 85%, 1.0254 86.67%, 1.0201 88.33%, 1.0152 90%, 1.0109 91.67%, 1.0072 93.33%, 1.0042 95%, 1.0019 96.67%, 1.0005 98.33%, 1 100%); animation-fill-mode: both; animation-play-state: paused; }
+[data-8b-motion~="snap"].is-in { animation-play-state: running; }
+@keyframes motion-snap { 0% { translate: 0 calc(-24px - var(--snap-y, 0px)); rotate: 4deg; opacity: 0; visibility: hidden; } 100% { translate: 0 0; rotate: 0deg; opacity: 1; visibility: visible; } }
+[data-8b-motion~="mark"] { display: block; position: absolute; inset-inline-start: 0; width: 0; height: 0; pointer-events: none; }
+}
 }
 </style>
-<style data-8b-part="scene:opening">
+<style data-8b-part="scene:method" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] #opening .op-beam { animation: opening-sweep 6s ease-in-out infinite alternate; }
-[data-8b-live] #opening .op-stage.is-off .op-beam { animation-play-state: paused; }
-@keyframes opening-sweep { from { transform: skewX(-16deg) translateX(0); } to { transform: skewX(-16deg) translateX(min(48vw, 560px)); } }
-}
-</style>
-<style data-8b-part="scene:method">
-@layer scenes {
-[data-8b-live] { --ease-power2-inout: linear(0, 0.0001, 0.0005, 0.0017, 0.004, 0.0078, 0.0135, 0.0214, 0.032, 0.0456, 0.0625, 0.0832, 0.108, 0.1373, 0.1715, 0.2109, 0.256, 0.3071, 0.3645, 0.4287, 0.5, 0.5713, 0.6355, 0.6929, 0.744, 0.7891, 0.8285, 0.8627, 0.892, 0.9168, 0.9375, 0.9544, 0.968, 0.9786, 0.9865, 0.9922, 0.996, 0.9983, 0.9995, 0.9999, 1); }
-[data-8b-live] #method { timeline-scope: --method-t1; }
-[data-8b-live] #method .mt-steps { view-timeline: --method-t1 block; view-timeline-inset: 0; }
-[data-8b-live] #method .mt-sheet { animation-name: method-div-mt-sheet-scale, method-div-mt-sheet-translate; animation-timeline: --method-t1; animation-range: cover 28vh cover calc(100% - 62vh); animation-timing-function: var(--ease-power2-inout); animation-fill-mode: both; transform: none; }
+#method :has(> .method-mark-1) { position: relative; }
+#method :has(> .method-mark-3) { position: relative; }
+#method :has(> .method-mark-5) { position: relative; }
+#method :has(> .method-mark-7) { position: relative; }
+html { --ease-power2-inout: linear(0 0%, 0 2%, 0.0003 4%, 0.0009 6%, 0.002 8%, 0.004 10%, 0.0069 12%, 0.011 14%, 0.0164 16%, 0.0233 18%, 0.032 20%, 0.0426 22%, 0.0553 24%, 0.0703 26%, 0.0878 28%, 0.108 30%, 0.1311 32%, 0.1572 34%, 0.1866 36%, 0.2195 38%, 0.256 40%, 0.2964 42%, 0.3407 44%, 0.3893 46%, 0.4424 48%, 0.5 50%, 0.5576 52%, 0.6107 54%, 0.6593 56%, 0.7036 58%, 0.744 60%, 0.7805 62%, 0.8134 64%, 0.8428 66%, 0.8689 68%, 0.892 70%, 0.9122 72%, 0.9297 74%, 0.9447 76%, 0.9574 78%, 0.968 80%, 0.9767 82%, 0.9836 84%, 0.989 86%, 0.9931 88%, 0.996 90%, 0.998 92%, 0.9991 94%, 0.9997 96%, 1 98%, 1 100%); }
+#method { timeline-scope: --method-t1; }
+#method .mt-steps { view-timeline: --method-t1 block; view-timeline-inset: 0; }
+#method .mt-sheet { animation-name: method-div-mt-sheet-scale, method-div-mt-sheet-translate; animation-timeline: --method-t1; animation-range: cover 28vh cover calc(100% - 62vh); animation-timing-function: var(--ease-power2-inout); animation-fill-mode: both; transform: none; }
 @keyframes method-div-mt-sheet-scale { 0% { scale: 1; } 9.8039% { scale: 2; } 22.549% { scale: 2; } 32.3529% { scale: 2; } 45.098% { scale: 2; } 54.902% { scale: 2; } 67.6471% { scale: 2; } 77.451% { scale: 2; } 90.1961% { scale: 2; } 100% { scale: 1; } }
 @keyframes method-div-mt-sheet-translate { 0% { translate: 0px 0px; } 9.8039% { translate: 0px 0px; } 22.549% { translate: 0px 0px; } 32.3529% { translate: -100% 0px; } 45.098% { translate: -100% 0px; } 54.902% { translate: 0px -100%; } 67.6471% { translate: 0px -100%; } 77.451% { translate: -100% -100%; } 90.1961% { translate: -100% -100%; } 100% { translate: 0px 0px; } }
 }
+}
 </style>
-<style data-8b-part="scene:rooms">
+<style data-8b-part="scene:rooms" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@property --rooms-p { syntax: '<number>'; inherits: false; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-@property --rooms-left { syntax: "<number>"; inherits: true; initial-value: 0; }
-[data-8b-live] #rooms .rm-plan { view-timeline: --rooms-plan block; view-timeline-inset: 0; animation-name: rooms-gather; animation-timeline: --rooms-plan; animation-range: cover 15vh cover calc(50% - 5vh); animation-timing-function: linear(0, 0.0013, 0.005, 0.0112, 0.02, 0.0313, 0.045, 0.0612, 0.08, 0.1013, 0.125, 0.1513, 0.18, 0.2113, 0.245, 0.2813, 0.32, 0.3612, 0.405, 0.4512, 0.5, 0.5488, 0.595, 0.6387, 0.68, 0.7188, 0.755, 0.7888, 0.82, 0.8488, 0.875, 0.8988, 0.92, 0.9387, 0.955, 0.9688, 0.98, 0.9888, 0.995, 0.9988, 1); animation-fill-mode: both; }
-[data-8b-live] #rooms .rm-room { translate: round(calc(var(--rooms-left) * var(--rooms-dx, 0) * 24px), 24px) round(calc(var(--rooms-left) * var(--rooms-dy, 0) * 24px), 24px); }
+@keyframes rooms-gather { from { --rooms-p: 0; } to { --rooms-p: 1; } }
+#rooms .rm-plan { view-timeline: --rooms-plan block; }
+#rooms .rm-plan > .rm-room { --rooms-dx: var(--dx, 0); --rooms-dy: var(--dy, 0); animation-name: rooms-gather; animation-duration: auto; animation-timing-function: linear(0 0%, 0.0008 2%, 0.0032 4%, 0.0072 6%, 0.0128 8%, 0.02 10%, 0.0288 12%, 0.0392 14%, 0.0512 16%, 0.0648 18%, 0.08 20%, 0.0968 22%, 0.1152 24%, 0.1352 26%, 0.1568 28%, 0.18 30%, 0.2048 32%, 0.2312 34%, 0.2592 36%, 0.2888 38%, 0.32 40%, 0.3528 42%, 0.3872 44%, 0.4232 46%, 0.4608 48%, 0.5 50%, 0.5392 52%, 0.5768 54%, 0.6128 56%, 0.6472 58%, 0.68 60%, 0.7112 62%, 0.7408 64%, 0.7688 66%, 0.7952 68%, 0.82 70%, 0.8432 72%, 0.8648 74%, 0.8848 76%, 0.9032 78%, 0.92 80%, 0.9352 82%, 0.9488 84%, 0.9608 86%, 0.9712 88%, 0.98 90%, 0.9872 92%, 0.9928 94%, 0.9968 96%, 0.9992 98%, 1 100%); animation-fill-mode: both; animation-timeline: --rooms-plan; animation-range: cover 15vh cover calc(50% - 5vh); translate: calc(round(var(--rooms-dx) * (1 - var(--rooms-p))) * var(--space-1)) calc(round(var(--rooms-dy) * (1 - var(--rooms-p))) * var(--space-1)); }
 @media (max-width: 860px) {
-  [data-8b-live] #rooms .rm-room { translate: round(calc(var(--rooms-left) * (mod(var(--i, 0), 2) * 2 - 1) * 24px), 24px) round(calc(var(--rooms-left) * var(--i, 0) * 24px), 24px); }
+  #rooms .rm-plan > .rm-room { --rooms-dx: calc(mod(var(--i), 2) * 2 - 1); --rooms-dy: var(--i); }
 }
-@keyframes rooms-gather { from { --rooms-left: 1; } to { --rooms-left: 0; } }
+}
 }
 </style>
-<style data-8b-part="scene:projects">
+<style data-8b-part="scene:projects" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] #projects .pj-cap, [data-8b-live] #projects .pj-card img, [data-8b-live] #projects .pj-card .m-duo__tone { animation-timing-function: linear; animation-fill-mode: both; }
-[data-8b-live] #projects .pj-cap { animation-name: projects-cap; }
-[data-8b-live] #projects .pj-card img { animation-name: projects-photo; }
-[data-8b-live] #projects .pj-card .m-duo__tone { animation-name: projects-tone; }
+@keyframes projects-travel { from { translate: 0 0; } to { translate: calc(100vw - 100%) 0; } }
+@keyframes projects-tone { from { opacity: 1; } to { opacity: 0; } }
+@keyframes projects-develop { from { filter: grayscale(1) contrast(1.2); } to { filter: grayscale(0) contrast(1); } }
+@keyframes projects-caption { from { translate: 0 36px; } to { translate: 0 0; } }
+@keyframes projects-tone-first { from { opacity: 0.958333; } to { opacity: 0; } }
+@keyframes projects-develop-first { from { filter: grayscale(0.958333) contrast(1.191667); } to { filter: grayscale(0) contrast(1); } }
+@keyframes projects-caption-first { from { translate: 0 34.5px; } to { translate: 0 0; } }
+#projects .pj-card > .m-duo-2 > .m-duo__tone { animation-name: projects-tone; }
+#projects .pj-card > .m-duo-2 > img { animation-name: projects-develop; }
+#projects .pj-card > .pj-cap { animation-name: projects-caption; }
+#projects .pj-card > .m-duo-2 > .m-duo__tone, #projects .pj-card > .m-duo-2 > img, #projects .pj-card > .pj-cap { animation-duration: auto; animation-timing-function: linear; animation-fill-mode: both; }
 @media (min-width: 861px) {
-  [data-8b-live] #projects { --pj-len: calc(162vw + 192px); height: calc(var(--pj-len) + 100svh); padding: 0; view-timeline: --projects-run block; view-timeline-inset: 0; }
-  [data-8b-live] #projects .pj-pin { position: sticky; top: 0; display: flex; flex-direction: column; justify-content: center; gap: 4svh; width: 100%; height: 100svh; overflow: hidden; }
-  [data-8b-live] #projects .pj-intro { position: static; flex-direction: row; flex-wrap: wrap; align-items: flex-end; gap: 12px 48px; padding: 56px 6vw 0; }
-  [data-8b-live] #projects .pj-intro .m-text { max-width: 30em; }
-  [data-8b-live] #projects .pj-track { display: flex; flex-wrap: nowrap; align-items: flex-start; gap: 48px; width: max-content; padding: 0 calc(50vw - 14vw) 0 86vw; animation-name: projects-travel; animation-timeline: --projects-run; animation-range: cover 100vh cover calc(100vh + var(--pj-len)); animation-timing-function: linear; animation-fill-mode: both; }
-  [data-8b-live] #projects .pj-card { flex: 0 0 28vw; --pj-step: calc(var(--i, 0) * (28vw + 48px)); }
-  [data-8b-live] #projects .pj-card:first-child { --pj-from: calc(23 / 24); }
-  [data-8b-live] #projects .pj-card .m-duo-2 { max-height: 52svh; }
-  [data-8b-live] #projects .pj-cap, [data-8b-live] #projects .pj-card img, [data-8b-live] #projects .pj-card .m-duo__tone { animation-timeline: --projects-run; animation-range: cover calc(100vh + max(0px, var(--pj-step) - 2vw)) cover calc(100vh + var(--pj-step) + 46vw); }
+  #projects { height: calc(var(--projects-track-w, 100vw) - 100vw + 100svh); padding: 0; view-timeline: --projects-run block; }
+  #projects .pj-pin { position: sticky; top: 0; display: flex; flex-direction: column; justify-content: center; gap: 4svh; width: 100%; height: 100svh; overflow: clip; }
+  #projects .pj-intro { position: static; flex-direction: row; flex-wrap: wrap; align-items: flex-end; gap: 12px 48px; padding: 56px 6vw 0; }
+  #projects .pj-intro .m-text { max-width: 30em; }
+  #projects .pj-track { display: flex; flex-wrap: nowrap; align-items: flex-start; gap: 48px; width: max-content; padding: 0 calc(50vw - 14vw) 0 86vw; animation-name: projects-travel; animation-duration: auto; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --projects-run; animation-range: contain 0% contain 100%; }
+  #projects .pj-card { flex: 0 0 28vw; --projects-at: calc(var(--i) * (28vw + 48px)); }
+  #projects .pj-card .m-duo-2 { max-height: 52svh; }
+  #projects .pj-card > .m-duo-2 > .m-duo__tone, #projects .pj-card > .m-duo-2 > img, #projects .pj-card > .pj-cap { animation-timeline: --projects-run; animation-range: contain calc(var(--projects-at) - 2vw) contain calc(var(--projects-at) + 46vw); }
+  /* The first card's range starts 2vw (1/24 of it) before the track moves: GSAP holds it there until the track starts. */
+  #projects .pj-card:first-child > .m-duo-2 > .m-duo__tone { animation-name: projects-tone-first; }
+  #projects .pj-card:first-child > .m-duo-2 > img { animation-name: projects-develop-first; }
+  #projects .pj-card:first-child > .pj-cap { animation-name: projects-caption-first; }
+  #projects .pj-card:first-child > .m-duo-2 > .m-duo__tone, #projects .pj-card:first-child > .m-duo-2 > img, #projects .pj-card:first-child > .pj-cap { animation-range-start: contain 0%; }
 }
 @media (max-width: 860px) {
-  [data-8b-live] #projects .pj-card { view-timeline: --projects-card block; view-timeline-inset: 0; }
-  [data-8b-live] #projects .pj-cap, [data-8b-live] #projects .pj-card img, [data-8b-live] #projects .pj-card .m-duo__tone { animation-timeline: --projects-card; animation-range: cover 12vh cover calc(50% - 2vh); }
+  #projects .pj-card { view-timeline: --projects-card block; }
+  #projects .pj-card > .m-duo-2 > .m-duo__tone, #projects .pj-card > .m-duo-2 > img, #projects .pj-card > .pj-cap { animation-timeline: --projects-card; animation-range: cover 12vh cover calc(50% - 2vh); }
 }
-@keyframes projects-travel { from { translate: 0 0; } to { translate: calc(var(--pj-len) * -1) 0; } }
-@keyframes projects-cap { from { translate: 0 calc(36px * var(--pj-from, 1)); } to { translate: 0 0; } }
-@keyframes projects-photo { from { filter: grayscale(var(--pj-from, 1)) contrast(calc(1 + 0.2 * var(--pj-from, 1))); } to { filter: grayscale(0) contrast(1); } }
-@keyframes projects-tone { from { opacity: var(--pj-from, 1); } to { opacity: 0; } }
+}
 }
 </style>
-<style data-8b-part="scene:letter">
+<style data-8b-part="scene:letter" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] #letter { timeline-scope: --letter-t5; }
-[data-8b-live] #letter .lt-tile--2, [data-8b-live] #letter .lt-tile--1, [data-8b-live] #letter .lt-tile--4, [data-8b-live] #letter .lt-tile--3 { animation-range: cover 0% cover calc(50% - 12vh); animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); }
-[data-8b-live] #letter .lt-tile--2 { view-timeline: --letter-t1 block; view-timeline-inset: 0; animation-timeline: --letter-t1; animation-fill-mode: both; transform: none; }
-[data-8b-live] #letter .lt-tile--1 { view-timeline: --letter-t2 block; view-timeline-inset: 0; animation-timeline: --letter-t2; animation-fill-mode: both; transform: none; }
-[data-8b-live] #letter .lt-tile--4 { view-timeline: --letter-t3 block; view-timeline-inset: 0; animation-timeline: --letter-t3; animation-fill-mode: both; transform: none; }
-[data-8b-live] #letter .lt-tile--3 { view-timeline: --letter-t4 block; view-timeline-inset: 0; animation-timeline: --letter-t4; animation-fill-mode: both; transform: none; }
-[data-8b-live] #letter .lt-front { view-timeline: --letter-t5 block; view-timeline-inset: 0; }
-[data-8b-live] #letter .lt-paper { animation-name: letter-article-lt-paper-translate; animation-timeline: --letter-t5; animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); animation-fill-mode: both; transform: none; }
+#letter .lt-tile--2, #letter .lt-tile--1, #letter .lt-tile--4, #letter .lt-tile--3 { animation-range: cover 0% cover calc(50% - 12vh); animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); }
+#letter .lt-tile--2 { view-timeline: --letter-t1 block; view-timeline-inset: 0; animation-timeline: --letter-t1; animation-fill-mode: both; transform: none; }
+#letter .lt-tile--1 { view-timeline: --letter-t2 block; view-timeline-inset: 0; animation-timeline: --letter-t2; animation-fill-mode: both; transform: none; }
+#letter .lt-tile--4 { view-timeline: --letter-t3 block; view-timeline-inset: 0; animation-timeline: --letter-t3; animation-fill-mode: both; transform: none; }
+#letter .lt-tile--3 { view-timeline: --letter-t4 block; view-timeline-inset: 0; animation-timeline: --letter-t4; animation-fill-mode: both; transform: none; }
+/* The paper runs on the envelope's timeline: from the front's top at 96% (the envelope's bottom less the front's height) to the envelope's centre at 52%. */
+#letter .lt-env { view-timeline: --letter-env block; }
+#letter .lt-paper { animation-name: letter-article-lt-paper-translate; animation-timeline: --letter-env; animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); animation-fill-mode: both; transform: none; }
 @keyframes letter-span-m-tile-translate-d { 0% { translate: -180px 180px; } 100% { translate: 0px 0px; } }
 @keyframes letter-span-m-tile-translate-m { 0% { translate: -72px 72px; } 100% { translate: 0px 0px; } }
 @keyframes letter-span-m-tile-rotate { 0% { rotate: 0deg; } 100% { rotate: 9deg; } }
@@ -762,60 +767,83 @@ button, input, select, textarea { font: inherit; color: inherit; }
 @keyframes letter-span-m-tile-rotate-4 { 0% { rotate: 0deg; } 100% { rotate: 7deg; } }
 @keyframes letter-article-lt-paper-translate { 0% { translate: 0px 76%; } 100% { translate: 0px 0px; } }
 @media (min-width: 861px) {
-  [data-8b-live] #letter .lt-tile--2 { animation-name: letter-span-m-tile-translate-d, letter-span-m-tile-rotate, letter-span-m-tile-scale; }
-  [data-8b-live] #letter .lt-tile--1 { animation-name: letter-span-m-tile-translate-2-d, letter-span-m-tile-rotate-2, letter-span-m-tile-scale; }
-  [data-8b-live] #letter .lt-tile--4 { animation-name: letter-span-m-tile-translate-3-d, letter-span-m-tile-rotate-3, letter-span-m-tile-scale; }
-  [data-8b-live] #letter .lt-tile--3 { animation-name: letter-span-m-tile-translate-4-d, letter-span-m-tile-rotate-4, letter-span-m-tile-scale; }
-  [data-8b-live] #letter .lt-paper { animation-range: cover 4vh cover calc(50% - 2vh - 214.8px); }
+  #letter .lt-tile--2 { animation-name: letter-span-m-tile-translate-d, letter-span-m-tile-rotate, letter-span-m-tile-scale; }
+  #letter .lt-tile--1 { animation-name: letter-span-m-tile-translate-2-d, letter-span-m-tile-rotate-2, letter-span-m-tile-scale; }
+  #letter .lt-tile--4 { animation-name: letter-span-m-tile-translate-3-d, letter-span-m-tile-rotate-3, letter-span-m-tile-scale; }
+  #letter .lt-tile--3 { animation-name: letter-span-m-tile-translate-4-d, letter-span-m-tile-rotate-4, letter-span-m-tile-scale; }
+  #letter .lt-paper { animation-range: cover calc(100% - 96vh - 212px) cover calc(50% - 2vh); }
 }
 @media (max-width: 860px) {
-  [data-8b-live] #letter .lt-tile--2 { animation-name: letter-span-m-tile-translate-m, letter-span-m-tile-rotate, letter-span-m-tile-scale; }
-  [data-8b-live] #letter .lt-tile--1 { animation-name: letter-span-m-tile-translate-2-m, letter-span-m-tile-rotate-2, letter-span-m-tile-scale; }
-  [data-8b-live] #letter .lt-tile--4 { animation-name: letter-span-m-tile-translate-3-m, letter-span-m-tile-rotate-3, letter-span-m-tile-scale; }
-  [data-8b-live] #letter .lt-tile--3 { animation-name: letter-span-m-tile-translate-4-m, letter-span-m-tile-rotate-4, letter-span-m-tile-scale; }
-  [data-8b-live] #letter .lt-paper { animation-range: cover 4vh cover calc(50% - 2vh - 367px); }
+  #letter .lt-tile--2 { animation-name: letter-span-m-tile-translate-m, letter-span-m-tile-rotate, letter-span-m-tile-scale; }
+  #letter .lt-tile--1 { animation-name: letter-span-m-tile-translate-2-m, letter-span-m-tile-rotate-2, letter-span-m-tile-scale; }
+  #letter .lt-tile--4 { animation-name: letter-span-m-tile-translate-3-m, letter-span-m-tile-rotate-3, letter-span-m-tile-scale; }
+  #letter .lt-tile--3 { animation-name: letter-span-m-tile-translate-4-m, letter-span-m-tile-rotate-4, letter-span-m-tile-scale; }
+  #letter .lt-paper { animation-range: cover calc(100% - 96vh - 176px) cover calc(50% - 2vh); }
+}
 }
 }
 </style>
-<style data-8b-part="scene:snags">
+<style data-8b-part="scene:snags" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] { --ease-cb0991: linear(0, 0.1207, 0.2329, 0.3369, 0.433, 0.5215, 0.6026, 0.6767, 0.744, 0.8048, 0.8594, 0.908, 0.951, 0.9886, 1.0211, 1.0488, 1.072, 1.0909, 1.1059, 1.1171, 1.125, 1.1297, 1.1316, 1.131, 1.128, 1.123, 1.1164, 1.1083, 1.099, 1.0889, 1.0781, 1.0671, 1.056, 1.0452, 1.0349, 1.0254, 1.017, 1.01, 1.0046, 1.0012, 1); }
-[data-8b-live] #snags .sn-sheet { view-timeline: --snags-t1 block; view-timeline-inset: 0; }
-[data-8b-live] #snags .sn-list > li > .m-text > .sn-ink { animation-name: snags-span-sn-ink-backgroundsize; animation-timeline: --snags-t1; animation-range: cover calc(28vh - 14.9296vh * var(--i) + 14.0845% * var(--i)) cover calc(14.0845% + 14.0845% * var(--i) + 13.0704vh - 14.9296vh * var(--i)); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); animation-fill-mode: both; }
-[data-8b-live] #snags .sn-list > li > .sn-box > .sn-tick > path { animation-name: snags-svg-sn-tick-path-strokedashoffset; animation-timeline: --snags-t1; animation-range: cover calc(7.7465% + 14.0845% * var(--i) + 19.7887vh - 14.9295vh * var(--i)) cover calc(14.0845% + 14.0845% * var(--i) + 13.0704vh - 14.9296vh * var(--i)); animation-timing-function: linear; animation-fill-mode: both; }
-[data-8b-live] #snags .sn-stamp { animation-name: snags-p-m-note-scale, snags-p-m-note-opacity, snags-p-m-note-visibility, snags-p-m-note-rotate; animation-timeline: --snags-t1; animation-range: cover calc(87.3239% - 64.5634vh) cover calc(100% - 78vh); animation-timing-function: var(--ease-cb0991), var(--ease-cb0991), linear, var(--ease-cb0991); animation-fill-mode: both; transform: none; }
+html { --ease-power1-inout: linear(0, 0.0019 3.1%, 0.0077 6.2%, 0.0173 9.3%, 0.0313 12.5%, 0.0487 15.6%, 0.0699 18.7%, 0.095 21.8%, 0.125 25%, 0.1602 28.3%, 0.201 31.7%, 0.2464 35.1%, 0.2964 38.5%, 0.3478 41.7%, 0.4032 44.9%, 0.4551 47.7%, 0.5713 53.7%, 0.6163 56.2%, 0.6589 58.7%, 0.7066 61.7%, 0.7508 64.7%, 0.7913 67.7%, 0.8295 70.8%, 0.8689 74.4%, 0.9041 78.1%, 0.933 81.7%, 0.9574 85.4%, 0.9758 89%, 0.9893 92.7%, 0.9973 96.3%, 1); --ease-616f6c: linear(0, 0.1066 2.2%, 0.2067 4.4%, 0.3004 6.6%, 0.3878 8.8%, 0.4693 11%, 0.5482 13.3%, 0.621 15.6%, 0.6879 17.9%, 0.7491 20.2%, 0.8071 22.6%, 0.8594 25%, 0.908 27.5%, 0.951 30%, 0.9886 32.5%, 1.0223 35.1%, 1.0508 37.7%, 1.072 40%, 1.0896 42.3%, 1.1043 44.7%, 1.116 47.2%, 1.1242 49.7%, 1.1295 52.3%, 1.1316 54.9%, 1.1308 57.7%, 1.1233 62.4%, 1.1076 67.7%, 1.088 72.7%, 1.0377 84.3%, 1.017 90%, 1.0043 95.2%, 1.0011 97.6%, 1); }
+#snags .sn-sheet { view-timeline: --snags-t1 block; view-timeline-inset: 0; }
+#snags .sn-list > li > .m-text > .sn-ink { animation-name: snags-span-sn-ink-backgroundsize; animation-timeline: --snags-t1; animation-range: cover calc(28vh - 14.9296vh * var(--i) + 14.0845% * var(--i)) cover calc(14.0845% + 14.0845% * var(--i) + 13.0704vh - 14.9296vh * var(--i)); animation-timing-function: var(--ease-power1-inout); animation-fill-mode: both; }
+#snags .sn-list > li > .sn-box > .sn-tick > path { animation-name: snags-svg-sn-tick-path-strokedashoffset; animation-timeline: --snags-t1; animation-range: cover calc(7.7465% + 14.0845% * var(--i) + 19.7887vh - 14.9295vh * var(--i)) cover calc(14.0845% + 14.0845% * var(--i) + 13.0704vh - 14.9296vh * var(--i)); animation-timing-function: linear; animation-fill-mode: both; }
+#snags .sn-stamp { animation-name: snags-p-m-note-scale, snags-p-m-note-opacity, snags-p-m-note-visibility, snags-p-m-note-rotate; animation-timeline: --snags-t1; animation-range: cover calc(87.3239% - 64.5634vh) cover calc(100% - 78vh); animation-timing-function: var(--ease-616f6c), var(--ease-616f6c), linear, var(--ease-616f6c); animation-fill-mode: both; transform: none; }
 @keyframes snags-span-sn-ink-backgroundsize { 0% { background-size: 0% 2px; } 100% { background-size: 100% 2px; } }
 @keyframes snags-svg-sn-tick-path-strokedashoffset { 0% { stroke-dashoffset: 1px; } 99.998% { stroke-dashoffset: 0.0002px; } 100% { stroke-dashoffset: 0px; } }
 @keyframes snags-p-m-note-scale { 0% { scale: 1.9; } 100% { scale: 1; } }
 @keyframes snags-p-m-note-opacity { 0% { opacity: 0; } 100% { opacity: 1; } }
-@keyframes snags-p-m-note-visibility { 0% { visibility: hidden; } 0.002% { visibility: visible; animation-timing-function: linear(0, 0.1207, 0.2329, 0.3369, 0.433, 0.5215, 0.6026, 0.6767, 0.744, 0.8048, 0.8594, 0.908, 0.951, 0.9886, 1.0211, 1.0488, 1.072, 1.0909, 1.1059, 1.1171, 1.125, 1.1297, 1.1316, 1.131, 1.128, 1.123, 1.1164, 1.1083, 1.099, 1.0889, 1.0781, 1.0671, 1.056, 1.0452, 1.0349, 1.0254, 1.017, 1.01, 1.0046, 1.0012, 1); } 100% { visibility: visible; } }
+@keyframes snags-p-m-note-visibility { 0% { visibility: hidden; } 0.002% { visibility: visible; animation-timing-function: linear(0, 0.1066 2.2%, 0.2067 4.4%, 0.3004 6.6%, 0.3878 8.8%, 0.4693 11%, 0.5482 13.3%, 0.621 15.6%, 0.6879 17.9%, 0.7491 20.2%, 0.8071 22.6%, 0.8594 25%, 0.908 27.5%, 0.951 30%, 0.9886 32.5%, 1.0223 35.1%, 1.0508 37.7%, 1.072 40%, 1.0896 42.3%, 1.1043 44.7%, 1.116 47.2%, 1.1242 49.7%, 1.1295 52.3%, 1.1316 54.9%, 1.1308 57.7%, 1.1233 62.4%, 1.1076 67.7%, 1.088 72.7%, 1.0377 84.3%, 1.017 90%, 1.0043 95.2%, 1.0011 97.6%, 1); } 100% { visibility: visible; } }
 @keyframes snags-p-m-note-rotate { 0% { rotate: 8deg; } 100% { rotate: -8deg; } }
 }
+}
 </style>
-<style data-8b-part="scene:faq">
+<style data-8b-part="scene:faq" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] #faq .fq-folder { view-timeline: --faq-t1 block; view-timeline-inset: 0; animation-name: faq-div-fq-folder-translate, faq-div-fq-folder-rotate; animation-timeline: --faq-t1; animation-range: cover 0% cover 68vh; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; transform: none; }
+#faq .fq-folder { view-timeline: --faq-t1 block; view-timeline-inset: 0; animation-name: faq-div-fq-folder-translate, faq-div-fq-folder-rotate; animation-timeline: --faq-t1; animation-range: cover 0% cover 68vh; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; transform: none; }
 @keyframes faq-div-fq-folder-translate { 0% { translate: 0px 150px; } 100% { translate: 0px 0px; } }
 @keyframes faq-div-fq-folder-rotate { 0% { rotate: -4.5deg; } 100% { rotate: 0deg; } }
 }
+}
 </style>
-<style data-8b-part="scene:footer">
+<style data-8b-part="scene:footer" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] #footer { view-timeline: --footer-t1 block; view-timeline-inset: 0; }
-[data-8b-live] #footer .ft-mark > .ft-tile { animation-name: footer-span-ft-tile-translate, footer-span-ft-tile-rotate-2; animation-timeline: --footer-t1; animation-range: cover 0% cover calc(50% - 10vh); animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; transform: none; }
-[data-8b-live] #footer .ft-mark > span:first-of-type, [data-8b-live] #footer .ft-mark > span:last-of-type { animation-name: footer-span-ft-tile-translate, footer-span-ft-tile-rotate; }
+#footer { view-timeline: --footer-t1 block; view-timeline-inset: 0; }
+#footer .ft-mark > .ft-tile { animation-name: footer-span-ft-tile-translate, footer-span-ft-tile-rotate-2; animation-timeline: --footer-t1; animation-range: cover 0% cover calc(50% - 10vh); animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; transform: none; }
+#footer .ft-mark > span:first-of-type, #footer .ft-mark > span:last-of-type { animation-name: footer-span-ft-tile-translate, footer-span-ft-tile-rotate; }
 @keyframes footer-span-ft-tile-translate { 0% { translate: var(--footer-span-ft-tile-translate-from, -90px) var(--footer-span-ft-tile-translate-from-2, -60px); } 100% { translate: 0px 0px; } }
 @keyframes footer-span-ft-tile-rotate { 0% { rotate: -90deg; } 100% { rotate: 0deg; } }
 @keyframes footer-span-ft-tile-rotate-2 { 0% { rotate: 90deg; } 100% { rotate: 0deg; } }
 }
+}
 </style>
-<script data-8b-part="motion-gate">
-if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.supports('animation-timeline: view()')) document.documentElement.setAttribute('data-8b-live', '');
-</script>
+<style data-8b-part="scene:opening" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer sections {
+  #opening .op-line { animation: op-rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+  #opening .op-line + .op-line { animation-delay: 0.08s; }
+  #opening .op-note { animation: op-write 0.75s 0.35s ease-out backwards; }
+  #opening .op-actions { animation: op-rise 0.8s 0.18s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+  #opening .op-beam { animation: op-sweep 6s ease-in-out infinite alternate; }
+}
+@layer scenes {
+@keyframes opening-fade { from { opacity: 0; } }
+@keyframes opening-drop { from { transform: translateY(-24px) rotate(2.5deg); opacity: 0; } }
+@keyframes opening-draw { from { stroke-dashoffset: 1; } }
+  #opening .op-print { animation: opening-fade .9s ease backwards; }
+  #opening .op-sheet { animation: opening-drop .8s .2s cubic-bezier(.2, .7, .2, 1) backwards; }
+  #opening .op-plan path { animation: opening-draw .7s ease-out backwards; animation-delay: calc(.6s + (sibling-index() - 1) * .06s); }
+}
+}
+</style>
 </head>
 <body>
 <!-- navigation: fixed paper strip: four-tile logo, wordmark, five links, Book a site visit button; two pencil notes in the corners; phone menu overlay -->
-<header id="nav" data-8b-section="navigation">
+<header id="nav" data-8b-section="navigation" data-8b-bar="hide" data-8b-bar-after="160px">
   <div class="nv-bar m-surface">
     <a class="nv-logo" href="#opening" aria-label="Squarefoot, back to the top">
       <span class="nv-mark" aria-hidden="true">
@@ -826,7 +854,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       </span>
       <span class="nv-word">squarefoot</span>
     </a>
-    <ul class="nv-links" data-8b-items=":scope > li">
+    <ul class="nv-links" data-8b-items>
       <li><a class="m-link" href="#method">Method</a></li>
       <li><a class="m-link" href="#rooms">Rooms</a></li>
       <li><a class="m-link" href="#pricing">Pricing</a></li>
@@ -834,13 +862,13 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <li><a class="m-link" href="#faq">FAQ</a></li>
     </ul>
     <a class="m-btn nv-cta" href="#contact"><span class="m-btn__tile" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg></span><span class="m-btn__label">Book a site visit</span></a>
-    <button class="m-icon nv-menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nv-overlay"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
+    <button class="m-icon nv-menu" type="button" aria-label="Open menu" popovertarget="nv-overlay"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
   </div>
   <p class="m-note nv-corner nv-corner--left">since 2011</p>
   <a data-8b-placeholder="phone" class="m-note m-link nv-corner nv-corner--right" href="tel:+441610000000">0161 000 0000</a>
-  <div class="nv-overlay" id="nv-overlay" hidden>
-    <button class="m-icon nv-close" type="button" aria-label="Close menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button>
-    <ul data-8b-items=":scope > li">
+  <div class="nv-overlay" id="nv-overlay" popover>
+    <button class="m-icon nv-close" type="button" aria-label="Close menu" popovertarget="nv-overlay" popovertargetaction="hide" autofocus><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button>
+    <ul data-8b-items>
       <li><a class="m-link" href="#method">Method</a></li>
       <li><a class="m-link" href="#rooms">Rooms</a></li>
       <li><a class="m-link" href="#pricing">Pricing</a></li>
@@ -906,7 +934,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   <div class="mt-body">
     <div class="mt-stick">
       <div class="mt-frame m-surface">
-        <div class="mt-sheet" data-8b-items=":scope > figure" data-8b-fixed="4">
+        <div class="mt-sheet" data-8b-items data-8b-fixed="4">
           <figure class="mt-shot"><div class="m-duo"><img src="https://images.unsplash.com/photo-1709719263448-b93060a4a702?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8YnVpbGRlciUyMG1lYXN1cmluZyUyMHdhbGwlMjB0YXBlfGVufDF8MHx8fDE3OTEzNjgwNzV8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=310&q=60" alt="A builder in paint-spattered overalls holding a hard hat and a measuring tape" width="1600" height="1131" loading="lazy"><span class="m-duo__tone" aria-hidden="true"></span></div><figcaption class="m-note">1 · measure</figcaption></figure>
           <figure class="mt-shot"><div class="m-duo"><img src="https://images.unsplash.com/photo-1721244654210-a505a99661e9?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Mnx8aGFuZCUyMGRyYXdpbmclMjBmbG9vciUyMHBsYW4lMjBwZW5jaWx8ZW58MXwwfHx8MTc5MTM2ODA3NHww&ixlib=rb-4.1.0&auto=format&fit=crop&w=320&q=60" alt="A hand-drawn floor plan of a house with walls, stairs and doorways" width="1600" height="1089" loading="lazy"><span class="m-duo__tone" aria-hidden="true"></span></div><figcaption class="m-note">2 · draw</figcaption></figure>
           <figure class="mt-shot"><div class="m-duo"><img src="https://images.unsplash.com/photo-1736182615481-3795ea557614?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTl8fGtpdGNoZW4lMjByZW5vdmF0aW9uJTIwY29uc3RydWN0aW9ufGVufDF8MHx8fDE3OTEzNjgwNjd8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=290&q=60" alt="A ground floor mid-renovation with plasterboard, a mitre saw and tools across the floor" width="1600" height="1200" loading="lazy"><span class="m-duo__tone" aria-hidden="true"></span></div><figcaption class="m-note">3 · build</figcaption></figure>
@@ -914,31 +942,31 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
         </div>
       </div>
     </div>
-    <ol class="mt-steps" data-8b-items=":scope > li" data-8b-fixed="4">
+    <ol class="mt-steps" data-8b-items data-8b-fixed="4">
       <li class="mt-step">
         <span class="mt-num" aria-hidden="true">1</span>
         <h3 class="m-text-4">Rooms, measured</h3>
         <p class="m-text">A free site visit. We measure every room, photograph every wall and ask how you actually live in the house: who cooks, where the coats end up, which door always sticks.</p>
         <p class="m-note">about 90 minutes, tea welcome</p>
-      </li>
+      <span class="mark method-mark-1" data-8b-motion="mark" data-8b-enter="62% toggle" style="top: 0%" aria-hidden="true" hidden></span><span class="mark method-mark-2" data-8b-motion="mark" data-8b-enter="62% toggle" style="top: 100%" aria-hidden="true" hidden></span></li>
       <li class="mt-step">
         <span class="mt-num" aria-hidden="true">2</span>
         <h3 class="m-text-4">Plans, drawn</h3>
         <p class="m-text">Within two weeks you get scaled drawings on graph paper, three layouts to choose from and an itemised price. Planning, party-wall notices and building control are ours to handle.</p>
         <p class="m-note">changes on paper cost nothing</p>
-      </li>
+      <span class="mark method-mark-3" data-8b-motion="mark" data-8b-enter="62% toggle" style="top: 0%" aria-hidden="true" hidden></span><span class="mark method-mark-4" data-8b-motion="mark" data-8b-enter="62% toggle" style="top: 100%" aria-hidden="true" hidden></span></li>
       <li class="mt-step">
         <span class="mt-num" aria-hidden="true">3</span>
         <h3 class="m-text-4">Walls, raised</h3>
         <p class="m-text">One site lead, one crew and a weekly diary with photos. The joiner who fits your kitchen is the one who drew its cabinets, so nothing is lost between the plan and the room.</p>
         <p class="m-note">site swept every evening</p>
-      </li>
+      <span class="mark method-mark-5" data-8b-motion="mark" data-8b-enter="62% toggle" style="top: 0%" aria-hidden="true" hidden></span><span class="mark method-mark-6" data-8b-motion="mark" data-8b-enter="62% toggle" style="top: 100%" aria-hidden="true" hidden></span></li>
       <li class="mt-step">
         <span class="mt-num" aria-hidden="true">4</span>
         <h3 class="m-text-4">Keys, handed over</h3>
         <p class="m-text">We walk the finished rooms with you, clear every item on the snag list and leave the house cleaner than we found it, with the drawings, certificates and guarantees in one folder.</p>
         <p class="m-note">ten-year workmanship guarantee</p>
-      </li>
+      <span class="mark method-mark-7" data-8b-motion="mark" data-8b-enter="62% toggle" style="top: 0%" aria-hidden="true" hidden></span><span class="mark method-mark-8" data-8b-motion="mark" data-8b-enter="62% toggle" style="top: 100%" aria-hidden="true" hidden></span></li>
     </ol>
   </div>
 </section>
@@ -949,30 +977,30 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <h2 id="rooms-title" class="m-text-3">What we build, room by room</h2>
     <p class="m-text">Most of our houses are Edwardian terraces and 1930s semis. We know their walls, their floors and their quirks, and we plan every room as part of the whole house.</p>
   </div>
-  <div class="rm-plan" data-8b-items=":scope > .rm-room" data-8b-fixed="6">
-    <article class="rm-room rm-room--front" style="--rooms-dx: -3; --rooms-dy: -2">
+  <div class="rm-plan" data-8b-items data-8b-fixed="6">
+    <article class="rm-room rm-room--front" style="--dx: -3; --dy: -2">
       <h3 class="m-text-4">Whole-house refurbishment</h3>
       <p class="m-text-5">Rewiring, heating, plaster, sash windows and joinery for older houses, done in an order that keeps one room liveable.</p>
       <svg class="rm-door rm-door--b" viewBox="0 0 46 46" aria-hidden="true"><path d="M44 2V44H2"/><path d="M44 2A42 42 0 0 0 2 44"/></svg>
     </article>
-    <article class="rm-room rm-room--cellar" style="--rooms-dx: -3; --rooms-dy: 2">
+    <article class="rm-room rm-room--cellar" style="--dx: -3; --dy: 2">
       <h3 class="m-text-4">Cellar conversions</h3>
       <p class="m-text-5">Tanking, damp-proofing and a light well: a dry room under your feet.</p>
     </article>
-    <article class="rm-room rm-room--kitchen" style="--rooms-dx: 0; --rooms-dy: -3">
+    <article class="rm-room rm-room--kitchen" style="--dx: 0; --dy: -3">
       <h3 class="m-text-4">Kitchens</h3>
       <p class="m-text-5">Layouts drawn around how you cook, then units, worktops, plumbing and electrics under one contract.</p>
       <svg class="rm-door rm-door--t" viewBox="0 0 46 46" aria-hidden="true"><path d="M44 2V44H2"/><path d="M44 2A42 42 0 0 0 2 44"/></svg>
     </article>
-    <article class="rm-room rm-room--extension" style="--rooms-dx: 3; --rooms-dy: -2">
+    <article class="rm-room rm-room--extension" style="--dx: 3; --dy: -2">
       <h3 class="m-text-4">Rear and side-return extensions</h3>
       <p class="m-text-5">Steel, a glass roof and wide doors to the garden: the kitchen-diner the house never had.</p>
     </article>
-    <article class="rm-room rm-room--loft" style="--rooms-dx: 2; --rooms-dy: 3">
+    <article class="rm-room rm-room--loft" style="--dx: 2; --dy: 3">
       <h3 class="m-text-4">Loft conversions</h3>
       <p class="m-text-5">Dormers, a proper staircase and an en-suite.</p>
     </article>
-    <article class="rm-room rm-room--bath" style="--rooms-dx: 4; --rooms-dy: 2">
+    <article class="rm-room rm-room--bath" style="--dx: 4; --dy: 2">
       <h3 class="m-text-4">Bathrooms</h3>
       <p class="m-text-5">Moved, enlarged or simply done properly.</p>
     </article>
@@ -990,7 +1018,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <h2 id="pricing-title" class="m-text-3">Priced by the square foot</h2>
     <p class="m-note" data-8b-motion="pencil">every quote itemised, line by line</p>
   </div>
-  <ul class="pr-sheets" data-8b-items=":scope > li">
+  <ul class="pr-sheets" data-8b-items>
     <li class="pr-sheet" data-8b-motion="snap">
       <h3 class="m-text-4">Refresh</h3>
       <p class="pr-price">£65<small>per sq ft, from</small></p>
@@ -1024,7 +1052,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <p class="m-text">Five houses from last year. Each room was a pencil drawing on our graph paper before it was a room, and each one came out the way it was drawn.</p>
       <p class="m-note" data-8b-motion="pencil">drawn in blue, built in colour <svg viewBox="0 0 60 24" aria-hidden="true"><path d="M3 15c14-9 30-11 47-4M42 5l9 6-8 7"/></svg></p>
     </div>
-    <div class="pj-track" data-8b-items=":scope > .pj-card">
+    <div class="pj-track" data-8b-items data-8b-box="projects-track@section">
       <figure class="pj-card">
         <div class="m-duo-2"><img src="https://images.unsplash.com/photo-1724217601708-d72dff632f8a?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTB8fG5ldyUyMGtpdGNoZW4lMjB3b29kJTIwaW50ZXJpb3J8ZW58MXwxfHx8MTc5MTM2ODA3N3ww&ixlib=rb-4.1.0&auto=format&fit=crop&w=550&q=60" alt="A pine kitchen with a timber ceiling, open shelves and a window over the sink" width="1067" height="1600" loading="lazy"><span class="m-duo__tone" aria-hidden="true"></span></div>
         <figcaption class="pj-cap"><h3 class="m-text-4">The pine kitchen</h3><p class="m-text-5">Chorlton · kitchen in a 1905 terrace · 9 weeks</p><p class="m-note">kept the original boards</p></figcaption>
@@ -1061,16 +1089,16 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   <div class="dy-book">
     <div class="dy-page m-surface">
       <p class="m-note dy-margin" aria-hidden="true">the Okafors · no. 40</p>
-      <ol class="dy-entries" data-8b-items=":scope > li">
+      <ol class="dy-entries" data-8b-items>
         <li class="dy-entry"><h3 class="m-text-4">Week 1</h3><p class="m-text">Skip on the road, letters through the neighbours' doors. Kitchen stripped back to brick and the old boiler gone.</p><div class="dy-rule" data-8b-motion="rule"></div></li>
         <li class="dy-entry"><h3 class="m-text-4">Week 2</h3><p class="m-text">Footings dug and inspected. Building control signed them off on Thursday morning.</p><div class="dy-rule" data-8b-motion="rule"></div></li>
         <li class="dy-entry"><h3 class="m-text-4">Week 4</h3><p class="m-text">The steel is in. The back wall has gone and the room suddenly feels twice the size.</p></li>
       </ol>
-      <figure class="dy-photo" data-8b-motion="snap"><div class="m-duo"><img src="https://images.unsplash.com/photo-1776821456681-305bdcd81096?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NXx8cGxhc3RlcmVkJTIwd2FsbCUyMGVtcHR5JTIwcm9vbSUyMHJlbm92YXRpb258ZW58MXwwfHx8MTc5MTM2OTIwMHww&ixlib=rb-4.1.0&auto=format&fit=crop&w=430&q=60" alt="An empty room stripped for renovation, with exposed brick and bare walls" width="1600" height="1067" loading="lazy"><span class="m-duo__tone" aria-hidden="true"></span></div><figcaption class="m-note">week 1, stripped back</figcaption></figure>
+      <figure class="dy-photo" data-8b-motion="snap"><div class="m-duo"><img src="https://images.unsplash.com/photo-1776821456681-305bdcd81096?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NXx8cGxhc3RlcmVkJTIwd2FsbCUyMGVtcHR5JTIwcm9vbSUyMHJlbm92YXRpb258ZW58MXwwfHx8MTc5MTM2OTIwMHww&ixlib=rb-4.1.0&auto=format&fit=crop&w=440&q=60" alt="An empty room stripped for renovation, with exposed brick and bare walls" width="1600" height="1067" loading="lazy"><span class="m-duo__tone" aria-hidden="true"></span></div><figcaption class="m-note">week 1, stripped back</figcaption></figure>
     </div>
     <div class="dy-page m-surface">
-      <figure class="dy-photo dy-photo--b" data-8b-motion="snap" style="--motion-snap-delay: 0.08s"><div class="m-duo"><img src="https://images.unsplash.com/photo-1641370957655-526287a6535a?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8YnVpbGRlciUyMG1lYXN1cmluZyUyMHdhbGwlMjB0YXBlfGVufDF8MHx8fDE3OTEzNjgwNzV8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=480&q=60" alt="A gloved hand cutting a sheet of plasterboard along a folding rule" width="1600" height="1067" loading="lazy"><span class="m-duo__tone" aria-hidden="true"></span></div><figcaption class="m-note">week 9, boards cut to the plan</figcaption></figure>
-      <ol class="dy-entries" data-8b-items=":scope > li" start="4">
+      <figure class="dy-photo dy-photo--b" data-8b-motion="snap" style="--snap-n: 1"><div class="m-duo"><img src="https://images.unsplash.com/photo-1641370957655-526287a6535a?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8YnVpbGRlciUyMG1lYXN1cmluZyUyMHdhbGwlMjB0YXBlfGVufDF8MHx8fDE3OTEzNjgwNzV8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=440&q=60" alt="A gloved hand cutting a sheet of plasterboard along a folding rule" width="1600" height="1067" loading="lazy"><span class="m-duo__tone" aria-hidden="true"></span></div><figcaption class="m-note">week 9, boards cut to the plan</figcaption></figure>
+      <ol class="dy-entries" data-8b-items start="4">
         <li class="dy-entry"><h3 class="m-text-4">Week 6</h3><p class="m-text">Glass roof on, first fix of wiring and pipes. It rained all Tuesday: the roof stayed dry.</p><div class="dy-rule" data-8b-motion="rule"></div></li>
         <li class="dy-entry"><h3 class="m-text-4">Week 9</h3><p class="m-text">Plaster, then the floor. Units delivered and stacked in the front room under dust sheets.</p><div class="dy-rule" data-8b-motion="rule"></div></li>
         <li class="dy-entry"><h3 class="m-text-4">Week 11</h3><p class="m-text">Worktops fitted. Snag walk with Amara and Tunde on Friday; four items on the list, all closed by Tuesday.</p></li>
@@ -1117,7 +1145,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <div class="sn-sheet m-surface">
       <h3 class="m-text-4">Snag list · 40 Example Road</h3>
       <p class="m-note">walked through on friday with the owners</p>
-      <ul class="sn-list" data-8b-items=":scope > li">
+      <ul class="sn-list" data-8b-items>
         <li class="sn-item"><span class="sn-box" aria-hidden="true"><svg class="sn-tick" viewBox="0 0 26 26"><path pathLength="1" d="M5 13l5 6 11-13"/></svg></span><span class="m-text sn-text"><span class="sn-ink">Garden door catches on the frame</span></span></li>
         <li class="sn-item"><span class="sn-box" aria-hidden="true"><svg class="sn-tick" viewBox="0 0 26 26"><path pathLength="1" d="M5 13l5 6 11-13"/></svg></span><span class="m-text sn-text"><span class="sn-ink">Grout haze on the splashback</span></span></li>
         <li class="sn-item"><span class="sn-box" aria-hidden="true"><svg class="sn-tick" viewBox="0 0 26 26"><path pathLength="1" d="M5 13l5 6 11-13"/></svg></span><span class="m-text sn-text"><span class="sn-ink">Socket by the hob slightly off level</span></span></li>
@@ -1142,7 +1170,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <h2 id="reviews-title" class="m-text-3">Heard over the garden fence</h2>
     <p class="m-note" data-8b-motion="pencil">from owners, and once from a neighbour</p>
   </div>
-  <ul class="rv-slips" data-8b-items=":scope > li">
+  <ul class="rv-slips" data-8b-items>
     <li class="rv-slip m-surface" data-8b-motion="snap"><figure><blockquote><p>They drew our kitchen on graph paper at our own table, and the finished room matches it square for square.</p></blockquote><figcaption class="m-note">Amara and Tunde, Chorlton</figcaption></figure></li>
     <li class="rv-slip m-surface" data-8b-motion="snap"><figure><blockquote><p>The Friday diary was the best part. I always knew what had happened while I was at work.</p></blockquote><figcaption class="m-note">Helen, Didsbury</figcaption></figure></li>
     <li class="rv-slip m-surface" data-8b-motion="snap"><figure><blockquote><p>Our neighbours sent a thank-you card for the builders. That has never happened to us before.</p></blockquote><figcaption class="m-note">Rob and Mei, Levenshulme</figcaption></figure></li>
@@ -1159,7 +1187,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
         <p class="m-text">The questions we hear on almost every first visit. Anything else, ask Dan on the phone.</p>
         <a data-8b-placeholder="phone" class="m-btn-2" href="tel:+441610000000"><span class="m-btn__tile" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg></span><span class="m-btn__label">0161 000 0000</span></a>
       </div>
-      <ul class="fq-list" data-8b-items=":scope > li">
+      <ul class="fq-list" data-8b-items>
         <li><details><summary><span class="m-text-4">Do I need planning permission for a rear extension?</span><span class="m-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10h12M10 4v12"/></svg></span></summary><p class="m-text">Many single-storey rear extensions fall under permitted development, but terraces and conservation areas have their own limits. We check on the first visit and handle the application or a lawful development certificate when it is needed.</p></details></li>
         <li><details><summary><span class="m-text-4">How long does a typical job take?</span><span class="m-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10h12M10 4v12"/></svg></span></summary><p class="m-text">Bathrooms take four to six weeks, kitchens six to nine, lofts ten to twelve and rear extensions twelve to sixteen. The programme is drawn week by week before we start, and the diary tells you where we are against it.</p></details></li>
         <li><details><summary><span class="m-text-4">Can we stay in the house during the work?</span><span class="m-icon" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10h12M10 4v12"/></svg></span></summary><p class="m-text">Usually, yes. We seal off the work with dust screens, keep a temporary kitchen running when we can and plan the noisy and the no-water days with you in advance.</p></details></li>
@@ -1199,7 +1227,6 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
           <button class="m-btn" type="submit"><span class="m-btn__tile" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg></span><span class="m-btn__label">Request a visit</span></button>
           <p class="m-note">sketches welcome, napkins too</p>
         </div>
-        <p class="ct-status m-text" role="status" hidden>Thank you. Dan will call you within one working day.</p>
       </form>
     </div>
     <div class="ct-side">
@@ -1220,7 +1247,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 
 <!-- footer: dark footer: four tiles that lock into the logo mark, a closing line, link columns, a large wordmark and the copyright with the Design: 8B credit (animation: scene:footer) -->
 <footer id="footer" data-8b-section="footer" data-ground="dark">
-  <div class="ft-mark" aria-hidden="true" data-8b-items=":scope > .ft-tile" data-8b-fixed="4">
+  <div class="ft-mark" aria-hidden="true" data-8b-items data-8b-fixed="4">
     <span class="ft-tile" data-dx="-90" data-dy="-60" data-r="-90" style="--footer-span-ft-tile-translate-from: -90px; --footer-span-ft-tile-translate-from-2: -60px"><svg viewBox="0 0 40 40"><rect x="7" y="8" width="26" height="6" rx="1"/><rect x="7" y="17" width="26" height="6" rx="1"/><rect x="7" y="26" width="26" height="6" rx="1"/></svg></span>
     <span class="ft-tile" data-dx="90" data-dy="-70" data-r="90" style="--footer-span-ft-tile-translate-from: 90px; --footer-span-ft-tile-translate-from-2: -70px"><svg viewBox="0 0 40 40"><path d="M5 23 20 9l15 14v9L20 18 5 32Z"/></svg></span>
     <span class="ft-tile" data-dx="-100" data-dy="60" data-r="90" style="--footer-span-ft-tile-translate-from: -100px; --footer-span-ft-tile-translate-from-2: 60px"><svg viewBox="0 0 40 40"><path d="M20 6a14 14 0 1 1 0 28 14 14 0 0 1 0-28Zm0 7a7 7 0 1 0 0 14 7 7 0 0 0 0-14Z"/></svg></span>
@@ -1231,122 +1258,101 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <div><h2 class="m-text-3">We build the room you keep sketching.</h2></div>
       <div>
         <h3 class="m-note">The page</h3>
-        <ul class="m-text-5" data-8b-items=":scope > li"><li><a class="m-link" href="#method">Method</a></li><li><a class="m-link" href="#rooms">Rooms</a></li><li><a class="m-link" href="#pricing">Pricing</a></li><li><a class="m-link" href="#projects">Projects</a></li><li><a class="m-link" href="#faq">FAQ</a></li></ul>
+        <ul class="m-text-5" data-8b-items><li><a class="m-link" href="#method">Method</a></li><li><a class="m-link" href="#rooms">Rooms</a></li><li><a class="m-link" href="#pricing">Pricing</a></li><li><a class="m-link" href="#projects">Projects</a></li><li><a class="m-link" href="#faq">FAQ</a></li></ul>
       </div>
       <div>
         <h3 class="m-note">Talk to us</h3>
-        <ul class="m-text-5" data-8b-items=":scope > li"><li><a data-8b-placeholder="phone" class="m-link" href="tel:+441610000000">0161 000 0000</a></li><li><a data-8b-placeholder="email" class="m-link" href="mailto:hello@squarefoot.example">hello@squarefoot.example</a></li><li><a class="m-link" href="#contact">Book a site visit</a></li></ul>
+        <ul class="m-text-5" data-8b-items><li><a data-8b-placeholder="phone" class="m-link" href="tel:+441610000000">0161 000 0000</a></li><li><a data-8b-placeholder="email" class="m-link" href="mailto:hello@squarefoot.example">hello@squarefoot.example</a></li><li><a class="m-link" href="#contact">Book a site visit</a></li></ul>
       </div>
       <div>
         <h3 class="m-note">Follow the diary</h3>
-        <ul class="m-text-5" data-8b-items=":scope > li"><li><a data-8b-placeholder="social" class="m-link" href="https://www.instagram.com/">Instagram</a></li><li><a data-8b-placeholder="social" class="m-link" href="https://www.facebook.com/">Facebook</a></li></ul>
+        <ul class="m-text-5" data-8b-items><li><a data-8b-placeholder="social" class="m-link" href="https://www.instagram.com/">Instagram</a></li><li><a data-8b-placeholder="social" class="m-link" href="https://www.facebook.com/">Facebook</a></li></ul>
       </div>
     </div>
     <p class="ft-word" style="--len:10" aria-hidden="true">squarefoot</p>
     <div class="ft-legal m-text-5">
       <p>© 2026 Squarefoot Renovations Ltd · Manchester · Design: <a href="https://8b.com/" style="color:inherit" data-8b-credit>8B</a></p>
-      <ul data-8b-items=":scope > li"><li><a class="m-link" href="#footer">Privacy</a></li><li><a class="m-link" href="#footer">Terms</a></li></ul>
+      <ul data-8b-items><li><a class="m-link" href="#footer">Privacy</a></li><li><a class="m-link" href="#footer">Terms</a></li></ul>
     </div>
   </div>
 </footer>
 
-<script data-8b-part="section-script:nav">
-(() => {
-  const nav = document.getElementById('nav');
-  const overlay = document.getElementById('nv-overlay');
-  const openBtn = nav.querySelector('.nv-menu');
-  const closeBtn = nav.querySelector('.nv-close');
-  let last = window.scrollY;
-  window.addEventListener('scroll', () => {
-    const y = window.scrollY;
-    if (Math.abs(y - last) < 6) return;
-    nav.classList.toggle('is-hidden', y > last && y > 160 && overlay.hidden);
-    last = y;
-  }, { passive: true });
-  nav.addEventListener('focusin', () => nav.classList.remove('is-hidden'));
-  const setOpen = open => {
-    overlay.hidden = !open;
-    openBtn.setAttribute('aria-expanded', String(open));
-    if (open) { window.motionKit?.wheel?.stop(); closeBtn.focus(); } else { window.motionKit?.wheel?.start(); openBtn.focus(); }
-  };
-  openBtn.addEventListener('click', () => setOpen(true));
-  closeBtn.addEventListener('click', () => setOpen(false));
-  overlay.addEventListener('click', event => { if (event.target.closest('a')) { overlay.hidden = true; openBtn.setAttribute('aria-expanded', 'false'); window.motionKit?.wheel?.start(); } });
-  document.addEventListener('keydown', event => { if (event.key === 'Escape' && !overlay.hidden) setOpen(false); });
-})();
-</script>
-<script data-8b-part="section-script:opening">
-(() => {
-  const stage = document.querySelector('#opening .op-stage');
-  if (!stage || !('IntersectionObserver' in window)) return;
-  new IntersectionObserver(entries => entries.forEach(entry => stage.classList.toggle('is-off', !entry.isIntersecting))).observe(stage);
-})();
-</script>
-<script data-8b-part="section-script:contact">
-(() => {
-  const form = document.querySelector('#contact .ct-form');
-  const status = form.querySelector('.ct-status');
-  form.addEventListener('submit', event => {
-    event.preventDefault();
-    if (!form.reportValidity()) return;
-    status.hidden = false;
-    form.reset();
-  });
-})();
-</script>
 
-<script data-8b-part="motion-kit">
+<script data-8b-part="8b">
 (() => {
-const live = document.documentElement.hasAttribute('data-8b-live');
+const root = document.documentElement;
+const live = matchMedia('(prefers-reduced-motion: no-preference)').matches
+&& CSS.supports('animation-timeline: view()') && CSS.supports('order: sibling-index()');
+const ready = fn => document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn, { once: true }) : fn();
+const sheet = css => { const s = new CSSStyleSheet(); s.replaceSync(css); document.adoptedStyleSheets = [...document.adoptedStyleSheets, s]; };
+const guard = (name, fn) => { try { fn(); } catch (error) { console.error(`[8b] ${name} failed`, error); } };
 const measures = new Set();
 let queued = false;
-const run = fn => { try { fn(); } catch (error) { console.error('[motion-kit] measure failed', error); } };
-const remeasure = () => {
-if (queued) return;
-queued = true;
-requestAnimationFrame(() => { queued = false; measures.forEach(run); realign(); });
-};
-const realign = () => document.getAnimations().forEach(animation => {
-if (animation.timeline && animation.timeline !== document.timeline && animation.playState === 'running') { animation.pause(); animation.play(); }
-});
-window.motionKit = {
-live,
-box(element) {
+const measure = fn => { measures.add(fn); guard('measure', fn); };
+const remeasure = () => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; measures.forEach(fn => guard('measure', fn)); }); };
+const box = element => {
 if (!(element instanceof HTMLElement)) { const r = element.getBoundingClientRect(); return { x: r.left + scrollX, y: r.top + scrollY, w: r.width, h: r.height }; }
 let x = 0, y = 0, node = element;
 while (node) { x += node.offsetLeft; y += node.offsetTop; node = node.offsetParent; }
 return { x, y, w: element.offsetWidth, h: element.offsetHeight };
-},
-set(element, vars) { for (const [name, value] of Object.entries(vars)) element.style.setProperty(name, String(value)); },
-measure(fn) { if (!live) return; measures.add(fn); run(fn); },
-scene(id, fn) {
-if (!live) return;
-try { fn(); } catch (error) {
-console.error(`[motion-kit] scene ${id} failed; its section stays static`, error);
-document.querySelector(`style[data-8b-part="scene:${id}"]`)?.setAttribute('media', 'not all');
-}
-}
 };
-if (!live) { window.motionReady = Promise.resolve(); return; }
-const number = () => document.querySelectorAll('[data-8b-items]').forEach(group => {
-let items;
-try { items = [...group.querySelectorAll(group.getAttribute('data-8b-items'))]; } catch { return; }
-items.forEach((item, index) => { item.style.setProperty('--i', index); item.style.setProperty('--n', items.length); });
-});
-number();
-measures.add(number);
-requestAnimationFrame(realign);
+let settled;
+window.motionReady = new Promise(resolve => { settled = resolve; });
+
+ready(() => {
+if (live) guard('copies', () => document.querySelectorAll('[data-8b-copies]').forEach(element => {
+const [count, mode] = element.getAttribute('data-8b-copies').trim().split(/\s+/);
+const n = Math.max(0, parseInt(count, 10) || 0);
+const sources = mode === 'children' ? [...element.children] : [element];
+const clean = copy => {
+copy.removeAttribute('data-8b-copies');
+copy.setAttribute('aria-hidden', 'true');
+copy.setAttribute('inert', '');
+copy.classList.add('is-copy');
+[copy, ...copy.querySelectorAll('[id]')].forEach(node => node.removeAttribute('id'));
+[copy, ...copy.querySelectorAll('[data-8b-box]')].forEach(node => node.removeAttribute('data-8b-box'));
+copy.querySelectorAll('img').forEach(img => { img.alt = ''; img.removeAttribute('fetchpriority'); });
+if (copy.tagName === 'IMG') { copy.alt = ''; copy.removeAttribute('fetchpriority'); }
+};
+sources.forEach(source => { source.style.setProperty('--copy', 0); source.style.setProperty('--copies', n); });
+let anchor = element;
+for (let k = 1; k <= n; k++) {
+const made = sources.map(source => { const copy = source.cloneNode(true); clean(copy); copy.style.setProperty('--copy', k); return copy; });
+if (mode === 'children') element.append(...made);
+else { anchor.after(made[0]); anchor = made[0]; }
+}
+}));
+
 new ResizeObserver(remeasure).observe(document.body);
-document.fonts?.ready.then(remeasure);
+document.fonts.ready.then(remeasure);
 addEventListener('load', remeasure);
-window.motionReady = (document.fonts?.ready ?? Promise.resolve()).then(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-})();
-(() => {
-const kit = window.motionKit;
-if (!kit.live || !matchMedia('(pointer: fine)').matches) return;
-let target = scrollY, current = scrollY, last = 0, running = false, paused = false;
+
+guard('box', () => {
+const boxes = [...document.querySelectorAll('[data-8b-box]')];
+measure(() => {
+const writes = [[root, '--doc-h', root.scrollHeight + 'px']], bases = new Map();
+for (const element of boxes) {
+const section = element.closest('[data-8b-section]') || root;
+if (!bases.has(section)) bases.set(section, box(section));
+const own = box(element), base = bases.get(section);
+const values = { x: own.x - base.x, y: own.y - base.y, px: own.x, py: own.y, w: own.w, h: own.h, cw: element.clientWidth, ch: element.clientHeight, sw: element.scrollWidth, sh: element.scrollHeight };
+for (const token of element.getAttribute('data-8b-box').trim().split(/\s+/)) {
+const [name, where] = token.split('@');
+const target = where === 'section' ? section : where === 'html' ? root : element;
+for (const [key, value] of Object.entries(values)) {
+const rounded = Math.round(value * 100) / 100;
+writes.push([target, `--${name}-${key}`, rounded + 'px'], [target, `--${name}-${key}-n`, rounded]);
+}
+}
+}
+for (const [target, name, value] of writes) target.style.setProperty(name, value);
+});
+});
+
+if (live && matchMedia('(pointer: fine)').matches) guard('wheel', () => {
+let target = scrollY, current = scrollY, last = 0, running = false;
 const inner = (node, dy) => {
-for (; node && node !== document.body && node !== document.documentElement; node = node.parentElement) {
+for (; node && node !== document.body && node !== root; node = node.parentElement) {
 if (!/(auto|scroll)/.test(getComputedStyle(node).overflowY) || node.scrollHeight <= node.clientHeight) continue;
 if (dy > 0 ? node.scrollTop + node.clientHeight < node.scrollHeight - 1 : node.scrollTop > 0) return true;
 }
@@ -1360,87 +1366,138 @@ scrollTo({ top: current, behavior: 'instant' });
 if (current !== target) requestAnimationFrame(step); else running = false;
 };
 addEventListener('wheel', event => {
-if (paused || event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY) || inner(event.target, event.deltaY)) return;
+if (event.ctrlKey || document.querySelector(':popover-open') || Math.abs(event.deltaX) > Math.abs(event.deltaY) || inner(event.target, event.deltaY)) return;
 event.preventDefault();
 if (!running) target = current = scrollY;
 const unit = event.deltaMode === 1 ? 40 : event.deltaMode === 2 ? innerHeight : 1;
-target = Math.max(0, Math.min(document.documentElement.scrollHeight - innerHeight, target + event.deltaY * unit * 0.95));
+target = Math.max(0, Math.min(root.scrollHeight - innerHeight, target + event.deltaY * unit * 0.95));
 if (!running) { running = true; last = performance.now(); requestAnimationFrame(step); }
 }, { passive: false });
-kit.wheel = { stop() { paused = true; }, start() { paused = false; } };
-})();
-(() => {
-const kit = window.motionKit;
-if (!kit.live) return;
-const at = element => {
-const own = /^(\d{1,3}(?:\.\d+)?)%$/.exec((element.getAttribute('data-8b-enter') || '').trim());
-return own && +own[1] <= 100 ? own[1] / 100 : 0.88;
-};
-let pending = [...document.querySelectorAll('[data-8b-motion]')].map(element => ({ element, y: 0, at: at(element) }));
-let queued = false;
+});
+
+if (live) guard('enter', () => {
+const at = element => { const own = parseFloat(element.getAttribute('data-8b-enter')); return own >= 0 && own <= 100 ? own / 100 : 0.88; };
+let pending = [...document.querySelectorAll('[data-8b-motion]')].map(element => ({ element, y: 0, at: at(element), back: /\btoggle\b/.test(element.getAttribute('data-8b-enter')) }));
+let checking = false;
 const check = () => {
-queued = false;
-pending = pending.filter(item => {
-if (item.y > scrollY + innerHeight * item.at) return true;
-item.element.classList.add('is-in');
-return false;
-});
+checking = false;
+pending = pending.filter(item => { const out = item.y >= scrollY + innerHeight * item.at; item.element.classList.toggle('is-in', !out); return out || item.back; });
 };
-const queue = () => { if (!queued) { queued = true; requestAnimationFrame(check); } };
-kit.measure(() => { pending.forEach(item => { item.y = kit.box(item.element).y; }); queue(); });
+const queue = () => { if (!checking) { checking = true; requestAnimationFrame(check); } };
+measure(() => { pending.forEach(item => { item.y = box(item.element).y; }); queue(); });
 addEventListener('scroll', queue, { passive: true });
-})();
-(() => {
-if (!window.motionKit.live) return;
-const sheet = new CSSStyleSheet();
-sheet.replaceSync('[data-8b-off],[data-8b-off]::before,[data-8b-off]::after{animation-play-state:paused!important}');
-document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
-const watch = new IntersectionObserver(entries => entries.forEach(entry => entry.target.toggleAttribute('data-8b-off', !entry.isIntersecting)));
-const watched = new WeakSet();
-const scan = () => document.getAnimations().forEach(animation => {
+});
+
+if (live) guard('split', () => {
+sheet('[data-8b-split=lines]>.line{display:block;overflow:clip;padding-block:.12em;margin-block:-.12em}[data-8b-split=lines]>.line:not(:last-child){margin-bottom:0}[data-8b-split=lines]>.line+.line{margin-top:-.24em}.line+.line>.line__in{text-indent:0}:where(h1,h2,h3,h4,h5,h6,p,div,blockquote,figcaption,dd,dt):where([data-8b-split="lines"]:has(>.line)){display:flow-root}.line__in{display:block}.kit-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}');
+const sources = new WeakMap(), widths = new WeakMap(), segmenter = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
+const span = (className, text) => { const element = document.createElement('span'); element.className = className; if (text != null) element.textContent = text; return element; };
+const split = element => {
+const mode = element.getAttribute('data-8b-split'), again = sources.has(element);
+if (again) element.innerHTML = sources.get(element); else sources.set(element, element.innerHTML);
+const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT), texts = [];
+while (walker.nextNode()) texts.push(walker.currentNode);
+let index = 0;
+for (const node of texts) {
+const fragment = document.createDocumentFragment();
+for (const piece of node.data.split(/(\s+)/)) {
+if (!piece) continue;
+if (/^\s+$/.test(piece)) { fragment.append(piece); continue; }
+const word = span('w');
+if (mode === 'chars') {
+word.setAttribute('aria-hidden', 'true');
+for (const part of segmenter.segment(piece)) { const c = span('c', part.segment); c.style.setProperty('--i', index++); word.append(c); }
+} else { word.textContent = piece; if (mode === 'words') word.style.setProperty('--i', index++); }
+fragment.append(word);
+}
+node.replaceWith(fragment);
+}
+if (mode === 'chars') element.append(span('kit-sr', element.textContent.replace(/\s+/g, ' ').trim()));
+if (mode === 'lines') {
+const lines = [];
+let top = null;
+for (const child of [...element.childNodes]) {
+const probe = child.nodeType === 1 ? child : null;
+const y = probe ? probe.getBoundingClientRect().top : top;
+if (probe && (top === null || Math.abs(y - top) > 2)) { lines.push([]); top = y; }
+if (!lines.length) lines.push([]);
+lines.at(-1).push(child);
+}
+lines.forEach((nodes, i) => { const line = span('line'), inner = span('line__in'); line.style.setProperty('--i', i); nodes[0].before(line); inner.append(...nodes); line.append(inner); });
+index = lines.length;
+widths.set(element, element.clientWidth);
+}
+element.style.setProperty('--n', index);
+if (again) element.getAnimations({ subtree: true }).forEach(animation => { if (animation.timeline === document.timeline) try { animation.finish(); } catch {} });
+};
+const pending = [];
+let busy = false;
+const drain = () => {
+if (busy) return;
+const element = pending.shift();
+if (!element) return;
+busy = true;
+setTimeout(() => { guard('split', () => split(element)); busy = false; drain(); }, 0);
+};
+const near = new IntersectionObserver(entries => entries.forEach(entry => { if (!entry.isIntersecting) return; near.unobserve(entry.target); pending.push(entry.target); drain(); }), { rootMargin: '100% 0px' });
+document.fonts.ready.then(() => document.querySelectorAll('[data-8b-split]').forEach(element => near.observe(element)));
+measures.add(() => document.querySelectorAll('[data-8b-split="lines"]').forEach(element => { if (sources.has(element) && widths.get(element) !== element.clientWidth) { pending.push(element); drain(); } }));
+});
+
+if (live) guard('loops', () => {
+sheet('[data-8b-off],[data-8b-off]::before,[data-8b-off]::after{animation-play-state:paused!important}');
+const seen = new Set(), loops = new Map(), started = new Set();
+let looking = false;
+const watch = new IntersectionObserver(entries => {
+entries.forEach(entry => entry.isIntersecting ? seen.add(entry.target) : seen.delete(entry.target));
+loops.forEach((section, element) => element.toggleAttribute('data-8b-off', !seen.has(element) && !seen.has(section)));
+});
+const look = animations => animations.forEach(animation => {
 const element = animation.effect?.target;
-if (!element || watched.has(element) || animation.effect.getTiming().iterations !== Infinity || animation.timeline !== document.timeline) return;
-watched.add(element);
-watch.observe(element);
+if (!element || loops.has(element) || animation.timeline !== document.timeline || animation.effect.getTiming().iterations !== Infinity) return;
+const section = element.closest('[data-8b-section],section,header,footer') || element;
+loops.set(element, section); watch.observe(element); watch.observe(section);
 });
-scan();
-addEventListener('load', scan);
-document.addEventListener('animationstart', scan, true);
-})();
-(() => {
-const kit = window.motionKit;
-kit.track = () => {};
-if (!kit.live) return;
-const named = { top: 0, center: 0.5, bottom: 1 };
-const point = text => text.trim().split(/\s+/).map(word => named[word] ?? parseFloat(word) / 100);
-kit.track = (element, start, end, fn) => {
-const [s0, v0] = point(start), [s1, v1] = point(end);
-let queued = false;
-const run = () => {
-queued = false;
-const box = element.getBoundingClientRect(), vh = innerHeight;
-const d0 = box.top + box.height * s0 - vh * v0, d1 = box.top + box.height * s1 - vh * v1;
-fn(d1 === d0 ? (d0 <= 0 ? 1 : 0) : Math.min(1, Math.max(0, -d0 / (d1 - d0))));
+look(document.getAnimations());
+addEventListener('load', () => look(document.getAnimations()));
+document.addEventListener('animationstart', event => {
+started.add(event.target);
+if (!looking) { looking = true; requestAnimationFrame(() => { looking = false; started.forEach(element => look(element.getAnimations({ subtree: true }))); started.clear(); }); }
+}, true);
+});
+
+document.querySelectorAll('[data-8b-bar~="hide"]').forEach(bar => guard('bar', () => {
+let after = 0, last = scrollY, travel = 0, frame = 0;
+measure(() => {
+const value = (bar.getAttribute('data-8b-bar-after') || '0px').trim();
+if (/h$/.test(value)) after = parseFloat(value) * bar.offsetHeight;
+else if (/px$|^\d/.test(value)) after = parseFloat(value);
+else { const element = document.querySelector(value); after = element ? box(element).y + element.offsetHeight - bar.offsetHeight : 0; }
+});
+const update = () => {
+frame = 0;
+const y = scrollY, dy = y - last;
+last = y;
+if (y <= after || document.querySelector(':popover-open')) { bar.removeAttribute('data-8b-hidden'); travel = 0; return; }
+if (Math.sign(dy) !== Math.sign(travel)) travel = 0;
+travel += dy;
+if (travel > 6) bar.setAttribute('data-8b-hidden', '');
+else if (travel < -6) bar.removeAttribute('data-8b-hidden');
 };
-addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(run); } }, { passive: true });
-kit.measure(run);
-};
+addEventListener('scroll', () => { if (!frame) frame = requestAnimationFrame(update); }, { passive: true });
+bar.addEventListener('focusin', () => bar.removeAttribute('data-8b-hidden'));
+update();
+}));
+
+document.addEventListener('click', event => {
+const link = event.target.closest?.('a[href]');
+const open = link?.closest(':popover-open');
+if (open) open.hidePopover();
+});
+
+if (live) document.fonts.ready.then(() => requestAnimationFrame(() => requestAnimationFrame(settled))); else settled();
+});
 })();
-</script>
-<script data-8b-part="scene-script:method">
-motionKit.scene("method", () => {
-  { const targets = ["#method .mt-steps > li:nth-of-type(1)"].map(s => document.querySelector(s)); motionKit.track(document.querySelector("#method .mt-steps > li:nth-of-type(1)"), "0% 62%", "100% 62%", p => targets.forEach(t => t.classList.toggle("is-active", p > 0 && p < 1))); }
-  { const targets = ["#method .mt-steps > li:nth-of-type(2)"].map(s => document.querySelector(s)); motionKit.track(document.querySelector("#method .mt-steps > li:nth-of-type(2)"), "0% 62%", "100% 62%", p => targets.forEach(t => t.classList.toggle("is-active", p > 0 && p < 1))); }
-  { const targets = ["#method .mt-steps > li:nth-of-type(3)"].map(s => document.querySelector(s)); motionKit.track(document.querySelector("#method .mt-steps > li:nth-of-type(3)"), "0% 62%", "100% 62%", p => targets.forEach(t => t.classList.toggle("is-active", p > 0 && p < 1))); }
-  { const targets = ["#method .mt-steps > li:nth-of-type(4)"].map(s => document.querySelector(s)); motionKit.track(document.querySelector("#method .mt-steps > li:nth-of-type(4)"), "0% 62%", "100% 62%", p => targets.forEach(t => t.classList.toggle("is-active", p > 0 && p < 1))); }
-});
-</script>
-<script data-8b-part="scene-script:projects">
-motionKit.scene("projects", () => {
-  const section = document.getElementById('projects');
-  const track = section.querySelector('.pj-track');
-  motionKit.measure(() => motionKit.set(section, { '--pj-len': Math.max(0, track.scrollWidth - window.innerWidth) + 'px' }));
-});
 </script>
 </body>
 </html>

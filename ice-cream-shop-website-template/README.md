@@ -66,10 +66,10 @@ No agent? Click **[Use this template](https://github.com/new?template_name=ice-c
 No. Nothing is posted anywhere: the booking form only validates the name and email, then answers with a thank-you message and resets. Either wire up Formspree or Netlify Forms, or take the booking form and its script out of the page. Rewrite the thank-you message too, since it promises an answer within a day.
 
 **Can I have more or fewer than five flavours?**  
-Not without CSS work. The deck's length and each card's timing are written for five cards, so a sixth card gets no flight of its own and fewer cards leave an empty stretch of scrolling. Swap the five flavours each week, or ask your agent to add matching rules. Without the [scroll animation](https://8b.com/templates/animated/) the cards form a tilted column.
+Not without CSS work. The deck's length and each card's timing are written for five cards, so a sixth card gets no flight of its own and fewer cards leave an empty stretch of scrolling. Swap the five flavours each week, or ask your agent to add matching rules. Without the scroll animation of this [animated website](https://8b.com/templates/animated/) for an ice cream parlour the cards form a tilted column.
 
 **Can customers order pints or join the club online?**  
-Not in its current form. The page has no cart and no checkout. The Order a pint button jumps to the club section, and the plan and workshop buttons jump to the form. Point each button at your own ordering or booking page, or keep them as links to the form.
+Not in its current form. The page has no cart and no checkout. The Order a pint button jumps to the club section, and the plan and workshop buttons jump to the form. Point each button at your own ordering or booking page, or keep them as links to the form. For React projects the nextjs folder offers a [React website template for ice cream shops](https://8b.com/templates/react/) with the same buttons to repoint.
 
 ## Is it the right base?
 
@@ -79,6 +79,15 @@ Choose this ice cream store template when the menu changes weekly and you want w
 
 - Replace what is marked `data-8b-placeholder` (social preview image, favicon, phone, email, form, social) and the invented demo facts; [AGENTS.md](AGENTS.md) lists them.
 - The form sends nothing yet: connect it to Formspree or Netlify Forms, or remove it.
+
+## Next.js version
+
+The same page as a Next.js 16 project (React 19, TypeScript, Tailwind CSS v4 set up, static export) is in [`nextjs/`](nextjs/), with its own README.md and AGENTS.md:
+
+```bash
+npx degit 8bsite/ice-cream-shop-website-template/nextjs my-site
+cd my-site && npm install && npm run dev
+```
 
 ## Tech
 

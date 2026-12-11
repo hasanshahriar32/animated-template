@@ -1,0 +1,22 @@
+/* scene:process-track: from the HTML version's <style data-8b-part="scene:process-track"> block */
+@layer template.scenes {
+[data-8b-live] #process { padding: 0; height: calc(100svh + var(--process-run, 0px)); view-timeline: --process-t block; view-timeline-inset: 0; }
+[data-8b-live] #process .pr-stage { position: sticky; top: 0; display: flex; align-items: center; height: 100svh; overflow: hidden; }
+[data-8b-live] #process .pr-track { display: flex; align-items: center; gap: 7vw; width: max-content; padding: 0 10vw 0 var(--space-1); animation: process-strip linear both; animation-timeline: --process-t; animation-range: exit-crossing 0px exit-crossing var(--process-run, 1px); }
+[data-8b-live] #process .pr-intro { flex: none; width: min(38vw, 540px); }
+[data-8b-live] #process .pr-steps { display: flex; align-items: center; gap: 7vw; }
+[data-8b-live] #process .pr-step { flex: none; width: min(28vw, 380px); }
+[data-8b-live] #process .pr-step:nth-child(odd) { margin-top: -16vh; }
+[data-8b-live] #process .pr-step:nth-child(even) { margin-top: 16vh; }
+[data-8b-live] #process .pr-line { display: block; position: absolute; z-index: -1; left: min(30vw, 420px); right: 6vw; top: 22%; width: auto; height: 56%; fill: none; stroke: var(--color-2); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 2 12; animation: process-line linear both; animation-timeline: --process-t; animation-range: exit-crossing 0px exit-crossing calc(var(--process-run, 1px) * .9); }
+[data-8b-live] #process .pr-photo { animation: process-photo linear both; animation-timeline: --process-t; animation-range: exit-crossing var(--process-from, 0px) exit-crossing var(--process-to, 1px); }
+@keyframes process-strip { from { translate: 0px 0px; } to { translate: calc(-1 * var(--process-run, 1px)) 0px; } }
+@keyframes process-line { from { clip-path: inset(0% 100% 0% 0%); } to { clip-path: inset(0% 0% 0% 0%); } }
+@keyframes process-photo { from { rotate: calc(var(--process-turn, 0deg) * var(--process-left, 1)); scale: calc(1 - .16 * var(--process-left, 1)); } to { rotate: calc(var(--process-turn, 0deg) * var(--process-rest, 0)); scale: calc(1 - .16 * var(--process-rest, 0)); } }
+@media (max-width: 899px) {
+  /* phones: the intro fills the first screen, so no sliver of step one shows at the edge */
+  [data-8b-live] #process .pr-intro { width: calc(100vw - 2 * var(--space-1)); }
+  [data-8b-live] #process .pr-step { width: 74vw; }
+  [data-8b-live] #process .pr-step:nth-child(odd), [data-8b-live] #process .pr-step:nth-child(even) { margin-top: 0; }
+}
+}

@@ -27,7 +27,7 @@ Then fill in the angle brackets and give your agent this prompt:
 Read AGENTS.md, then edit index.html. Make this the site for <my shop: name, address, hours, lamp prices, makers, delivery, returns, plan, loan and repair terms, contacts>. Replace first the shop name, the six lamp prices, ten workshops and Glasgow details; set the footer wordmark's --len to the new name's length. Motion is CSS scroll-driven animation plus the inline kit: keep the gate script in the head, the section ids, data-8b-section, data-8b-motion and data-8b-items; add no animation library. Never invent prices, makers, hours or contacts; ask me.
 ```
 
-Vibe coding with Claude Code, Codex or [Cursor, which reads AGENTS.md](https://8b.com/templates/for-cursor/), goes fastest when the agent has the shop's facts: six lamp prices, ten workshops, hours, address, delivery and returns, plan and loan terms, repair promises. The demo made up every one of these, the Glasgow address and company name included. Swap the name wherever it appears and give the footer wordmark's --len the new name's length. Room columns can be added or removed; the six lamp rows, three service columns and three loan days are fixed in number.
+Vibe coding with Claude Code, Codex or Cursor, which reads AGENTS.md (see the guide to [Cursor website design](https://8b.com/templates/for-cursor/)), goes fastest when the agent has the shop's facts: six lamp prices, ten workshops, hours, address, delivery and returns, plan and loan terms, repair promises. The demo made up every one of these, the Glasgow address and company name included. Swap the name wherever it appears and give the footer wordmark's --len the new name's length. Room columns can be added or removed; the six lamp rows, three service columns and three loan days are fixed in number.
 
 No agent? Click **[Use this template](https://github.com/new?template_name=lighting-store-website-template&template_owner=8bsite)**, edit `index.html` on GitHub and turn on **Settings > Pages**.
 
@@ -63,7 +63,7 @@ No agent? Click **[Use this template](https://github.com/new?template_name=light
 Not this file; it needs a coding agent or a developer. Alternatively, [8B's AI website builder](https://8b.com/) can design a different lamp shop site, with its own look, from one sentence. Restyling and designing are free. It runs inside both Claude and ChatGPT. Pro adds SSL hosting, full HTML export, AI edits in chat, at $9 a month billed yearly.
 
 **Can it be a home decor ecommerce website template with a basket?**  
-No. There is no basket, checkout or product database. Every button jumps to an anchor on the page. Point the shop buttons and the six room links at your online shop or category pages, or keep the enquiry form for a showroom that sells in person.
+No. There is no basket, checkout or product database. Every button jumps to an anchor on the page. Point the shop buttons and the six room links at your online shop or category pages, or keep the enquiry form for a showroom that sells in person. In its Next.js edition the lamp palette and typefaces from DESIGN.md form a small [Tailwind design system v4](https://8b.com/templates/tailwind-design-system/), with the values kept in tokens.css.
 
 **Does the contact form send messages?**  
 No. The script that ships only checks the name, email and message, and puts up a thank-you line, though no enquiry goes anywhere. Point the enquiry form at Formspree or Netlify Forms, or remove it and leave the shop's phone and email. Without JavaScript it shows no thank-you line at all.
@@ -76,6 +76,15 @@ This is a good base for a shop that sells by showing lamps lit, drawing plans an
 
 - Replace what is marked `data-8b-placeholder` (social preview image, favicon, phone, email, form) and the invented demo facts; [AGENTS.md](AGENTS.md) lists them.
 - The form sends nothing yet: connect it to Formspree or Netlify Forms, or remove it.
+
+## Next.js version
+
+The same page as a Next.js 16 project (React 19, TypeScript, Tailwind CSS v4 set up, static export) is in [`nextjs/`](nextjs/), with its own README.md and AGENTS.md:
+
+```bash
+npx degit 8bsite/lighting-store-website-template/nextjs my-site
+cd my-site && npm install && npm run dev
+```
 
 ## Tech
 

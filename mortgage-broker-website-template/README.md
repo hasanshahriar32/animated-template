@@ -27,7 +27,7 @@ Then fill in the angle brackets and give your agent this prompt:
 Read AGENTS.md, then edit index.html. Make this the site for <my brokerage: name, city, regulator wording, fee model and amounts, lender count, advisers, client stories, rates to show, hours, booking>. Replace first the firm name, the fees, the advisers and the stories. Motion is CSS plus the inline kit: keep the gate script, section ids, data-8b attributes and four method steps with four photos and four dots; add no library. Ask before changing the lender count. Never invent rates, fees, reviews, regulatory claims or contacts.
 ```
 
-Working with Claude Code, Cursor or Codex, this mortgage broker website template moves quickest once the agent is given what only the firm knows: fee model, regulator wording, lender count, rates, advisers and stories. The demo made up every one, the 4.9 rating included. The lender count is the costly edit: the script draws one line per lender, but the chart's CSS times 94 lines around the bank's line, so a new count means new rules. The [steps for Claude Code](https://8b.com/templates/for-claude-code/) cover folder setup and a first prompt.
+Working with Claude Code, Cursor or Codex, this mortgage broker website template moves quickest once the agent is given what only the firm knows: fee model, regulator wording, lender count, rates, advisers and stories. The demo made up every one, the 4.9 rating included. The lender count is the costly edit: the script draws one line per lender, but the chart's CSS times 94 lines around the bank's line, so a new count means new rules. The Claude Code steps, laid out in the guide to a [Claude Code landing page](https://8b.com/templates/for-claude-code/), cover folder setup and a first prompt.
 
 No agent? Click **[Use this template](https://github.com/new?template_name=mortgage-broker-website-template&template_owner=8bsite)**, edit `index.html` on GitHub and turn on **Settings > Pages**.
 
@@ -80,6 +80,15 @@ As a mortgage company website template it fits a small advice firm that sells a 
 
 - Replace what is marked `data-8b-placeholder` (social preview image, favicon, phone, email, form) and the invented demo facts; [AGENTS.md](AGENTS.md) lists them.
 - The form sends nothing yet: connect it to Formspree or Netlify Forms, or remove it.
+
+## Next.js version
+
+The same page as a Next.js 16 project (React 19, TypeScript, Tailwind CSS v4 set up, static export) is in [`nextjs/`](nextjs/), with its own README.md and AGENTS.md:
+
+```bash
+npx degit 8bsite/mortgage-broker-website-template/nextjs my-site
+cd my-site && npm install && npm run dev
+```
 
 ## Tech
 

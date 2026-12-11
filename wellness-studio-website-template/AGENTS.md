@@ -10,20 +10,11 @@ curl -LO https://raw.githubusercontent.com/8bsite/wellness-studio-website-templa
 curl -LO https://raw.githubusercontent.com/8bsite/wellness-studio-website-template/main/LICENSE
 curl -LO https://raw.githubusercontent.com/8bsite/wellness-studio-website-template/main/CREDITS.md
 ```
-Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previews/`.
+Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews/` or `nextjs/`. `nextjs/` is the same page as a Next.js project with Tailwind CSS v4 set up, for a React app or an AI builder such as Lovable, v0 or Bolt; it has its own README.md and AGENTS.md. Work in one of the two.
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The motion parts `motion-gate` (head: sets `data-8b-live` on `<html>` only with scroll-driven animation support and no reduced motion), `motion-kit` and `motion`, and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
-- Selectors the scripts use:
-  - `section-script:navigation`: `.nav__toggle` `.nav__overlay` `.nav__close`
-  - `section-script:opening`: `.op-band`
-  - `section-script:journal`: `data-add-cart` `.jr-status` `data-cart-count` `data-cart-link` `data-count` `data-label-items` `data-added-text`
-  - `section-script:contact`: `.ct-form` `.ct-status` `data-sent-text`
-  - `scene-script:opening`: `.op-band` `.op-band__track`
-  - `scene-script:fine`: `.wd-wall` `.wd-cell` `data-face`
-  - `scene-script:ledger`: `.cr-ledger` `.cr-row`
-  - `scene-script:circle`: `.tm-photo` `.tm-offer`
+- The parts `tokens`, `base`, `system`, `layers`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `Motivation` is 10, `Fine` is 4, `Together` is 8, `SENTI` is 5.
 - The giant words carry style="--len:N" (Motivation 10, Fine 4, Together 8, wordmark 5) that sizes them to the width. When you change a word, set --len to its number of characters.
 - The words wall is built for 24 cells (6 by 4 on desktop, 2 columns on phones) and the scene adds a "fine" face to each cell; keep the count or check the wall again. The calendar, the ledger and the quote band read their rows from the HTML; the ledger arm measures each row, so weeks can be added or removed.
@@ -43,7 +34,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 - Add to cart button in the journal section: now no checkout: a script raises the cart count in the header and shows a line of text; owner's target: your shop or payment link, or a cart script that does the real work.
 - Cart icon in the header: now #journal; owner's target: your cart or shop page.
 - Instagram, TikTok and YouTube icons in the left rail and the footer: now the home pages https://instagram.com/, https://tiktok.com/ and https://youtube.com/; owner's target: your own profile addresses.
-- The form in `#contact` (fields `name`, `email`, `topic`, `message`) sends nothing; `section-script:contact` handles its submit in the page (read it before you connect a service). Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it and the script.
+- The form in `#contact` (fields `name`, `email`, `topic`, `message`) sends nothing. Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it.
 - The name SENTI (any letter case); the favicon letter and colours in `<link rel="icon">`.
 - Photos (7, Unsplash: motivation 1, founder 1, live 1, teams 1, journal 3): `src`, no `srcset`/`sizes`, `width`/`height` to the ratio, `alt`, CREDITS.md.
 - `<title>`, meta description, og tags.

@@ -27,7 +27,7 @@ Then fill in the angle brackets and give your agent this prompt:
 Read AGENTS.md, then edit index.html. Make this the site for <my bathhouse: name, place, water, rooms with temperatures and seats, passes with hours and prices, menu, opening days, rules, contacts>. Replace the name, readings, passes and room facts. Motion is CSS scroll-driven animation plus the inline kit: keep the gate script, section ids, the classes AGENTS.md lists, pass hours between 8 and 22, each temperature value with its line end; set each --len; add no animation library. Never invent prices, hours, health advice or contacts; ask me.
 ```
 
-A sauna website template aimed at Claude Code, Cursor or Codex gets built quickest by vibe coding once the agent has been handed what only the bathhouse knows, namely room temperatures and seats, pass hours and prices, menu, opening days, rules and address. The demo made up every one of them, the lake and the village included. The agent should swap the name in every letter case, rewrite the five statement lines and reset each --len. Pass hours must stay inside the 08 to 22 axis.
+A sauna website template aimed at Claude Code, Cursor or Codex gets built quickest by vibe coding once the agent has been handed what only the bathhouse knows, namely room temperatures and seats, pass hours and prices, menu, opening days, rules and address. The demo made up every one of them, the lake and the village included. The agent should swap the name in every letter case, rewrite the five statement lines and reset each --len. Pass hours must stay inside the 08 to 22 axis. Cursor can also open the nextjs folder, a [Next.js template for Cursor](https://8b.com/templates/nextjs-for-ai-agents/) that it reads through its own AGENTS.md.
 
 No agent? Click **[Use this template](https://github.com/new?template_name=sauna-website-template&template_owner=8bsite)**, edit `index.html` on GitHub and turn on **Settings > Pages**.
 
@@ -80,6 +80,15 @@ As a sauna website template it fits one venue with water nearby, a few rooms of 
 
 - Replace what is marked `data-8b-placeholder` (social preview image, favicon, phone, email, form, social) and the invented demo facts; [AGENTS.md](AGENTS.md) lists them.
 - The form sends nothing yet: connect it to Formspree or Netlify Forms, or remove it.
+
+## Next.js version
+
+The same page as a Next.js 16 project (React 19, TypeScript, Tailwind CSS v4 set up, static export) is in [`nextjs/`](nextjs/), with its own README.md and AGENTS.md:
+
+```bash
+npx degit 8bsite/sauna-website-template/nextjs my-site
+cd my-site && npm install && npm run dev
+```
 
 ## Tech
 

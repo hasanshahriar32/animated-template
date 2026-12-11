@@ -27,7 +27,7 @@ Then fill in the angle brackets and give your agent this prompt:
 Read AGENTS.md, then edit index.html. Make this the site for <my studio: name, area I cover, packages with prices and lead times, team, real weddings, quotes, reply time, how people enquire>. Replace first the studio name, the logo SVG, the packages, the timed day and the weddings. Motion is CSS scroll-driven animation plus the inline kit: keep the gate script, section ids, data-8b attributes, the --len numbers and the classes AGENTS.md lists, and add no library. Ask me for missing facts; never invent prices, weddings, quotes or contacts.
 ```
 
-A vibe-coding session in Cursor, Codex or Claude Code begins with details only the studio knows: package names, prices and lead times, the team, venues, real weddings, quotes and a reply time. The demo invents all of them, plus a Bath address and three journal posts. Swap the name, the logo SVG and the prices first. Keep the section ids, the listed classes and each --len number, and update --len when a name changes. The steps for [opening the files in Claude Code](https://8b.com/templates/for-claude-code/) are laid out on one page.
+A vibe-coding session in Cursor, Codex or Claude Code begins with details only the studio knows: package names, prices and lead times, the team, venues, real weddings, quotes and a reply time. The demo invents all of them, plus a Bath address and three journal posts. Swap the name, the logo SVG and the prices first. Keep the section ids, the listed classes and each --len number, and update --len when a name changes. Opening the files in Claude Code is covered step by step where we build a [Claude Code landing page](https://8b.com/templates/for-claude-code/).
 
 No agent? Click **[Use this template](https://github.com/new?template_name=wedding-planner-website-template&template_owner=8bsite)**, edit `index.html` on GitHub and turn on **Settings > Pages**.
 
@@ -78,6 +78,15 @@ As a wedding planning website it fits a small studio that sells fixed packages a
 
 - Replace what is marked `data-8b-placeholder` (social preview image, favicon, email, phone, form, social) and the invented demo facts; [AGENTS.md](AGENTS.md) lists them.
 - The form sends nothing yet: connect it to Formspree or Netlify Forms, or remove it.
+
+## Next.js version
+
+The same page as a Next.js 16 project (React 19, TypeScript, Tailwind CSS v4 set up, static export) is in [`nextjs/`](nextjs/), with its own README.md and AGENTS.md:
+
+```bash
+npx degit 8bsite/wedding-planner-website-template/nextjs my-site
+cd my-site && npm install && npm run dev
+```
 
 ## Tech
 

@@ -1,0 +1,16 @@
+/* motion: from the HTML version's <style data-8b-part="motion"> block */
+@layer template.scenes {
+[data-8b-live] { --ease-power2-inout: linear(0, 0.0001, 0.0005, 0.0017, 0.004, 0.0078, 0.0135, 0.0214, 0.032, 0.0456, 0.0625, 0.0832, 0.108, 0.1373, 0.1715, 0.2109, 0.256, 0.3071, 0.3645, 0.4287, 0.5, 0.5713, 0.6355, 0.6929, 0.744, 0.7891, 0.8285, 0.8627, 0.892, 0.9168, 0.9375, 0.9544, 0.968, 0.9786, 0.9865, 0.9922, 0.996, 0.9983, 0.9995, 0.9999, 1); }
+[data-8b-live] [data-8b-motion~="furrow"] { animation-name: motion-furrow-scale; animation-duration: 1.1s; animation-delay: 0s; animation-timing-function: var(--ease-power2-inout); animation-fill-mode: both; animation-play-state: paused; transform: none; transform-origin: 0% 50%; }
+[data-8b-live] [data-8b-motion~="furrow"].is-in { animation-play-state: running; }
+@keyframes motion-furrow-scale { 0% { scale: 0 1; } 100% { scale: 1; } }
+[data-8b-live] { --ease-power3-out: cubic-bezier(0.25, 1, 0.5, 1); }
+[data-8b-live] [data-8b-motion~="rows"] .line__in { --motion-rows-x: -36px; animation-name: motion-rows; animation-duration: .95s; animation-delay: calc(var(--i) * .1s); animation-timing-function: var(--ease-power3-out); animation-fill-mode: both; animation-play-state: paused; }
+[data-8b-live] [data-8b-motion~="rows"] .line:nth-child(even) .line__in { --motion-rows-x: 36px; }
+[data-8b-live] [data-8b-motion~="rows"].is-in .line__in { animation-play-state: running; }
+@keyframes motion-rows { 0% { translate: var(--motion-rows-x) 110%; } 100% { translate: 0px 0px; } }
+@property --motion-phase-k { syntax: '<number>'; inherits: false; initial-value: 0; }
+[data-8b-live] [data-8b-motion~="phase"] { --motion-phase-columns: 8; view-timeline: --motion-phase block; view-timeline-inset: 0; }
+[data-8b-live] [data-8b-motion~="phase"] > i { --motion-phase-at: calc(mod(var(--i), var(--motion-phase-columns)) * .07 + round(down, var(--i) / var(--motion-phase-columns), 1) * .03); --motion-phase-all: calc((min(var(--n), var(--motion-phase-columns)) - 1) * .07 + (round(up, var(--n) / var(--motion-phase-columns), 1) - 1) * .03 + .5); --k: var(--motion-phase-k); animation-name: motion-phase-k; animation-timeline: --motion-phase; animation-range: cover calc(8vh + 47vh * var(--motion-phase-at) / var(--motion-phase-all)) cover calc(8vh + 47vh * (var(--motion-phase-at) + .5) / var(--motion-phase-all)); animation-timing-function: linear; animation-fill-mode: both; }
+@keyframes motion-phase-k { 0% { --motion-phase-k: 0; } 100% { --motion-phase-k: 1; } }
+}

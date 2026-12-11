@@ -1,0 +1,21 @@
+/* scene:reviews-stair: from the HTML version's <style data-8b-part="scene:reviews-stair"> block */
+@property --reviews-shift { syntax: '<number>'; inherits: true; initial-value: 1; }
+@layer template.scenes {
+@media (prefers-reduced-motion: no-preference) {
+  [data-8b-live] #reviews .reviews__track-wrap { height: 320vh; }
+  [data-8b-live] #reviews .reviews__stage { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 72px 0 32px; overflow: hidden; }
+  [data-8b-live] #reviews .reviews__track { width: max-content; overflow: visible; scroll-snap-type: none; padding-bottom: 0; }
+}
+}
+@layer template.scenes {
+[data-8b-live] #reviews { timeline-scope: --reviews-t1; --reviews-ease: linear(0, 0.0013, 0.005, 0.0112, 0.02, 0.0313, 0.045, 0.0612, 0.08, 0.1013, 0.125, 0.1513, 0.18, 0.2113, 0.245, 0.2813, 0.32, 0.3612, 0.405, 0.4512, 0.5, 0.5488, 0.595, 0.6387, 0.68, 0.7188, 0.755, 0.7888, 0.82, 0.8488, 0.875, 0.8988, 0.92, 0.9387, 0.955, 0.9688, 0.98, 0.9888, 0.995, 0.9988, 1); --reviews-step: 30px; animation-name: reviews-shift; animation-timeline: --reviews-t1; animation-range: cover 100vh cover calc(100% - 100vh); animation-timing-function: linear; animation-fill-mode: both; }
+[data-8b-live] #reviews .reviews__track-wrap { view-timeline: --reviews-t1 block; view-timeline-inset: 0; }
+[data-8b-live] #reviews .reviews__track { animation-name: reviews-track; animation-timeline: --reviews-t1; animation-range: cover 100vh cover calc(100% - 100vh); animation-timing-function: linear; animation-fill-mode: both; }
+[data-8b-live] #reviews .reviews__card:not(:first-child) { animation-name: reviews-card; animation-timeline: --reviews-t1; animation-range: cover 100vh cover calc(100vh + var(--reviews-reach, 1) * (100% - 200vh)); animation-timing-function: var(--reviews-ease); animation-fill-mode: both; }
+@keyframes reviews-shift { 0% { --reviews-shift: 0; } 100% { --reviews-shift: 1; } }
+@keyframes reviews-track { 0% { translate: 0px 0px; } 100% { translate: calc(-1 * var(--reviews-distance, 0px)) 0px; } }
+@keyframes reviews-card { 0% { translate: 0px calc(var(--i) * var(--reviews-step)); } 100% { translate: 0px 0px; } }
+@media (min-width: 900px) {
+  [data-8b-live] #reviews { --reviews-step: min(44px, 5.5vh); }
+}
+}

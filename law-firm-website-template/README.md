@@ -27,7 +27,7 @@ Then fill in the angle brackets and give your agent this prompt:
 Read AGENTS.md, then edit index.html. The site presents <our firm: name and legal form, practice areas, partners and direct lines, office addresses and phones, publishable matters, how we charge, regulator and registration number>. Replace first the firm name, legal line, matters, partners and cities.Keep the ids and classes AGENTS.md lists, each practice panel's data-figure and red pieces, the h1's three short lines, --city-i centred on zero, the gate script and the data-8b attributes; add no animation library. Never invent fees, results, client names, regulators, addresses or contacts; ask me.
 ```
 
-Taken into Claude Code, Cursor or Codex as a law firm website template, a vibe coding session should begin with the legal facts: the footer's legal form, registration and regulators, then the six matters, published only with clients' consent. The partners' stock portraits show real people: replace them along with names and direct lines. The fee cap's stop line sits where its bar ends, now 52%. The head count, founding year, team sizes, deal ranges, response times and pro bono figures are invented; the agent asks for each.
+Taken into Claude Code, Cursor or Codex as a law firm website template, a vibe coding session should begin with the legal facts: the footer's legal form, registration and regulators, then the six matters, published only with clients' consent. The partners' stock portraits show real people: replace them along with names and direct lines. The fee cap's stop line sits where its bar ends, now 52%. The head count, founding year, team sizes, deal ranges, response times and pro bono figures are invented; the agent asks for each. Next.js teams get the nextjs folder of the repository, where this firm page is a [Next.js website](https://8b.com/templates/nextjs/) ready to deploy on Vercel.
 
 No agent? Click **[Use this template](https://github.com/new?template_name=law-firm-website-template&template_owner=8bsite)**, edit `index.html` on GitHub and turn on **Settings > Pages**.
 
@@ -77,6 +77,15 @@ Among law firm websites, pick it for a firm that wants to look composed and will
 
 - Replace what is marked `data-8b-placeholder` (social preview image, favicon, phone, form, email, social) and the invented demo facts; [AGENTS.md](AGENTS.md) lists them.
 - The form sends nothing yet: connect it to Formspree or Netlify Forms, or remove it.
+
+## Next.js version
+
+The same page as a Next.js 16 project (React 19, TypeScript, Tailwind CSS v4 set up, static export) is in [`nextjs/`](nextjs/), with its own README.md and AGENTS.md:
+
+```bash
+npx degit 8bsite/law-firm-website-template/nextjs my-site
+cd my-site && npm install && npm run dev
+```
 
 ## Tech
 

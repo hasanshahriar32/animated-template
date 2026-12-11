@@ -1,0 +1,22 @@
+/* scene:journey: from the HTML version's <style data-8b-part="scene:journey"> block */
+@layer template.scenes {
+[data-8b-live] #journey .jr-stage { height: calc(100vh + var(--journey-distance, 0px)); view-timeline: --journey-stage block; view-timeline-inset: 0; }
+[data-8b-live] #journey .jr-sticky { position: sticky; top: 0; height: 100svh; min-height: 560px; display: flex; flex-direction: column; justify-content: center; padding: 0; }
+[data-8b-live] #journey .jr-track { display: flex; width: max-content; margin-inline: max(var(--space-1), (100% - 1600px) / 2) 0; }
+[data-8b-live] #journey .jr-year { width: clamp(280px, 38vw, 560px); padding: 0 32px 0 16px; }
+[data-8b-live] #journey .jr-ph { aspect-ratio: 16 / 10; }
+@media (max-width: 760px) {
+  [data-8b-live] #journey .jr-year { width: 78vw; padding: 0 20px 0 0; }
+  [data-8b-live] #journey .jr-ph { aspect-ratio: 4 / 3; }
+}
+[data-8b-live] #journey .jr-track, [data-8b-live] #journey .jr-rail__fill { animation-timeline: --journey-stage; animation-range: cover 100vh cover calc(100vh + var(--journey-distance, 0px)); animation-timing-function: linear; animation-fill-mode: both; }
+[data-8b-live] #journey .jr-track { animation-name: journey-slide; }
+[data-8b-live] #journey .jr-rail__fill { animation-name: journey-fill; }
+[data-8b-live] #journey .jr-sticky { animation-name: journey-progress; animation-timeline: --journey-stage; animation-range: cover 100vh cover calc(100vh + var(--journey-distance, 0px)); animation-timing-function: linear; animation-fill-mode: both; }
+[data-8b-live] #journey .jr-year:not(:first-child) .jr-ph { --journey-q: clamp(0, (var(--journey-p) - var(--journey-from)) / (var(--journey-to) - var(--journey-from)), 1); --journey-e: calc(1 - pow(1 - var(--journey-q), 3)); clip-path: inset(0% calc((1 - var(--journey-e)) * 100%) 0% 0%); }
+[data-8b-live] #journey .jr-year:not(:first-child) .jr-ph img { scale: calc(1.25 - .25 * var(--journey-e)); }
+@property --journey-p { syntax: "<number>"; inherits: true; initial-value: 0; }
+@keyframes journey-progress { 0% { --journey-p: 0; } 100% { --journey-p: 1; } }
+@keyframes journey-slide { 0% { translate: 0px 0px; } 100% { translate: calc(-1 * var(--journey-distance, 0px)) 0px; } }
+@keyframes journey-fill { 0% { scale: .1 1; } 100% { scale: 1 1; } }
+}

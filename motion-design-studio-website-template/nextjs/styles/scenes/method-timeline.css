@@ -1,0 +1,21 @@
+/* scene:method-timeline: from the HTML version's <style data-8b-part="scene:method-timeline"> block */
+@layer template.scenes {
+  @media (prefers-reduced-motion: no-preference) {
+    [data-8b-live] #method { height: calc(100svh + var(--mt-run, 0px)); padding: 0; }
+    [data-8b-live] #method .mt-stage { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
+    [data-8b-live] #method .mt-head { margin-bottom: clamp(24px, 4vh, 48px); }
+    [data-8b-live] #method .mt-track { display: flex; width: max-content; gap: clamp(20px, 3vw, 44px); padding: 34px calc(50% - var(--mt-w) / 2) 0; background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--color-3) 35%, transparent) 0 1px, transparent 1px 24px) 0 0 / 100% 12px no-repeat; }
+    [data-8b-live] #method .mt-step { width: var(--mt-w); flex: none; }
+    [data-8b-live] #method .mt-playhead { display: block; position: absolute; z-index: 2; left: 50%; top: -6px; width: 2px; height: calc(var(--mt-w) * .625 + 46px); margin-left: -1px; background: var(--color-5); pointer-events: none; }
+    [data-8b-live] #method .mt-playhead::before { content: ""; position: absolute; left: 50%; top: 0; width: 14px; height: 14px; margin-left: -7px; border-radius: var(--radius-2); background: var(--color-5); }
+    [data-8b-live] #method .mt-shot img { filter: grayscale(1); transition: filter .5s; }
+    [data-8b-live] #method .mt-step.is-live .mt-shot img { filter: none; }
+    [data-8b-live] #method .mt-num { transition: background-color .4s, color .4s, border-color .4s; }
+    [data-8b-live] #method .mt-step.is-live .mt-num { background: var(--color-5); border-color: var(--color-5); color: var(--color-3); }
+  }
+}
+@layer template.scenes {
+[data-8b-live] #method { view-timeline: --method-t1 block; view-timeline-inset: 0; }
+[data-8b-live] #method .mt-track { animation-name: method-ol-mt-track-translate; animation-timeline: --method-t1; animation-range: cover 100vh cover calc(100% - 100vh); animation-timing-function: linear; animation-fill-mode: both; transform: none; }
+@keyframes method-ol-mt-track-translate { 0% { translate: 0px 0px; } 100% { translate: calc(var(--mt-run, 0px) * -1) 0px; } }
+}

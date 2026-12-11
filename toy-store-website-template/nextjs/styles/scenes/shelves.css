@@ -1,0 +1,16 @@
+/* scene:shelves: from the HTML version's <style data-8b-part="scene:shelves"> block */
+@property --shelves-lean { syntax: "<number>"; inherits: true; initial-value: 0; }
+@layer template.scenes {
+[data-8b-live] #shelves { view-timeline: --shelves-t1 block; view-timeline-inset: 0; }
+[data-8b-live] #shelves::after { content: ""; display: block; height: var(--shelves-distance, 0px); }
+[data-8b-live] #shelves .sh-view { position: sticky; top: 0; display: flex; flex-direction: column; justify-content: center; min-height: 100svh; padding-block: clamp(72px, 10vh, 110px) clamp(28px, 5vh, 56px); overflow: hidden; }
+[data-8b-live] #shelves .sh-head { margin-bottom: clamp(24px, 4vh, 48px); }
+[data-8b-live] #shelves .sh-list { display: flex; width: max-content; max-width: none; margin: 0; gap: clamp(40px, 5vw, 88px); animation: shelves-list linear both; animation-timeline: --shelves-t1; animation-range: contain var(--space-2) contain calc(var(--space-2) + max(1px, var(--shelves-distance, 0px))); }
+[data-8b-live] #shelves .sh-item { width: clamp(270px, 25vw, 360px); }
+[data-8b-live] #shelves .sh-photo { width: min(70%, 30vh); rotate: calc(var(--shelves-lean, 0) * (1 + mod(var(--i), 3) * .22) * 1deg); }
+@media (max-width: 899px) {
+  [data-8b-live] #shelves .sh-item { width: 74vw; }
+  [data-8b-live] #shelves .sh-photo { width: min(62%, 25vh); }
+}
+@keyframes shelves-list { 0% { translate: 0px 0px; } 100% { translate: calc(-1 * var(--shelves-distance, 0px)) 0px; } }
+}

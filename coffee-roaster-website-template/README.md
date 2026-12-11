@@ -27,7 +27,7 @@ Then fill in the angle brackets and give your agent this prompt:
 Read AGENTS.md, then edit index.html. Make this the site for <my roastery or coffee shop: name, town, address, hours, roast day, coffees with origin, process, notes and prices, drinks and prices, refill or tin offer, tasting dates, owners, postage terms>. Motion is CSS scroll-driven animation plus the inline motion kit: keep the gate script, the ids, the data-8b attributes, five coffees with one photo each and four ticket cells; add no animation library. Ask me for missing facts; never invent prices, hours, reviews or contacts.
 ```
 
-Vibe coding with Claude Code goes fastest when the agent gets the owner's facts first: coffees with origin, process and price, roast day and times, drink prices, refill terms, tasting dates, hours and address. The demo's farms, owners, batch numbers and figures such as 4,120 bags saved are invented, so the agent must ask rather than guess. It then replaces the name wherever it appears and keeps the selectors AGENTS.md lists. Bolt users can skip the download: [its one-click Bolt card](https://8b.com/templates/for-bolt/) hands over the repository.
+Vibe coding with Claude Code goes fastest when the agent gets the owner's facts first: coffees with origin, process and price, roast day and times, drink prices, refill terms, tasting dates, hours and address. The demo's farms, owners, batch numbers and figures such as 4,120 bags saved are invented, so the agent must ask rather than guess. It then replaces the name wherever it appears and keeps the selectors AGENTS.md lists. Bolt users can skip the download: its one-click card among the [Bolt templates](https://8b.com/templates/for-bolt/) hands over the repository.
 
 No agent? Click **[Use this template](https://github.com/new?template_name=coffee-roaster-website-template&template_owner=8bsite)**, edit `index.html` on GitHub and turn on **Settings > Pages**.
 
@@ -57,13 +57,13 @@ No agent? Click **[Use this template](https://github.com/new?template_name=coffe
 ## Questions
 
 **Can it work as a cafe website template or a coffee shop website template?**  
-Yes, if the cafe also sells beans or has a roasting story. Most cafe websites stop at a menu and hours; this one adds priced bags, a refill scheme and tastings. A cafe that does not roast should rewrite or remove the roast days and farms sections and the Roast days rail link.
+Yes, if the cafe also sells beans or has a roasting story. Most cafe websites stop at a menu and hours; this one adds priced bags, a refill scheme and tastings. A cafe that does not roast should rewrite or remove the roast days and farms sections and the Roast days rail link. The repository's nextjs folder also has this page rebuilt for React, a [free React design template](https://8b.com/templates/free-react/) licensed MIT, with the scroll scenes still in CSS.
 
 **Can I sell beans online with it?**  
 Not as shipped. The Add to bag buttons link to the visit section, and the 0 beside the bag icon is plain text, not a cart. Point each button at a Shopify, Stripe or Square checkout link. The Book a seat links on the tasting dates are email links with a subject per date.
 
 **What has to stay intact when I edit it?**  
-Do not touch the gate script, any id, the data-8b attributes or AGENTS.md's selectors. CSS timing by position needs five coffees, one photo each, four ticket cells for four steps; a sixth would show its photo from the start. Delete data-8b-placeholder once real values are in, before you [switch on GitHub Pages](https://8b.com/templates/github/) in your copy.
+Do not touch the gate script, any id, the data-8b attributes or AGENTS.md's selectors. CSS timing by position needs five coffees, one photo each, four ticket cells for four steps; a sixth would show its photo from the start. Delete data-8b-placeholder once real values are in, before you switch on GitHub Pages in your copy of this [GitHub website template](https://8b.com/templates/github/).
 
 ## Is it the right base?
 
@@ -72,6 +72,15 @@ Pick it for a small roastery, or a cafe selling its own bags, that wants a warm 
 ## Before you publish
 
 - Replace what is marked `data-8b-placeholder` (social preview image, favicon, phone, email, map, social) and the invented demo facts; [AGENTS.md](AGENTS.md) lists them.
+
+## Next.js version
+
+The same page as a Next.js 16 project (React 19, TypeScript, Tailwind CSS v4 set up, static export) is in [`nextjs/`](nextjs/), with its own README.md and AGENTS.md:
+
+```bash
+npx degit 8bsite/coffee-roaster-website-template/nextjs my-site
+cd my-site && npm install && npm run dev
+```
 
 ## Tech
 

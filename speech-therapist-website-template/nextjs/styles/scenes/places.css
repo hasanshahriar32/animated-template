@@ -1,0 +1,36 @@
+/* scene:places: from the HTML version's <style data-8b-part="scene:places"> block */
+@layer template.scenes {
+[data-8b-live] #places .places__track { height: 400svh; view-timeline: --places-track block; view-timeline-inset: 0; }
+[data-8b-live] #places .places__stage { position: sticky; top: 0; height: 100svh; padding: 0; grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr); grid-template-rows: auto auto; column-gap: clamp(32px, 5vw, 80px); row-gap: 28px; align-content: center; }
+[data-8b-live] #places .places__head { grid-column: 1; grid-row: 1; align-self: end; }
+[data-8b-live] #places .places__index { grid-column: 1; grid-row: 2; align-self: start; display: grid; gap: 6px; justify-items: start; }
+[data-8b-live] #places .places__index li { font-family: var(--font-1); font-size: clamp(1.4rem, 2.2vw, 2rem); line-height: 1.2; padding: 0.1em 0.45em; margin-left: -0.45em; border-radius: var(--radius-3); color: var(--color-8); transition: background-color 0.4s ease, color 0.4s ease; }
+[data-8b-live] #places .places__index li.is-on { background: var(--color-3); color: var(--color-1); }
+[data-8b-live] #places .places__list { grid-column: 2; grid-row: 1 / -1; align-self: center; display: grid; grid-template-columns: minmax(0, 1fr); }
+[data-8b-live] #places .places__item { grid-area: 1 / 1; grid-template-columns: minmax(0, 1fr) minmax(0, 0.45fr); align-items: end; gap: 24px; }
+[data-8b-live] #places .places__pic { aspect-ratio: 0.92; width: 100%; max-height: 74svh; }
+[data-8b-live] #places .places__text { padding-bottom: 12px; }
+@media (max-width: 899px) {
+  [data-8b-live] #places .places__stage { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; align-content: center; row-gap: 18px; padding-top: 48px; }
+  [data-8b-live] #places .places__head, [data-8b-live] #places .places__index, [data-8b-live] #places .places__list { grid-column: 1; grid-row: auto; }
+  [data-8b-live] #places .places__head { gap: 10px; }
+  [data-8b-live] #places .places__head .m-text-5 { font-size: 0.9375rem; line-height: 1.45; }
+  [data-8b-live] #places .places__index { display: flex; flex-wrap: wrap; gap: 6px; }
+  [data-8b-live] #places .places__index li { font-family: var(--font-2); font-size: 0.875rem; font-weight: 500; padding: 0.45em 0.9em; margin: 0; background: var(--color-1); color: var(--color-2); }
+  [data-8b-live] #places .places__index li.is-on { background: var(--color-3); color: var(--color-1); }
+  [data-8b-live] #places .places__item { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  [data-8b-live] #places .places__pic { aspect-ratio: 1.25; }
+}
+@keyframes places-pic-out { 0% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes places-open { 0% { clip-path: inset(50% round var(--places-r, 0px)); } 99.998% { clip-path: inset(0% round 0px); } 100% { clip-path: none; } }
+@keyframes places-img { 0% { scale: 1.25; } 100% { scale: 1; } }
+@keyframes places-text-in { 0% { opacity: 0; translate: 0 24px; } 100% { opacity: 1; translate: 0 0; } }
+@keyframes places-text-out { 0% { opacity: 1; translate: 0 0; } 100% { opacity: 0; translate: 0 -16px; } }
+[data-8b-live] #places .places__pic { animation-name: places-pic-out, places-open; animation-timeline: --places-track; animation-range: contain calc((var(--i) + 0.75) / (var(--n) - 0.75) * 100%) contain calc((var(--i) + 0.9) / (var(--n) - 0.75) * 100%), contain calc((var(--i) - 0.85) / (var(--n) - 0.75) * 100%) contain calc((var(--i) - 0.25) / (var(--n) - 0.75) * 100%); animation-timing-function: linear, cubic-bezier(0.65, 0, 0.35, 1); animation-fill-mode: both; }
+[data-8b-live] #places .places__item:first-child .places__pic { animation-name: places-pic-out; }
+[data-8b-live] #places .places__item:last-child .places__pic { animation-name: none, places-open; }
+[data-8b-live] #places .places__item:not(:first-child) .places__pic img { animation-name: places-img; animation-timeline: --places-track; animation-range: contain calc((var(--i) - 0.85) / (var(--n) - 0.75) * 100%) contain calc((var(--i) - 0.15) / (var(--n) - 0.75) * 100%); animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; }
+[data-8b-live] #places .places__text { animation-name: places-text-in, places-text-out; animation-timeline: --places-track; animation-range: contain calc((var(--i) - 0.6) / (var(--n) - 0.75) * 100%) contain calc((var(--i) - 0.25) / (var(--n) - 0.75) * 100%), contain calc((var(--i) + 0.15) / (var(--n) - 0.75) * 100%) contain calc((var(--i) + 0.4) / (var(--n) - 0.75) * 100%); animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1), linear; animation-fill-mode: both, forwards; }
+[data-8b-live] #places .places__item:first-child .places__text { animation-name: none, places-text-out; }
+[data-8b-live] #places .places__item:last-child .places__text { animation-name: places-text-in; }
+}

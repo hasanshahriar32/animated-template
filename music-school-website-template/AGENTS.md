@@ -10,20 +10,11 @@ curl -LO https://raw.githubusercontent.com/8bsite/music-school-website-template/
 curl -LO https://raw.githubusercontent.com/8bsite/music-school-website-template/main/LICENSE
 curl -LO https://raw.githubusercontent.com/8bsite/music-school-website-template/main/CREDITS.md
 ```
-Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previews/`.
+Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews/` or `nextjs/`. `nextjs/` is the same page as a Next.js project with Tailwind CSS v4 set up, for a React app or an AI builder such as Lovable, v0 or Bolt; it has its own README.md and AGENTS.md. Work in one of the two.
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The motion parts `motion-gate` (head: sets `data-8b-live` on `<html>` only with scroll-driven animation support and no reduced motion), `motion-kit` and `motion`, and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
-- Selectors the scripts use:
-  - `section-script:site-nav`: `.nav__menu-btn` `.nav__close`
-  - `section-script:contact`: `.contact__form` `.form-status`
-  - `scene-script:programs-deal`: `.deck` `.program`
-  - `scene-script:masterclass-zoom`: `.mc__hold` `.mc__stage` `.ticket--featured` `.ticket__photo`
-  - `scene-script:covers-iris`: `.track`
-  - `scene-script:path-hop`: `.stair__slot` `.path__marker`
-  - `scene-script:pricing-bridges`: `.plans` `.plan`
-  - `scene-script:contact-fold`: `.contact__cascade` `.contact__sq`
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `Overtone` is 8.
 - The footer wordmark size comes from style="--len:8", the number of characters in "Overtone". After a rename set --len to the new length. The name also appears in the nav logo, the phone overlay, the footer brand block and the copyright.
 - The three-square logo, the cascade of squares, the disc's orange backdrop and centre hole, the barcode, the diamonds and the bridges are CSS and SVG, not images: recolour them through the colour variables in :root (--color-4 is the orange accent, --color-5 the pale yellow).
@@ -42,7 +33,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 - Start monthly, Start a term and Start family buttons in the plans: now #contact; owner's target: your checkout or subscription link for each plan.
 - Ask a mentor link beside the FAQ heading: now #contact; owner's target: a support email or chat link.
 - Book a free lesson submit button in the contact form: now no request: a script checks the required fields and shows the thank-you line; owner's target: your form service (the form action is #contact with method post).
-- The form in `#contact` (fields `name`, `email`, `instrument`, `message`) sends nothing; `section-script:contact` handles its submit in the page (read it before you connect a service). Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it and the script.
+- The form in `#contact` (fields `name`, `email`, `instrument`, `message`) sends nothing. Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it.
 - The name Overtone (any letter case); the favicon letter and colours in `<link rel="icon">`.
 - Photos (21, Unsplash: opening 1, programs 5, mentors 5, masterclasses 3, covers 6, stage 1): `src`, no `srcset`/`sizes`, `width`/`height` to the ratio, `alt`, CREDITS.md.
 - `<title>`, meta description, og tags.

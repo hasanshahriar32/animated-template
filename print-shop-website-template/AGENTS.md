@@ -10,14 +10,11 @@ curl -LO https://raw.githubusercontent.com/8bsite/print-shop-website-template/ma
 curl -LO https://raw.githubusercontent.com/8bsite/print-shop-website-template/main/LICENSE
 curl -LO https://raw.githubusercontent.com/8bsite/print-shop-website-template/main/CREDITS.md
 ```
-Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previews/`.
+Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews/` or `nextjs/`. `nextjs/` is the same page as a Next.js project with Tailwind CSS v4 set up, for a React app or an AI builder such as Lovable, v0 or Bolt; it has its own README.md and AGENTS.md. Work in one of the two.
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The motion parts `motion-gate` (head: sets `data-8b-live` on `<html>` only with scroll-driven animation support and no reduced motion), `motion-kit` and `motion`, and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
-- Selectors the scripts use:
-  - `section-script:navigation`: `.nav__menu` `.nav__links`
-  - `section-script:opening`: `.op-tab` `.op-proof__clip` `data-img`
+- The parts `tokens`, `base`, `system`, `layers`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - The opening tabs, their photos and their panels are tied together by matching names: each tab's data-img, aria-controls and the panel id and each photo's data-img must agree, or the script shows the wrong or no panel.
 - The selection boxes (.m-sel in the poster stage and in .cn-photo) are CSS boxes the scene CSS moves to the photo's edges by class name: keep all eight parts of each (four m-sel__e edges, four m-sel__h handles). Keep the seven size items in the size row too: the poster scene's size steps and marker positions are fixed for seven sizes in the CSS.
 - The scene CSS animates fixed counts by position: four finishing panels (data-8b-fixed="4", each with its start offset in an inline style) and five colour bar squares on the preflight sheet (:nth-of-type rules). Extra items do not unfold or stamp in step; change the scene CSS too if you change those numbers.

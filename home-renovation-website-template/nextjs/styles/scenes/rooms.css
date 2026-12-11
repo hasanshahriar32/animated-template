@@ -1,0 +1,10 @@
+/* scene:rooms: from the HTML version's <style data-8b-part="scene:rooms"> block */
+@layer template.scenes {
+@property --rooms-left { syntax: "<number>"; inherits: true; initial-value: 0; }
+[data-8b-live] #rooms .rm-plan { view-timeline: --rooms-plan block; view-timeline-inset: 0; animation-name: rooms-gather; animation-timeline: --rooms-plan; animation-range: cover 15vh cover calc(50% - 5vh); animation-timing-function: linear(0, 0.0013, 0.005, 0.0112, 0.02, 0.0313, 0.045, 0.0612, 0.08, 0.1013, 0.125, 0.1513, 0.18, 0.2113, 0.245, 0.2813, 0.32, 0.3612, 0.405, 0.4512, 0.5, 0.5488, 0.595, 0.6387, 0.68, 0.7188, 0.755, 0.7888, 0.82, 0.8488, 0.875, 0.8988, 0.92, 0.9387, 0.955, 0.9688, 0.98, 0.9888, 0.995, 0.9988, 1); animation-fill-mode: both; }
+[data-8b-live] #rooms .rm-room { translate: round(calc(var(--rooms-left) * var(--rooms-dx, 0) * 24px), 24px) round(calc(var(--rooms-left) * var(--rooms-dy, 0) * 24px), 24px); }
+@media (max-width: 860px) {
+  [data-8b-live] #rooms .rm-room { translate: round(calc(var(--rooms-left) * (mod(var(--i, 0), 2) * 2 - 1) * 24px), 24px) round(calc(var(--rooms-left) * var(--i, 0) * 24px), 24px); }
+}
+@keyframes rooms-gather { from { --rooms-left: 1; } to { --rooms-left: 0; } }
+}

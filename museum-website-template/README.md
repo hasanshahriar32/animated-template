@@ -27,7 +27,7 @@ Then fill in the angle brackets and give your agent this prompt:
 Read AGENTS.md, then edit index.html. Make this the site for <my museum: name, founding year, halls, exhibition with dates and price, tour and late prices, sessions, membership, hours, access, charity number, ticketing link>. Use one photo address for the opening plate and its tinted copy, and one for the four exhibition copies. Motion is CSS scroll-driven animation plus the inline kit: keep the gate script, section ids, data-8b-section and data-8b-motion attributes and the classes AGENTS.md lists; add no library. Never invent dates, prices, charity numbers or contacts; ask me.
 ```
 
-Give Claude Code, Cursor or Codex the facts only the museum has: founding year, specimen counts, hall names and floors, exhibition dates, ticket and tour prices, opening hours and charity number. The demo invents all of them, and its plates and photos are stock images to swap for your own collection. Vibe coding goes fastest when the agent also updates each style="--len:N" number after renaming a hall, and asks instead of guessing a price. Renamed halls keep their motion: the six [slide sideways as you scroll](https://8b.com/templates/animated/).
+Give Claude Code, Cursor or Codex the facts only the museum has: founding year, specimen counts, hall names and floors, exhibition dates, ticket and tour prices, opening hours and charity number. The demo invents all of them, and its plates and photos are stock images to swap for your own collection. Vibe coding goes fastest when the agent also updates each style="--len:N" number after renaming a hall, and asks instead of guessing a price. Renamed halls keep their motion: the six slide sideways as you scroll, like a [horizontal scroll website template](https://8b.com/templates/animated/).
 
 No agent? Click **[Use this template](https://github.com/new?template_name=museum-website-template&template_owner=8bsite)**, edit `index.html` on GitHub and turn on **Settings > Pages**.
 
@@ -62,13 +62,13 @@ No agent? Click **[Use this template](https://github.com/new?template_name=museu
 ## Questions
 
 **Is this free web design for museums and heritage charities?**  
-Yes. It is one index.html under the MIT license, so a museum, a charity or a freelancer building for one can use it at no cost. It loads no animation library and needs no build step, and the Unsplash photos are listed in CREDITS.md. [GitHub Pages can host it](https://8b.com/templates/github/) free.
+Yes. It is one index.html under the MIT license, so a museum, a charity or a freelancer building for one can use it at no cost. It loads no animation library and needs no build step, and the Unsplash photos are listed in CREDITS.md. GitHub Pages can host it free, as it can any [GitHub page template](https://8b.com/templates/github/).
 
 **Can this museum template work for an art gallery or another collection?**  
 Yes, after a text pass. The six halls become galleries, the drawer tours become tours of the archive or store, and the plates become your own images. It then works as a free gallery website template for a library, archive or botanic garden, and suits gallery websites that lean on a collection.
 
 **Do the booking buttons and forms send anything?**  
-No. Both forms only validate and show a thank-you line, and the Book, Join and Tickets buttons jump to #visit or #contact. Connect Formspree or Netlify Forms for the forms and point each button at a ticketing, membership or donation page.
+No. Both forms only validate and show a thank-you line, and the Book, Join and Tickets buttons jump to #visit or #contact. Connect Formspree or Netlify Forms for the forms and point each button at a ticketing, membership or donation page. React teams can use the nextjs folder, a [website template in Next.js](https://8b.com/templates/nextjs/) that exports static files, with the forms as client components.
 
 ## Is it the right base?
 
@@ -79,9 +79,18 @@ This museum website design suits a place with a real collection and a calendar o
 - Replace what is marked `data-8b-placeholder` (social preview image, favicon, social, map, form, phone, email) and the invented demo facts; [AGENTS.md](AGENTS.md) lists them.
 - The form sends nothing yet: connect it to Formspree or Netlify Forms, or remove it.
 
+## Next.js version
+
+The same page as a Next.js 16 project (React 19, TypeScript, Tailwind CSS v4 set up, static export) is in [`nextjs/`](nextjs/), with its own README.md and AGENTS.md:
+
+```bash
+npx degit 8bsite/museum-website-template/nextjs my-site
+cd my-site && npm install && npm run dev
+```
+
 ## Tech
 
-No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 119 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 113+ (it uses color-mix(), cascade layers). Without scroll-driven animations (Firefox today) the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
+No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 125 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 121+ (it uses color-mix(), container query units, :has(), cascade layers). Without scroll-driven animations (Firefox today) the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
 
 A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, Lenis 1.3.4 from jsDelivr, 111 KB; its scroll motion also plays in Firefox. Use one of the two files.
 

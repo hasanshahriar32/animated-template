@@ -27,7 +27,7 @@ Then fill in the angle brackets and give your agent this prompt:
 Read AGENTS.md, then edit index.html. Make it the landing page for <my fitness app: name, how it adapts training, disciplines, coaches, member results, challenge, clubs, prices, store and sign-up links, contacts>. Replace first the name, chart, coaches, stories, prices and #get-app buttons. Motion is CSS scroll-driven animation plus the inline kit: keep the gate script, data-8b-motion attributes, the classes AGENTS.md lists, three phone screens with three notes and five route checkpoints; match every --len to its line; add no animation library. Never invent prices, results or links; ask me.
 ```
 
-As a fitness app landing page template for Claude Code or Cursor, it needs your app's facts: the demo invents all, down to 200 coaches and 18,000 members. The week chart lives in two places: each day's --cv-h height and the line's seven points. The script pairs three phone screens with three notes, so keep both. A moved route checkpoint needs new --ch-x and --ch-y values on the path. Replace the third story's avatar, cropped from a crowd photo. Cursor users can [plan the edit before it runs](https://8b.com/templates/for-cursor/).
+As a fitness app landing page template for Claude Code or Cursor, it needs your app's facts: the demo invents all, down to 200 coaches and 18,000 members. The week chart lives in two places: each day's --cv-h height and the line's seven points. The script pairs three phone screens with three notes, so keep both. A moved route checkpoint needs new --ch-x and --ch-y values on the path. Replace the third story's avatar, cropped from a crowd photo. Cursor users can plan the edit before it runs, as the page of [Cursor website templates](https://8b.com/templates/for-cursor/) shows.
 
 No agent? Click **[Use this template](https://github.com/new?template_name=fitness-app-landing-page-template&template_owner=8bsite)**, edit `index.html` on GitHub and turn on **Settings > Pages**.
 
@@ -78,6 +78,15 @@ Choose this as your fitness landing page when you sell a training app with free 
 ## Before you publish
 
 - Replace what is marked `data-8b-placeholder` (social preview image, favicon, email, phone, social) and the invented demo facts; [AGENTS.md](AGENTS.md) lists them.
+
+## Next.js version
+
+The same page as a Next.js 16 project (React 19, TypeScript, Tailwind CSS v4 set up, static export) is in [`nextjs/`](nextjs/), with its own README.md and AGENTS.md:
+
+```bash
+npx degit 8bsite/fitness-app-landing-page-template/nextjs my-site
+cd my-site && npm install && npm run dev
+```
 
 ## Tech
 

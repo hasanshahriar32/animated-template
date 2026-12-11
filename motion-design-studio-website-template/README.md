@@ -27,7 +27,7 @@ Then fill in the angle brackets and give your agent this prompt:
 Read AGENTS.md, then edit index.html. Make this the site for <my studio: name, city, team and roles, services, past projects with client, kind and year, engagement types with duration and price, client quotes, how clients book a call, company number>. Replace the studio name, projects, quotes, prices and team first. Keep the gate script, section ids, the classes AGENTS.md lists and the data-pace values, and set the footer wordmark's --len to the name's length. Motion is CSS: add no library. Never invent clients, prices or contacts; ask me.
 ```
 
-Vibe coding this motion design studio website template? Give Claude Code, Cursor or Codex the real facts first: studio name, city, people, the five projects with client, kind and year, the three engagements with duration and price, and the quotes. Every one of those in the demo is made up, and its photos are stock images, not anyone's work. The agent should also make the wordmark's --len equal the studio name's letter count, and leave the data-pace values and the classes AGENTS.md lists alone.
+Vibe coding this motion design studio website template? Give Claude Code, Cursor or Codex the real facts first: studio name, city, people, the five projects with client, kind and year, the three engagements with duration and price, and the quotes. Every one of those in the demo is made up, and its photos are stock images, not anyone's work. The agent should also make the wordmark's --len equal the studio name's letter count, and leave the data-pace values and the classes AGENTS.md lists alone, which also holds in the nextjs folder, an [animated Next.js template](https://8b.com/templates/animated-nextjs/) whose scenes stay CSS.
 
 No agent? Click **[Use this template](https://github.com/new?template_name=motion-design-studio-website-template&template_owner=8bsite)**, edit `index.html` on GitHub and turn on **Settings > Pages**.
 
@@ -79,6 +79,15 @@ It suits a studio that sells fixed engagements, wants a monochrome look with one
 
 - Replace what is marked `data-8b-placeholder` (social preview image, favicon, email, phone, form, social) and the invented demo facts; [AGENTS.md](AGENTS.md) lists them.
 - The form sends nothing yet: connect it to Formspree or Netlify Forms, or remove it.
+
+## Next.js version
+
+The same page as a Next.js 16 project (React 19, TypeScript, Tailwind CSS v4 set up, static export) is in [`nextjs/`](nextjs/), with its own README.md and AGENTS.md:
+
+```bash
+npx degit 8bsite/motion-design-studio-website-template/nextjs my-site
+cd my-site && npm install && npm run dev
+```
 
 ## Tech
 

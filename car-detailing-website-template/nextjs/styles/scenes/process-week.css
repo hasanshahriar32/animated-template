@@ -1,0 +1,24 @@
+/* scene:process-week: from the HTML version's <style data-8b-part="scene:process-week"> block */
+@property --process-p { syntax: '<number>'; inherits: true; initial-value: 1; }
+@layer template.scenes {
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  [data-8b-live] #process .process__track { height: 250vh; }
+  [data-8b-live] #process .process__stage { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; padding-top: 40px; }
+}
+}
+@layer template.scenes {
+[data-8b-live] #process .process__days > .process__day > .process__shot { z-index: calc(var(--process-n) - var(--i)); }
+[data-8b-live] #process .process__days { --process-start: 100vh; --process-span: calc(100% - 200vh); animation-name: process-line; animation-timeline: --process-t1; animation-range: cover var(--process-start) cover calc(var(--process-start) + (var(--process-n) - 1) / (var(--process-n) - 0.65) * var(--process-span)); animation-timing-function: linear; animation-fill-mode: both; }
+[data-8b-live] #process .process__day:not(:first-child) > .process__shot { animation-name: process-shot-move, process-shot-land; animation-timeline: --process-t1; animation-range: cover var(--process-start) cover calc(var(--process-start) + var(--i) / (var(--process-n) - 0.65) * var(--process-span)), cover calc(var(--process-start) + (var(--i) - 0.25) / (var(--process-n) - 0.65) * var(--process-span)) cover calc(var(--process-start) + var(--i) / (var(--process-n) - 0.65) * var(--process-span)); animation-timing-function: linear, cubic-bezier(0.3333, 0.6667, 0.6667, 1); animation-fill-mode: both; }
+[data-8b-live] #process .process__day:not(:first-child) > :is(.process__dow, h3, .process__text) { animation-name: process-text; animation-timeline: --process-t1; animation-range: cover calc(var(--process-start) + (var(--i) - 0.3) / (var(--process-n) - 0.65) * var(--process-span)) cover calc(var(--process-start) + var(--i) / (var(--process-n) - 0.65) * var(--process-span)); animation-timing-function: linear; animation-fill-mode: both; }
+@keyframes process-line { 0% { --process-p: 0; } 100% { --process-p: 1; } }
+@keyframes process-shot-move { 0% { translate: var(--process-x, 0px) var(--process-y, 0px); } 100% { translate: 0px 0px; } }
+@keyframes process-shot-land { 0% { scale: 1.05; } 100% { scale: 1; } }
+@keyframes process-text { 0% { opacity: 0.22; } 100% { opacity: 1; } }
+@media (min-width: 900px) {
+  [data-8b-live] #process .process__track { view-timeline: --process-t1 block; view-timeline-inset: 0; }
+}
+@media (max-width: 899.98px) {
+  [data-8b-live] #process .process__days { view-timeline: --process-t1 block; view-timeline-inset: 0; --process-start: 70vh; --process-span: var(--process-reach, 0px); }
+}
+}

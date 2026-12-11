@@ -1,0 +1,36 @@
+/* section:nav: from the HTML version's <style data-8b-part="section:nav"> block */
+@layer template.sections {
+#nav { position: fixed; z-index: 50; inset: 0 0 auto; transition: transform .45s cubic-bezier(.3, .7, .2, 1), background-color .3s; }
+#nav[data-hidden] { transform: translateY(-110%); }
+#nav[data-scrolled] { background: color-mix(in srgb, var(--color-1) 92%, transparent); }
+#nav .nav-bar { display: flex; align-items: center; gap: 28px; height: 72px; padding: 0 var(--space-1); }
+#nav .nav-logo { display: inline-flex; flex-direction: column; text-decoration: none; transform: rotate(-4deg); }
+#nav .nav-logo .m-text-3 { font-size: 30px; font-weight: 800; letter-spacing: -.02em; }
+#nav .nav-logo svg { width: 100%; height: 8px; margin-top: -2px; fill: none; stroke: var(--color-5); stroke-width: 3; stroke-linecap: round; }
+#nav .nav-links { display: flex; gap: 30px; margin-left: 48px; }
+#nav .nav-links a { text-decoration: none; }
+#nav .nav-links .m-link__line { position: absolute; left: 0; top: 100%; stroke-dashoffset: 140; }
+#nav .nav-links .m-link:focus-visible .m-link__line { stroke-dashoffset: 0; }
+@media (hover: hover) { #nav .nav-links .m-link:hover .m-link__line { stroke-dashoffset: 0; } }
+#nav .nav-tools { display: flex; align-items: center; gap: 18px; margin-left: auto; }
+#nav .nav-icon { position: relative; isolation: isolate; display: inline-flex; align-items: center; gap: 4px; text-decoration: none; }
+#nav .nav-icon::before { content: ""; position: absolute; z-index: -1; left: -6px; top: 50%; translate: var(--8b-keep, 0 -50%); width: 34px; aspect-ratio: 1; border-radius: 46% 54% 41% 59% / 55% 43% 57% 45%; background: var(--color-4); transform: scale(0) rotate(-30deg); transition: transform .45s cubic-bezier(.3, 1.4, .5, 1); }
+#nav .nav-icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .45s cubic-bezier(.3, 1.4, .5, 1); }
+@media (hover: hover) {
+  #nav .nav-icon:hover::before { transform: scale(1) rotate(0deg); }
+  #nav .nav-icon:hover svg { transform: rotate(-12deg) scale(1.12); }
+}
+#nav .nav-cta { min-height: 42px; }
+#nav .nav-menu { display: none; }
+#nav .nav-sheet { display: none; }
+@media (max-width: 899px) {
+  #nav .nav-bar { height: 64px; gap: 14px; }
+  #nav .nav-links, #nav .nav-cta, #nav .nav-search { display: none; }
+  #nav .nav-menu { display: inline-grid; }
+  #nav .nav-sheet { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; gap: 26px; padding: 96px var(--space-1) 40px; background: var(--color-3); color: var(--color-6); overflow-y: auto; visibility: hidden; transform: translateY(-100%); transition: transform .5s cubic-bezier(.3, .7, .2, 1), visibility 0s .5s; }
+  #nav .nav-sheet[data-open] { visibility: visible; transform: none; transition: transform .5s cubic-bezier(.3, .7, .2, 1); }
+  #nav .nav-sheet a { text-decoration: none; font-size: 48px; }
+  #nav .nav-sheet :focus-visible { outline-color: var(--color-4); }
+  #nav .nav-close { position: absolute; top: 12px; right: var(--space-1); }
+}
+}

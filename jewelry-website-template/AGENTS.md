@@ -10,19 +10,11 @@ curl -LO https://raw.githubusercontent.com/8bsite/jewelry-website-template/main/
 curl -LO https://raw.githubusercontent.com/8bsite/jewelry-website-template/main/LICENSE
 curl -LO https://raw.githubusercontent.com/8bsite/jewelry-website-template/main/CREDITS.md
 ```
-Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previews/`.
+Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews/` or `nextjs/`. `nextjs/` is the same page as a Next.js project with Tailwind CSS v4 set up, for a React app or an AI builder such as Lovable, v0 or Bolt; it has its own README.md and AGENTS.md. Work in one of the two.
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The motion parts `motion-gate` (head: sets `data-8b-live` on `<html>` only with scroll-driven animation support and no reduced motion), `motion-kit` and `motion`, and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
-- Selectors the scripts use:
-  - `section-script:nav`: `.nav__menu` `.menu__close`
-  - `section-script:contact`: `.ct__form` `.ct__status` `data-done` `data-error`
-  - `scene-script:pieces`: `.pc__track` `.pc__item` `.pc__frame`
-  - `scene-script:bench`: `.bn__step` `.bn__name` `.bn__photo`
-  - `scene-script:studio`: `.st__people` `.st__circle`
-  - `scene-script:footer`: `.ft__mark` `.ft__dot`
-- `style="--len:N"` = characters in that display line, spaces included: `Sit &amp; Sketch` is 12, `Melt &amp; Refine` is 13, `Saw &amp; Forge` is 11, `Set The Stone` is 13, `Polish &amp; Hand Over` is 18, `Oriel` is 5.
+- The parts `tokens`, `base`, `system`, `layers`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - The wordmark in the footer sets its size from style="--len:5", the number of characters of the name. The coral dot after the name is a separate span, repeated in the header.
 - The five bench step names carry an inline --len each (12, 13, 11, 13, 18, the character counts of the names); change them when you rename a step. With motion on, scene-script:bench wraps each name in a .bn__heat span and adds three aria-hidden copies at narrower and lighter settings of the width and weight axes, so keep the name as plain text.
 - The fused photo-and-pill rows of the metal section and the stand-in points (m-fuse-2) get their neck from CSS variables and from atom-script:m-fuse-2, which measures the pill height against the round photo; keep the orb, neck and pill elements in that order. The smaller near-black pills (m-fuse: the photo caption and the contact facts) use the same order without the script.
@@ -40,7 +32,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 - Ask About A Stand-In button in the proposing section: now #contact; owner's target: your enquiry form or an email link.
 - Request A Time button of the Book A Visit form: now action="#" with method post; a script checks the name and email, clears the form and shows a thank-you line, nothing is sent; owner's target: your form endpoint (Formspree, Netlify Forms) or your own handler; drop the preventDefault in section-script:contact when you do.
 - Email us link in the contact block and the email in the footer: now mailto links to the studio address; owner's target: your studio address.
-- The form in `#contact` (fields `name`, `email`, `phone`, `topic`, `message`) sends nothing; `section-script:contact` handles its submit in the page (read it before you connect a service). Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it and the script.
+- The form in `#contact` (fields `name`, `email`, `phone`, `topic`, `message`) sends nothing. Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it.
 - The name Oriel (any letter case); the favicon letter and colours in `<link rel="icon">`.
 - Photos (26, Unsplash: navigation 1, studio 4, opening 1, pieces 5, gold 3, bench 5, standin 1, stories 6, contact 1): `src`, no `srcset`/`sizes`, `width`/`height` to the ratio, `alt`, CREDITS.md.
 - `<title>`, meta description, og tags.

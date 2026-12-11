@@ -27,7 +27,7 @@ Then fill in the angle brackets and give your agent this prompt:
 Read AGENTS.md, then edit index.html. Make this the site for <my bakery: name, address, this month's six bakes with prices and diet tags, pre-order cutoff, collection time, delivery radius, cake and platter prices and notice, hours, phone, email, how people order>. Motion is CSS scroll-driven animation plus the inline motion kit: keep the gate script in the head, the data-8b-section, data-8b-motion and data-8b-items attributes, four step cards and two review ribbons; add no animation library. Ask me for missing facts; never invent prices, allergy claims, reviews or contacts.
 ```
 
-Start with the six cards in the first block and the ten lines of the morning list, then the prices, the pre-order cutoff, the delivery radius and the allergy answer. All of it is demo text, so the agent must ask the owner for it, and for hours, address, phone, the crew story and the quotes. Keep the section ids, the classes AGENTS.md lists for [its scroll-driven lettering](https://8b.com/templates/animated/), and set the footer wordmark's --len to the new name's length.
+Start with the six cards in the first block and the ten lines of the morning list, then the prices, the pre-order cutoff, the delivery radius and the allergy answer. All of it is demo text, so the agent must ask the owner for it, and for hours, address, phone, the crew story and the quotes. Keep the section ids, the classes AGENTS.md lists for the scroll-driven lettering of this bakery's [website animation](https://8b.com/templates/animated/), and set the footer wordmark's --len to the new name's length.
 
 No agent? Click **[Use this template](https://github.com/new?template_name=bakery-website-template&template_owner=8bsite)**, edit `index.html` on GitHub and turn on **Settings > Pages**.
 
@@ -72,7 +72,7 @@ No agent? Click **[Use this template](https://github.com/new?template_name=baker
 Yes, with edits. The morning list ends with strong coffee and one sticker mentions coffee, but the file has no drinks menu section. Replace the six bake cards with your pastries or drinks, and ask the agent to remove the cake and gift sections with their scripts if you do not sell them.
 
 **Where do the order form and the email list send their data?**  
-Nowhere yet. Both forms check the required fields, show a thank-you line and clear themselves, so a customer would think the order went through. Connect Formspree or Netlify Forms with the steps in AGENTS.md, or point the buttons at your own ordering page.
+Nowhere yet. Both forms check the required fields, show a thank-you line and clear themselves, so a customer would think the order went through. Connect Formspree or Netlify Forms with the steps in AGENTS.md, or point the buttons at your own ordering page. The repository also keeps the page in its nextjs folder as one of the [React templates free](https://8b.com/templates/free-react/) to use under MIT, fetched alone with degit.
 
 **Can I get a bakery site like this without editing code?**  
 Yes, with [8B's AI website builder](https://8b.com/). You describe the bakery in a sentence and its engine designs a new site, its own design, not this template. Designing and restyling are free; publishing with hosting, full HTML export and AI edits in chat are on Pro at $9 a month billed yearly. It also runs inside Claude and ChatGPT.
@@ -85,6 +85,15 @@ It is a good bakery website template for Claude Code when a bakery sells by pre-
 
 - Replace what is marked `data-8b-placeholder` (social preview image, favicon, phone, email, form, social) and the invented demo facts; [AGENTS.md](AGENTS.md) lists them.
 - The form sends nothing yet: connect it to Formspree or Netlify Forms, or remove it.
+
+## Next.js version
+
+The same page as a Next.js 16 project (React 19, TypeScript, Tailwind CSS v4 set up, static export) is in [`nextjs/`](nextjs/), with its own README.md and AGENTS.md:
+
+```bash
+npx degit 8bsite/bakery-website-template/nextjs my-site
+cd my-site && npm install && npm run dev
+```
 
 ## Tech
 

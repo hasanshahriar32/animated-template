@@ -1,0 +1,12 @@
+/* scene:course: from the HTML version's <style data-8b-part="scene:course"> block */
+@property --course-fill { syntax: '<number>'; inherits: true; initial-value: 1; }
+@layer template.scenes {
+[data-8b-live] #course { padding-block: 0; height: calc(100svh + var(--course-run, 0px)); view-timeline: --course-t block; view-timeline-inset: 0; }
+[data-8b-live] #course .course__stage { position: sticky; top: 0; height: 100svh; padding-block: 56px 24px; overflow: clip; }
+[data-8b-live] #course .course__track { width: max-content; overflow: visible; animation-name: course-track; animation-timeline: --course-t; animation-range: contain 0% contain 100%; animation-timing-function: linear; animation-fill-mode: both; }
+[data-8b-live] #course .mod__planes { animation-name: course-planes; animation-timeline: --course-t; animation-range: contain var(--course-plane-from, 0%) contain var(--course-plane-to, 100%); animation-timing-function: linear; animation-fill-mode: both; }
+[data-8b-live] #course .weeks > li { --fill: var(--course-fill); animation-name: course-week; animation-timeline: --course-t; animation-range: contain calc(var(--i) / var(--n) * 95%) contain calc(var(--i) / var(--n) * 95% + 5%); animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; }
+@keyframes course-track { 0% { translate: 0px 0px; } 100% { translate: calc(-1 * var(--course-distance, 0px)) 0px; } }
+@keyframes course-planes { 0% { translate: calc(22% * var(--course-plane-left, 1)) 0px; rotate: calc(9deg * var(--course-plane-left, 1)); } 100% { translate: calc(22% * var(--course-plane-rest, 0)) 0px; rotate: calc(9deg * var(--course-plane-rest, 0)); } }
+@keyframes course-week { 0% { --course-fill: 0; } 100% { --course-fill: 1; } }
+}

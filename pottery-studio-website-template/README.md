@@ -27,7 +27,7 @@ Then fill in the angle brackets and give your agent this prompt:
 Read AGENTS.md, then edit index.html. Make this the site for <my studio: what we make, classes with days and prices, commission terms, glazes, makers, membership, shop pieces, address and hours>. Replace first the name, Sheffield address, three client venues, prices and makers. Keep the classes AGENTS.md lists, the gate script, the data-8b attributes, the five grid lines and the counts AGENTS.md fixes, and set --len on each glaze name and the footer wordmark; add no animation library. Never invent prices, firing details, food-safety claims or contacts; ask me.
 ```
 
-Vibe coding this studio goes smoothly once the agent has been told what only you know: class days and prices, commission minimums and lead times, firing temperatures, glaze safety claims, membership terms, makers, address and hours. The agent should replace the name in every letter case, then write the character count of each glaze name and of the footer wordmark into its --len. A glaze is recoloured on its own row. It must not invent food-safe or dishwasher claims.
+Vibe coding this studio goes smoothly once the agent has been told what only you know: class days and prices, commission minimums and lead times, firing temperatures, glaze safety claims, membership terms, makers, address and hours. The agent should replace the name in every letter case, then write the character count of each glaze name and of the footer wordmark into its --len. A glaze is recoloured on its own row. It must not invent food-safe or dishwasher claims. Anyone working in React can fetch the nextjs folder alone with degit, which holds this page as a [free template for Next.js](https://8b.com/templates/free-react/) licensed MIT.
 
 No agent? Click **[Use this template](https://github.com/new?template_name=pottery-studio-website-template&template_owner=8bsite)**, edit `index.html` on GitHub and turn on **Settings > Pages**.
 
@@ -78,6 +78,15 @@ Choose it when classes, commissions and a few pieces share one page. If the shop
 
 - Replace what is marked `data-8b-placeholder` (social preview image, favicon, email, phone, form, social) and the invented demo facts; [AGENTS.md](AGENTS.md) lists them.
 - The form sends nothing yet: connect it to Formspree or Netlify Forms, or remove it.
+
+## Next.js version
+
+The same page as a Next.js 16 project (React 19, TypeScript, Tailwind CSS v4 set up, static export) is in [`nextjs/`](nextjs/), with its own README.md and AGENTS.md:
+
+```bash
+npx degit 8bsite/pottery-studio-website-template/nextjs my-site
+cd my-site && npm install && npm run dev
+```
 
 ## Tech
 

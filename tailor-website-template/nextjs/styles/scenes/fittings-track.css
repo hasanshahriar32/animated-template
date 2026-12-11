@@ -1,0 +1,28 @@
+/* scene:fittings-track: from the HTML version's <style data-8b-part="scene:fittings-track"> block */
+@layer template.scenes {
+[data-8b-live] #fittings .ft-stage { height: calc(var(--fittings-travel, 1px) * 0.72 + 100vh); view-timeline: --fittings-stage block; view-timeline-inset: 0; }
+[data-8b-live] #fittings .ft-view { position: sticky; top: 0; display: flex; align-items: center; height: 100vh; padding: 0; overflow: hidden; }
+[data-8b-live] #fittings .ft-track { display: flex; align-items: center; width: max-content; gap: 0; padding: 0 var(--space-1); }
+[data-8b-live] #fittings .ft-step { display: flex; align-items: center; gap: clamp(20px, 2.6vw, 40px); padding-right: clamp(20px, 2.6vw, 40px); }
+[data-8b-live] #fittings .ft-word { font-size: clamp(64px, 16vh, 150px); }
+[data-8b-live] #fittings .ft-joint { width: clamp(190px, 18vw, 270px); }
+[data-8b-live] #fittings .ft-photo { width: clamp(240px, 30vw, 460px); aspect-ratio: 1.55; }
+[data-8b-live] #fittings .ft-progress { display: block; position: absolute; left: var(--space-1); right: var(--space-1); bottom: clamp(44px, 11vh, 104px); background: var(--color-6); }
+[data-8b-live] #fittings .ft-progress .m-rule__line { background: var(--color-2); }
+[data-8b-live] #fittings .ft-progress .m-spark { font-size: 18px; color: var(--color-6); transition: color 0.35s ease, rotate 0.45s cubic-bezier(0.6, 0, 0.2, 1); }
+[data-8b-live] #fittings .ft-progress .m-spark.is-lit { color: var(--color-4); rotate: 90deg; }
+@media (max-width: 760px) {
+  [data-8b-live] #fittings .ft-word { font-size: clamp(56px, 10vh, 92px); }
+  [data-8b-live] #fittings .ft-joint { width: 62vw; }
+  [data-8b-live] #fittings .ft-photo { width: 66vw; }
+}
+[data-8b-live] #fittings .ft-track, [data-8b-live] #fittings .ft-progress .m-rule__line { animation-timeline: --fittings-stage; animation-range: contain 0% contain 100%; animation-timing-function: linear; animation-fill-mode: both; }
+[data-8b-live] #fittings .ft-track { animation-name: fittings-travel; }
+[data-8b-live] #fittings .ft-progress .m-rule__line { animation-name: fittings-fill; transform-origin: 0% 50%; }
+[data-8b-live] #fittings .ft-dash, [data-8b-live] #fittings .ft-photo { --fittings-x: clamp(0, (var(--fittings-p) - var(--fittings-from, 0)) / (var(--fittings-to, 1) - var(--fittings-from, 0)), 1); }
+[data-8b-live] #fittings .ft-dash { scale: var(--fittings-x) 1; transform-origin: calc(50% - 50% * clamp(0, var(--fittings-x) * 100000, 1)) 50%; }
+[data-8b-live] #fittings .ft-photo { clip-path: inset(0% calc(50% * pow(1 - var(--fittings-x), 3)) round 999px); }
+@keyframes fittings-travel { 0% { --fittings-p: 0; translate: 0px 0px; } 100% { --fittings-p: 1; translate: calc(-1 * var(--fittings-travel, 1px)) 0px; } }
+@keyframes fittings-fill { 0% { scale: 0 1; } 100% { scale: 1 1; } }
+}
+@property --fittings-p { syntax: "<number>"; inherits: true; initial-value: 0; }

@@ -27,7 +27,7 @@ Then fill in the angle brackets and give your agent this prompt:
 Read AGENTS.md, then edit index.html. Adapt it to <my Korean barbecue: name, address, hours, cuts and prices, set menus, rooms and seats, allergens, booking rules, contacts, staff, reviews>. First replace the name in every letter case, the Manchester address, pound prices and clashing demo hours. Keep nine night cells with .nt-cell--main in the middle, four grilling steps, three set cards with one red, matching --len numbers, the classes AGENTS.md lists and the head's gate script; add no animation library. Never invent prices, hours, allergens, reviews or contacts.
 ```
 
-Used as a Korean restaurant website template for Claude Code or Cursor, a [coding-agent pass](https://8b.com/templates/vibe-coding/) first replaces the Manchester address, pound prices, the 10% service line, the back room deposit and hours that differ between the menu overlay and the contact block. The owner supplies cuts, prices, allergens, booking rules and one set of hours; the demo allergen answer must go. Change both copies of each room photo, sharp and blurred. Keep nine night frames with .nt-cell--main in the middle and each --len number matched to its line.
+Used as a Korean restaurant website template for Claude Code or Cursor, a coding-agent pass, as with any [AI agent website template](https://8b.com/templates/vibe-coding/), first replaces the Manchester address, pound prices, the 10% service line, the back room deposit and hours that differ between the menu overlay and the contact block. The owner supplies cuts, prices, allergens, booking rules and one set of hours; the demo allergen answer must go. Change both copies of each room photo, sharp and blurred. Keep nine night frames with .nt-cell--main in the middle and each --len number matched to its line.
 
 No agent? Click **[Use this template](https://github.com/new?template_name=korean-restaurant-website-template&template_owner=8bsite)**, edit `index.html` on GitHub and turn on **Settings > Pages**.
 
@@ -65,7 +65,7 @@ No agent? Click **[Use this template](https://github.com/new?template_name=korea
 Not as shipped. A script checks required name, phone and date, replies with a thank-you line, sending nothing; without JavaScript the form posts back to the page. Connect Netlify Forms or Formspree, or point the Book a table links at OpenTable. The Next free table line is fixed and the confirmation promises a text within the hour: rewrite both.
 
 **Restaurant website template with online ordering: does this one take orders?**  
-No. Nothing here takes an order or a payment: the grill rows and set cards show prices only, and every booking button jumps to the form. For takeaway, add a link from the menu overlay to the ordering service you already use, and keep this page for the dining room.
+No. Nothing here takes an order or a payment: the grill rows and set cards show prices only, and every booking button jumps to the form. For takeaway, add a link from the menu overlay to the ordering service you already use, and keep this page for the dining room. Lovable takes the nextjs folder from the ZIP on this page through Upload code, so it works as a [Lovable Next.js template](https://8b.com/templates/nextjs-for-ai-agents/).
 
 **Can I get a barbecue restaurant site like this without touching code?**  
 Yes. Your grill in one sentence is all it takes: [8B's AI website builder](https://8b.com/) draws a site of its own, not this template. Restyling and designing cost nothing; Pro (billed yearly, $9 a month) adds AI edits in chat and full HTML export, plus publishing with hosting and SSL. Through the 8B connector it runs inside Claude and ChatGPT.
@@ -78,6 +78,15 @@ Choose this restaurant site template when the grill is the point: a menu split b
 
 - Replace what is marked `data-8b-placeholder` (social preview image, favicon, phone, email, form) and the invented demo facts; [AGENTS.md](AGENTS.md) lists them.
 - The form sends nothing yet: connect it to Formspree or Netlify Forms, or remove it.
+
+## Next.js version
+
+The same page as a Next.js 16 project (React 19, TypeScript, Tailwind CSS v4 set up, static export) is in [`nextjs/`](nextjs/), with its own README.md and AGENTS.md:
+
+```bash
+npx degit 8bsite/korean-restaurant-website-template/nextjs my-site
+cd my-site && npm install && npm run dev
+```
 
 ## Tech
 

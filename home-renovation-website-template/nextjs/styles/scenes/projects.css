@@ -1,0 +1,26 @@
+/* scene:projects: from the HTML version's <style data-8b-part="scene:projects"> block */
+@layer template.scenes {
+[data-8b-live] #projects .pj-cap, [data-8b-live] #projects .pj-card img, [data-8b-live] #projects .pj-card .m-duo__tone { animation-timing-function: linear; animation-fill-mode: both; }
+[data-8b-live] #projects .pj-cap { animation-name: projects-cap; }
+[data-8b-live] #projects .pj-card img { animation-name: projects-photo; }
+[data-8b-live] #projects .pj-card .m-duo__tone { animation-name: projects-tone; }
+@media (min-width: 861px) {
+  [data-8b-live] #projects { --pj-len: calc(162vw + 192px); height: calc(var(--pj-len) + 100svh); padding: 0; view-timeline: --projects-run block; view-timeline-inset: 0; }
+  [data-8b-live] #projects .pj-pin { position: sticky; top: 0; display: flex; flex-direction: column; justify-content: center; gap: 4svh; width: 100%; height: 100svh; overflow: hidden; }
+  [data-8b-live] #projects .pj-intro { position: static; flex-direction: row; flex-wrap: wrap; align-items: flex-end; gap: 12px 48px; padding: 56px 6vw 0; }
+  [data-8b-live] #projects .pj-intro .m-text { max-width: 30em; }
+  [data-8b-live] #projects .pj-track { display: flex; flex-wrap: nowrap; align-items: flex-start; gap: 48px; width: max-content; padding: 0 calc(50vw - 14vw) 0 86vw; animation-name: projects-travel; animation-timeline: --projects-run; animation-range: cover 100vh cover calc(100vh + var(--pj-len)); animation-timing-function: linear; animation-fill-mode: both; }
+  [data-8b-live] #projects .pj-card { flex: 0 0 28vw; --pj-step: calc(var(--i, 0) * (28vw + 48px)); }
+  [data-8b-live] #projects .pj-card:first-child { --pj-from: calc(23 / 24); }
+  [data-8b-live] #projects .pj-card .m-duo-2 { max-height: 52svh; }
+  [data-8b-live] #projects .pj-cap, [data-8b-live] #projects .pj-card img, [data-8b-live] #projects .pj-card .m-duo__tone { animation-timeline: --projects-run; animation-range: cover calc(100vh + max(0px, var(--pj-step) - 2vw)) cover calc(100vh + var(--pj-step) + 46vw); }
+}
+@media (max-width: 860px) {
+  [data-8b-live] #projects .pj-card { view-timeline: --projects-card block; view-timeline-inset: 0; }
+  [data-8b-live] #projects .pj-cap, [data-8b-live] #projects .pj-card img, [data-8b-live] #projects .pj-card .m-duo__tone { animation-timeline: --projects-card; animation-range: cover 12vh cover calc(50% - 2vh); }
+}
+@keyframes projects-travel { from { translate: 0 0; } to { translate: calc(var(--pj-len) * -1) 0; } }
+@keyframes projects-cap { from { translate: 0 calc(36px * var(--pj-from, 1)); } to { translate: 0 0; } }
+@keyframes projects-photo { from { filter: grayscale(var(--pj-from, 1)) contrast(calc(1 + 0.2 * var(--pj-from, 1))); } to { filter: grayscale(0) contrast(1); } }
+@keyframes projects-tone { from { opacity: var(--pj-from, 1); } to { opacity: 0; } }
+}

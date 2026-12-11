@@ -27,7 +27,7 @@ Then fill in the angle brackets and give your agent this prompt:
 Read AGENTS.md, then edit index.html. Make this the site for <my plumbing and heating firm: trading and legal name, towns, services, fixed and emergency prices, hours, engineers and registration numbers, jobs, reviews, guarantees, phone, email, address>. Start with the prices, area select and emergency number. Motion is CSS scroll-driven animation plus the inline motion kit: keep the gate script, ids, data-8b attributes except data-8b-placeholder, the listed classes and the data-area-text span; reset each giant line's --len. Add no library. Never invent prices, hours, Gas Safe numbers, reviews or contacts.
 ```
 
-Used as a plumber website template with Claude Code and Cursor, or when you vibe code the firm's site by hand, begin with the eight prices, the 90 minute emergency and call-back promises, the guarantees and the zeroed Gas Safe numbers. Each giant line's --len must equal its character count. Keep the ids, data-8b attributes except data-8b-placeholder, the listed classes and the data-area-text span. Every specific is demo content: ask the owner, since real prices keep it from reading as [filler a model made up](https://8b.com/templates/not-ai-generated/).
+Used as a plumber website template with Claude Code and Cursor, or when you vibe code the firm's site by hand, begin with the eight prices, the 90 minute emergency and call-back promises, the guarantees and the zeroed Gas Safe numbers. Each giant line's --len must equal its character count. Keep the ids, data-8b attributes except data-8b-placeholder, the listed classes and the data-area-text span. Every specific is demo content: ask the owner, since real prices keep it from reading as filler a model made up, the sign of an [AI slop website](https://8b.com/templates/not-ai-generated/).
 
 No agent? Click **[Use this template](https://github.com/new?template_name=plumber-website-template&template_owner=8bsite)**, edit `index.html` on GitHub and turn on **Settings > Pages**.
 
@@ -79,6 +79,15 @@ Pick it when one firm does both trades and wants the split to show: plumbing in 
 
 - Replace what is marked `data-8b-placeholder` (social preview image, favicon, phone, email, form) and the invented demo facts; [AGENTS.md](AGENTS.md) lists them.
 - The form sends nothing yet: connect it to Formspree or Netlify Forms, or remove it.
+
+## Next.js version
+
+The same page as a Next.js 16 project (React 19, TypeScript, Tailwind CSS v4 set up, static export) is in [`nextjs/`](nextjs/), with its own README.md and AGENTS.md:
+
+```bash
+npx degit 8bsite/plumber-website-template/nextjs my-site
+cd my-site && npm install && npm run dev
+```
 
 ## Tech
 

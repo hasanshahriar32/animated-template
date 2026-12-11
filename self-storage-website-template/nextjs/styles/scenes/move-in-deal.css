@@ -1,0 +1,21 @@
+/* scene:move-in-deal: from the HTML version's <style data-8b-part="scene:move-in-deal"> block */
+@layer template.scenes {
+@property --move-in-local { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --move-in-room { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --move-in-d { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --move-in-from { syntax: '<number>'; inherits: true; initial-value: 0; }
+[data-8b-live] #move-in { view-timeline: --move-in-t block; view-timeline-inset: 0; }
+[data-8b-live] #move-in .mv__wall { margin-bottom: calc(var(--move-in-room) * 1px); animation-name: move-in-pin; animation-timeline: --move-in-t; animation-range: exit-crossing calc(var(--move-in-from) * 1px) exit-crossing calc((var(--move-in-from) + var(--move-in-d)) * 1px); animation-timing-function: linear; animation-fill-mode: both; }
+[data-8b-live] #move-in .mv__sheet { will-change: transform;
+  animation-name: move-in-deal, move-in-layer; animation-timeline: --move-in-t;
+  animation-range: exit-crossing calc((var(--move-in-from) + (0.06 + 0.215 * var(--i)) * var(--move-in-d)) * 1px) exit-crossing calc((var(--move-in-from) + (0.31 + 0.215 * var(--i)) * var(--move-in-d)) * 1px);
+  animation-timing-function: linear(0, 0, 0.0001, 0.0003, 0.0008, 0.002, 0.004, 0.0075, 0.0128, 0.0205, 0.0313, 0.0458, 0.0648, 0.0893, 0.12, 0.1582, 0.2048, 0.261, 0.3281, 0.4073, 0.5, 0.5927, 0.672, 0.739, 0.7952, 0.8418, 0.88, 0.9107, 0.9352, 0.9542, 0.9688, 0.9795, 0.9872, 0.9925, 0.996, 0.998, 0.9992, 0.9997, 1, 1, 1), linear; animation-fill-mode: both;
+  --move-in-keep: calc(1 - var(--move-in-local));
+  --move-in-lift: sin(pi * var(--move-in-local));
+  transform: translate(calc(var(--move-in-x) * var(--move-in-keep) * 1px), calc((var(--move-in-y) * var(--move-in-keep) - var(--move-in-lift) * 26) * 1px))
+    rotate(calc((var(--move-in-tilt) * var(--move-in-keep) + var(--move-in-lift) * 3) * 1deg))
+    scale(calc(1 + var(--move-in-lift) * 0.05)); }
+@keyframes move-in-pin { 0% { translate: 0px 0px; } 100% { translate: 0px calc(var(--move-in-d) * 1px); } }
+@keyframes move-in-deal { 0% { --move-in-local: 0; } 100% { --move-in-local: 1; } }
+@keyframes move-in-layer { 0% { z-index: calc(10 - var(--i)); } 0.01% { z-index: 20; } 99.99% { z-index: 20; } 100% { z-index: 1; } }
+}

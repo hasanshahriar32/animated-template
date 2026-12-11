@@ -62,7 +62,7 @@ No agent? Click **[Use this template](https://github.com/new?template_name=nail-
 ## Questions
 
 **Can a lash studio, hair salon or barbershop use it?**  
-Yes, after a text pass. The finishes, price sheet, artist strips and club card suit any appointment business. The opening, layers, care notes, questions and the Finish list in the form talk about gel nails, so rewrite them or drop the layers section with its script and links. All 14 photos show nails or the nail room.
+Yes, after a text pass. The finishes, price sheet, artist strips and club card suit any appointment business. The opening, layers, care notes, questions and the Finish list in the form talk about gel nails, so rewrite them or drop the layers section with its script and links. All 14 photos show nails or the nail room. The nextjs folder in the repository rebuilds this page in React as a [free template for Next.js](https://8b.com/templates/free-react/), MIT licensed, with its own README.md.
 
 **Where does the booking form send requests?**  
 Nowhere yet. The form only verifies the name and phone fields, displays its thank-you line and empties itself; nothing is sent. Formspree or Netlify Forms can take it over (AGENTS.md has the steps), or send the Book a chair and Join at your visit buttons to your own booking page. There is no calendar and no live availability.
@@ -78,6 +78,15 @@ It suits a studio that sells finishes from a price list. Among beauty salon webs
 
 - Replace what is marked `data-8b-placeholder` (social preview image, favicon, phone, email, form, social) and the invented demo facts; [AGENTS.md](AGENTS.md) lists them.
 - The form sends nothing yet: connect it to Formspree or Netlify Forms, or remove it.
+
+## Next.js version
+
+The same page as a Next.js 16 project (React 19, TypeScript, Tailwind CSS v4 set up, static export) is in [`nextjs/`](nextjs/), with its own README.md and AGENTS.md:
+
+```bash
+npx degit 8bsite/nail-salon-website-template/nextjs my-site
+cd my-site && npm install && npm run dev
+```
 
 ## Tech
 

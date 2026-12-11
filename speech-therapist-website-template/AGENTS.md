@@ -10,18 +10,11 @@ curl -LO https://raw.githubusercontent.com/8bsite/speech-therapist-website-templ
 curl -LO https://raw.githubusercontent.com/8bsite/speech-therapist-website-template/main/LICENSE
 curl -LO https://raw.githubusercontent.com/8bsite/speech-therapist-website-template/main/CREDITS.md
 ```
-Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previews/`.
+Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews/` or `nextjs/`. `nextjs/` is the same page as a Next.js project with Tailwind CSS v4 set up, for a React app or an AI builder such as Lovable, v0 or Bolt; it has its own README.md and AGENTS.md. Work in one of the two.
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The motion parts `motion-gate` (head: sets `data-8b-live` on `<html>` only with scroll-driven animation support and no reduced motion), `motion-kit` and `motion`, and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
-- Selectors the scripts use:
-  - `section-script:nav`: `.nav__menu-btn` `.nav__menu-close`
-  - `section-script:contact`: `.contact__form` `.contact__done` `.contact__error`
-  - `scene-script:visit`: `.visit__cards` `.visit__title` `.visit__track`
-  - `scene-script:home`: `.home__track` `.home__list`
-  - `scene-script:places`: `.places__item` `.places__name` `.places__head` `.places__pic` `.places__track`
-  - `scene-script:contact`: `.contact__sky`
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - The wordmark is two text parts (pipit and speech) in the nav and again in the footer; rename both places.
 - The heading of the first-visit section wraps four words in spans (talk, play, plan, practise) that the scene lights one at a time, matched to the four step cards by position: keep four spans for four cards.
 - The three held stages (first visit, message thread, places) work because their tracks are made taller by CSS (400 vh, 300 vh, 400 vh) and the stage inside is sticky: change those heights to lengthen or shorten the scroll. The step cards are matched by position (four, :nth-of-type rules), and the quotes stay in three columns.
@@ -36,7 +29,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 - The contact form (Request a call): now action="#contact"; a script checks that name and phone or email are filled, shows a thank-you line and nothing is sent; owner's target: a form endpoint (Formspree, Netlify Forms, your own) and remove the preventDefault script.
 - Phone links in the top bar, menu, contact and footer: now tel: the placeholder number; owner's target: your number.
 - Email links in the contact section and footer: now mailto: the placeholder address; owner's target: your address.
-- The form in `#contact` (fields `name`, `reach`, `age`, `note`) sends nothing; `section-script:contact` handles its submit in the page (read it before you connect a service). Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it and the script.
+- The form in `#contact` (fields `name`, `reach`, `age`, `note`) sends nothing. Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it.
 - The name Pipit (any letter case); the favicon letter and colours in `<link rel="icon">`.
 - Photos (21, Unsplash: help 2, visit 4, play 4, team 4, places 4, stories 3): `src`, no `srcset`/`sizes`, `width`/`height` to the ratio, `alt`, CREDITS.md.
 - `<title>`, meta description, og tags.

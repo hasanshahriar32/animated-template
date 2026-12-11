@@ -1,0 +1,35 @@
+/* scene:room: from the HTML version's <style data-8b-part="scene:room"> block */
+@property --room-a { syntax: '<number>'; inherits: true; initial-value: 1; }
+@property --room-b { syntax: '<number>'; inherits: true; initial-value: 1; }
+@layer template.scenes {
+@media (prefers-reduced-motion: no-preference) and (min-width: 900px) {
+  @media (min-width: 900px) {
+  [data-8b-live] #room .rm-grid { grid-template-rows: repeat(3, auto); }
+}
+  @media (min-width: 900px) {
+  [data-8b-live] #room .rm-photo { grid-column: 1; grid-row: 1 / span 3; min-height: 0; overflow: visible; background: transparent; }
+}
+  @media (min-width: 900px) {
+  [data-8b-live] #room .rm-photo__frame { position: sticky; inset: auto; top: 0; height: 100svh; }
+}
+  @media (min-width: 900px) {
+  [data-8b-live] #room .rm-copy { grid-column: 2; min-height: 100svh; }
+}
+}
+}
+@layer template.scenes {
+[data-8b-live] { --ease-power1-inout: linear(0, 0.0013, 0.005, 0.0112, 0.02, 0.0313, 0.045, 0.0612, 0.08, 0.1013, 0.125, 0.1512, 0.18, 0.2112, 0.245, 0.2813, 0.32, 0.3613, 0.405, 0.4512, 0.5, 0.5487, 0.595, 0.6388, 0.68, 0.7188, 0.755, 0.7887, 0.82, 0.8488, 0.875, 0.8988, 0.92, 0.9387, 0.955, 0.9688, 0.98, 0.9888, 0.995, 0.9988, 1); }
+@keyframes room-span-rm-seam-scale { 0% { scale: 1 0; } 100% { scale: 1; } }
+@keyframes room-figure-rm-photo---a { 0% { --room-a: 0; } 100% { --room-a: 1; } }
+@keyframes room-figure-rm-photo---b { 0% { --room-b: 0; } 100% { --room-b: 1; } }
+[data-8b-live] #room .rm-story { timeline-scope: --room-story; }
+@media (min-width: 900px) {
+  [data-8b-live] #room .rm-grid { view-timeline: --room-t1 block; view-timeline-inset: 0; }
+  [data-8b-live] #room .rm-story > .rm-copy { view-timeline: --room-story block; view-timeline-inset: 0; }
+  [data-8b-live] #room .rm-seam { animation-name: room-span-rm-seam-scale; animation-timeline: --room-t1; animation-range: cover 30vh cover calc(100% - 100vh); animation-timing-function: linear; animation-fill-mode: both; transform: none; }
+  [data-8b-live] #room .rm-story + .rm-story > .rm-photo { mask-image: conic-gradient(color-mix(in srgb, var(--color-2) calc(var(--room-a) * 100%), transparent) 0 25%, color-mix(in srgb, var(--color-2) calc(var(--room-b) * 100%), transparent) 0 50%, color-mix(in srgb, var(--color-2) calc(var(--room-a) * 100%), transparent) 0 75%, color-mix(in srgb, var(--color-2) calc(var(--room-b) * 100%), transparent) 0); mask-size: 25% 25%; mask-repeat: repeat; animation-name: room-figure-rm-photo---a, room-figure-rm-photo---b; animation-timeline: --room-story; animation-range: cover 18vh cover 47.5455vh, cover 40.4545vh cover 70vh; animation-timing-function: var(--ease-power1-inout); animation-fill-mode: both; }
+}
+@media (max-width: 899px) {
+  [data-8b-live] #room .rm-story > .rm-photo { mask-image: conic-gradient(color-mix(in srgb, var(--color-2) calc(var(--room-a) * 100%), transparent) 0 25%, color-mix(in srgb, var(--color-2) calc(var(--room-b) * 100%), transparent) 0 50%, color-mix(in srgb, var(--color-2) calc(var(--room-a) * 100%), transparent) 0 75%, color-mix(in srgb, var(--color-2) calc(var(--room-b) * 100%), transparent) 0); mask-size: 25% 25%; mask-repeat: repeat; view-timeline: --room-story block; view-timeline-inset: 0; animation-name: room-figure-rm-photo---a, room-figure-rm-photo---b; animation-timeline: --room-story; animation-range: cover 4vh cover 35.8182vh, cover 28.1818vh cover 60vh; animation-timing-function: var(--ease-power1-inout); animation-fill-mode: both; }
+}
+}

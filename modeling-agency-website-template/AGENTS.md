@@ -10,18 +10,11 @@ curl -LO https://raw.githubusercontent.com/8bsite/modeling-agency-website-templa
 curl -LO https://raw.githubusercontent.com/8bsite/modeling-agency-website-template/main/LICENSE
 curl -LO https://raw.githubusercontent.com/8bsite/modeling-agency-website-template/main/CREDITS.md
 ```
-Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previews/`.
+Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews/` or `nextjs/`. `nextjs/` is the same page as a Next.js project with Tailwind CSS v4 set up, for a React app or an AI builder such as Lovable, v0 or Bolt; it has its own README.md and AGENTS.md. Work in one of the two.
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The motion parts `motion-gate` (head: sets `data-8b-live` on `<html>` only with scroll-driven animation support and no reduced motion), `motion-kit` and `motion`, and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
-- Selectors the scripts use:
-  - `section-script:site-nav`: `.nv-menu` `.nv-close`
-  - `section-script:contact`: `.ct-form` `.ct-status` `data-sent` `data-missing`
-  - `scene-script:board`: `.bd-names` `.bd-item` `.bd-photo`
-  - `scene-script:develop`: `.dv-sheet` `.dv-frame`
-  - `scene-script:shows`: `.sh-pin` `.sh-view` `.sh-track` `.m-card`
-  - `scene-script:network`: `.nw-row` `.nw-city` `.nw-tag`
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `SpottedMGMT` is 11.
 - The board pairs the nth name with the nth portrait: the scene reads both lists, so keep them in the same order and length when you add or remove a face.
 - The method CSS places exactly four steps along the line (four grid rows and an offset per nth-child) and the develop sheet is a three by three grid of nine frames; the frame 07 mark is an SVG inside the seventh frame (the CSS lifts that frame above the rest) and the note names it, so move both together. The contact flag wave has one timing rule per square in the contact scene CSS, written for its 45 squares in fifteen columns.
@@ -37,7 +30,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 - Apply to join the board link in the new board section: now #contact; owner's target: your application page, or keep #contact.
 - YouTube, TikTok and Instagram pills in the nav, the phone menu and the footer: now the home pages youtube.com, tiktok.com and instagram.com; owner's target: your own profile addresses, or remove the pills you do not use.
 - Send application button in the contact form: now does not send anything: the form has action="#"; the script checks that name, age and email are filled in, shows a thank-you line and clears the form; owner's target: your form service (Formspree, Netlify Forms or your own endpoint), or remove the form and keep the phone and email.
-- The form in `#contact` (fields `name`, `age`, `city`, `email`, `photos`, `guardian`) sends nothing; `section-script:contact` handles its submit in the page (read it before you connect a service). Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it and the script.
+- The form in `#contact` (fields `name`, `age`, `city`, `email`, `photos`, `guardian`) sends nothing. Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it.
 - The name Spotted (any letter case); the favicon letter and colours in `<link rel="icon">`.
 - Photos (25, Unsplash: opening 1, board 6, spotted 4, develop 9, shows 5): `src`, no `srcset`/`sizes`, `width`/`height` to the ratio, `alt`, CREDITS.md.
 - `<title>`, meta description, og tags.

@@ -1,0 +1,12 @@
+/* motion: from the HTML version's <style data-8b-part="motion"> block */
+@layer template.scenes {
+@keyframes motion-register { from { text-shadow: .22em .16em 0 var(--color-3); } to { text-shadow: .045em .04em 0 var(--color-3); } }
+@keyframes motion-ink { from { clip-path: inset(0% 0% 100% 0%); } to { clip-path: inset(0% 0% 0% 0%); } }
+@keyframes motion-ink-settle { from { translate: 0 -7%; } to { translate: 0 0; } }
+@keyframes motion-feed { from { translate: var(--8b-keep, -36px 0); transform: skewX(-10deg); opacity: 0; } }
+[data-8b-live] [data-8b-motion~="register"] { view-timeline: --motion-register block; view-timeline-inset: 0; animation: motion-register linear both; animation-timeline: --motion-register; animation-range: cover 0px cover 55vh; }
+[data-8b-live] [data-8b-motion~="ink"] { animation: motion-ink 1.1s cubic-bezier(0.76, 0, 0.24, 1) both paused; }
+[data-8b-live] [data-8b-motion~="ink"] img { animation: motion-ink-settle 1.4s cubic-bezier(0.25, 1, 0.5, 1) both paused; }
+[data-8b-live] [data-8b-motion~="feed"] > * { animation: motion-feed .7s cubic-bezier(0.25, 1, 0.5, 1) both paused; animation-delay: calc(var(--i, 0) * 70ms); }
+[data-8b-live] [data-8b-motion~="ink"].is-in, [data-8b-live] [data-8b-motion~="ink"].is-in img, [data-8b-live] [data-8b-motion~="feed"].is-in > * { animation-play-state: running; }
+}

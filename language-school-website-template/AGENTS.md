@@ -10,16 +10,11 @@ curl -LO https://raw.githubusercontent.com/8bsite/language-school-website-templa
 curl -LO https://raw.githubusercontent.com/8bsite/language-school-website-template/main/LICENSE
 curl -LO https://raw.githubusercontent.com/8bsite/language-school-website-template/main/CREDITS.md
 ```
-Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previews/`.
+Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews/` or `nextjs/`. `nextjs/` is the same page as a Next.js project with Tailwind CSS v4 set up, for a React app or an AI builder such as Lovable, v0 or Bolt; it has its own README.md and AGENTS.md. Work in one of the two.
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The motion parts `motion-gate` (head: sets `data-8b-live` on `<html>` only with scroll-driven animation support and no reduced motion), `motion-kit` and `motion`, and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
-- Selectors the scripts use:
-  - `section-script:navigation`: `.nav-menu` `.nav-close`
-  - `scene-script:languages-track`: `.lg-viewport` `.lg-track` `.lg-panel`
-  - `scene-script:trial-pile`: `.tr-pile` `.tr-piece`
-  - `scene-script:overheard-thread`: `.oh-stage` `.oh-thread` `.oh-window`
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `¡Hola!` is 6, `Bonjour!` is 8, `Ciao!` is 5, `Hallo!` is 6, `Olá!` is 4, `Konnichiwa!` is 11, `Annyeong!` is 9, `Marhaba!` is 8.
 - Each greeting in the language panels has style="--len:N", the number of characters (for example 6 for "¡Hola!"): update it when a greeting changes.
 - Each level bar has style="--lv-step:N" from 1 to 5, which sets how much of the bar is filled (a larger step fills more) and how far its code rides; the CSS animates every .lv-fill in the meter, timed for five bars.

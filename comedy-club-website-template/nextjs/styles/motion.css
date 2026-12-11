@@ -1,0 +1,22 @@
+/* motion: from the HTML version's <style data-8b-part="motion"> block */
+@layer template.base {
+:where([data-8b-live] [data-8b-motion~="squash"]) { display: inline-block; }
+}
+@layer template.scenes {
+[data-8b-live] [data-8b-motion~="squash"] { animation-name: motion-squash-translate, motion-squash-scale, motion-squash-opacity; animation-duration: 0.32s, 1.04s, 0.32s; animation-delay: 0s; animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0), linear, cubic-bezier(0.3333, 0, 0.6667, 0); animation-fill-mode: both; animation-play-state: paused; transform: none; }
+[data-8b-live] [data-8b-motion~="squash"].is-in { animation-play-state: running; }
+[data-8b-live] [data-8b-motion~="arrowLine"] .ln, [data-8b-live] [data-8b-motion~="arrowLine"]:not(:has(.ln)) { --motion-line-from: 70%; animation: motion-arrowLine .8s cubic-bezier(0.25, 1, 0.5, 1) both paused; }
+[data-8b-live] [data-8b-motion~="arrowLine"] .ln:has(.ar--down) { --motion-line-from: -70%; }
+[data-8b-live] [data-8b-motion~="arrowLine"] .ln:nth-child(2) { animation-delay: .09s; }
+[data-8b-live] [data-8b-motion~="arrowLine"] .ln:nth-child(3) { animation-delay: .18s; }
+[data-8b-live] [data-8b-motion~="arrowLine"] .ln:nth-child(4) { animation-delay: .27s; }
+[data-8b-live] [data-8b-motion~="arrowLine"].is-in .ln, [data-8b-live] [data-8b-motion~="arrowLine"].is-in:not(:has(.ln)) { animation-play-state: running; }
+@keyframes motion-arrowLine { from { translate: 0 var(--motion-line-from); opacity: 0; } }
+[data-8b-live] [data-8b-motion~="brush"] path { stroke-dasharray: var(--motion-brush-len); animation: motion-brush .55s cubic-bezier(0.65, 0, 0.35, 1) both paused; }
+[data-8b-live] [data-8b-motion~="brush"] path:nth-of-type(2) { animation-delay: .12s; }
+[data-8b-live] [data-8b-motion~="brush"].is-in path { animation-play-state: running; }
+@keyframes motion-brush { from { stroke-dashoffset: var(--motion-brush-len); } to { stroke-dashoffset: 0; } }
+@keyframes motion-squash-translate { 0% { translate: 0px -45%; } 99.998% { translate: 0px -0.042%; } 100% { translate: 0px 0px; } }
+@keyframes motion-squash-scale { 0% { scale: 0.78 1.3; animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0); } 30.7692% { scale: 1; animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); } 42.3077% { scale: 1.14 0.84; animation-timing-function: linear(0, 0.0969, 0.2098, 0.3322, 0.4583, 0.5832, 0.7027, 0.8135, 0.9132, 1, 1.073, 1.1319, 1.1768, 1.2084, 1.2277, 1.2361, 1.2349, 1.2258, 1.2102, 1.1898, 1.1661, 1.1404, 1.1139, 1.0876, 1.0625, 1.0392, 1.0183, 1, 0.9847, 0.9723, 0.9628, 0.9562, 0.9521, 0.9504, 0.9506, 0.9525, 0.9558, 0.9601, 0.9651, 0.9705, 0.9761, 0.9816, 0.9869, 0.9918, 0.9962, 1, 1.0032, 1.0058, 1.0078, 1.0092, 1.0101, 1.0104, 1.0104, 1.01, 1.0093, 1.0084, 1.0073, 1.0062, 1.005, 1.0039, 1.0028, 1.0017, 1.0008, 1, 0.9993, 0.9988, 0.9984, 0.9981, 0.9979, 0.9978, 0.9978, 0.9979, 0.998, 0.9982, 0.9985, 0.9987, 0.9989, 0.9992, 0.9994, 0.9996, 1); } 100% { scale: 1; } }
+@keyframes motion-squash-opacity { 0% { opacity: 0; } 100% { opacity: 1; } }
+}

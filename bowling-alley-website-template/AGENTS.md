@@ -10,16 +10,11 @@ curl -LO https://raw.githubusercontent.com/8bsite/bowling-alley-website-template
 curl -LO https://raw.githubusercontent.com/8bsite/bowling-alley-website-template/main/LICENSE
 curl -LO https://raw.githubusercontent.com/8bsite/bowling-alley-website-template/main/CREDITS.md
 ```
-Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previews/`.
+Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews/` or `nextjs/`. `nextjs/` is the same page as a Next.js project with Tailwind CSS v4 set up, for a React app or an AI builder such as Lovable, v0 or Bolt; it has its own README.md and AGENTS.md. Work in one of the two.
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The motion parts `motion-gate` (head: sets `data-8b-live` on `<html>` only with scroll-driven animation support and no reduced motion), `motion-kit` and `motion`, and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
-- Selectors the scripts use:
-  - `section-script:nav`: `.nv-bar` `.nv-menu` `.nv-close`
-  - `section-script:contact`: `.ct-form` `.ct-status`
-  - `scene-script:parties`: `.pt-track`
-  - `scene-script:footer`: `.ft-word`
+- The parts `tokens`, `base`, `system`, `layers`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `Pinfall` is 7.
 - The footer wordmark is split into one span per letter by the footer scene, which reads the text of .ft-word at run time, so change the word in the HTML and the letters follow; its style="--len:7" is the character count and sizes it to fill the width.
 - The leaderboard's sort is fixed in CSS keyframes for six rows of the current height (scene:fame, by :nth-of-type): each row's starting offset is written in pixels, and this file does not read the rows' data-day values (index.gsap.html does). Changing names and scores is safe; a seventh row or a different starting order needs new keyframes.
@@ -39,7 +34,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 - Book rookie hour button in the beginners' section: now #contact; owner's target: your booking page for the beginners' hour, or keep it on the form.
 - The Book now stamp in the footer: now #contact; owner's target: your booking URL.
 - Menu items (the lane-side kitchen): now text only, no links; owner's target: your menu PDF or ordering page, if you want to link one.
-- The form in `#contact` (fields `name`, `email`, `date`, `group`, `message`) sends nothing; `section-script:contact` handles its submit in the page (read it before you connect a service). Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it and the script.
+- The form in `#contact` (fields `name`, `email`, `date`, `group`, `message`) sends nothing. Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it.
 - The name Pinfall Lanes (any letter case); the favicon letter and colours in `<link rel="icon">`.
 - Photos (14, Unsplash: leagues 3, menu 4, glow 1, parties 4, lessons 1, contact 1): `src`, no `srcset`/`sizes`, `width`/`height` to the ratio, `alt`, CREDITS.md.
 - `<title>`, meta description, og tags.

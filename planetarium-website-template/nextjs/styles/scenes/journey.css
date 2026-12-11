@@ -1,0 +1,32 @@
+/* scene:journey: from the HTML version's <style data-8b-part="scene:journey"> block */
+@layer template.scenes {
+@media (prefers-reduced-motion: no-preference) {
+  [data-8b-live] #journey .jr__pin { height: 100vh; height: 100svh; grid-template-rows: auto minmax(0, 1fr) auto; gap: clamp(20px, 4vh, 44px); padding: clamp(84px, 13vh, 128px) 0 clamp(24px, 5vh, 48px); overflow: hidden; }
+  [data-8b-live] #journey .jr__head,[data-8b-live]  #journey .jr__progress { margin: 0 var(--space-1); }
+  [data-8b-live] #journey .jr__track { display: flex; width: max-content; height: 100%; gap: clamp(28px, 4vw, 72px); padding: 0 var(--space-1); }
+  [data-8b-live] #journey .jr__stop { width: min(70vw, 1000px); height: 100%; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); align-items: end; gap: clamp(20px, 3vw, 44px); }
+  [data-8b-live] #journey .jr__media { aspect-ratio: auto; height: 100%; min-height: 0; }
+  [data-8b-live] #journey .jr__img { position: absolute; top: 0; left: -10%; width: 120%; max-width: none; height: 100%; }
+  [data-8b-live] #journey .jr__text { align-content: end; }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 760px) {
+  [data-8b-live] #journey .jr__intro { font-size: 17px; line-height: 1.35; }
+  [data-8b-live] #journey .jr__track { gap: 48px; }
+  [data-8b-live] #journey .jr__stop { width: 84vw; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: 16px; }
+  [data-8b-live] #journey .jr__media { height: 100%; min-height: 110px; }
+  [data-8b-live] #journey .jr__text { gap: 6px; }
+}
+}
+@layer template.scenes {
+[data-8b-live] #journey .jr-pin-room { view-timeline: --journey-t1 block; view-timeline-inset: 0; }
+[data-8b-live] #journey .jr-pin-room > .jr-pin-room-space { height: var(--journey-distance, 0px); }
+[data-8b-live] #journey .jr__pin { position: sticky; top: 0%; }
+[data-8b-live] #journey .jr__track, [data-8b-live] #journey .jr__runner, [data-8b-live] #journey .jr__img { animation-timeline: --journey-t1; animation-timing-function: linear; animation-fill-mode: both; transform: none; }
+[data-8b-live] #journey .jr__track, [data-8b-live] #journey .jr__runner { animation-range: contain 0% contain 100%; }
+[data-8b-live] #journey .jr__track { animation-name: journey-track; }
+[data-8b-live] #journey .jr__runner { animation-name: journey-runner; }
+[data-8b-live] #journey .jr__img { animation-name: journey-drift; animation-range: contain var(--journey-drift-start, 0px) contain var(--journey-drift-end, 1px); }
+@keyframes journey-track { 0% { translate: 0px 0px; } 100% { translate: calc(-1 * var(--journey-distance, 0px)) 0px; } }
+@keyframes journey-runner { 0% { translate: 0px 0px; } 100% { translate: var(--journey-run, 0px) 0px; } }
+@keyframes journey-drift { 0% { translate: var(--journey-drift-from, 0%) 0px; } 100% { translate: var(--journey-drift-to, 0%) 0px; } }
+}

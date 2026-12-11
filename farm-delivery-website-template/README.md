@@ -27,7 +27,7 @@ Then fill in the angle brackets and give your agent this prompt:
 Read AGENTS.md, then edit index.html. Make this the site for <my box scheme: what I sell, growers, box sizes and prices, extras, delivery areas with postcode prefixes and days, returns, certifier, contacts>. Replace the vegetables, growers, prices and area rows first. Keep the section ids, the gate script in the head, the classes AGENTS.md lists and the data-8b, data-price, data-fit, data-label, data-prefix and data-day attributes, set the footer --len, and add no animation library. Never invent prices, certification, delivery days or contacts; ask me.
 ```
 
-Vibe coding this farm delivery website template with Claude Code or Cursor goes smoothly once the agent is handed what only the farm knows: the growers, box sizes and prices, extras, delivery areas and days, certifier and licence numbers, crate policy, phone hours. Swap the seven vegetables, four growers and six area rows first. Section ids and the classes AGENTS.md names must stay as they are; give the footer wordmark's --len the letter count of the new name. The [terminal steps with Claude Code](https://8b.com/templates/for-claude-code/) cover this in more detail.
+Vibe coding this farm delivery website template with Claude Code or Cursor goes smoothly once the agent is handed what only the farm knows: the growers, box sizes and prices, extras, delivery areas and days, certifier and licence numbers, crate policy, phone hours. Swap the seven vegetables, four growers and six area rows first. Section ids and the classes AGENTS.md names must stay as they are; give the footer wordmark's --len the letter count of the new name. The terminal steps with Claude Code cover this in more detail, as the walkthrough for [templates for Claude Code](https://8b.com/templates/for-claude-code/) lays out.
 
 No agent? Click **[Use this template](https://github.com/new?template_name=farm-delivery-website-template&template_owner=8bsite)**, edit `index.html` on GitHub and turn on **Settings > Pages**.
 
@@ -59,10 +59,10 @@ No agent? Click **[Use this template](https://github.com/new?template_name=farm-
 ## Questions
 
 **Does the box builder or the postcode check take real orders?**  
-No. The builder adds the size and ticked extras into a total, and the Check button reads the leading letters of a postcode against six area rows, then shows a delivery day or a no. Neither sends anything. Connect them to your checkout or Formspree, and edit each row's data-prefix and data-day. Numeric ZIP codes need a rewrite.
+No. The builder adds the size and ticked extras into a total, and the Check button reads the leading letters of a postcode against six area rows, then shows a delivery day or a no. Neither sends anything. Connect them to your checkout or Formspree, and edit each row's data-prefix and data-day. Numeric ZIP codes need a rewrite. The nextjs folder holds a [Next.js template on GitHub](https://8b.com/templates/free-react/) of this page, free under MIT.
 
 **Where do I find the farm delivery website design prompt and what do I do with it?**  
-Beneath the short prompt is a longer farm delivery website design prompt for whichever AI tool you use. For the template itself, curl index.html and AGENTS.md into a fresh folder using AGENTS.md's lines, and let the agent read that file first. Hand over files, not the address. Bolt opens the repository from [the veg box card on its page](https://8b.com/templates/for-bolt/).
+Beneath the short prompt is a longer farm delivery website design prompt for whichever AI tool you use. For the template itself, curl index.html and AGENTS.md into a fresh folder using AGENTS.md's lines, and let the agent read that file first. Hand over files, not the address. Bolt opens the repository from the veg box card among the [Bolt website templates](https://8b.com/templates/for-bolt/).
 
 **Can I have a veg box site like this without touching code?**  
 Yes. One line about your veg box scheme is enough for [8B's AI website builder](https://8b.com/), whose engine produces a fresh design rather than this template. You pay nothing to design or restyle. Pro, $9 a month billed yearly, brings SSL hosting, a complete HTML export and chat-based AI edits. Claude and ChatGPT can run it too.
@@ -75,6 +75,15 @@ As a farm shop website template it is right when customers order a recurring box
 
 - Replace what is marked `data-8b-placeholder` (social preview image, favicon, form, email, phone) and the invented demo facts; [AGENTS.md](AGENTS.md) lists them.
 - The form sends nothing yet: connect it to Formspree or Netlify Forms, or remove it.
+
+## Next.js version
+
+The same page as a Next.js 16 project (React 19, TypeScript, Tailwind CSS v4 set up, static export) is in [`nextjs/`](nextjs/), with its own README.md and AGENTS.md:
+
+```bash
+npx degit 8bsite/farm-delivery-website-template/nextjs my-site
+cd my-site && npm install && npm run dev
+```
 
 ## Tech
 

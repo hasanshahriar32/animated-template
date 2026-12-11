@@ -59,7 +59,7 @@ No agent? Click **[Use this template](https://github.com/new?template_name=cooki
 ## Questions
 
 **Is this a free cooking class website I can use for a baking or pottery school?**  
-Yes. It is one index.html that [holds the whole school](https://8b.com/templates/one-page/). The MIT license makes it free for client work. Swap the four kitchens and seven courses for your rooms and classes; a baking, pastry, wine or pottery school keeps the same structure. Every photo is from Unsplash, with credits in CREDITS.md; the fonts are open-licensed Google Fonts.
+Yes. It is one index.html that holds the whole school, an [HTML one page template](https://8b.com/templates/one-page/) for a cooking school. The MIT license makes it free for client work. Swap the four kitchens and seven courses for your rooms and classes; a baking, pastry, wine or pottery school keeps the same structure. Every photo is from Unsplash, with credits in CREDITS.md; the fonts are open-licensed Google Fonts.
 
 **Does it take bookings or payments?**  
 No. The Book links, the Ask for a place button and the Waiting list link jump to the timetable or the contact section; point them at your booking system or at Eventbrite or Stripe links. Places left are plain text in an eight-row table. The timetable email form sends nothing either: connect Mailchimp, Buttondown or Formspree.
@@ -75,6 +75,15 @@ This template fits a school that sells places by the term and also lets a room o
 
 - Replace what is marked `data-8b-placeholder` (social preview image, favicon, phone, email, form, social) and the invented demo facts; [AGENTS.md](AGENTS.md) lists them.
 - The form sends nothing yet: connect it to Formspree or Netlify Forms, or remove it.
+
+## Next.js version
+
+The same page as a Next.js 16 project (React 19, TypeScript, Tailwind CSS v4 set up, static export) is in [`nextjs/`](nextjs/), with its own README.md and AGENTS.md:
+
+```bash
+npx degit 8bsite/cooking-school-website-template/nextjs my-site
+cd my-site && npm install && npm run dev
+```
 
 ## Tech
 

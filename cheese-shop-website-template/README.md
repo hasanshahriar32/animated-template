@@ -27,7 +27,7 @@ Then fill in the angle brackets and give your agent this prompt:
 Read AGENTS.md, then edit index.html. Make this the site for <my shop: name, address, hours, counter cheeses with milk, age and price per kilo, farms we buy from, tastings, club plans, phone, email>. Replace the shop name, address, cheeses, farms and prices first. Keep the section ids, the classes AGENTS.md lists, the gate script, the data-8b attributes, the --h and --w values and each --len equal to its word's character count; add no animation library. Ask me for any missing fact; never invent prices, ages, farms, hours or contacts.
 ```
 
-Vibe coding this cheese shop website template in Claude Code, Cursor or Codex begins with what only the cheesemonger knows: prices per kilo, milk, ageing times, tasting dates, club plans and delivery rules. The agent swaps the shop name in the bar, menu and footer wordmark, gives each new counter panel its own height and width, and keeps five cellar steps, three milks and three parcels, the counts the CSS motion is written for. The [steps for editing it in Claude Code](https://8b.com/templates/for-claude-code/) cover the first session.
+Vibe coding this cheese shop website template in Claude Code, Cursor or Codex begins with what only the cheesemonger knows: prices per kilo, milk, ageing times, tasting dates, club plans and delivery rules. The agent swaps the shop name in the bar, menu and footer wordmark, gives each new counter panel its own height and width, and keeps five cellar steps, three milks and three parcels, the counts the CSS motion is written for. The steps for editing it in Claude Code, first session included, are on the page with a [Claude Code website example](https://8b.com/templates/for-claude-code/).
 
 No agent? Click **[Use this template](https://github.com/new?template_name=cheese-shop-website-template&template_owner=8bsite)**, edit `index.html` on GitHub and turn on **Settings > Pages**.
 
@@ -61,7 +61,7 @@ No agent? Click **[Use this template](https://github.com/new?template_name=chees
 ## Questions
 
 **Can a deli, butcher or farm shop use it instead of a cheese shop?**  
-Yes, if the shop sells by weight from a counter and buys from named makers. Swap cheeses for hams, pies or loaves, turn the cellar steps into curing or baking, and the farm panels into suppliers. A shop with a long catalogue needs more pages than this one.
+Yes, if the shop sells by weight from a counter and buys from named makers. Swap cheeses for hams, pies or loaves, turn the cellar steps into curing or baking, and the farm panels into suppliers. A shop with a long catalogue needs more pages than this one. The nextjs folder holds a Next.js copy of the page with Tailwind CSS v4 set up, so new sections can follow its [Tailwind CSS website design](https://8b.com/templates/tailwind/).
 
 **Does the visit form send messages?**  
 No. A visitor's name and a valid email are checked, then a thank-you line appears and the boxes empty, but no message leaves the page. To receive them, wire up Formspree or Netlify Forms by following AGENTS.md, or drop the form and leave the email link. Tasting and club buttons open a mail program rather than a checkout.
@@ -77,6 +77,15 @@ It suits a shop that buys from named makers and sells by weight, tastings or box
 
 - Replace what is marked `data-8b-placeholder` (social preview image, favicon, phone, email, form) and the invented demo facts; [AGENTS.md](AGENTS.md) lists them.
 - The form sends nothing yet: connect it to Formspree or Netlify Forms, or remove it.
+
+## Next.js version
+
+The same page as a Next.js 16 project (React 19, TypeScript, Tailwind CSS v4 set up, static export) is in [`nextjs/`](nextjs/), with its own README.md and AGENTS.md:
+
+```bash
+npx degit 8bsite/cheese-shop-website-template/nextjs my-site
+cd my-site && npm install && npm run dev
+```
 
 ## Tech
 

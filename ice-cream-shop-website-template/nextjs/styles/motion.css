@@ -1,0 +1,23 @@
+/* motion: from the HTML version's <style data-8b-part="motion"> block */
+@layer template.scenes {
+[data-8b-live] { --ease-64ef59: linear(0, 0.1349, 0.26, 0.3754, 0.4816, 0.5789, 0.6677, 0.7482, 0.8208, 0.8859, 0.9438, 0.9947, 1.0392, 1.0775, 1.1099, 1.1367, 1.1584, 1.1752, 1.1875, 1.1957, 1.2, 1.2008, 1.1984, 1.1933, 1.1856, 1.1758, 1.1642, 1.151, 1.1368, 1.1218, 1.1062, 1.0906, 1.0752, 1.0603, 1.0464, 1.0336, 1.0224, 1.0131, 1.0061, 1.0016, 1); --ease-a21692: linear(0, 0.1302, 0.2509, 0.3626, 0.4654, 0.5598, 0.646, 0.7243, 0.7952, 0.8589, 0.9156, 0.9658, 1.0098, 1.0478, 1.0803, 1.1074, 1.1296, 1.1471, 1.1603, 1.1695, 1.175, 1.1771, 1.1762, 1.1725, 1.1664, 1.1582, 1.1482, 1.1368, 1.1242, 1.1108, 1.0969, 1.0828, 1.0688, 1.0553, 1.0425, 1.0309, 1.0206, 1.0121, 1.0056, 1.0014, 1); }
+[data-8b-live] [data-8b-motion~="pop"] { animation-name: motion-pop-scale, motion-pop-rotate; animation-duration: 0.7s; animation-delay: calc(0s + var(--pop-delay, 0s)); animation-timing-function: var(--ease-64ef59); animation-fill-mode: both; animation-play-state: paused; transform: none; }
+[data-8b-live] [data-8b-motion~="pop"].is-in { animation-play-state: running; }
+[data-8b-live] [data-8b-motion~="stick"] { animation-duration: 0.75s; animation-delay: calc(0s + var(--stick-delay, 0.06s)); animation-timing-function: var(--ease-a21692); animation-fill-mode: both; animation-play-state: paused; transform: none; }
+[data-8b-live] [data-8b-motion~="stick"].is-in { animation-play-state: running; }
+[data-8b-live] [data-8b-motion~="fill"] { view-timeline: --motion-fill block; view-timeline-inset: 0; }
+[data-8b-live] [data-8b-motion~="fill"] .w { animation-name: motion-fill-w-opacity; animation-timeline: --motion-fill; animation-range: cover calc(10.9375% * var(--i) + 12vh - 7vh * var(--i)) cover calc(78.125% + 10.9375% * var(--i) - 38vh - 7vh * var(--i)); animation-timing-function: linear; animation-fill-mode: both; display: inline-block; }
+@keyframes motion-pop-scale { 0% { scale: 0; } 100% { scale: 1; } }
+@keyframes motion-pop-rotate { 0% { rotate: -40deg; } 100% { rotate: 0deg; } }
+@keyframes motion-stick-scale { 0% { scale: 1.16; } 100% { scale: 1; } }
+@keyframes motion-stick-rotate { 0% { rotate: 8deg; } 100% { rotate: var(--stick-rotate-to, 1.4deg); } }
+@keyframes motion-stick-translate-d { 0% { translate: 0px -22px; } 100% { translate: 0px var(--stick-translate-y-to, 26px); } }
+@keyframes motion-stick-translate-m { 0% { translate: 0px -22px; } 100% { translate: 0px 0px; } }
+@keyframes motion-fill-w-opacity { 0% { opacity: 0.16; } 100% { opacity: 1; } }
+@media (min-width: 761px) {
+  [data-8b-live] [data-8b-motion~="stick"] { animation-name: motion-stick-scale, motion-stick-rotate, motion-stick-translate-d; }
+}
+@media (max-width: 760px) {
+  [data-8b-live] [data-8b-motion~="stick"] { animation-name: motion-stick-scale, motion-stick-rotate, motion-stick-translate-m; }
+}
+}

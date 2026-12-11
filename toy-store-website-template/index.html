@@ -221,6 +221,11 @@
   :focus-visible { outline: 3px solid var(--color-6); outline-offset: 3px; }
 }
 </style>
+<style data-8b-part="8b-style">
+@property --i { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --n { syntax: '<number>'; inherits: true; initial-value: 0; }
+@layer base { [data-8b-items] > * { --i: calc(sibling-index() - 1); --n: sibling-count(); } }
+</style>
 <style data-8b-part="system">
 @layer atoms {
 .m-text { font-family: var(--font-1); font-size: clamp(16px, 1.25vw, 18px); font-weight: 400; line-height: 1.5; letter-spacing: 0; text-transform: none; font-style: normal; }
@@ -296,25 +301,30 @@
 @layer sections {
   #navigation { --nav-pad: calc(var(--space-1) * 2 + 2px + clamp(20px, 2.2vw, 32px)); position: fixed; inset: 0 0 auto 0; z-index: 40; display: flex; justify-content: space-between; align-items: flex-start; padding: var(--nav-pad) var(--nav-pad) 0; pointer-events: none; transition: transform .5s cubic-bezier(.6, 0, .2, 1); }
   #navigation > * { pointer-events: auto; }
-  #navigation[data-hidden] { transform: translateY(-160%); }
+  :root #navigation:where(#navigation[data-8b-hidden]) { transform: translateY(-160%); }
   #navigation .nav__logo { display: inline-flex; align-items: center; gap: .35em; color: var(--color-2); font-family: var(--font-2); font-size: clamp(20px, 1.7vw, 26px); font-weight: 700; line-height: 1; letter-spacing: -0.01em; text-decoration: none; }
   #navigation .nav__logo svg { width: 1.25em; height: 1.25em; }
   #navigation .nav__links { display: flex; flex-direction: column; align-items: flex-end; gap: .4em; }
   #navigation .nav__links ul { display: contents; }
   #navigation .nav__menu, #navigation .nav__close { display: none; }
-  #navigation[data-compact] { --nav-pad: calc(var(--space-1) * 1.5); }
-  #navigation[data-compact] .nav__logo { padding: .45em .85em .5em; border: 2px solid var(--color-8); border-radius: var(--radius-2); background: var(--color-1); }
-  #navigation[data-compact] .nav__links { flex-direction: row; gap: 1.4em; padding: .8em 1.5em; border: 2px solid var(--color-8); border-radius: var(--radius-2); background: var(--color-1); }
+  #navigation { --nav-pad: calc(var(--space-1) * 1.5); }
+  #navigation .nav__logo { padding: .45em .85em .5em; border: 2px solid var(--color-8); border-radius: var(--radius-2); background: var(--color-1); }
+  #navigation .nav__links { flex-direction: row; gap: 1.4em; padding: .8em 1.5em; border: 2px solid var(--color-8); border-radius: var(--radius-2); background: var(--color-1); }
   @media (max-width: 899px) {
-    #navigation, #navigation[data-compact] { --nav-pad: 10px; padding: 10px 12px 0; align-items: center; }
+    #navigation { --nav-pad: 10px; padding: 10px 12px 0; align-items: center; }
     #navigation .nav__logo { padding: .45em .85em .5em; border: 2px solid var(--color-8); border-radius: var(--radius-2); background: var(--color-1); font-size: 20px; }
     #navigation .nav__menu { display: inline-flex; }
-    #navigation .nav__links, #navigation[data-compact] .nav__links { position: fixed; inset: 0; z-index: 60; display: none; flex-direction: column; align-items: flex-start; justify-content: center; gap: .3em; padding: 88px 24px 40px; border: 0; border-radius: 0; background: var(--color-4); overflow-y: auto; }
-    #navigation[data-open] .nav__links { display: flex; }
+    #navigation .nav__links { position: fixed; inset: 0; z-index: 60; display: none; flex-direction: column; align-items: flex-start; justify-content: center; gap: .3em; padding: 88px 24px 40px; border: 0; border-radius: 0; background: var(--color-4); overflow-y: auto; }
+    :root #navigation:where(:root:has(#nav-links:popover-open) #navigation) .nav__links { display: flex; }
     #navigation .nav__links .m-link-2 { font-size: 40px; font-weight: 700; letter-spacing: -0.02em; }
     #navigation .nav__close { display: inline-flex; position: absolute; top: 12px; right: 12px; }
   }
 }
+@layer sections {
+@media (max-width: 899px) { #navigation #nav-links[popover]:not(:popover-open) { display: none; } }
+}
+@layer base { #navigation :where(#nav-links[popover]) { position: static; inset: auto; margin: 0; border: 0; padding: 0; width: auto; height: auto; max-width: none; max-height: none; overflow: visible; color: inherit; background-color: transparent; } }
+@layer base { @media (min-width: 900px) { #navigation :where(#nav-links[popover]) { display: flex; } } }
 </style>
 <style data-8b-part="section:opening">
 @layer sections {
@@ -359,13 +369,6 @@
   #opening .op-tile { position: relative; overflow: hidden; border-radius: var(--radius-3); background: var(--color-8); aspect-ratio: 1; }
   #opening .op-tile img { position: absolute; left: calc(var(--c) * (100cqi + var(--g)) / -3); top: calc(var(--r) * (100cqi + var(--g)) / -3); width: 100cqi; max-width: none; height: 100cqi; object-fit: cover; object-position: 50% 30%; }
   /* intro and loops */
-  @media (prefers-reduced-motion: no-preference) {
-    #opening .op-slot { animation: op-rise .9s cubic-bezier(.2, .8, .2, 1) backwards; animation-delay: calc(var(--d) * 70ms); }
-    #opening .op-pill { animation: op-drop .55s cubic-bezier(.3, 1.5, .5, 1) backwards; animation-delay: calc(240ms + var(--d) * 50ms); }
-    #opening .op-ribbon { animation: op-sway 2.8s ease-in-out infinite alternate; }
-    #opening .op-burst { animation: op-turn 16s linear infinite; }
-    #opening[data-loops="off"] .op-ribbon, #opening[data-loops="off"] .op-burst { animation-play-state: paused; }
-  }
   @keyframes op-rise { from { transform: translateY(28px) scale(.97); } }
   @keyframes op-drop { from { transform: translateY(-36px) rotate(-18deg); } }
   @keyframes op-sway { from { transform: rotate(-6deg) translateX(-12px); } to { transform: rotate(5deg) translateX(10px); } }
@@ -387,6 +390,7 @@
     #opening .op-two__burst { display: none; }
     #opening .op-board-frame { justify-self: stretch; width: 100%; padding: 8px; }
   }
+  /* the first screen as reworked */
   #opening .op-two { padding-top: clamp(96px, 12vh, 120px); }
   #opening .op-board-frame { width: min(100%, 70svh); }
   #opening .op-two__cta { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; }
@@ -394,10 +398,6 @@
     #opening .op-two { padding-top: 70px; }
     #opening .op-two__cta { gap: 10px 20px; }
     #opening .op-two__cta .m-btn { min-height: 46px; padding: 0 1.2em; }
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    #opening .op-two__text, #opening .op-board-frame { animation: op-rise .9s cubic-bezier(.2, .8, .2, 1) backwards; }
-    #opening .op-board-frame { animation-delay: .1s; }
   }
 }
 </style>
@@ -501,6 +501,14 @@
     #tinker .tk-list { grid-template-columns: 1fr; padding-left: 52px; row-gap: 8px; }
     #tinker .tk-session:nth-child(n) { grid-column: 1; grid-row: auto; padding-block: 0; }
     #tinker .tk-card { padding: calc(var(--nx) + 12px) 16px 20px; }
+  }
+  /* The ribbon passes each card's inner edge at 45% of its height and ends where the ball rests. */
+  #tinker .tk-ribbon { left: calc(37% - 8px); width: calc(26% + 16px); }
+  #tinker .tk-ribbon path { vector-effect: non-scaling-stroke; }
+  @media (max-width: 899px) {
+    #tinker .tk-ribbon { left: calc((52px + 8px) * .38); width: calc((52px + 8px) * .62); }
+    #tinker .tk-ribbon path { d: path("M-1 0 C-1 71.72 -1 58.68 1 130.4001 C-1 261.6382 -1 237.7767 1 369.0149 C-1 500.253 -1 476.3915 1 607.6297 C-1 738.8678 -1 715.0063 1 846.2445 C-1 930.81 -1 915.4345 -1 1000"); }
+    #tinker .tk-ball { left: calc((52px + 8px) * .38); }
   }
 }
 </style>
@@ -625,17 +633,18 @@
   #footer .ft-links { display: flex; flex-wrap: wrap; gap: 10px 26px; }
 }
 </style>
-<style data-8b-part="motion">
+<style data-8b-part="motion" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] { --ease-expo-out: linear(0, 0.1587, 0.2915, 0.403, 0.4969, 0.576, 0.6429, 0.6996, 0.7476, 0.7883, 0.8229, 0.8523, 0.8772, 0.8983, 0.9162, 0.9312, 0.9438, 0.9544, 0.9632, 0.9705, 0.9766, 0.9815, 0.9855, 0.9887, 0.9913, 0.9933, 0.9949, 0.9962, 0.9971, 0.9979, 0.9984, 0.9989, 0.9992, 0.9994, 0.9996, 0.9997, 0.9998, 0.9999, 0.9999, 1, 1); --ease-6a9d03: linear(0, 0.1254, 0.2419, 0.3497, 0.4492, 0.5406, 0.6243, 0.7005, 0.7696, 0.8318, 0.8875, 0.9369, 0.9804, 1.0182, 1.0507, 1.0781, 1.1008, 1.119, 1.1331, 1.1433, 1.15, 1.1534, 1.1539, 1.1517, 1.1472, 1.1406, 1.1323, 1.1225, 1.1116, 1.0998, 1.0875, 1.0749, 1.0624, 1.0502, 1.0387, 1.0281, 1.0188, 1.011, 1.0051, 1.0013, 1); }
-[data-8b-live] [data-8b-motion~="slide"] { animation-name: motion-slide-translate, motion-slide-clippath; animation-duration: 0.75s; animation-delay: 0s; animation-timing-function: var(--ease-expo-out), cubic-bezier(0.16, 1, 0.3, 1); animation-fill-mode: both; animation-play-state: paused; transform: none; }
-[data-8b-live] [data-8b-motion~="slide"].is-in { animation-play-state: running; }
-[data-8b-live] [data-8b-motion~="tumble"] { animation-name: motion-tumble-translate, motion-tumble-rotate; animation-duration: 0.8s; animation-delay: 0s; animation-timing-function: var(--ease-6a9d03); animation-fill-mode: both; animation-play-state: paused; transform: none; }
-[data-8b-live] [data-8b-motion~="tumble"].is-in { animation-play-state: running; }
-[data-8b-live] #hospital .ho-card { overflow-x: clip; overflow-y: clip; }
-[data-8b-live] [data-8b-motion~="spin"] { view-timeline: --motion-spin block; view-timeline-inset: 0; animation-name: motion-spin-rotate; animation-timeline: --motion-spin; animation-range: cover 0% cover calc(50% + 8vh); animation-timing-function: linear; animation-fill-mode: both; transform: none; }
-[data-8b-live] [data-8b-motion~="wiggle"] { view-timeline: --motion-wiggle block; view-timeline-inset: 0; }
-[data-8b-live] [data-8b-motion~="wiggle"] path { animation-name: motion-wiggle-path-strokedashoffset, motion-wiggle-path-strokedasharray; animation-timeline: --motion-wiggle; animation-range: cover 10vh cover calc(100% - 45vh); animation-timing-function: linear; animation-fill-mode: both; }
+html { --ease-expo-out: linear(0, 0.086 1.3%, 0.1291 2%, 0.1702 2.7%, 0.2463 4.1%, 0.3201 5.6%, 0.3864 7.1%, 0.4501 8.7%, 0.5071 10.3%, 0.5612 12%, 0.6122 13.8%, 0.6574 15.6%, 0.7016 17.6%, 0.7404 19.6%, 0.776 21.7%, 0.8084 23.9%, 0.8376 26.2%, 0.8648 28.7%, 0.8861 31%, 0.9058 33.5%, 0.9231 36.1%, 0.9385 38.9%, 0.9516 41.8%, 0.9629 44.9%, 0.9723 48.2%, 0.98 51.7%, 0.9903 59%, 0.9964 68%, 0.9991 79.6%, 1); --ease-3bae0a: linear(0, 0.106 2.1%, 0.2102 4.3%, 0.3076 6.5%, 0.3985 8.7%, 0.483 10.9%, 0.5648 13.2%, 0.6401 15.5%, 0.7092 17.8%, 0.7722 20.1%, 0.8318 22.5%, 0.8854 24.9%, 0.9332 27.3%, 0.9771 29.8%, 1.0154 32.3%, 1.0495 34.9%, 1.0781 37.5%, 1.0983 39.7%, 1.1157 42%, 1.1301 44.4%, 1.1408 46.8%, 1.1485 49.3%, 1.1528 51.8%, 1.154 54.4%, 1.1521 57.2%, 1.1427 61.8%, 1.1246 67%, 1.1022 72%, 1.0446 83.7%, 1.0206 89.5%, 1.0116 92.3%, 1.0051 95%, 1.0012 97.6%, 1); }
+[data-8b-motion~="slide"] { animation-name: motion-slide-translate, motion-slide-clippath; animation-duration: 0.75s; animation-delay: 0s; animation-timing-function: var(--ease-expo-out); animation-fill-mode: both; animation-play-state: paused; transform: none; }
+[data-8b-motion~="slide"].is-in { animation-play-state: running; }
+[data-8b-motion~="tumble"] { animation-name: motion-tumble-translate, motion-tumble-rotate; animation-duration: 0.8s; animation-delay: 0s; animation-timing-function: var(--ease-3bae0a); animation-fill-mode: both; animation-play-state: paused; transform: none; }
+[data-8b-motion~="tumble"].is-in { animation-play-state: running; }
+#hospital .ho-card { overflow-x: clip; overflow-y: clip; }
+[data-8b-motion~="spin"] { view-timeline: --motion-spin block; view-timeline-inset: 0; animation-name: motion-spin-rotate; animation-timeline: --motion-spin; animation-range: cover 0% cover calc(50% + 8vh); animation-timing-function: linear; animation-fill-mode: both; transform: none; }
+[data-8b-motion~="wiggle"] { view-timeline: --motion-wiggle block; view-timeline-inset: 0; }
+[data-8b-motion~="wiggle"] path { animation-name: motion-wiggle-path-strokedashoffset, motion-wiggle-path-strokedasharray; animation-timeline: --motion-wiggle; animation-range: cover 10vh cover calc(100% - 45vh); animation-timing-function: linear; animation-fill-mode: both; }
 @keyframes motion-slide-translate { 0% { translate: -14% 0px; } 100% { translate: 0px 0px; } }
 @keyframes motion-slide-clippath { 0% { clip-path: inset(0% 100% 0% 0%); } 99.998% { clip-path: inset(0%); } 100% { clip-path: none; } }
 @keyframes motion-tumble-translate { 0% { translate: 0px -60px; } 100% { translate: 0px 0px; } }
@@ -644,175 +653,213 @@
 @keyframes motion-wiggle-path-strokedashoffset { 0% { stroke-dashoffset: var(--wiggle-stroke-dashoffset-from, 420px); } 100% { stroke-dashoffset: 0px; } }
 @keyframes motion-wiggle-path-strokedasharray { 0% { stroke-dasharray: var(--wiggle-stroke-dasharray-from, 420.196px); } 100% { stroke-dasharray: var(--wiggle-stroke-dasharray-to, 420.196px); } }
 }
+}
 </style>
-<style data-8b-part="scene:opening">
+<style data-8b-part="scene:squad" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@property --squad-p { syntax: '<number>'; inherits: false; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-  @media (prefers-reduced-motion: no-preference) {
-    [data-8b-live] #opening .op-stage { height: 270svh; }
-    [data-8b-live] #opening .op-two { position: sticky; top: 0; height: 100svh; }
-    [data-8b-live] #opening .op-tile { will-change: transform; }
-    [data-8b-live] #opening .op-tile--last { z-index: 2; box-shadow: var(--shadow-1); }
+  #squad .sq-deck { view-timeline: --squad-deck block; }
+  /* From the deck's middle, fanned (offset 14px and 7deg per step from the middle card, 10px lower per step), to its place. */
+  #squad .sq-deck > li {
+    --squad-k: calc(var(--i) - (var(--n) - 1) / 2);
+    --squad-len: calc((var(--n) - 1) * .24 + 1);
+    translate: calc((1 - var(--squad-p)) * (var(--squad-deck-cw) / 2 - (var(--squad-card-x) - var(--squad-deck-x) + var(--squad-card-w) / 2) + var(--squad-k) * 14px)) calc((1 - var(--squad-p)) * ((var(--squad-deck-ch) / 2 - (var(--squad-card-y) - var(--squad-deck-y) + var(--squad-card-h) / 2)) * .7 + max(var(--squad-k), -1 * var(--squad-k)) * 10px));
+    rotate: calc((1 - var(--squad-p)) * var(--squad-k) * 7deg);
+    animation: squad-deal linear(0, 0.0001, 0.0005, 0.0017, 0.004, 0.0078, 0.0135, 0.0214, 0.032, 0.0456, 0.0625, 0.0832, 0.108, 0.1373, 0.1715, 0.2109, 0.256, 0.3071, 0.3645, 0.4287, 0.5, 0.5713, 0.6355, 0.6929, 0.744, 0.7891, 0.8285, 0.8627, 0.892, 0.9168, 0.9375, 0.9544, 0.968, 0.9786, 0.9865, 0.9922, 0.996, 0.9983, 0.9995, 0.9999, 1) both;
+    animation-timeline: --squad-deck;
+    animation-range: cover calc(12vh + var(--i) * .24 / var(--squad-len) * (50% - 14vh)) cover calc(12vh + (var(--i) * .24 + 1) / var(--squad-len) * (50% - 14vh));
   }
-  @media (prefers-reduced-motion: no-preference) and (max-width: 899px) {
-    [data-8b-live] #opening .op-stage { height: 250svh; }
-  }
-}
-@layer scenes {
-[data-8b-live] { --ease-power3-inout: linear(0, 0, 0.0001, 0.0003, 0.0008, 0.0019, 0.004, 0.0075, 0.0128, 0.0205, 0.0313, 0.0457, 0.0648, 0.0892, 0.1201, 0.1582, 0.2048, 0.261, 0.3281, 0.4073, 0.5, 0.5927, 0.672, 0.739, 0.7952, 0.8418, 0.88, 0.9107, 0.9352, 0.9543, 0.9688, 0.9795, 0.9872, 0.9925, 0.996, 0.998, 0.9992, 0.9998, 1, 1, 1); --ease-4efb33: linear(0, 0.1112, 0.2148, 0.3112, 0.4006, 0.4832, 0.5593, 0.6291, 0.6928, 0.7507, 0.8031, 0.8502, 0.8922, 0.9294, 0.962, 0.9902, 1.0144, 1.0347, 1.0514, 1.0648, 1.075, 1.0824, 1.0871, 1.0894, 1.0896, 1.0879, 1.0845, 1.0797, 1.0738, 1.0669, 1.0594, 1.0514, 1.0432, 1.0351, 1.0272, 1.0199, 1.0134, 1.0079, 1.0037, 1.001, 1); }
-[data-8b-live] #opening .op-stage { view-timeline: --opening-t1 block; view-timeline-inset: 0; }
-[data-8b-live] #opening .op-board > div:nth-of-type(-n+6) { animation-timeline: --opening-t1; animation-timing-function: var(--ease-power3-inout); animation-fill-mode: both; transform: none; }
-[data-8b-live] #opening .op-tile--last { animation-timeline: --opening-t1; animation-timing-function: var(--ease-4efb33), var(--ease-4efb33), var(--ease-4efb33), linear; animation-fill-mode: both; transform: none; }
-@keyframes opening-div-op-tile-translate-d { 0% { translate: 0px calc(-100% - var(--g)); } 10.1604% { translate: calc(100% + var(--g)) calc(-100% - var(--g)); } 56.1497% { translate: calc(100% + var(--g)) calc(-100% - var(--g)); } 66.3102% { translate: 0px calc(-100% - var(--g)); } 89.8396% { translate: 0px calc(-100% - var(--g)); } 100% { translate: 0px 0px; } }
-@keyframes opening-div-op-tile-translate-m { 0% { translate: 0px calc(100% + var(--g)); } 100% { translate: 0px 0px; } }
-@keyframes opening-div-op-tile-translate-2-d { 0% { translate: calc(-2 * (100% + var(--g))) 0px; } 9.1346% { translate: calc(-100% - var(--g)) 0px; } 30.2885% { translate: calc(-100% - var(--g)) 0px; } 39.4231% { translate: calc(-100% - var(--g)) calc(100% + var(--g)); } 60.5769% { translate: calc(-100% - var(--g)) calc(100% + var(--g)); } 69.7115% { translate: 0px calc(100% + var(--g)); } 90.8654% { translate: 0px calc(100% + var(--g)); } 100% { translate: 0px 0px; } }
-@keyframes opening-div-op-tile-translate-2-m { 0% { translate: calc(100% + var(--g)) 0px; } 100% { translate: 0px 0px; } }
-@keyframes opening-div-op-tile-translate-3-d { 0% { translate: 0px calc(100% + var(--g)); } 100% { translate: 0px 0px; } }
-@keyframes opening-div-op-tile-translate-3-m { 0% { translate: calc(-100% - var(--g)) 0px; } 13.1034% { translate: calc(-100% - var(--g)) calc(100% + var(--g)); } 43.4483% { translate: calc(-100% - var(--g)) calc(100% + var(--g)); } 56.5517% { translate: 0px calc(100% + var(--g)); } 86.8966% { translate: 0px calc(100% + var(--g)); } 100% { translate: 0px 0px; } }
-@keyframes opening-div-op-tile-translate-4-d { 0% { translate: calc(100% + var(--g)) 0px; } 100% { translate: 0px 0px; } }
-@keyframes opening-div-op-tile-translate-4-m { 0% { translate: calc(100% + var(--g)) calc(-100% - var(--g)); } 23.1707% { translate: 0px calc(-100% - var(--g)); } 76.8293% { translate: 0px calc(-100% - var(--g)); } 100% { translate: 0px 0px; } }
-@keyframes opening-div-op-tile-translate-5-d { 0% { translate: calc(100% + var(--g)) calc(100% + var(--g)); } 23.1707% { translate: calc(100% + var(--g)) 0px; } 76.8293% { translate: calc(100% + var(--g)) 0px; } 100% { translate: 0px 0px; } }
-@keyframes opening-div-op-tile-translate-5-m { 0% { translate: calc(100% + var(--g)) calc(100% + var(--g)); } 23.1707% { translate: calc(100% + var(--g)) 0px; } 76.8293% { translate: calc(100% + var(--g)) 0px; } 100% { translate: 0px 0px; } }
-@keyframes opening-div-op-tile-translate-7-d { 0% { translate: 0px calc(-2.4 * (100% + var(--g))); } 100% { translate: 0px 0px; } }
-@keyframes opening-div-op-tile-translate-7-m { 0% { translate: 0px calc(-2.32 * (100% + var(--g))); } 100% { translate: 0px 0px; } }
-@keyframes opening-div-op-tile-rotate { 0% { rotate: 8deg; } 100% { rotate: 0deg; } }
-@keyframes opening-tile-home { 0%, 96% { box-shadow: var(--shadow-1); } 99.9%, 100% { box-shadow: none; } }
-@keyframes opening-div-op-tile-scale { 0% { scale: 0.8; } 100% { scale: 1; } }
-@media (min-width: 900px) {
-  [data-8b-live] #opening .op-board > div:nth-of-type(5) { animation-name: opening-div-op-tile-translate-d; animation-range: cover 100vh cover calc(50.4496% - 0.8993vh); }
-  [data-8b-live] #opening .op-board > div:nth-of-type(3) { animation-name: opening-div-op-tile-translate-2-d; animation-range: cover calc(5.6655% + 88.6691vh) cover calc(61.7806% - 23.5612vh); }
-  [data-8b-live] #opening .op-board > div:nth-of-type(1) { animation-name: opening-div-op-tile-translate-3-d; animation-range: cover calc(11.3309% + 77.3381vh) cover calc(16.4568% + 67.0863vh); }
-  [data-8b-live] #opening .op-board > div:nth-of-type(4) { animation-name: opening-div-op-tile-translate-4-d; animation-range: cover calc(16.9964% + 66.0072vh) cover calc(22.1223% + 55.7554vh); }
-  [data-8b-live] #opening .op-board > div:nth-of-type(2) { animation-name: opening-div-op-tile-translate-5-d; animation-range: cover calc(33.9928% + 32.0144vh) cover calc(56.1151% - 12.2302vh); }
-  [data-8b-live] #opening .op-board > div:nth-of-type(6) { animation-name: opening-div-op-tile-translate-3-d; animation-range: cover calc(62.3201% - 24.6403vh) cover calc(67.446% - 34.8921vh); }
-  [data-8b-live] #opening .op-tile--last { animation-name: opening-div-op-tile-translate-7-d, opening-div-op-tile-rotate, opening-div-op-tile-scale, opening-tile-home; animation-range: cover calc(67.446% - 34.8921vh) cover calc(75% - 50vh); }
-}
-@media (max-width: 899px) {
-  [data-8b-live] #opening .op-board > div:nth-of-type(5) { animation-name: opening-div-op-tile-translate-4-m; animation-range: cover calc(20.0212% + 59.9576vh) cover calc(46.0805% + 7.839vh); }
-  [data-8b-live] #opening .op-board > div:nth-of-type(3) { animation-name: opening-div-op-tile-translate-3-m; animation-range: cover calc(13.3475% + 73.3051vh) cover calc(59.428% - 18.8559vh); }
-  [data-8b-live] #opening .op-board > div:nth-of-type(1) { animation-name: opening-div-op-tile-translate-m; animation-range: cover 100vh cover calc(6.0381% + 87.9237vh); }
-  [data-8b-live] #opening .op-board > div:nth-of-type(4) { animation-name: opening-div-op-tile-translate-2-m; animation-range: cover calc(6.6737% + 86.6525vh) cover calc(12.7119% + 74.5763vh); }
-  [data-8b-live] #opening .op-board > div:nth-of-type(2) { animation-name: opening-div-op-tile-translate-5-m; animation-range: cover calc(26.6949% + 46.6102vh) cover calc(52.7542% - 5.5085vh); }
-  [data-8b-live] #opening .op-board > div:nth-of-type(6) { animation-name: opening-div-op-tile-translate-m; animation-range: cover calc(60.0636% - 20.1271vh) cover calc(66.1017% - 32.2034vh); }
-  [data-8b-live] #opening .op-tile--last { animation-name: opening-div-op-tile-translate-7-m, opening-div-op-tile-rotate, opening-div-op-tile-scale, opening-tile-home; animation-range: cover calc(66.1017% - 32.2034vh) cover calc(75% - 50vh); }
+  @keyframes squad-deal { from { --squad-p: 0; } to { --squad-p: 1; } }
 }
 }
 </style>
-<style data-8b-part="scene:shelves">
-@property --shelves-lean { syntax: "<number>"; inherits: true; initial-value: 0; }
+<style data-8b-part="scene:swap" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] #shelves { view-timeline: --shelves-t1 block; view-timeline-inset: 0; }
-[data-8b-live] #shelves::after { content: ""; display: block; height: var(--shelves-distance, 0px); }
-[data-8b-live] #shelves .sh-view { position: sticky; top: 0; display: flex; flex-direction: column; justify-content: center; min-height: 100svh; padding-block: clamp(72px, 10vh, 110px) clamp(28px, 5vh, 56px); overflow: hidden; }
-[data-8b-live] #shelves .sh-head { margin-bottom: clamp(24px, 4vh, 48px); }
-[data-8b-live] #shelves .sh-list { display: flex; width: max-content; max-width: none; margin: 0; gap: clamp(40px, 5vw, 88px); animation: shelves-list linear both; animation-timeline: --shelves-t1; animation-range: contain var(--space-2) contain calc(var(--space-2) + max(1px, var(--shelves-distance, 0px))); }
-[data-8b-live] #shelves .sh-item { width: clamp(270px, 25vw, 360px); }
-[data-8b-live] #shelves .sh-photo { width: min(70%, 30vh); rotate: calc(var(--shelves-lean, 0) * (1 + mod(var(--i), 3) * .22) * 1deg); }
-@media (max-width: 899px) {
-  [data-8b-live] #shelves .sh-item { width: 74vw; }
-  [data-8b-live] #shelves .sh-photo { width: min(62%, 25vh); }
-}
-@keyframes shelves-list { 0% { translate: 0px 0px; } 100% { translate: calc(-1 * var(--shelves-distance, 0px)) 0px; } }
-}
-</style>
-<style data-8b-part="scene:squad">
-@layer scenes {
-[data-8b-live] { --ease-power2-inout: linear(0, 0.0001, 0.0005, 0.0017, 0.004, 0.0078, 0.0135, 0.0214, 0.032, 0.0456, 0.0625, 0.0832, 0.108, 0.1373, 0.1715, 0.2109, 0.256, 0.3071, 0.3645, 0.4287, 0.5, 0.5713, 0.6355, 0.6929, 0.744, 0.7891, 0.8285, 0.8627, 0.892, 0.9168, 0.9375, 0.9544, 0.968, 0.9786, 0.9865, 0.9922, 0.996, 0.9983, 0.9995, 0.9999, 1); }
-[data-8b-live] #squad .sq-deck { view-timeline: --squad-t1 block; view-timeline-inset: 0; }
-[data-8b-live] #squad .sq-deck > li { --squad-length: calc((var(--n) - 1) * .24 + 1); animation-name: squad-card-translate, squad-card-rotate; animation-timeline: --squad-t1; animation-range: cover calc(12vh + (50% - 14vh) * var(--i) * .24 / var(--squad-length)) cover calc(12vh + (50% - 14vh) * (var(--i) * .24 + 1) / var(--squad-length)); animation-timing-function: var(--ease-power2-inout); animation-fill-mode: both; transform: none; }
-@keyframes squad-card-translate { 0% { translate: var(--squad-x, 0px) var(--squad-y, 0px); } 100% { translate: 0px 0px; } }
-@keyframes squad-card-rotate { 0% { rotate: calc((var(--i) - (var(--n) - 1) / 2) * 7deg); } 100% { rotate: 0deg; } }
-}
-</style>
-<style data-8b-part="scene:tinker">
-@layer scenes {
-[data-8b-live] #tinker .tk-run { view-timeline: --tinker-t1 block; view-timeline-inset: 0; }
-[data-8b-live] #tinker .tk-ball { left: 0; top: 0; margin: 0; offset-path: var(--tinker-path, none); offset-anchor: 50% 50%; offset-rotate: 0deg; animation: tinker-ball linear both; animation-timeline: --tinker-t1; animation-range: cover 38vh cover calc(100% - 72vh); }
-[data-8b-live] #tinker .tk-date { transition: background-color .35s; }
-[data-8b-live] #tinker .tk-photo { transition: transform .6s cubic-bezier(.3, 1.5, .5, 1); }
-[data-8b-live] #tinker .tk-session.is-waiting .tk-date { background: var(--color-5); }
-[data-8b-live] #tinker .tk-session.is-waiting .tk-photo { transform: scale(.84) rotate(-5deg); }
-@keyframes tinker-ball { 0% { offset-distance: 0%; } 100% { offset-distance: 100%; } }
-}
-</style>
-<style data-8b-part="scene:swap">
-@layer scenes {
-[data-8b-live] #swap .sw-ribbon > path { stroke-dashoffset: 0px; stroke-dasharray: 420.196; }
-[data-8b-live] #swap { timeline-scope: --swap-t1; }
-[data-8b-live] #swap .sw-frame { view-timeline: --swap-t1 block; view-timeline-inset: 0; }
-[data-8b-live] #swap .sw-notes > li:is(:nth-of-type(2), :nth-of-type(3)), [data-8b-live] #swap .sw-lens, [data-8b-live] #swap .sw-lens > img { animation-timeline: --swap-t1; animation-timing-function: linear; animation-fill-mode: both; }
-[data-8b-live] #swap .sw-notes > li:nth-of-type(2) { animation-name: swap-li-m-text-opacity; animation-range: cover calc(36.0656% + 4.1967vh) cover calc(44.2623% - 1.2131vh); }
-[data-8b-live] #swap .sw-notes > li:nth-of-type(3) { animation-name: swap-li-m-text-opacity; animation-range: cover calc(80.3279% - 25.0164vh) cover calc(88.5246% - 30.4262vh); }
-[data-8b-live] #swap .sw-lens, [data-8b-live] #swap .sw-lens > img { animation-range: cover 28vh cover calc(100% - 38vh); transform: none; }
+#swap .sw-ribbon > path { stroke-dashoffset: 0px; stroke-dasharray: 420.196; }
+#swap { timeline-scope: --swap-t1; }
+#swap .sw-frame { view-timeline: --swap-t1 block; view-timeline-inset: 0; }
+#swap .sw-notes > li:is(:nth-of-type(2), :nth-of-type(3)), #swap .sw-lens, #swap .sw-lens > img { animation-timeline: --swap-t1; animation-timing-function: linear; animation-fill-mode: both; }
+#swap .sw-notes > li:nth-of-type(2) { animation-name: swap-li-m-text-opacity; animation-range: cover calc(36.0656% + 4.1967vh) cover calc(44.2623% - 1.2131vh); }
+#swap .sw-notes > li:nth-of-type(3) { animation-name: swap-li-m-text-opacity; animation-range: cover calc(80.3279% - 25.0164vh) cover calc(88.5246% - 30.4262vh); }
+#swap .sw-lens, #swap .sw-lens > img { animation-range: cover 28vh cover calc(100% - 38vh); transform: none; }
 @keyframes swap-li-m-text-opacity { 0% { opacity: 0.32; } 100% { opacity: 1; } }
 @keyframes swap-div-sw-lens-translate-d { 0% { translate: -50.017% -45.038%; } 12.5% { translate: -49.995% -45.029%; } 14.1667% { translate: -49.633% -44.877%; } 15% { translate: -49.155% -44.677%; } 15.8333% { translate: -48.388% -44.356%; } 16.6667% { translate: -47.263% -43.886%; } 17.5% { translate: -45.714% -43.237%; } 18.3333% { translate: -43.67% -42.382%; } 19.1667% { translate: -41.063% -41.291%; } 20% { translate: -37.826% -39.936%; } 20.8333% { translate: -33.891% -38.289%; } 21.6667% { translate: -29.187% -36.321%; } 22.5% { translate: -23.649% -34.003%; } 23.3333% { translate: -17.206% -31.307%; } 24.1667% { translate: -9.791% -28.204%; } 25% { translate: -1.336% -24.666%; } 25.8333% { translate: 8.228% -20.663%; } 26.6667% { translate: 18.971% -16.168%; } 27.5% { translate: 30.958% -11.152%; } 28.3333% { translate: 43.841% -5.76%; } 29.1667% { translate: 55.683% -0.805%; } 30% { translate: 66.285% 3.632%; } 30.8333% { translate: 75.718% 7.58%; } 31.6667% { translate: 84.052% 11.067%; } 32.5% { translate: 91.351% 14.122%; } 33.3333% { translate: 97.686% 16.773%; } 34.1667% { translate: 103.126% 19.05%; } 35% { translate: 107.738% 20.979%; } 35.8333% { translate: 111.59% 22.591%; } 36.6667% { translate: 114.751% 23.914%; } 37.5% { translate: 117.289% 24.976%; } 38.3333% { translate: 119.273% 25.807%; } 39.1667% { translate: 120.771% 26.433%; } 40% { translate: 121.85% 26.885%; } 40.8333% { translate: 122.581% 27.191%; } 41.6667% { translate: 123.03% 27.379%; } 43.3333% { translate: 123.359% 27.516%; } 57.5% { translate: 123.297% 27.506%; } 59.1667% { translate: 122.81% 27.397%; } 60% { translate: 122.29% 27.281%; } 60.8333% { translate: 121.522% 27.11%; } 61.6667% { translate: 120.456% 26.872%; } 62.5% { translate: 119.044% 26.557%; } 63.3333% { translate: 117.238% 26.154%; } 64.1667% { translate: 114.989% 25.652%; } 65% { translate: 112.248% 25.041%; } 65.8333% { translate: 108.967% 24.309%; } 66.6667% { translate: 105.096% 23.445%; } 67.5% { translate: 100.589% 22.44%; } 68.3333% { translate: 95.395% 21.281%; } 69.1667% { translate: 89.465% 19.958%; } 70% { translate: 82.753% 18.461%; } 70.8333% { translate: 75.209% 16.778%; } 71.6667% { translate: 66.783% 14.898%; } 72.5% { translate: 57.616% 12.853%; } 73.3333% { translate: 49.087% 10.951%; } 74.1667% { translate: 41.443% 9.245%; } 75% { translate: 34.638% 7.727%; } 75.8333% { translate: 28.622% 6.385%; } 76.6667% { translate: 23.346% 5.208%; } 77.5% { translate: 18.762% 4.185%; } 78.3333% { translate: 14.821% 3.306%; } 79.1667% { translate: 11.474% 2.56%; } 80% { translate: 8.674% 1.935%; } 80.8333% { translate: 6.371% 1.421%; } 81.6667% { translate: 4.516% 1.007%; } 82.5% { translate: 3.062% 0.683%; } 83.3333% { translate: 1.959% 0.437%; } 84.1667% { translate: 1.159% 0.259%; } 85% { translate: 0.613% 0.137%; } 86.6667% { translate: 0.09% 0.02%; } 100% { translate: 0px 0px; } }
 @keyframes swap-div-sw-lens-translate-m { 0% { translate: -41.67% -37.613%; } 13.3333% { translate: -41.565% -37.569%; } 15% { translate: -40.953% -37.312%; } 15.8333% { translate: -40.314% -37.044%; } 16.6667% { translate: -39.377% -36.651%; } 17.5% { translate: -38.086% -36.109%; } 18.3333% { translate: -36.383% -35.395%; } 19.1667% { translate: -34.211% -34.484%; } 20% { translate: -31.515% -33.352%; } 20.8333% { translate: -28.236% -31.977%; } 21.6667% { translate: -24.317% -30.333%; } 22.5% { translate: -19.703% -28.397%; } 23.3333% { translate: -14.335% -26.146%; } 24.1667% { translate: -8.157% -23.554%; } 25% { translate: -1.113% -20.599%; } 25.8333% { translate: 6.855% -17.257%; } 26.6667% { translate: 15.805% -13.502%; } 27.5% { translate: 25.792% -9.313%; } 28.3333% { translate: 36.525% -4.811%; } 29.1667% { translate: 46.391% -0.672%; } 30% { translate: 55.224% 3.033%; } 30.8333% { translate: 63.083% 6.33%; } 31.6667% { translate: 70.026% 9.243%; } 32.5% { translate: 76.108% 11.794%; } 33.3333% { translate: 81.386% 14.008%; } 34.1667% { translate: 85.918% 15.909%; } 35% { translate: 89.76% 17.521%; } 35.8333% { translate: 92.969% 18.867%; } 36.6667% { translate: 95.603% 19.972%; } 37.5% { translate: 97.718% 20.859%; } 38.3333% { translate: 99.37% 21.552%; } 39.1667% { translate: 100.618% 22.076%; } 40% { translate: 101.518% 22.453%; } 40.8333% { translate: 102.126% 22.708%; } 42.5% { translate: 102.697% 22.948%; } 57.5% { translate: 102.723% 22.971%; } 59.1667% { translate: 102.317% 22.88%; } 60% { translate: 101.884% 22.784%; } 60.8333% { translate: 101.243% 22.64%; } 61.6667% { translate: 100.356% 22.442%; } 62.5% { translate: 99.18% 22.179%; } 63.3333% { translate: 97.675% 21.842%; } 64.1667% { translate: 95.802% 21.423%; } 65% { translate: 93.518% 20.913%; } 65.8333% { translate: 90.784% 20.301%; } 66.6667% { translate: 87.559% 19.58%; } 67.5% { translate: 83.803% 18.74%; } 68.3333% { translate: 79.476% 17.773%; } 69.1667% { translate: 74.536% 16.668%; } 70% { translate: 68.944% 15.418%; } 70.8333% { translate: 62.659% 14.012%; } 71.6667% { translate: 55.639% 12.442%; } 72.5% { translate: 48.002% 10.734%; } 73.3333% { translate: 40.896% 9.145%; } 74.1667% { translate: 34.528% 7.721%; } 75% { translate: 28.858% 6.453%; } 75.8333% { translate: 23.846% 5.333%; } 76.6667% { translate: 19.45% 4.349%; } 77.5% { translate: 15.631% 3.495%; } 78.3333% { translate: 12.348% 2.761%; } 79.1667% { translate: 9.559% 2.138%; } 80% { translate: 7.226% 1.616%; } 80.8333% { translate: 5.308% 1.187%; } 81.6667% { translate: 3.762% 0.841%; } 82.5% { translate: 2.551% 0.57%; } 83.3333% { translate: 1.632% 0.365%; } 84.1667% { translate: 0.965% 0.216%; } 85.8333% { translate: 0.227% 0.051%; } 88.3333% { translate: 0px 0px; } 100% { translate: 0px 0px; } }
 @keyframes swap-div-sw-lens-img-translate-d { 0% { translate: 15.004% 17.997%; } 14.1667% { translate: 14.889% 17.932%; } 15.8333% { translate: 14.516% 17.724%; } 17.5% { translate: 13.713% 17.277%; } 19.1667% { translate: 12.318% 16.499%; } 20% { translate: 11.347% 15.958%; } 20.8333% { translate: 10.167% 15.3%; } 21.6667% { translate: 8.756% 14.513%; } 22.5% { translate: 7.094% 13.587%; } 23.3333% { translate: 5.162% 12.51%; } 24.1667% { translate: 2.937% 11.27%; } 25% { translate: 0.401% 9.856%; } 25.8333% { translate: -2.468% 8.257%; } 26.6667% { translate: -5.691% 6.46%; } 27.5% { translate: -9.287% 4.456%; } 28.3333% { translate: -13.152% 2.302%; } 29.1667% { translate: -16.704% 0.322%; } 30% { translate: -19.885% -1.451%; } 30.8333% { translate: -22.715% -3.029%; } 31.6667% { translate: -25.214% -4.422%; } 32.5% { translate: -27.404% -5.643%; } 33.3333% { translate: -29.305% -6.702%; } 34.1667% { translate: -30.936% -7.612%; } 35% { translate: -32.32% -8.383%; } 35.8333% { translate: -33.475% -9.027%; } 37.5% { translate: -35.185% -9.98%; } 39.1667% { translate: -36.23% -10.563%; } 41.6667% { translate: -36.907% -10.94%; } 58.3333% { translate: -36.937% -10.976%; } 60.8333% { translate: -36.455% -10.833%; } 62.5% { translate: -35.712% -10.612%; } 64.1667% { translate: -34.495% -10.25%; } 65.8333% { translate: -32.689% -9.714%; } 67.5% { translate: -30.175% -8.967%; } 68.3333% { translate: -28.617% -8.504%; } 69.1667% { translate: -26.838% -7.975%; } 70% { translate: -24.825% -7.377%; } 70.8333% { translate: -22.562% -6.704%; } 71.6667% { translate: -20.034% -5.953%; } 73.3333% { translate: -14.725% -4.376%; } 74.1667% { translate: -12.432% -3.694%; } 75% { translate: -10.391% -3.088%; } 75.8333% { translate: -8.586% -2.551%; } 76.6667% { translate: -7.003% -2.081%; } 78.3333% { translate: -4.446% -1.321%; } 80% { translate: -2.602% -0.773%; } 81.6667% { translate: -1.355% -0.403%; } 83.3333% { translate: -0.588% -0.175%; } 85.8333% { translate: -0.082% -0.024%; } 100% { translate: 0px 0px; } }
 @keyframes swap-div-sw-lens-img-translate-m { 0% { translate: 15% 18.035%; } 14.1667% { translate: 14.885% 17.971%; } 15.8333% { translate: 14.512% 17.762%; } 17.5% { translate: 13.71% 17.314%; } 19.1667% { translate: 12.315% 16.535%; } 20% { translate: 11.344% 15.992%; } 20.8333% { translate: 10.164% 15.333%; } 21.6667% { translate: 8.753% 14.544%; } 22.5% { translate: 7.092% 13.616%; } 23.3333% { translate: 5.16% 12.537%; } 24.1667% { translate: 2.936% 11.294%; } 25% { translate: 0.401% 9.877%; } 25.8333% { translate: -2.468% 8.274%; } 26.6667% { translate: -5.689% 6.474%; } 27.5% { translate: -9.284% 4.466%; } 28.3333% { translate: -13.148% 2.307%; } 29.1667% { translate: -16.699% 0.322%; } 30% { translate: -19.879% -1.455%; } 30.8333% { translate: -22.708% -3.035%; } 31.6667% { translate: -25.207% -4.432%; } 32.5% { translate: -27.396% -5.655%; } 33.3333% { translate: -29.296% -6.717%; } 34.1667% { translate: -30.928% -7.628%; } 35% { translate: -32.311% -8.401%; } 35.8333% { translate: -33.466% -9.047%; } 37.5% { translate: -35.175% -10.002%; } 39.1667% { translate: -36.219% -10.585%; } 41.6667% { translate: -36.897% -10.964%; } 58.3333% { translate: -36.927% -10.999%; } 60.8333% { translate: -36.445% -10.856%; } 62.5% { translate: -35.702% -10.635%; } 64.1667% { translate: -34.486% -10.272%; } 65.8333% { translate: -32.679% -9.734%; } 67.5% { translate: -30.167% -8.986%; } 68.3333% { translate: -28.609% -8.522%; } 69.1667% { translate: -26.831% -7.992%; } 70% { translate: -24.818% -7.393%; } 70.8333% { translate: -22.555% -6.719%; } 71.6667% { translate: -20.028% -5.966%; } 73.3333% { translate: -14.721% -4.385%; } 74.1667% { translate: -12.429% -3.702%; } 75% { translate: -10.388% -3.094%; } 75.8333% { translate: -8.584% -2.557%; } 76.6667% { translate: -7.001% -2.086%; } 78.3333% { translate: -4.445% -1.324%; } 80% { translate: -2.601% -0.775%; } 81.6667% { translate: -1.354% -0.403%; } 83.3333% { translate: -0.587% -0.175%; } 85.8333% { translate: -0.082% -0.024%; } 100% { translate: 0px 0px; } }
 @media (min-width: 900px) {
-  [data-8b-live] #swap .sw-lens { animation-name: swap-div-sw-lens-translate-d; }
-  [data-8b-live] #swap .sw-lens > img { animation-name: swap-div-sw-lens-img-translate-d; }
+  #swap .sw-lens { animation-name: swap-div-sw-lens-translate-d; }
+  #swap .sw-lens > img { animation-name: swap-div-sw-lens-img-translate-d; }
 }
 @media (max-width: 899px) {
-  [data-8b-live] #swap .sw-lens { animation-name: swap-div-sw-lens-translate-m; }
-  [data-8b-live] #swap .sw-lens > img { animation-name: swap-div-sw-lens-img-translate-m; }
+  #swap .sw-lens { animation-name: swap-div-sw-lens-translate-m; }
+  #swap .sw-lens > img { animation-name: swap-div-sw-lens-img-translate-m; }
+}
 }
 }
 </style>
-<style data-8b-part="scene:gifts">
+<style data-8b-part="scene:gifts" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@property --gifts-p { syntax: '<number>'; inherits: false; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] { --ease-power2-inout: linear(0, 0.0001, 0.0005, 0.0017, 0.004, 0.0078, 0.0135, 0.0214, 0.032, 0.0456, 0.0625, 0.0832, 0.108, 0.1373, 0.1715, 0.2109, 0.256, 0.3071, 0.3645, 0.4287, 0.5, 0.5713, 0.6355, 0.6929, 0.744, 0.7891, 0.8285, 0.8627, 0.892, 0.9168, 0.9375, 0.9544, 0.968, 0.9786, 0.9865, 0.9922, 0.996, 0.9983, 0.9995, 0.9999, 1); --ease-cb0991: linear(0, 0.1207, 0.2329, 0.3369, 0.433, 0.5215, 0.6026, 0.6767, 0.744, 0.8048, 0.8594, 0.908, 0.951, 0.9886, 1.0211, 1.0488, 1.072, 1.0909, 1.1059, 1.1171, 1.125, 1.1297, 1.1316, 1.131, 1.128, 1.123, 1.1164, 1.1083, 1.099, 1.0889, 1.0781, 1.0671, 1.056, 1.0452, 1.0349, 1.0254, 1.017, 1.01, 1.0046, 1.0012, 1); }
-[data-8b-live] #gifts .gf-card { view-timeline: --gifts-t1 block; view-timeline-inset: 0; }
-[data-8b-live] #gifts .gf-burst, [data-8b-live] #gifts .gf-sticker { animation-timeline: --gifts-t1; animation-fill-mode: both; transform: none; }
-[data-8b-live] #gifts .gf-burst { animation-range: cover 12vh cover 85.0769vh; animation-name: gifts-burst; animation-timing-function: linear; }
-[data-8b-live] #gifts .gf-sticker { animation-name: gifts-p-gf-sticker-scale, gifts-p-gf-sticker-rotate, gifts-p-gf-sticker-opacity; animation-range: cover 67.5385vh cover 88vh; animation-timing-function: var(--ease-cb0991); }
-@keyframes gifts-burst { 0% { scale: var(--gifts-cover, 1); rotate: -190deg; animation-timing-function: cubic-bezier(.33333, 0, .66667, 0); } 50% { scale: calc((var(--gifts-cover, 1) + 1) / 2); rotate: -101deg; animation-timing-function: cubic-bezier(.33333, 1, .66667, 1); } 100% { scale: 1; rotate: -12deg; } }
+html { --ease-power2-inout: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); --ease-616f6c: linear(0, 0.1066 2.2%, 0.2067 4.4%, 0.3004 6.6%, 0.3878 8.8%, 0.4693 11%, 0.5482 13.3%, 0.621 15.6%, 0.6879 17.9%, 0.7491 20.2%, 0.8071 22.6%, 0.8594 25%, 0.908 27.5%, 0.951 30%, 0.9886 32.5%, 1.0223 35.1%, 1.0508 37.7%, 1.072 40%, 1.0896 42.3%, 1.1043 44.7%, 1.116 47.2%, 1.1242 49.7%, 1.1295 52.3%, 1.1316 54.9%, 1.1308 57.7%, 1.1233 62.4%, 1.1076 67.7%, 1.088 72.7%, 1.0377 84.3%, 1.017 90%, 1.0043 95.2%, 1.0011 97.6%, 1); }
+#gifts .gf-card { view-timeline: --gifts-t1 block; view-timeline-inset: 0; }
+#gifts .gf-burst, #gifts .gf-sticker { animation-timeline: --gifts-t1; animation-fill-mode: both; transform: none; }
+#gifts .gf-burst { animation-name: gifts-burst-cover, gifts-svg-gf-burst-rotate; animation-range: cover 12vh cover 85.0769vh; animation-timing-function: linear(0, 0, 0.00003, 0.00011, 0.00026, 0.0005, 0.00086, 0.00137, 0.00205, 0.00292, 0.004, 0.00532, 0.00691, 0.00879, 0.01098, 0.0135, 0.01638, 0.01965, 0.02333, 0.02744, 0.032, 0.03704, 0.04259, 0.04867, 0.0553, 0.0625, 0.0703, 0.07873, 0.08781, 0.09756, 0.108, 0.11916, 0.13107, 0.14375, 0.15722, 0.1715, 0.18662, 0.20261, 0.21949, 0.23728, 0.256, 0.27568, 0.29635, 0.31803, 0.34074, 0.3645, 0.38934, 0.41529, 0.44237, 0.4706, 0.5, 0.5294, 0.55763, 0.58471, 0.61066, 0.6355, 0.65926, 0.68197, 0.70365, 0.72432, 0.744, 0.76272, 0.78051, 0.79739, 0.81338, 0.8285, 0.84278, 0.85625, 0.86893, 0.88084, 0.892, 0.90244, 0.91219, 0.92127, 0.9297, 0.9375, 0.9447, 0.95133, 0.95741, 0.96296, 0.968, 0.97256, 0.97667, 0.98035, 0.98362, 0.9865, 0.98902, 0.99121, 0.99309, 0.99468, 0.996, 0.99708, 0.99795, 0.99863, 0.99914, 0.9995, 0.99974, 0.99989, 0.99997, 1, 1); scale: calc(1 + (3.2 * hypot(var(--gifts-card-cw-n), var(--gifts-card-ch-n)) / max(40, var(--gifts-burst-cw-n)) - 1) * (1 - var(--gifts-p))); }
+@keyframes gifts-burst-cover { from { --gifts-p: 0; } to { --gifts-p: 1; } }
+#gifts .gf-sticker { animation-name: gifts-p-gf-sticker-scale, gifts-p-gf-sticker-rotate, gifts-p-gf-sticker-opacity; animation-range: cover 67.5385vh cover 88vh; animation-timing-function: var(--ease-616f6c); }
+@keyframes gifts-svg-gf-burst-rotate { 0% { rotate: -190deg; } 100% { rotate: -12deg; } }
 @keyframes gifts-p-gf-sticker-scale { 0% { scale: 0.4; } 0.002% { scale: 0.4011; } 100% { scale: 1; } }
 @keyframes gifts-p-gf-sticker-rotate { 0% { rotate: -48deg; } 100% { rotate: -12deg; } }
 @keyframes gifts-p-gf-sticker-opacity { 0% { opacity: 0; } 100% { opacity: 1; } }
 }
-</style>
-<style data-8b-part="scene:shop">
-@layer scenes {
-[data-8b-live] { --ease-power2-inout: linear(0, 0.0001, 0.0005, 0.0017, 0.004, 0.0078, 0.0135, 0.0214, 0.032, 0.0456, 0.0625, 0.0832, 0.108, 0.1373, 0.1715, 0.2109, 0.256, 0.3071, 0.3645, 0.4287, 0.5, 0.5713, 0.6355, 0.6929, 0.744, 0.7891, 0.8285, 0.8627, 0.892, 0.9168, 0.9375, 0.9544, 0.968, 0.9786, 0.9865, 0.9922, 0.996, 0.9983, 0.9995, 0.9999, 1); }
-[data-8b-live] #shop .sp-front { view-timeline: --shop-t1 block; view-timeline-inset: 0; }
-[data-8b-live] #shop .sp-shutters > span:nth-of-type(-n+4) { animation-name: shop-span-sp-shutter-scale; animation-timeline: --shop-t1; animation-timing-function: var(--ease-power2-inout); animation-fill-mode: both; transform: none; }
-[data-8b-live] #shop .sp-shutters > span:nth-of-type(4) { animation-range: cover 18vh cover calc(25.5102% + 12.898vh); }
-[data-8b-live] #shop .sp-shutters > span:nth-of-type(3) { animation-range: cover calc(8.1633% + 16.3673vh) cover calc(33.6735% + 11.2653vh); }
-[data-8b-live] #shop .sp-shutters > span:nth-of-type(2) { animation-range: cover calc(16.3265% + 14.7347vh) cover calc(41.8367% + 9.6327vh); }
-[data-8b-live] #shop .sp-shutters > span:nth-of-type(1) { animation-range: cover calc(24.4898% + 13.102vh) cover calc(50% + 8vh); }
-@keyframes shop-span-sp-shutter-scale { 0% { scale: 1; } 100% { scale: 1 0; } }
 }
 </style>
-<style data-8b-part="scene:contact">
+<style data-8b-part="scene:shop" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] #contact .ct-list { view-timeline: --contact-t1 block; view-timeline-inset: 0; }
-[data-8b-live] #contact .ct-list > li { animation-timeline: --contact-t1; animation-range: cover calc(8vh + 4.6338vh * var(--i)) cover calc(41.0986vh + 4.6338vh * var(--i)); animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; transform: none; }
+html { --ease-power2-inout: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); }
+#shop .sp-front { view-timeline: --shop-t1 block; view-timeline-inset: 0; }
+#shop .sp-shutters > span:nth-of-type(-n+4) { animation-name: shop-span-sp-shutter-scale; animation-timeline: --shop-t1; animation-timing-function: var(--ease-power2-inout); animation-fill-mode: both; transform: none; }
+#shop .sp-shutters > span:nth-of-type(4) { animation-range: cover 18vh cover calc(25.5102% + 12.898vh); }
+#shop .sp-shutters > span:nth-of-type(3) { animation-range: cover calc(8.1633% + 16.3673vh) cover calc(33.6735% + 11.2653vh); }
+#shop .sp-shutters > span:nth-of-type(2) { animation-range: cover calc(16.3265% + 14.7347vh) cover calc(41.8367% + 9.6327vh); }
+#shop .sp-shutters > span:nth-of-type(1) { animation-range: cover calc(24.4898% + 13.102vh) cover calc(50% + 8vh); }
+@keyframes shop-span-sp-shutter-scale { 0% { scale: 1; } 100% { scale: 1 0; } }
+}
+}
+</style>
+<style data-8b-part="scene:contact" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer scenes {
+#contact .ct-list { view-timeline: --contact-t1 block; view-timeline-inset: 0; }
+#contact .ct-list > li { animation-timeline: --contact-t1; animation-range: cover calc(8vh + 4.6338vh * var(--i)) cover calc(41.0986vh + 4.6338vh * var(--i)); animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; transform: none; }
 @keyframes contact-li-ct-item-translate-d { 0% { translate: var(--contact-li-ct-item-translate-from, 70px) var(--contact-li-ct-item-translate-from-2, 40px); } 100% { translate: 0px 0px; } }
 @keyframes contact-li-ct-item-translate-m { 0% { translate: var(--contact-li-ct-item-translate-from-m, 21px) var(--contact-li-ct-item-translate-from-2, 40px); } 100% { translate: 0px 0px; } }
 @keyframes contact-li-ct-item-rotate { 0% { rotate: var(--contact-li-ct-item-rotate-from, -9deg); } 100% { rotate: 0deg; } }
 @media (min-width: 900px) {
-  [data-8b-live] #contact .ct-list > li { animation-name: contact-li-ct-item-translate-d, contact-li-ct-item-rotate; }
+  #contact .ct-list > li { animation-name: contact-li-ct-item-translate-d, contact-li-ct-item-rotate; }
 }
 @media (max-width: 899px) {
-  [data-8b-live] #contact .ct-list > li { animation-name: contact-li-ct-item-translate-m, contact-li-ct-item-rotate; }
+  #contact .ct-list > li { animation-name: contact-li-ct-item-translate-m, contact-li-ct-item-rotate; }
+}
 }
 }
 </style>
-<script data-8b-part="motion-gate">
-if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.supports('animation-timeline: view()')) document.documentElement.setAttribute('data-8b-live', '');
-</script>
+<style data-8b-part="scene:opening" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@property --opening-x { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --opening-y { syntax: '<number>'; inherits: false; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer sections {
+    #opening .op-slot { animation: op-rise .9s cubic-bezier(.2, .8, .2, 1) backwards; animation-delay: calc(var(--d) * 70ms); }
+    #opening .op-pill { animation: op-drop .55s cubic-bezier(.3, 1.5, .5, 1) backwards; animation-delay: calc(240ms + var(--d) * 50ms); }
+    #opening .op-ribbon { animation: op-sway 2.8s ease-in-out infinite alternate; }
+    #opening .op-burst { animation: op-turn 16s linear infinite; }
+    #opening[data-loops="off"] .op-ribbon, #opening[data-loops="off"] .op-burst { animation-play-state: paused; }
+}
+@layer scenes {
+  /* The second screen's intro, as the page loads. */
+  #opening .op-two__text, #opening .op-board-frame { animation: op-rise .9s cubic-bezier(.2, .8, .2, 1) backwards; }
+  #opening .op-board-frame { animation-delay: .1s; }
+  /* The second screen is held while the board solves itself: one sliding move at a time, then the last tile drops in. */
+  #opening .op-stage { height: 270svh; view-timeline: --opening-stage block; }
+  #opening .op-two { position: sticky; top: 0; height: 100svh; }
+  #opening .op-tile { --opening-pitch: calc((100cqi + var(--g)) / 3); translate: calc(var(--opening-x) * var(--opening-pitch)) calc(var(--opening-y) * var(--opening-pitch)); will-change: transform; animation-timeline: --opening-stage; animation-range: contain 0% contain 100%; animation-timing-function: linear; animation-fill-mode: both; }
+  #opening .op-tile--last { z-index: 2; box-shadow: var(--shadow-1); }
+  #opening .op-tile.op-tile--last { animation-name: opening-last-d, opening-home-d; }
+  #opening .op-tile:nth-child(1) { animation-name: opening-tile-1-d; }
+  #opening .op-tile:nth-child(2) { animation-name: opening-tile-2-d; }
+  #opening .op-tile:nth-child(3) { animation-name: opening-tile-3-d; }
+  #opening .op-tile:nth-child(4) { animation-name: opening-tile-4-d; }
+  #opening .op-tile:nth-child(5) { animation-name: opening-tile-5-d; }
+  #opening .op-tile:nth-child(6) { animation-name: opening-tile-6-d; }
+  @media (max-width: 899px) {
+    #opening .op-stage { height: 250svh; }
+    #opening .op-tile.op-tile--last { animation-name: opening-last-m, opening-home-m; }
+    #opening .op-tile:nth-child(1) { animation-name: opening-tile-1-m; }
+    #opening .op-tile:nth-child(2) { animation-name: opening-tile-2-m; }
+    #opening .op-tile:nth-child(3) { animation-name: opening-tile-3-m; }
+    #opening .op-tile:nth-child(4) { animation-name: opening-tile-4-m; }
+    #opening .op-tile:nth-child(5) { animation-name: opening-tile-5-m; }
+    #opening .op-tile:nth-child(6) { animation-name: opening-tile-6-m; }
+  }
+@keyframes opening-tile-1-d { 0% { --opening-x: 0; --opening-y: 1; } 11.3309% { --opening-x: 0; --opening-y: 1; animation-timing-function: linear(0, 0, 0.0001, 0.0003, 0.0008, 0.002, 0.004, 0.0075, 0.0128, 0.0205, 0.0313, 0.0458, 0.0648, 0.0893, 0.12, 0.1582, 0.2048, 0.261, 0.3281, 0.4073, 0.5, 0.5927, 0.672, 0.739, 0.7952, 0.8418, 0.88, 0.9107, 0.9352, 0.9542, 0.9688, 0.9795, 0.9872, 0.9925, 0.996, 0.998, 0.9992, 0.9997, 1, 1, 1); } 16.4568% { --opening-x: 0; --opening-y: 0; } 100% { --opening-x: 0; --opening-y: 0; } }
+@keyframes opening-tile-2-d { 0% { --opening-x: 1; --opening-y: 1; } 33.9928% { --opening-x: 1; --opening-y: 1; animation-timing-function: linear(0, 0, 0.0001, 0.0003, 0.0008, 0.002, 0.004, 0.0075, 0.0128, 0.0205, 0.0313, 0.0458, 0.0648, 0.0893, 0.12, 0.1582, 0.2048, 0.261, 0.3281, 0.4073, 0.5, 0.5927, 0.672, 0.739, 0.7952, 0.8418, 0.88, 0.9107, 0.9352, 0.9542, 0.9688, 0.9795, 0.9872, 0.9925, 0.996, 0.998, 0.9992, 0.9997, 1, 1, 1); } 39.1187% { --opening-x: 1; --opening-y: 0; } 50.9892% { --opening-x: 1; --opening-y: 0; animation-timing-function: linear(0, 0, 0.0001, 0.0003, 0.0008, 0.002, 0.004, 0.0075, 0.0128, 0.0205, 0.0313, 0.0458, 0.0648, 0.0893, 0.12, 0.1582, 0.2048, 0.261, 0.3281, 0.4073, 0.5, 0.5927, 0.672, 0.739, 0.7952, 0.8418, 0.88, 0.9107, 0.9352, 0.9542, 0.9688, 0.9795, 0.9872, 0.9925, 0.996, 0.998, 0.9992, 0.9997, 1, 1, 1); } 56.1151% { --opening-x: 0; --opening-y: 0; } 100% { --opening-x: 0; --opening-y: 0; } }
+@keyframes opening-tile-3-d { 0% { --opening-x: -2; --opening-y: 0; } 5.6655% { --opening-x: -2; --opening-y: 0; animation-timing-function: linear(0, 0, 0.0001, 0.0003, 0.0008, 0.002, 0.004, 0.0075, 0.0128, 0.0205, 0.0313, 0.0458, 0.0648, 0.0893, 0.12, 0.1582, 0.2048, 0.261, 0.3281, 0.4073, 0.5, 0.5927, 0.672, 0.739, 0.7952, 0.8418, 0.88, 0.9107, 0.9352, 0.9542, 0.9688, 0.9795, 0.9872, 0.9925, 0.996, 0.998, 0.9992, 0.9997, 1, 1, 1); } 10.7914% { --opening-x: -1; --opening-y: 0; } 22.6619% { --opening-x: -1; --opening-y: 0; animation-timing-function: linear(0, 0, 0.0001, 0.0003, 0.0008, 0.002, 0.004, 0.0075, 0.0128, 0.0205, 0.0313, 0.0458, 0.0648, 0.0893, 0.12, 0.1582, 0.2048, 0.261, 0.3281, 0.4073, 0.5, 0.5927, 0.672, 0.739, 0.7952, 0.8418, 0.88, 0.9107, 0.9352, 0.9542, 0.9688, 0.9795, 0.9872, 0.9925, 0.996, 0.998, 0.9992, 0.9997, 1, 1, 1); } 27.7878% { --opening-x: -1; --opening-y: 1; } 39.6583% { --opening-x: -1; --opening-y: 1; animation-timing-function: linear(0, 0, 0.0001, 0.0003, 0.0008, 0.002, 0.004, 0.0075, 0.0128, 0.0205, 0.0313, 0.0458, 0.0648, 0.0893, 0.12, 0.1582, 0.2048, 0.261, 0.3281, 0.4073, 0.5, 0.5927, 0.672, 0.739, 0.7952, 0.8418, 0.88, 0.9107, 0.9352, 0.9542, 0.9688, 0.9795, 0.9872, 0.9925, 0.996, 0.998, 0.9992, 0.9997, 1, 1, 1); } 44.7842% { --opening-x: 0; --opening-y: 1; } 56.6547% { --opening-x: 0; --opening-y: 1; animation-timing-function: linear(0, 0, 0.0001, 0.0003, 0.0008, 0.002, 0.004, 0.0075, 0.0128, 0.0205, 0.0313, 0.0458, 0.0648, 0.0893, 0.12, 0.1582, 0.2048, 0.261, 0.3281, 0.4073, 0.5, 0.5927, 0.672, 0.739, 0.7952, 0.8418, 0.88, 0.9107, 0.9352, 0.9542, 0.9688, 0.9795, 0.9872, 0.9925, 0.996, 0.998, 0.9992, 0.9997, 1, 1, 1); } 61.7806% { --opening-x: 0; --opening-y: 0; } 100% { --opening-x: 0; --opening-y: 0; } }
+@keyframes opening-tile-4-d { 0% { --opening-x: 1; --opening-y: 0; } 16.9964% { --opening-x: 1; --opening-y: 0; animation-timing-function: linear(0, 0, 0.0001, 0.0003, 0.0008, 0.002, 0.004, 0.0075, 0.0128, 0.0205, 0.0313, 0.0458, 0.0648, 0.0893, 0.12, 0.1582, 0.2048, 0.261, 0.3281, 0.4073, 0.5, 0.5927, 0.672, 0.739, 0.7952, 0.8418, 0.88, 0.9107, 0.9352, 0.9542, 0.9688, 0.9795, 0.9872, 0.9925, 0.996, 0.998, 0.9992, 0.9997, 1, 1, 1); } 22.1223% { --opening-x: 0; --opening-y: 0; } 100% { --opening-x: 0; --opening-y: 0; } }
+@keyframes opening-tile-5-d { 0% { --opening-x: 0; --opening-y: -1; } 0% { --opening-x: 0; --opening-y: -1; animation-timing-function: linear(0, 0, 0.0001, 0.0003, 0.0008, 0.002, 0.004, 0.0075, 0.0128, 0.0205, 0.0313, 0.0458, 0.0648, 0.0893, 0.12, 0.1582, 0.2048, 0.261, 0.3281, 0.4073, 0.5, 0.5927, 0.672, 0.739, 0.7952, 0.8418, 0.88, 0.9107, 0.9352, 0.9542, 0.9688, 0.9795, 0.9872, 0.9925, 0.996, 0.998, 0.9992, 0.9997, 1, 1, 1); } 5.1259% { --opening-x: 1; --opening-y: -1; } 28.3273% { --opening-x: 1; --opening-y: -1; animation-timing-function: linear(0, 0, 0.0001, 0.0003, 0.0008, 0.002, 0.004, 0.0075, 0.0128, 0.0205, 0.0313, 0.0458, 0.0648, 0.0893, 0.12, 0.1582, 0.2048, 0.261, 0.3281, 0.4073, 0.5, 0.5927, 0.672, 0.739, 0.7952, 0.8418, 0.88, 0.9107, 0.9352, 0.9542, 0.9688, 0.9795, 0.9872, 0.9925, 0.996, 0.998, 0.9992, 0.9997, 1, 1, 1); } 33.4532% { --opening-x: 0; --opening-y: -1; } 45.3237% { --opening-x: 0; --opening-y: -1; animation-timing-function: linear(0, 0, 0.0001, 0.0003, 0.0008, 0.002, 0.004, 0.0075, 0.0128, 0.0205, 0.0313, 0.0458, 0.0648, 0.0893, 0.12, 0.1582, 0.2048, 0.261, 0.3281, 0.4073, 0.5, 0.5927, 0.672, 0.739, 0.7952, 0.8418, 0.88, 0.9107, 0.9352, 0.9542, 0.9688, 0.9795, 0.9872, 0.9925, 0.996, 0.998, 0.9992, 0.9997, 1, 1, 1); } 50.4496% { --opening-x: 0; --opening-y: 0; } 100% { --opening-x: 0; --opening-y: 0; } }
+@keyframes opening-tile-6-d { 0% { --opening-x: 0; --opening-y: 1; } 62.3201% { --opening-x: 0; --opening-y: 1; animation-timing-function: linear(0, 0, 0.0001, 0.0003, 0.0008, 0.002, 0.004, 0.0075, 0.0128, 0.0205, 0.0313, 0.0458, 0.0648, 0.0893, 0.12, 0.1582, 0.2048, 0.261, 0.3281, 0.4073, 0.5, 0.5927, 0.672, 0.739, 0.7952, 0.8418, 0.88, 0.9107, 0.9352, 0.9542, 0.9688, 0.9795, 0.9872, 0.9925, 0.996, 0.998, 0.9992, 0.9997, 1, 1, 1); } 67.446% { --opening-x: 0; --opening-y: 0; } 100% { --opening-x: 0; --opening-y: 0; } }
+@keyframes opening-last-d { 0% { --opening-y: -2.4; rotate: 8deg; scale: .8; } 67.446% { --opening-y: -2.4; rotate: 8deg; scale: .8; animation-timing-function: linear(0, 0.1112, 0.2148, 0.3112, 0.4006, 0.4832, 0.5593, 0.6291, 0.6928, 0.7507, 0.8031, 0.8502, 0.8922, 0.9294, 0.962, 0.9902, 1.0144, 1.0347, 1.0514, 1.0648, 1.075, 1.0824, 1.0871, 1.0894, 1.0896, 1.0879, 1.0845, 1.0797, 1.0738, 1.0669, 1.0594, 1.0514, 1.0432, 1.0351, 1.0272, 1.0199, 1.0134, 1.0079, 1.0037, 1.001, 1); } 75% { --opening-y: 0; rotate: 0deg; scale: 1; } 100% { --opening-y: 0; rotate: 0deg; scale: 1; } }
+@keyframes opening-home-d { 0%, 74.6978% { box-shadow: var(--shadow-1); } 74.6988%, 100% { box-shadow: none; } }
+@keyframes opening-tile-1-m { 0% { --opening-x: 0; --opening-y: 1; } 0% { --opening-x: 0; --opening-y: 1; animation-timing-function: linear(0, 0, 0.0001, 0.0003, 0.0008, 0.002, 0.004, 0.0075, 0.0128, 0.0205, 0.0313, 0.0458, 0.0648, 0.0893, 0.12, 0.1582, 0.2048, 0.261, 0.3281, 0.4073, 0.5, 0.5927, 0.672, 0.739, 0.7952, 0.8418, 0.88, 0.9107, 0.9352, 0.9542, 0.9688, 0.9795, 0.9872, 0.9925, 0.996, 0.998, 0.9992, 0.9997, 1, 1, 1); } 6.0381% { --opening-x: 0; --opening-y: 0; } 100% { --opening-x: 0; --opening-y: 0; } }
+@keyframes opening-tile-2-m { 0% { --opening-x: 1; --opening-y: 1; } 26.6949% { --opening-x: 1; --opening-y: 1; animation-timing-function: linear(0, 0, 0.0001, 0.0003, 0.0008, 0.002, 0.004, 0.0075, 0.0128, 0.0205, 0.0313, 0.0458, 0.0648, 0.0893, 0.12, 0.1582, 0.2048, 0.261, 0.3281, 0.4073, 0.5, 0.5927, 0.672, 0.739, 0.7952, 0.8418, 0.88, 0.9107, 0.9352, 0.9542, 0.9688, 0.9795, 0.9872, 0.9925, 0.996, 0.998, 0.9992, 0.9997, 1, 1, 1); } 32.7331% { --opening-x: 1; --opening-y: 0; } 46.7161% { --opening-x: 1; --opening-y: 0; animation-timing-function: linear(0, 0, 0.0001, 0.0003, 0.0008, 0.002, 0.004, 0.0075, 0.0128, 0.0205, 0.0313, 0.0458, 0.0648, 0.0893, 0.12, 0.1582, 0.2048, 0.261, 0.3281, 0.4073, 0.5, 0.5927, 0.672, 0.739, 0.7952, 0.8418, 0.88, 0.9107, 0.9352, 0.9542, 0.9688, 0.9795, 0.9872, 0.9925, 0.996, 0.998, 0.9992, 0.9997, 1, 1, 1); } 52.7542% { --opening-x: 0; --opening-y: 0; } 100% { --opening-x: 0; --opening-y: 0; } }
+@keyframes opening-tile-3-m { 0% { --opening-x: -1; --opening-y: 0; } 13.3475% { --opening-x: -1; --opening-y: 0; animation-timing-function: linear(0, 0, 0.0001, 0.0003, 0.0008, 0.002, 0.004, 0.0075, 0.0128, 0.0205, 0.0313, 0.0458, 0.0648, 0.0893, 0.12, 0.1582, 0.2048, 0.261, 0.3281, 0.4073, 0.5, 0.5927, 0.672, 0.739, 0.7952, 0.8418, 0.88, 0.9107, 0.9352, 0.9542, 0.9688, 0.9795, 0.9872, 0.9925, 0.996, 0.998, 0.9992, 0.9997, 1, 1, 1); } 19.3856% { --opening-x: -1; --opening-y: 1; } 33.3686% { --opening-x: -1; --opening-y: 1; animation-timing-function: linear(0, 0, 0.0001, 0.0003, 0.0008, 0.002, 0.004, 0.0075, 0.0128, 0.0205, 0.0313, 0.0458, 0.0648, 0.0893, 0.12, 0.1582, 0.2048, 0.261, 0.3281, 0.4073, 0.5, 0.5927, 0.672, 0.739, 0.7952, 0.8418, 0.88, 0.9107, 0.9352, 0.9542, 0.9688, 0.9795, 0.9872, 0.9925, 0.996, 0.998, 0.9992, 0.9997, 1, 1, 1); } 39.4068% { --opening-x: 0; --opening-y: 1; } 53.3898% { --opening-x: 0; --opening-y: 1; animation-timing-function: linear(0, 0, 0.0001, 0.0003, 0.0008, 0.002, 0.004, 0.0075, 0.0128, 0.0205, 0.0313, 0.0458, 0.0648, 0.0893, 0.12, 0.1582, 0.2048, 0.261, 0.3281, 0.4073, 0.5, 0.5927, 0.672, 0.739, 0.7952, 0.8418, 0.88, 0.9107, 0.9352, 0.9542, 0.9688, 0.9795, 0.9872, 0.9925, 0.996, 0.998, 0.9992, 0.9997, 1, 1, 1); } 59.428% { --opening-x: 0; --opening-y: 0; } 100% { --opening-x: 0; --opening-y: 0; } }
+@keyframes opening-tile-4-m { 0% { --opening-x: 1; --opening-y: 0; } 6.6737% { --opening-x: 1; --opening-y: 0; animation-timing-function: linear(0, 0, 0.0001, 0.0003, 0.0008, 0.002, 0.004, 0.0075, 0.0128, 0.0205, 0.0313, 0.0458, 0.0648, 0.0893, 0.12, 0.1582, 0.2048, 0.261, 0.3281, 0.4073, 0.5, 0.5927, 0.672, 0.739, 0.7952, 0.8418, 0.88, 0.9107, 0.9352, 0.9542, 0.9688, 0.9795, 0.9872, 0.9925, 0.996, 0.998, 0.9992, 0.9997, 1, 1, 1); } 12.7119% { --opening-x: 0; --opening-y: 0; } 100% { --opening-x: 0; --opening-y: 0; } }
+@keyframes opening-tile-5-m { 0% { --opening-x: 1; --opening-y: -1; } 20.0212% { --opening-x: 1; --opening-y: -1; animation-timing-function: linear(0, 0, 0.0001, 0.0003, 0.0008, 0.002, 0.004, 0.0075, 0.0128, 0.0205, 0.0313, 0.0458, 0.0648, 0.0893, 0.12, 0.1582, 0.2048, 0.261, 0.3281, 0.4073, 0.5, 0.5927, 0.672, 0.739, 0.7952, 0.8418, 0.88, 0.9107, 0.9352, 0.9542, 0.9688, 0.9795, 0.9872, 0.9925, 0.996, 0.998, 0.9992, 0.9997, 1, 1, 1); } 26.0593% { --opening-x: 0; --opening-y: -1; } 40.0424% { --opening-x: 0; --opening-y: -1; animation-timing-function: linear(0, 0, 0.0001, 0.0003, 0.0008, 0.002, 0.004, 0.0075, 0.0128, 0.0205, 0.0313, 0.0458, 0.0648, 0.0893, 0.12, 0.1582, 0.2048, 0.261, 0.3281, 0.4073, 0.5, 0.5927, 0.672, 0.739, 0.7952, 0.8418, 0.88, 0.9107, 0.9352, 0.9542, 0.9688, 0.9795, 0.9872, 0.9925, 0.996, 0.998, 0.9992, 0.9997, 1, 1, 1); } 46.0805% { --opening-x: 0; --opening-y: 0; } 100% { --opening-x: 0; --opening-y: 0; } }
+@keyframes opening-tile-6-m { 0% { --opening-x: 0; --opening-y: 1; } 60.0636% { --opening-x: 0; --opening-y: 1; animation-timing-function: linear(0, 0, 0.0001, 0.0003, 0.0008, 0.002, 0.004, 0.0075, 0.0128, 0.0205, 0.0313, 0.0458, 0.0648, 0.0893, 0.12, 0.1582, 0.2048, 0.261, 0.3281, 0.4073, 0.5, 0.5927, 0.672, 0.739, 0.7952, 0.8418, 0.88, 0.9107, 0.9352, 0.9542, 0.9688, 0.9795, 0.9872, 0.9925, 0.996, 0.998, 0.9992, 0.9997, 1, 1, 1); } 66.1017% { --opening-x: 0; --opening-y: 0; } 100% { --opening-x: 0; --opening-y: 0; } }
+@keyframes opening-last-m { 0% { --opening-y: -2.32; rotate: 8deg; scale: .8; } 66.1017% { --opening-y: -2.32; rotate: 8deg; scale: .8; animation-timing-function: linear(0, 0.1112, 0.2148, 0.3112, 0.4006, 0.4832, 0.5593, 0.6291, 0.6928, 0.7507, 0.8031, 0.8502, 0.8922, 0.9294, 0.962, 0.9902, 1.0144, 1.0347, 1.0514, 1.0648, 1.075, 1.0824, 1.0871, 1.0894, 1.0896, 1.0879, 1.0845, 1.0797, 1.0738, 1.0669, 1.0594, 1.0514, 1.0432, 1.0351, 1.0272, 1.0199, 1.0134, 1.0079, 1.0037, 1.001, 1); } 75% { --opening-y: 0; rotate: 0deg; scale: 1; } 100% { --opening-y: 0; rotate: 0deg; scale: 1; } }
+@keyframes opening-home-m { 0%, 74.6441% { box-shadow: var(--shadow-1); } 74.6451%, 100% { box-shadow: none; } }
+}
+}
+</style>
+<style data-8b-part="scene:shelves" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@property --shelves-p { syntax: '<number>'; inherits: false; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer scenes {
+  #shelves { --shelves-d: max(0px, var(--shelves-list-w) - var(--shelves-track-cw) + 2 * var(--space-3)); view-timeline: --shelves block; }
+  #shelves::after { content: ""; display: block; height: var(--shelves-d); }
+  #shelves .sh-view { position: sticky; top: 0; display: flex; flex-direction: column; justify-content: center; min-height: 100svh; padding-block: clamp(72px, 10vh, 110px) clamp(28px, 5vh, 56px); overflow: hidden; }
+  #shelves .sh-head { margin-bottom: clamp(24px, 4vh, 48px); }
+  #shelves .sh-list { display: flex; width: max-content; max-width: none; margin: 0; gap: clamp(40px, 5vw, 88px); translate: calc(var(--shelves-p) * -1 * var(--shelves-d)) 0; animation: shelves-track linear both; animation-timeline: --shelves; animation-range: contain var(--space-2) contain calc(var(--space-2) + max(1px, var(--shelves-d))); }
+  #shelves .sh-item { width: clamp(270px, 25vw, 360px); }
+  #shelves .sh-photo { width: min(70%, 30vh); }
+  @media (max-width: 899px) {
+    #shelves .sh-item { width: 74vw; }
+    #shelves .sh-photo { width: min(62%, 25vh); }
+  }
+  @keyframes shelves-track { from { --shelves-p: 0; } to { --shelves-p: 1; } }
+}
+}
+</style>
+<style data-8b-part="scene:tinker" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@property --tinker-wait { syntax: '<number>'; inherits: true; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer scenes {
+  #tinker .tk-run { view-timeline: --tinker-run block; }
+  #tinker .tk-ball { offset-path: shape(from 50% 0%, curve to calc(37% - 8px) calc(18% + 26.8px) with 50% calc(9.9% + 14.74px) / calc(37% - 8px) calc(8.1% + 12.06px), curve to calc(63% + 8px) calc(38% + 10.8px) with calc(37% - 8px) calc(29% + 18px) / calc(63% + 8px) calc(27% + 19.6px), curve to calc(37% - 8px) calc(58% - 5.2px) with calc(63% + 8px) calc(49% + 2px) / calc(37% - 8px) calc(47% + 3.6px), curve to calc(63% + 8px) calc(78% - 21.2px) with calc(37% - 8px) calc(69% - 14px) / calc(63% + 8px) calc(67% - 12.4px), curve to 50% 100% with calc(63% + 8px) calc(90.1% - 9.54px) / 50% calc(87.9% - 11.66px)); offset-anchor: 50% 50%; offset-rotate: 0deg; animation: tinker-roll linear both; animation-timeline: --tinker-run; animation-range: cover 38vh cover calc(100% - 72vh); }
+  /* A session lights when the ball has rolled its share of the path: the first stretch and the last are a and b middle
+     stretches long, fitted to the original's measured stops against the run's width (1 to 3 thousandths off). */
+  #tinker .tk-session { --tinker-a: calc(.6353 + 135.5 / var(--tinker-run-w-n)); --tinker-b: calc(.7088 + 160 / var(--tinker-run-w-n)); --tinker-stop: calc((var(--i) + var(--tinker-a)) / (var(--n) - 1 + var(--tinker-a) + var(--tinker-b))); animation: tinker-wait linear backwards; animation-timeline: --tinker-run; animation-range: cover 0% cover calc(38vh + (var(--tinker-stop) - .004) * (100% - 110vh)); }
+  #tinker .tk-date { transition: background-color .35s; }
+  #tinker .tk-photo { transition: transform .6s cubic-bezier(.3, 1.5, .5, 1); }
+  @container style(--tinker-wait: 1) {
+    #tinker .tk-date { background: var(--color-5); }
+    #tinker .tk-photo { transform: scale(.84) rotate(-5deg); }
+  }
+  @media (max-width: 899px) {
+    #tinker .tk-ball { offset-path: shape(from 22.8px 0%, curve to 60px calc(11.25% + 28.3px) with 22.8px calc(6.1875% + 15.565px) / 22.8px calc(5.0625% + 12.735px), curve to 60px calc(36.25% + 10.3px) with 22.8px calc(25% + 18.4px) / 22.8px calc(22.5% + 20.2px), curve to 60px calc(61.25% - 7.7px) with 22.8px calc(50% + 0.4px) / 22.8px calc(47.5% + 2.2px), curve to 60px calc(86.25% - 25.7px) with 22.8px calc(75% - 17.6px) / 22.8px calc(72.5% - 15.8px), curve to 22.8px 100% with 22.8px calc(93.8125% - 11.565px) / 22.8px calc(92.4375% - 14.135px)); }
+    #tinker .tk-session { --tinker-a: calc(.4696 + 28.46 / var(--tinker-run-w-n)); --tinker-b: calc(.5694 + 27 / var(--tinker-run-w-n)); }
+  }
+  /* Not 100%: Chrome 158 takes a shape() path as closed and puts 100% back at its start. */
+  @keyframes tinker-roll { from { offset-distance: 0%; } to { offset-distance: 99.999%; } }
+  @keyframes tinker-wait { from, to { --tinker-wait: 1; } }
+}
+}
+</style>
 </head>
 <body>
 <!-- navigation: wavy logo and wordmark top-left; five section links on wide screens, a Menu button and full-screen overlay on phones -->
-<header id="navigation" data-8b-section="navigation">
+<header id="navigation" data-8b-section="navigation" data-8b-bar="hide" data-8b-bar-after="80px">
   <a class="nav__logo" href="#opening" aria-label="Squiggle, back to the top">
     <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 21c0-2 2-3 3.4-1.8 1.8 1.6.4 4.8-2.4 5-3.6.2-5.6-3.6-4-6.6 2-3.8 7.4-4.2 10-1 3 3.6 1.4 9.4-3.2 10.8-5 1.6-10.2-2-10.6-7.2-.4-6 4.6-10.8 10.6-10.6 6.8.2 11.4 6.6 10 13.2" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
     <span>squiggle</span>
   </a>
-  <button class="m-btn-3 nav__menu" type="button" aria-expanded="false" aria-controls="nav-links"><span class="m-btn-3__icon" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M2 5h14M2 9.5h14M2 14h9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><span>Menu</span></button>
-  <nav class="nav__links" id="nav-links" aria-label="Main">
-    <button class="m-btn-3 nav__close" type="button" aria-label="Close the menu"><span class="m-btn-3__icon" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M3 3l12 12M15 3L3 15" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span></button>
-    <ul data-8b-items=":scope > li">
+  <button class="m-btn-3 nav__menu" type="button" popovertarget="nav-links"><span class="m-btn-3__icon" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M2 5h14M2 9.5h14M2 14h9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><span>Menu</span></button>
+  <nav class="nav__links" id="nav-links" aria-label="Main" popover>
+    <button class="m-btn-3 nav__close" type="button" aria-label="Close the menu" popovertarget="nav-links" popovertargetaction="hide" autofocus><span class="m-btn-3__icon" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M3 3l12 12M15 3L3 15" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span></button>
+    <ul data-8b-items>
       <li><a class="m-link-2" href="#shelves">Shelves</a></li>
       <li><a class="m-link-2" href="#squad">Test Squad</a></li>
       <li><a class="m-link-2" href="#hospital">Toy hospital</a></li>
@@ -834,7 +881,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
         <div class="op-two__cta"><a class="m-btn" href="#contact"><span class="m-btn__label"><span class="m-btn__text">Plan a visit</span></span></a><a class="m-link" href="#squad">Meet the Test Squad</a></div>
       </div>
       <div class="op-board-frame">
-        <div class="op-board" data-8b-items=":scope > .op-tile" data-8b-fixed="9">
+        <div class="op-board" data-8b-items data-8b-fixed="9">
           <div class="op-tile" style="--c:0;--r:0"><img fetchpriority="high" src="https://images.unsplash.com/photo-1690145150475-3ce6bc09e4bb?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OHx8a2lkJTIwbGF1Z2hpbmclMjBwbGF5aW5nfGVufDF8MXx8fDE3OTE0MTQ0NzN8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=560&q=60" alt="A girl laughing as she climbs over a railing, her hand reaching out" width="4160" height="6240"></div>
           <div class="op-tile" style="--c:1;--r:0"><img src="https://images.unsplash.com/photo-1690145150475-3ce6bc09e4bb?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OHx8a2lkJTIwbGF1Z2hpbmclMjBwbGF5aW5nfGVufDF8MXx8fDE3OTE0MTQ0NzN8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=560&q=60" alt="" width="4160" height="6240"></div>
           <div class="op-tile" style="--c:2;--r:0"><img src="https://images.unsplash.com/photo-1690145150475-3ce6bc09e4bb?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OHx8a2lkJTIwbGF1Z2hpbmclMjBwbGF5aW5nfGVufDF8MXx8fDE3OTE0MTQ0NzN8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=560&q=60" alt="" width="4160" height="6240"></div>
@@ -857,43 +904,43 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <h2 id="shelves-title" class="m-text-3">Shelved by the question, not the age</h2>
       <p class="m-text-4">Kids don't shop by age band. They shop by what they're itching to find out, so that's how the whole shop is sorted.</p>
     </header>
-    <div class="sh-track">
-      <ul class="sh-list" data-8b-items=":scope > li">
+    <div class="sh-track" data-8b-box="shelves-track@section">
+      <ul class="sh-list" data-8b-items data-8b-box="shelves-list@section">
         <li class="sh-item">
           <p class="m-text-7 sh-q">How does it work?</p>
           <p class="sh-kind"><span class="m-badge-2">Science kits</span></p>
           <p class="m-text sh-ex">Microscopes, crystal gardens, circuits that buzz.</p>
-          <figure class="sh-photo"><img src="https://images.unsplash.com/photo-1782320400061-fbbf7a6098f4?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Mnx8a2lkcyUyMHNjaWVuY2UlMjBraXR8ZW58MXwyfHx8MTc5MTQxNDQ2Mnww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=290&amp;q=60" alt="Five test tubes of coloured water in a wooden rack" width="2688" height="2688" loading="lazy"></figure>
+          <figure class="sh-photo"><img src="https://images.unsplash.com/photo-1782320400061-fbbf7a6098f4?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Mnx8a2lkcyUyMHNjaWVuY2UlMjBraXR8ZW58MXwyfHx8MTc5MTQxNDQ2Mnww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=570&amp;q=60" alt="Five test tubes of coloured water in a wooden rack" width="2688" height="2688" loading="lazy"></figure>
         </li>
         <li class="sh-item">
           <p class="m-text-7 sh-q">How high can it go?</p>
           <p class="sh-kind"><span class="m-badge-3">Building</span></p>
           <p class="m-text sh-ex">Wooden blocks, magnetic tiles, balancing towers.</p>
-          <figure class="sh-photo"><img src="https://images.unsplash.com/photo-1762102369311-666bd62eb3d8?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NXx8d29vZGVuJTIwYnVpbGRpbmclMjBibG9ja3N8ZW58MXwyfHx8MTc5MTQxNDQ2MXww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=290&amp;q=60" alt="Wooden cubes, cones and balls balanced in a tall tower" width="2560" height="2560" loading="lazy"></figure>
+          <figure class="sh-photo"><img src="https://images.unsplash.com/photo-1762102369311-666bd62eb3d8?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NXx8d29vZGVuJTIwYnVpbGRpbmclMjBibG9ja3N8ZW58MXwyfHx8MTc5MTQxNDQ2MXww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=570&amp;q=60" alt="Wooden cubes, cones and balls balanced in a tall tower" width="2560" height="2560" loading="lazy"></figure>
         </li>
         <li class="sh-item">
           <p class="m-text-7 sh-q">Can I make my own?</p>
           <p class="sh-kind"><span class="m-badge">Craft boxes</span></p>
           <p class="m-text sh-ex">Paints, clay, looms and far too much glitter.</p>
-          <figure class="sh-photo"><img src="https://images.unsplash.com/photo-1583156944293-8951639522fc?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8a2lkcyUyMGNyYWZ0JTIwc3VwcGxpZXN8ZW58MXwyfHx8MTc5MTQxNDQ2NHww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=290&amp;q=60" alt="Paints, brushes and coloured pencils laid out on a green table" width="3456" height="3456" loading="lazy"></figure>
+          <figure class="sh-photo"><img src="https://images.unsplash.com/photo-1583156944293-8951639522fc?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8a2lkcyUyMGNyYWZ0JTIwc3VwcGxpZXN8ZW58MXwyfHx8MTc5MTQxNDQ2NHww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=570&amp;q=60" alt="Paints, brushes and coloured pencils laid out on a green table" width="3456" height="3456" loading="lazy"></figure>
         </li>
         <li class="sh-item">
           <p class="m-text-7 sh-q">Where does this bit go?</p>
           <p class="sh-kind"><span class="m-badge-4">Puzzles</span></p>
           <p class="m-text sh-ex">Jigsaws from 12 to 1,000 pieces, tangrams, 3D puzzles.</p>
-          <figure class="sh-photo"><img src="https://images.unsplash.com/photo-1684773585761-fde68b4ece42?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8amlnc2F3JTIwcHV6emxlJTIwcGllY2VzfGVufDF8Mnx8fDE3OTE0MTQ0NjF8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=290&amp;q=60" alt="Hundreds of jigsaw pieces spread over a wooden table" width="3456" height="3456" loading="lazy"></figure>
+          <figure class="sh-photo"><img src="https://images.unsplash.com/photo-1684773585761-fde68b4ece42?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8amlnc2F3JTIwcHV6emxlJTIwcGllY2VzfGVufDF8Mnx8fDE3OTE0MTQ0NjF8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=570&amp;q=60" alt="Hundreds of jigsaw pieces spread over a wooden table" width="3456" height="3456" loading="lazy"></figure>
         </li>
         <li class="sh-item">
           <p class="m-text-7 sh-q">What does this button do?</p>
           <p class="sh-kind"><span class="m-badge-2">Wind-ups and robots</span></p>
           <p class="m-text sh-ex">Tin walkers, coding bots, anything with a key.</p>
-          <figure class="sh-photo"><img src="https://images.unsplash.com/photo-1680714794307-f74f962391d9?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OXx8dG95JTIwcm9ib3R8ZW58MXwyfHx8MTc5MTQxNDQ2NXww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=290&amp;q=60" alt="A red tin robot toy with an antenna on its head" width="3200" height="3381" loading="lazy"></figure>
+          <figure class="sh-photo"><img src="https://images.unsplash.com/photo-1680714794307-f74f962391d9?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OXx8dG95JTIwcm9ib3R8ZW58MXwyfHx8MTc5MTQxNDQ2NXww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=570&amp;q=60" alt="A red tin robot toy with an antenna on its head" width="3200" height="3381" loading="lazy"></figure>
         </li>
         <li class="sh-item">
           <p class="m-text-7 sh-q">Who wants a cuddle?</p>
           <p class="sh-kind"><span class="m-badge-3">Soft toys</span></p>
           <p class="m-text sh-ex">Octopuses, bears, sloths and one very large hare.</p>
-          <figure class="sh-photo"><img src="https://images.unsplash.com/photo-1671043119167-d1b8f88a88c6?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Mnx8cGx1c2glMjB0b3l8ZW58MXwyfHx8MTc5MTQxNDQ2NXww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=290&amp;q=60" alt="A smiling red plush octopus sitting on a table" width="2252" height="2251" loading="lazy"></figure>
+          <figure class="sh-photo"><img src="https://images.unsplash.com/photo-1671043119167-d1b8f88a88c6?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Mnx8cGx1c2glMjB0b3l8ZW58MXwyfHx8MTc5MTQxNDQ2NXww&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=570&amp;q=60" alt="A smiling red plush octopus sitting on a table" width="2252" height="2251" loading="lazy"></figure>
         </li>
       </ul>
     </div>
@@ -906,26 +953,26 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <h2 id="squad-title" class="m-text-3">Meet the Test Squad</h2>
     <p class="m-text-4">Kids from the streets around the shop. They get new toys a month before anyone else, and their verdicts go on our shelf tags word for word.</p>
   </header>
-  <ul class="sq-deck u-wrap" data-8b-items=":scope > li">
-    <li class="sq-card" style="--squad-li-sq-card-translate-from: 60px; --squad-li-sq-card-translate-from-2: 266.05px">
+  <ul class="sq-deck u-wrap" data-8b-items data-8b-fixed="5" data-8b-box="squad-deck">
+    <li class="sq-card" data-8b-box="squad-card">
       <article class="sq-card__in u-notch">
         <p class="u-notch__tab sq-age m-text-5">Age 6</p>
         <h3 class="m-text-7 sq-name">Rosa</h3>
-        <figure class="sq-photo"><img src="https://images.unsplash.com/photo-1624641328326-ecb54b7cff1f?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8Z2lybCUyMHBsYXlpbmclMjB3aXRoJTIwYmxvY2tzfGVufDF8MXx8fDE3OTE0MTQ0NzR8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=300&amp;q=60" alt="A girl concentrating on a colourful wooden puzzle" width="1856" height="2784" loading="lazy"></figure>
+        <figure class="sq-photo"><img src="https://images.unsplash.com/photo-1624641328326-ecb54b7cff1f?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8Z2lybCUyMHBsYXlpbmclMjB3aXRoJTIwYmxvY2tzfGVufDF8MXx8fDE3OTE0MTQ0NzR8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=230&amp;q=60" alt="A girl concentrating on a colourful wooden puzzle" width="1856" height="2784" loading="lazy"></figure>
         <p class="m-text-5 sq-role">Puzzle inspector</p>
         <p class="m-text-6 sq-verdict">“The farm one has a pig missing. I checked twice.”</p>
       </article>
     </li>
-    <li class="sq-card" style="--squad-li-sq-card-translate-from: -27.467vw; --squad-li-sq-card-translate-from-2: 256.05px">
+    <li class="sq-card" data-8b-box="squad-card">
       <article class="sq-card__in u-notch">
         <p class="u-notch__tab sq-age m-text-5">Age 3</p>
         <h3 class="m-text-7 sq-name">Theo</h3>
-        <figure class="sq-photo"><img src="https://images.unsplash.com/photo-1723625757222-01262d333d89?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OXx8a2lkJTIwbGF1Z2hpbmclMjBwbGF5aW5nfGVufDF8MXx8fDE3OTE0MTQ0NzN8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=270&amp;q=60" alt="A curly-haired toddler laughing with his hands together" width="4480" height="6720" loading="lazy"></figure>
+        <figure class="sq-photo"><img src="https://images.unsplash.com/photo-1723625757222-01262d333d89?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OXx8a2lkJTIwbGF1Z2hpbmclMjBwbGF5aW5nfGVufDF8MXx8fDE3OTE0MTQ0NzN8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=230&amp;q=60" alt="A curly-haired toddler laughing with his hands together" width="4480" height="6720" loading="lazy"></figure>
         <p class="m-text-5 sq-role">Drop tester</p>
         <p class="m-text-6 sq-verdict">“I threw it down the stairs. It's fine.”</p>
       </article>
     </li>
-    <li class="sq-card" style="--squad-li-sq-card-translate-from: 23.467vw; --squad-li-sq-card-translate-from-2: -0.35px">
+    <li class="sq-card" data-8b-box="squad-card">
       <article class="sq-card__in u-notch">
         <p class="u-notch__tab sq-age m-text-5">Age 9</p>
         <h3 class="m-text-7 sq-name">Amara</h3>
@@ -934,20 +981,20 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
         <p class="m-text-6 sq-verdict">“If it doesn't beep, I'm not interested.”</p>
       </article>
     </li>
-    <li class="sq-card" style="--squad-li-sq-card-translate-from: -75px; --squad-li-sq-card-translate-from-2: 9.65px">
+    <li class="sq-card" data-8b-box="squad-card">
       <article class="sq-card__in u-notch">
         <p class="u-notch__tab sq-age m-text-5">Age 5</p>
         <h3 class="m-text-7 sq-name">Lily</h3>
-        <figure class="sq-photo"><img src="https://images.unsplash.com/photo-1606080255438-f908756a0169?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NXx8a2lkJTIwbGF1Z2hpbmclMjBwbGF5aW5nfGVufDF8MXx8fDE3OTE0MTQ0NzN8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=270&amp;q=60" alt="A small girl laughing as she peeks round a wooden fence" width="2118" height="3672" loading="lazy"></figure>
+        <figure class="sq-photo"><img src="https://images.unsplash.com/photo-1606080255438-f908756a0169?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NXx8a2lkJTIwbGF1Z2hpbmclMjBwbGF5aW5nfGVufDF8MXx8fDE3OTE0MTQ0NzN8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=230&amp;q=60" alt="A small girl laughing as she peeks round a wooden fence" width="2118" height="3672" loading="lazy"></figure>
         <p class="m-text-5 sq-role">Hide-and-seek adviser</p>
         <p class="m-text-6 sq-verdict">“The box was better than the toy. Keep both.”</p>
       </article>
     </li>
-    <li class="sq-card" style="--squad-li-sq-card-translate-from: 27.5px; --squad-li-sq-card-translate-from-2: -226.4px">
+    <li class="sq-card" data-8b-box="squad-card">
       <article class="sq-card__in u-notch">
         <p class="u-notch__tab sq-age m-text-5">Age 10</p>
         <h3 class="m-text-7 sq-name">Jonah</h3>
-        <figure class="sq-photo"><img src="https://images.unsplash.com/photo-1571593992702-27f222d4059a?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8N3x8a2lkJTIwbGF1Z2hpbmclMjBwbGF5aW5nfGVufDF8MXx8fDE3OTE0MTQ0NzN8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=290&amp;q=60" alt="A boy laughing with his friends outdoors" width="2932" height="4398" loading="lazy"></figure>
+        <figure class="sq-photo"><img src="https://images.unsplash.com/photo-1571593992702-27f222d4059a?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8N3x8a2lkJTIwbGF1Z2hpbmclMjBwbGF5aW5nfGVufDF8MXx8fDE3OTE0MTQ0NzN8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=230&amp;q=60" alt="A boy laughing with his friends outdoors" width="2932" height="4398" loading="lazy"></figure>
         <p class="m-text-5 sq-role">Board game referee</p>
         <p class="m-text-6 sq-verdict">“Nobody cried. That means it's a good game.”</p>
       </article>
@@ -962,7 +1009,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <svg class="ho-burst" data-8b-motion="spin" viewBox="0 0 200 200" aria-hidden="true"><polygon fill="currentColor" points="100.0,0.0 117.9,44.8 158.8,19.1 146.9,65.9 195.1,69.1 158.0,100.0 195.1,130.9 146.9,134.1 158.8,180.9 117.9,155.2 100.0,200.0 82.1,155.2 41.2,180.9 53.1,134.1 4.9,130.9 42.0,100.0 4.9,69.1 53.1,65.9 41.2,19.1 82.1,44.8"/></svg>
       <h2 id="hospital-title" class="m-text-3 ho-title" data-8b-motion="slide">The toy hospital</h2>
       <p class="m-text-4 ho-lead">Bring us the bear with the loose eye, the train that stopped, the doll who lost her stuffing. Saturday mornings at the counter by the window.</p>
-      <ul class="ho-tags" aria-label="Treatments and prices" data-8b-items=":scope > li">
+      <ul class="ho-tags" aria-label="Treatments and prices" data-8b-items>
         <li data-8b-motion="tumble" style="--r:-5deg; --tumble-rotate-from: -5deg" data-8b-enter="90%"><span class="m-badge-3">Re-stuffing · £8</span></li>
         <li data-8b-motion="tumble" style="--r:4deg; --tumble-rotate-from: 11deg" data-8b-enter="90%"><span class="m-badge">New eyes or buttons · £5</span></li>
         <li data-8b-motion="tumble" style="--r:-3deg; --tumble-rotate-from: -11deg" data-8b-enter="90%"><span class="m-badge-2">Torn seams · from £6</span></li>
@@ -982,13 +1029,13 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <h2 id="tinker-title" class="m-text-3">The Saturday tinker table</h2>
     <p class="m-text-4">Every Saturday at ten the big table at the back is cleared for one project. Free, no booking, ages five and up. Grown-ups welcome to hold things.</p>
   </header>
-  <div class="tk-run u-wrap">
-    <svg class="tk-ribbon" aria-hidden="true"><path d="M0 0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <ol class="tk-list" data-8b-items=":scope > li">
+  <div class="tk-run u-wrap" data-8b-box="tinker-run">
+    <svg class="tk-ribbon" viewBox="-1 0 2 1000" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 C0 110.2447 -1 90.2002 -1 200.4449 C-1 303.7317 1 284.9522 1 388.239 C1 491.5257 -1 472.7463 -1 576.0331 C-1 679.3198 1 660.5404 1 763.8272 C1 893.7222 0 870.1049 0 1000" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <ol class="tk-list" data-8b-items>
       <li class="tk-session">
         <article class="tk-card u-notch">
           <p class="u-notch__tab tk-date m-text-5">Sat 12 Oct</p>
-          <figure class="tk-photo"><img src="https://images.unsplash.com/photo-1590333626353-98887fe31d2c?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8bWFyYmxlJTIwcnVuJTIwdG95fGVufDF8MHx8fDE3OTE0MTQ1MDN8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=450&amp;q=60" alt="A green and red plastic marble run with tracks looping down" width="6000" height="4000" loading="lazy"></figure>
+          <figure class="tk-photo"><img src="https://images.unsplash.com/photo-1590333626353-98887fe31d2c?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8bWFyYmxlJTIwcnVuJTIwdG95fGVufDF8MHx8fDE3OTE0MTQ1MDN8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=480&amp;q=60" alt="A green and red plastic marble run with tracks looping down" width="6000" height="4000" loading="lazy"></figure>
           <h3 class="m-text-7 tk-title">Build a marble run</h3>
           <p class="m-text tk-line">Cardboard tubes, tape and one very determined marble.</p>
         </article>
@@ -996,7 +1043,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <li class="tk-session">
         <article class="tk-card u-notch">
           <p class="u-notch__tab tk-date m-text-5">Sat 19 Oct</p>
-          <figure class="tk-photo"><img src="https://images.unsplash.com/photo-1735665096798-0249c9c0f194?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Mnx8bWFyYmxlJTIwcnVuJTIwdG95fGVufDF8MHx8fDE3OTE0MTQ1MDN8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=400&amp;q=60" alt="A wooden mechanical model kit assembled on a table" width="4032" height="3024" loading="lazy"></figure>
+          <figure class="tk-photo"><img src="https://images.unsplash.com/photo-1735665096798-0249c9c0f194?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Mnx8bWFyYmxlJTIwcnVuJTIwdG95fGVufDF8MHx8fDE3OTE0MTQ1MDN8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=430&amp;q=60" alt="A wooden mechanical model kit assembled on a table" width="4032" height="3024" loading="lazy"></figure>
           <h3 class="m-text-7 tk-title">Make a wooden walker</h3>
           <p class="m-text tk-line">Pop out the pieces, add a rubber band, watch it walk.</p>
         </article>
@@ -1004,7 +1051,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <li class="tk-session">
         <article class="tk-card u-notch">
           <p class="u-notch__tab tk-date m-text-5">Sat 26 Oct</p>
-          <figure class="tk-photo"><img src="https://images.unsplash.com/photo-1747720627145-e27ce8f364d2?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NXx8a2lkcyUyMGJ1aWxkaW5nJTIwd29ya3Nob3AlMjB0YWJsZXxlbnwxfDB8fHwxNzkxNDE0NTAyfDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=450&amp;q=60" alt="A girl stacking big wooden blocks into a tower" width="6192" height="4128" loading="lazy"></figure>
+          <figure class="tk-photo"><img src="https://images.unsplash.com/photo-1747720627145-e27ce8f364d2?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NXx8a2lkcyUyMGJ1aWxkaW5nJTIwd29ya3Nob3AlMjB0YWJsZXxlbnwxfDB8fHwxNzkxNDE0NTAyfDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=480&amp;q=60" alt="A girl stacking big wooden blocks into a tower" width="6192" height="4128" loading="lazy"></figure>
           <h3 class="m-text-7 tk-title">Tallest tower wins</h3>
           <p class="m-text tk-line">Twenty minutes, a crate of blocks, no glue allowed.</p>
         </article>
@@ -1012,7 +1059,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <li class="tk-session">
         <article class="tk-card u-notch">
           <p class="u-notch__tab tk-date m-text-5">Sat 2 Nov</p>
-          <figure class="tk-photo"><img src="https://images.unsplash.com/photo-1619287186989-3dceb7d9571f?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTF8fGtpZCUyMGJ1aWxkaW5nJTIwbGVnb3xlbnwxfDF8fHwxNzkxNDE0NTM1fDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=390&amp;q=60" alt="A boy building with a heap of colourful plastic bricks" width="4981" height="6974" loading="lazy"></figure>
+          <figure class="tk-photo"><img src="https://images.unsplash.com/photo-1619287186989-3dceb7d9571f?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTF8fGtpZCUyMGJ1aWxkaW5nJTIwbGVnb3xlbnwxfDF8fHwxNzkxNDE0NTM1fDA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=430&amp;q=60" alt="A boy building with a heap of colourful plastic bricks" width="4981" height="6974" loading="lazy"></figure>
           <h3 class="m-text-7 tk-title">Brick city</h3>
           <p class="m-text tk-line">Everyone builds one street. Together it's a town.</p>
         </article>
@@ -1028,7 +1075,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <div class="sw-text">
       <h2 id="swap-title" class="m-text-3">The swap box</h2>
       <p class="m-text-4">Outgrown it? Bring it in clean and working and we'll give you credit to spend in the shop. Every toy in the swap box has had a life before.</p>
-      <ul class="sw-rules" aria-label="Swap rules" data-8b-items=":scope > li">
+      <ul class="sw-rules" aria-label="Swap rules" data-8b-items>
         <li><span class="m-badge-2">Clean and working</span></li>
         <li><span class="m-badge-3">All the pieces, or most</span></li>
         <li><span class="m-badge">Credit never expires</span></li>
@@ -1036,12 +1083,12 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <svg class="sw-ribbon" data-8b-motion="wiggle" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true" style="--wiggle-stroke-dashoffset-from: 420px; --wiggle-stroke-dasharray-from: 420.196px; --wiggle-stroke-dasharray-to: 420.196px"><path d="M6 30C40 6 70 6 100 30S160 54 200 30 260 6 300 30 360 54 394 30" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
     </div>
     <figure class="sw-figure">
-      <div class="sw-frame">
+      <div class="sw-frame" style="--lx: 46; --ly: 58">
         <img src="https://images.unsplash.com/photo-1561584297-91718347e42d?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8Ym94JTIwb2YlMjBvbGQlMjB0b3lzfGVufDF8MHx8fDE3OTE0MTQ1MDR8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=1390&amp;q=60" alt="A table crowded with old toy cars, a pink coach, a tin airliner and small figures" width="5328" height="4000" loading="lazy">
         <div class="sw-lens" aria-hidden="true"><img src="https://images.unsplash.com/photo-1561584297-91718347e42d?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8Ym94JTIwb2YlMjBvbGQlMjB0b3lzfGVufDF8MHx8fDE3OTE0MTQ1MDR8MA&amp;ixlib=rb-4.1.0&amp;auto=format&amp;fit=crop&amp;w=1390&amp;q=60" alt="" width="5328" height="4000" loading="lazy"></div>
       </div>
       <figcaption>
-        <ol class="sw-notes" data-8b-items=":scope > li" data-8b-fixed="3">
+        <ol class="sw-notes" data-8b-items data-8b-fixed="3">
           <li class="m-text" data-x="31" data-y="40">A pink coach, traded in by twins who now ride a real one to school.</li>
           <li class="m-text" data-x="83" data-y="69">A rubber-headed boy and a green alien. They came in together and leave together.</li>
           <li class="m-text" data-x="46" data-y="58">A tin airliner that flew laps of a living room in Hove for forty years.</li>
@@ -1053,13 +1100,13 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 
 <!-- gifts: birthday lists in three steps on a candy card with two photos and a burst sticker (animation: scene:gifts) -->
 <section id="gifts" data-8b-section="gifts" aria-labelledby="gifts-title">
-  <div class="gf-card m-surface-2 u-wrap">
-    <svg class="gf-burst" viewBox="0 0 200 200" aria-hidden="true"><polygon fill="currentColor" points="100.0,0.0 114.7,35.7 143.4,9.9 141.2,48.4 178.2,37.7 159.5,71.4 197.5,77.7 166.0,100.0 197.5,122.3 159.5,128.6 178.2,162.3 141.2,151.6 143.4,190.1 114.7,164.3 100.0,200.0 85.3,164.3 56.6,190.1 58.8,151.6 21.8,162.3 40.5,128.6 2.5,122.3 34.0,100.0 2.5,77.7 40.5,71.4 21.8,37.7 58.8,48.4 56.6,9.9 85.3,35.7"/></svg>
+  <div class="gf-card m-surface-2 u-wrap" data-8b-box="gifts-card">
+    <svg class="gf-burst" data-8b-box="gifts-burst" viewBox="0 0 200 200" aria-hidden="true"><polygon fill="currentColor" points="100.0,0.0 114.7,35.7 143.4,9.9 141.2,48.4 178.2,37.7 159.5,71.4 197.5,77.7 166.0,100.0 197.5,122.3 159.5,128.6 178.2,162.3 141.2,151.6 143.4,190.1 114.7,164.3 100.0,200.0 85.3,164.3 56.6,190.1 58.8,151.6 21.8,162.3 40.5,128.6 2.5,122.3 34.0,100.0 2.5,77.7 40.5,71.4 21.8,37.7 58.8,48.4 56.6,9.9 85.3,35.7"/></svg>
     <p class="gf-sticker m-text-5">Wrapped free in our own paper</p>
     <div class="gf-text">
       <h2 id="gifts-title" class="m-text-3">Birthday lists that actually work</h2>
       <p class="m-text-4">Your child picks from our shelves, we keep the list, and friends buy from it in the shop or by phone. No duplicates, no guessing.</p>
-      <ol class="gf-steps" data-8b-items=":scope > li">
+      <ol class="gf-steps" data-8b-items>
         <li><span class="gf-num m-text-7">1</span><p class="m-text"><strong>Pick.</strong> Come in, wander the shelves and point. We write it all down.</p></li>
         <li><span class="gf-num m-text-7">2</span><p class="m-text"><strong>Share.</strong> Send friends the list's name. They buy in the shop or call us.</p></li>
         <li><span class="gf-num m-text-7">3</span><p class="m-text"><strong>Wrapped.</strong> Every present is wrapped and tagged, ready for the party.</p></li>
@@ -1104,7 +1151,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <h2 id="faq-title" class="m-text-3" data-8b-motion="slide">Questions grown-ups ask</h2>
       <p class="m-text-4" data-8b-motion="slide">Kids mostly ask where the toilet is. It's upstairs, past the puzzles.</p>
     </div>
-    <div class="fq-list" data-8b-items=":scope > details">
+    <div class="fq-list" data-8b-items>
       <details>
         <summary><span class="m-text-7 fq-q">Can kids play with the toys in the shop?</span><span class="fq-icon" aria-hidden="true"></span></summary>
         <p class="m-text fq-a">Yes. Everything with a “try me” tag is open, and the play table upstairs always has something set up.</p>
@@ -1134,7 +1181,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   <div class="ct-card m-surface u-wrap">
     <div class="ct-info">
       <h2 id="contact-title" class="m-text-3">Come and play</h2>
-      <ul class="ct-list" data-8b-items=":scope > li">
+      <ul class="ct-list" data-8b-items>
         <li class="ct-item" style="--contact-li-ct-item-translate-from: 70px; --contact-li-ct-item-translate-from-2: 40px; --contact-li-ct-item-rotate-from: -9deg; --contact-li-ct-item-translate-from-m: 21px"><span class="m-badge-3">Shop</span><span class="m-text">1 Example Street, Brighton BN1 0ZZ</span></li>
         <li class="ct-item" style="--contact-li-ct-item-translate-from: -24px; --contact-li-ct-item-translate-from-2: -10px; --contact-li-ct-item-rotate-from: 8deg; --contact-li-ct-item-translate-from-m: -7.2px"><span class="m-badge-2">Call</span><a data-8b-placeholder="phone" class="m-link" href="tel:+441630000000">01632 000 000</a></li>
         <li class="ct-item" style="--contact-li-ct-item-translate-from: 110px; --contact-li-ct-item-translate-from-2: -30px; --contact-li-ct-item-rotate-from: -13deg; --contact-li-ct-item-translate-from-m: 33px"><span class="m-badge">Email</span><a data-8b-placeholder="email" class="m-link" href="mailto:hello@squiggle.example">hello@squiggle.example</a></li>
@@ -1161,7 +1208,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <svg class="ft-ribbon" data-8b-motion="wiggle" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true" style="--wiggle-stroke-dashoffset-from: 1238px; --wiggle-stroke-dasharray-from: 1237.63px; --wiggle-stroke-dasharray-to: 1237.63px"><path d="M12 64C120 4 200 4 300 60S480 118 590 62 780 6 890 60 1080 116 1188 52" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
     <div class="ft-row">
       <nav aria-label="Footer">
-        <ul class="ft-links" data-8b-items=":scope > li">
+        <ul class="ft-links" data-8b-items>
           <li><a class="m-link-2" href="#shelves">Shelves</a></li>
           <li><a class="m-link-2" href="#hospital">Toy hospital</a></li>
           <li><a class="m-link-2" href="#swap">Swap box</a></li>
@@ -1173,141 +1220,82 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     </div>
   </div>
 </footer>
-<script data-8b-part="section-script:navigation">
-(() => {
-  const nav = document.getElementById('navigation');
-  const menu = nav.querySelector('.nav__menu');
-  const close = nav.querySelector('.nav__close');
-  const links = nav.querySelector('.nav__links');
-  let last = window.scrollY;
-  const onScroll = () => {
-    const y = window.scrollY;
-    if (nav.hasAttribute('data-open')) { last = y; return; }
-    if (y > last + 2 && y > 80) nav.setAttribute('data-hidden', '');
-    else if (y < last - 2) nav.removeAttribute('data-hidden');
-    nav.setAttribute('data-compact', '');
-    last = y;
-  };
-  addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-  const setOpen = open => {
-    nav.toggleAttribute('data-open', open);
-    menu.setAttribute('aria-expanded', String(open));
-    if (open) { window.motionKit?.wheel?.stop(); close.focus(); } else { window.motionKit?.wheel?.start(); menu.focus(); }
-  };
-  menu.addEventListener('click', () => setOpen(true));
-  close.addEventListener('click', () => setOpen(false));
-  links.addEventListener('click', event => { if (event.target.closest('a') && nav.hasAttribute('data-open')) { nav.removeAttribute('data-open'); menu.setAttribute('aria-expanded', 'false'); window.motionKit?.wheel?.start(); } });
-  addEventListener('keydown', event => { if (event.key === 'Escape' && nav.hasAttribute('data-open')) setOpen(false); });
-})();
-</script>
 
-<script data-8b-part="section-script:tinker">
+<script data-8b-part="8b">
 (() => {
-  const run = document.querySelector('#tinker .tk-run');
-  if (!run) return;
-  const svg = run.querySelector('.tk-ribbon');
-  const path = svg && svg.querySelector('path');
-  const sessions = [...run.querySelectorAll('.tk-session')];
-  if (!path || !sessions.length) return;
-  const build = () => {
-    const box = run.getBoundingClientRect();
-    const w = run.clientWidth, h = run.clientHeight;
-    if (!w || !h) return;
-    svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
-    const mid = w / 2;
-    const anchors = sessions.map(session => {
-      const r = (session.querySelector('.tk-card') || session).getBoundingClientRect();
-      const left = r.left - box.left, right = r.right - box.left;
-      const onLeft = (left + right) / 2 < mid;
-      return { x: onLeft ? right - 8 : left + 8, y: r.top - box.top + r.height * .45, onLeft };
-    });
-    const single = anchors.every(a => a.onLeft === anchors[0].onLeft);
-    const bulge = single ? Math.max(14, anchors[0].x * .62) : 0;
-    const first = anchors[0], last = anchors[anchors.length - 1];
-    const points = [{ x: single ? first.x - bulge : mid, y: 0 }, ...anchors, { x: single ? last.x - bulge : mid, y: h }];
-    const prefixes = [];
-    let d = `M${points[0].x.toFixed(1)} ${points[0].y.toFixed(1)}`;
-    for (let i = 1; i < points.length; i++) {
-      const a = points[i - 1], b = points[i], dy = (b.y - a.y) * .55;
-      const ax = i === 1 ? a.x : a.x - bulge, bx = i === points.length - 1 ? b.x : b.x - bulge;
-      d += ` C${ax.toFixed(1)} ${(a.y + dy).toFixed(1)} ${bx.toFixed(1)} ${(b.y - dy).toFixed(1)} ${b.x.toFixed(1)} ${b.y.toFixed(1)}`;
-      prefixes.push(d);
-    }
-    const lengths = prefixes.map(prefix => { path.setAttribute('d', prefix); return path.getTotalLength(); });
-    path.setAttribute('d', d);
-    const total = lengths[lengths.length - 1] || 1;
-    run.dataset.stops = anchors.map((_, i) => (lengths[i] / total).toFixed(4)).join(',');
-    const end = points[points.length - 1];
-    run.style.setProperty('--ball-x', `${end.x}px`);
-    run.style.setProperty('--ball-y', `${end.y}px`);
-  };
-  build();
-  new ResizeObserver(build).observe(run);
-})();
-</script>
-<script data-8b-part="section-script:swap">
-(() => {
-  const frame = document.querySelector('#swap .sw-frame');
-  const notes = document.querySelectorAll('#swap .sw-notes li');
-  if (!frame || !notes.length) return;
-  const rest = notes[notes.length - 1];
-  frame.style.setProperty('--lx', rest.dataset.x || 50);
-  frame.style.setProperty('--ly', rest.dataset.y || 50);
-})();
-</script>
-<script data-8b-part="motion-kit">
-(() => {
-const live = document.documentElement.hasAttribute('data-8b-live');
+const root = document.documentElement;
+const live = matchMedia('(prefers-reduced-motion: no-preference)').matches
+&& CSS.supports('animation-timeline: view()') && CSS.supports('order: sibling-index()');
+const ready = fn => document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn, { once: true }) : fn();
+const sheet = css => { const s = new CSSStyleSheet(); s.replaceSync(css); document.adoptedStyleSheets = [...document.adoptedStyleSheets, s]; };
+const guard = (name, fn) => { try { fn(); } catch (error) { console.error(`[8b] ${name} failed`, error); } };
 const measures = new Set();
 let queued = false;
-const run = fn => { try { fn(); } catch (error) { console.error('[motion-kit] measure failed', error); } };
-const remeasure = () => {
-if (queued) return;
-queued = true;
-requestAnimationFrame(() => { queued = false; measures.forEach(run); realign(); });
-};
-const realign = () => document.getAnimations().forEach(animation => {
-if (animation.timeline && animation.timeline !== document.timeline && animation.playState === 'running') { animation.pause(); animation.play(); }
-});
-window.motionKit = {
-live,
-box(element) {
+const measure = fn => { measures.add(fn); guard('measure', fn); };
+const remeasure = () => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; measures.forEach(fn => guard('measure', fn)); }); };
+const box = element => {
 if (!(element instanceof HTMLElement)) { const r = element.getBoundingClientRect(); return { x: r.left + scrollX, y: r.top + scrollY, w: r.width, h: r.height }; }
 let x = 0, y = 0, node = element;
 while (node) { x += node.offsetLeft; y += node.offsetTop; node = node.offsetParent; }
 return { x, y, w: element.offsetWidth, h: element.offsetHeight };
-},
-set(element, vars) { for (const [name, value] of Object.entries(vars)) element.style.setProperty(name, String(value)); },
-measure(fn) { if (!live) return; measures.add(fn); run(fn); },
-scene(id, fn) {
-if (!live) return;
-try { fn(); } catch (error) {
-console.error(`[motion-kit] scene ${id} failed; its section stays static`, error);
-document.querySelector(`style[data-8b-part="scene:${id}"]`)?.setAttribute('media', 'not all');
-}
-}
 };
-if (!live) { window.motionReady = Promise.resolve(); return; }
-const number = () => document.querySelectorAll('[data-8b-items]').forEach(group => {
-let items;
-try { items = [...group.querySelectorAll(group.getAttribute('data-8b-items'))]; } catch { return; }
-items.forEach((item, index) => { item.style.setProperty('--i', index); item.style.setProperty('--n', items.length); });
-});
-number();
-measures.add(number);
-requestAnimationFrame(realign);
+let settled;
+window.motionReady = new Promise(resolve => { settled = resolve; });
+
+ready(() => {
+if (live) guard('copies', () => document.querySelectorAll('[data-8b-copies]').forEach(element => {
+const [count, mode] = element.getAttribute('data-8b-copies').trim().split(/\s+/);
+const n = Math.max(0, parseInt(count, 10) || 0);
+const sources = mode === 'children' ? [...element.children] : [element];
+const clean = copy => {
+copy.removeAttribute('data-8b-copies');
+copy.setAttribute('aria-hidden', 'true');
+copy.setAttribute('inert', '');
+copy.classList.add('is-copy');
+[copy, ...copy.querySelectorAll('[id]')].forEach(node => node.removeAttribute('id'));
+[copy, ...copy.querySelectorAll('[data-8b-box]')].forEach(node => node.removeAttribute('data-8b-box'));
+copy.querySelectorAll('img').forEach(img => { img.alt = ''; img.removeAttribute('fetchpriority'); });
+if (copy.tagName === 'IMG') { copy.alt = ''; copy.removeAttribute('fetchpriority'); }
+};
+sources.forEach(source => { source.style.setProperty('--copy', 0); source.style.setProperty('--copies', n); });
+let anchor = element;
+for (let k = 1; k <= n; k++) {
+const made = sources.map(source => { const copy = source.cloneNode(true); clean(copy); copy.style.setProperty('--copy', k); return copy; });
+if (mode === 'children') element.append(...made);
+else { anchor.after(made[0]); anchor = made[0]; }
+}
+}));
+
 new ResizeObserver(remeasure).observe(document.body);
 document.fonts.ready.then(remeasure);
 addEventListener('load', remeasure);
-window.motionReady = document.fonts.ready.then(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-})();
-(() => {
-const kit = window.motionKit;
-if (!kit.live || !matchMedia('(pointer: fine)').matches) return;
-let target = scrollY, current = scrollY, last = 0, running = false, paused = false;
+
+guard('box', () => {
+const boxes = [...document.querySelectorAll('[data-8b-box]')];
+measure(() => {
+const writes = [[root, '--doc-h', root.scrollHeight + 'px']], bases = new Map();
+for (const element of boxes) {
+const section = element.closest('[data-8b-section]') || root;
+if (!bases.has(section)) bases.set(section, box(section));
+const own = box(element), base = bases.get(section);
+const values = { x: own.x - base.x, y: own.y - base.y, px: own.x, py: own.y, w: own.w, h: own.h, cw: element.clientWidth, ch: element.clientHeight, sw: element.scrollWidth, sh: element.scrollHeight };
+for (const token of element.getAttribute('data-8b-box').trim().split(/\s+/)) {
+const [name, where] = token.split('@');
+const target = where === 'section' ? section : where === 'html' ? root : element;
+for (const [key, value] of Object.entries(values)) {
+const rounded = Math.round(value * 100) / 100;
+writes.push([target, `--${name}-${key}`, rounded + 'px'], [target, `--${name}-${key}-n`, rounded]);
+}
+}
+}
+for (const [target, name, value] of writes) target.style.setProperty(name, value);
+});
+});
+
+if (live && matchMedia('(pointer: fine)').matches) guard('wheel', () => {
+let target = scrollY, current = scrollY, last = 0, running = false;
 const inner = (node, dy) => {
-for (; node && node !== document.body && node !== document.documentElement; node = node.parentElement) {
+for (; node && node !== document.body && node !== root; node = node.parentElement) {
 if (!/(auto|scroll)/.test(getComputedStyle(node).overflowY) || node.scrollHeight <= node.clientHeight) continue;
 if (dy > 0 ? node.scrollTop + node.clientHeight < node.scrollHeight - 1 : node.scrollTop > 0) return true;
 }
@@ -1321,144 +1309,138 @@ scrollTo({ top: current, behavior: 'instant' });
 if (current !== target) requestAnimationFrame(step); else running = false;
 };
 addEventListener('wheel', event => {
-if (paused || event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY) || inner(event.target, event.deltaY)) return;
+if (event.ctrlKey || document.querySelector(':popover-open') || Math.abs(event.deltaX) > Math.abs(event.deltaY) || inner(event.target, event.deltaY)) return;
 event.preventDefault();
 if (!running) target = current = scrollY;
 const unit = event.deltaMode === 1 ? 40 : event.deltaMode === 2 ? innerHeight : 1;
-target = Math.max(0, Math.min(document.documentElement.scrollHeight - innerHeight, target + event.deltaY * unit * 0.95));
+target = Math.max(0, Math.min(root.scrollHeight - innerHeight, target + event.deltaY * unit * 0.95));
 if (!running) { running = true; last = performance.now(); requestAnimationFrame(step); }
 }, { passive: false });
-kit.wheel = { stop() { paused = true; }, start() { paused = false; } };
-})();
-(() => {
-const kit = window.motionKit;
-if (!kit.live) return;
-const at = element => {
-const own = parseFloat(element.getAttribute('data-8b-enter'));
-return own >= 0 && own <= 100 ? own / 100 : 0.88;
-};
-let pending = [...document.querySelectorAll('[data-8b-motion]')].map(element => ({ element, y: 0, at: at(element) }));
-let queued = false;
-const check = () => {
-queued = false;
-pending = pending.filter(item => {
-if (item.y > scrollY + innerHeight * item.at) return true;
-item.element.classList.add('is-in');
-return false;
 });
+
+if (live) guard('enter', () => {
+const at = element => { const own = parseFloat(element.getAttribute('data-8b-enter')); return own >= 0 && own <= 100 ? own / 100 : 0.88; };
+let pending = [...document.querySelectorAll('[data-8b-motion]')].map(element => ({ element, y: 0, at: at(element), back: /\btoggle\b/.test(element.getAttribute('data-8b-enter')) }));
+let checking = false;
+const check = () => {
+checking = false;
+pending = pending.filter(item => { const out = item.y >= scrollY + innerHeight * item.at; item.element.classList.toggle('is-in', !out); return out || item.back; });
 };
-const queue = () => { if (!queued) { queued = true; requestAnimationFrame(check); } };
-kit.measure(() => { pending.forEach(item => { item.y = kit.box(item.element).y; }); queue(); });
+const queue = () => { if (!checking) { checking = true; requestAnimationFrame(check); } };
+measure(() => { pending.forEach(item => { item.y = box(item.element).y; }); queue(); });
 addEventListener('scroll', queue, { passive: true });
-})();
-(() => {
-if (!window.motionKit.live) return;
-const sheet = new CSSStyleSheet();
-sheet.replaceSync('[data-8b-off],[data-8b-off]::before,[data-8b-off]::after{animation-play-state:paused!important}');
-document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
-const seen = new Set(), loops = new Map();
+});
+
+if (live) guard('split', () => {
+sheet('[data-8b-split=lines]>.line{display:block;overflow:clip;padding-block:.12em;margin-block:-.12em}[data-8b-split=lines]>.line:not(:last-child){margin-bottom:0}[data-8b-split=lines]>.line+.line{margin-top:-.24em}.line+.line>.line__in{text-indent:0}:where(h1,h2,h3,h4,h5,h6,p,div,blockquote,figcaption,dd,dt):where([data-8b-split="lines"]:has(>.line)){display:flow-root}.line__in{display:block}.kit-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}');
+const sources = new WeakMap(), widths = new WeakMap(), segmenter = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
+const span = (className, text) => { const element = document.createElement('span'); element.className = className; if (text != null) element.textContent = text; return element; };
+const split = element => {
+const mode = element.getAttribute('data-8b-split'), again = sources.has(element);
+if (again) element.innerHTML = sources.get(element); else sources.set(element, element.innerHTML);
+const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT), texts = [];
+while (walker.nextNode()) texts.push(walker.currentNode);
+let index = 0;
+for (const node of texts) {
+const fragment = document.createDocumentFragment();
+for (const piece of node.data.split(/(\s+)/)) {
+if (!piece) continue;
+if (/^\s+$/.test(piece)) { fragment.append(piece); continue; }
+const word = span('w');
+if (mode === 'chars') {
+word.setAttribute('aria-hidden', 'true');
+for (const part of segmenter.segment(piece)) { const c = span('c', part.segment); c.style.setProperty('--i', index++); word.append(c); }
+} else { word.textContent = piece; if (mode === 'words') word.style.setProperty('--i', index++); }
+fragment.append(word);
+}
+node.replaceWith(fragment);
+}
+if (mode === 'chars') element.append(span('kit-sr', element.textContent.replace(/\s+/g, ' ').trim()));
+if (mode === 'lines') {
+const lines = [];
+let top = null;
+for (const child of [...element.childNodes]) {
+const probe = child.nodeType === 1 ? child : null;
+const y = probe ? probe.getBoundingClientRect().top : top;
+if (probe && (top === null || Math.abs(y - top) > 2)) { lines.push([]); top = y; }
+if (!lines.length) lines.push([]);
+lines.at(-1).push(child);
+}
+lines.forEach((nodes, i) => { const line = span('line'), inner = span('line__in'); line.style.setProperty('--i', i); nodes[0].before(line); inner.append(...nodes); line.append(inner); });
+index = lines.length;
+widths.set(element, element.clientWidth);
+}
+element.style.setProperty('--n', index);
+if (again) element.getAnimations({ subtree: true }).forEach(animation => { if (animation.timeline === document.timeline) try { animation.finish(); } catch {} });
+};
+const pending = [];
+let busy = false;
+const drain = () => {
+if (busy) return;
+const element = pending.shift();
+if (!element) return;
+busy = true;
+setTimeout(() => { guard('split', () => split(element)); busy = false; drain(); }, 0);
+};
+const near = new IntersectionObserver(entries => entries.forEach(entry => { if (!entry.isIntersecting) return; near.unobserve(entry.target); pending.push(entry.target); drain(); }), { rootMargin: '100% 0px' });
+document.fonts.ready.then(() => document.querySelectorAll('[data-8b-split]').forEach(element => near.observe(element)));
+measures.add(() => document.querySelectorAll('[data-8b-split="lines"]').forEach(element => { if (sources.has(element) && widths.get(element) !== element.clientWidth) { pending.push(element); drain(); } }));
+});
+
+if (live) guard('loops', () => {
+sheet('[data-8b-off],[data-8b-off]::before,[data-8b-off]::after{animation-play-state:paused!important}');
+const seen = new Set(), loops = new Map(), started = new Set();
+let looking = false;
 const watch = new IntersectionObserver(entries => {
 entries.forEach(entry => entry.isIntersecting ? seen.add(entry.target) : seen.delete(entry.target));
 loops.forEach((section, element) => element.toggleAttribute('data-8b-off', !seen.has(element) && !seen.has(section)));
 });
-const scan = () => document.getAnimations().forEach(animation => {
+const look = animations => animations.forEach(animation => {
 const element = animation.effect?.target;
-if (!element || loops.has(element) || animation.effect.getTiming().iterations !== Infinity || animation.timeline !== document.timeline) return;
-const section = element.closest('section,header,footer') || element;
-loops.set(element, section);
-watch.observe(element);
-watch.observe(section);
+if (!element || loops.has(element) || animation.timeline !== document.timeline || animation.effect.getTiming().iterations !== Infinity) return;
+const section = element.closest('[data-8b-section],section,header,footer') || element;
+loops.set(element, section); watch.observe(element); watch.observe(section);
 });
-scan();
-addEventListener('load', scan);
-document.addEventListener('animationstart', scan, true);
-})();
-(() => {
-const kit = window.motionKit;
-kit.track = () => {};
-if (!kit.live) return;
-const named = { top: 0, center: 0.5, bottom: 1 };
-const point = text => text.trim().split(/\s+/).map(word => named[word] ?? parseFloat(word) / 100);
-kit.track = (element, start, end, fn) => {
-const [s0, v0] = point(start), [s1, v1] = point(end);
-let queued = false;
-const run = () => {
-queued = false;
-const box = element.getBoundingClientRect(), vh = innerHeight;
-const d0 = box.top + box.height * s0 - vh * v0, d1 = box.top + box.height * s1 - vh * v1;
-fn(d1 === d0 ? (d0 <= 0 ? 1 : 0) : Math.min(1, Math.max(0, -d0 / (d1 - d0))));
+look(document.getAnimations());
+addEventListener('load', () => look(document.getAnimations()));
+document.addEventListener('animationstart', event => {
+started.add(event.target);
+if (!looking) { looking = true; requestAnimationFrame(() => { looking = false; started.forEach(element => look(element.getAnimations({ subtree: true }))); started.clear(); }); }
+}, true);
+});
+
+document.querySelectorAll('[data-8b-bar~="hide"]').forEach(bar => guard('bar', () => {
+let after = 0, last = scrollY, travel = 0, frame = 0;
+measure(() => {
+const value = (bar.getAttribute('data-8b-bar-after') || '0px').trim();
+if (/h$/.test(value)) after = parseFloat(value) * bar.offsetHeight;
+else if (/px$|^\d/.test(value)) after = parseFloat(value);
+else { const element = document.querySelector(value); after = element ? box(element).y + element.offsetHeight - bar.offsetHeight : 0; }
+});
+const update = () => {
+frame = 0;
+const y = scrollY, dy = y - last;
+last = y;
+if (y <= after || document.querySelector(':popover-open')) { bar.removeAttribute('data-8b-hidden'); travel = 0; return; }
+if (Math.sign(dy) !== Math.sign(travel)) travel = 0;
+travel += dy;
+if (travel > 6) bar.setAttribute('data-8b-hidden', '');
+else if (travel < -6) bar.removeAttribute('data-8b-hidden');
 };
-addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(run); } }, { passive: true });
-kit.measure(run);
-};
+addEventListener('scroll', () => { if (!frame) frame = requestAnimationFrame(update); }, { passive: true });
+bar.addEventListener('focusin', () => bar.removeAttribute('data-8b-hidden'));
+update();
+}));
+
+document.addEventListener('click', event => {
+const link = event.target.closest?.('a[href]');
+const open = link?.closest(':popover-open');
+if (open) open.hidePopover();
+});
+
+if (live) document.fonts.ready.then(() => requestAnimationFrame(() => requestAnimationFrame(settled))); else settled();
+});
 })();
-</script>
-<script data-8b-part="scene-script:shelves">
-motionKit.scene('shelves', () => {
-  const section = document.getElementById('shelves');
-  const view = section.querySelector('.sh-view');
-  const track = section.querySelector('.sh-track');
-  const list = section.querySelector('.sh-list');
-  if (!view || !track || !list) throw new Error('shelves: track missing');
-  motionKit.measure(() => {
-    const style = getComputedStyle(track);
-    const visible = track.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
-    motionKit.set(section, { '--shelves-distance': Math.max(0, list.scrollWidth - visible) + 'px' });
-  });
-  let lastY = scrollY, lastTime = performance.now(), lean;
-  motionKit.track(section, 'top top', 'bottom bottom', () => {
-    const y = scrollY, time = performance.now();
-    if (y !== lastY && time > lastTime && Math.abs(view.getBoundingClientRect().top) < 1) {
-      const tilt = Math.max(-11, Math.min(11, (y - lastY) / ((time - lastTime) / 1000) / 200));
-      const from = parseFloat(getComputedStyle(list).getPropertyValue('--shelves-lean')) || 0;
-      lean?.cancel();
-      lean = list.animate([
-        { '--shelves-lean': from, easing: 'cubic-bezier(.4, .7, .7, 1)' },
-        { '--shelves-lean': from + (tilt - from) * .746, offset: .225, easing: 'cubic-bezier(.165, .84, .44, 1)' },
-        { '--shelves-lean': 0 }
-      ], 710);
-    }
-    lastY = y;
-    lastTime = time;
-  });
-});
-</script>
-<script data-8b-part="scene-script:squad">
-motionKit.scene('squad', () => {
-  const deck = document.querySelector('#squad .sq-deck');
-  const cards = deck ? [...deck.querySelectorAll('.sq-card')] : [];
-  if (cards.length < 2) throw new Error('squad: deck missing');
-  motionKit.measure(() => {
-    const mid = (cards.length - 1) / 2;
-    cards.forEach((card, i) => motionKit.set(card, {
-      '--squad-x': deck.clientWidth / 2 - (card.offsetLeft + card.offsetWidth / 2) + (i - mid) * 14 + 'px',
-      '--squad-y': (deck.clientHeight / 2 - (card.offsetTop + card.offsetHeight / 2)) * .7 + Math.abs(i - mid) * 10 + 'px'
-    }));
-  });
-});
-</script>
-<script data-8b-part="scene-script:tinker">
-motionKit.scene('tinker', () => {
-  const run = document.querySelector('#tinker .tk-run');
-  const path = run && run.querySelector('.tk-ribbon path');
-  const ball = run && run.querySelector('.tk-ball');
-  const sessions = run ? [...run.querySelectorAll('.tk-session')] : [];
-  if (!path || !ball || !sessions.length) throw new Error('tinker: run missing');
-  let stops = [];
-  motionKit.measure(() => {
-    stops = (run.dataset.stops || '').split(',').map(Number);
-    motionKit.set(ball, { '--tinker-path': `path("${path.getAttribute('d')}")` });
-  });
-  motionKit.track(run, 'top 62%', 'bottom 72%', progress => sessions.forEach((session, i) => session.classList.toggle('is-waiting', progress < (stops[i] ?? 0) - .004)));
-});
-</script>
-<script data-8b-part="scene-script:gifts">
-motionKit.scene('gifts', () => {
-  const card = document.querySelector('#gifts .gf-card');
-  const burst = card && card.querySelector('.gf-burst');
-  if (!burst) throw new Error('gifts: burst missing');
-  motionKit.measure(() => motionKit.set(burst, { '--gifts-cover': 3.2 * Math.hypot(card.clientWidth, card.clientHeight) / Math.max(40, burst.clientWidth) }));
-});
 </script>
 </body>
 </html>

@@ -1,0 +1,62 @@
+/* section:lineup: from the HTML version's <style data-8b-part="section:lineup"> block */
+@layer template.sections {
+#lineup {
+  /* the deck stands --ln-g beside the frame; the active card slides --ln-shift into the frame's notch, which is
+     --ln-shift wide and --ln-g taller than the card on each side, its inner corners concentric with the card's */
+  --ln-card: 140px; --ln-gap: 12px; --ln-g: 16px; --ln-shift: 100px; --ln-deck: min(440px, 36vw); --ln-i: 0; position: relative;
+}
+#lineup .ln-stage { position: relative; height: max(100svh, 760px); padding: 96px var(--space-1) var(--space-1); }
+#lineup .ln-head { position: relative; z-index: 2; width: calc(var(--ln-deck) - 12px); display: grid; gap: 12px; }
+#lineup .ln-head .m-text-3 { font-size: clamp(34px, 3.6vw, 56px); }
+#lineup .ln-lead { color: var(--color-6); max-width: 34ch; }
+#lineup .ln-deck { position: absolute; z-index: 2; left: var(--space-1); bottom: var(--space-1); width: var(--ln-deck); display: grid; gap: var(--ln-gap); }
+#lineup .ln-card { height: var(--ln-card); display: grid; grid-template-columns: 112px 1fr; gap: 16px; padding: 12px; align-items: stretch; translate: calc(var(--ln-in, 0) * var(--ln-shift)) 0; }
+#lineup .ln-card:first-child { --ln-in: 1; }
+#lineup .ln-card__thumb { width: 112px; height: 100%; border-radius: 14px; object-fit: cover; }
+#lineup .ln-card__body { display: grid; align-content: space-between; padding: 4px 4px 2px 0; }
+#lineup .ln-card__top { display: flex; align-items: baseline; gap: 10px; }
+#lineup .ln-card__top .m-text-7 { font-size: 34px; }
+#lineup .ln-card__desc { color: var(--color-6); }
+#lineup .ln-specs { display: flex; gap: 18px; }
+#lineup .ln-specs dt { color: var(--color-6); }
+#lineup .ln-specs dd { font-weight: 500; }
+#lineup .ln-frame {
+  --nw: var(--ln-shift);
+  --nt: calc(100% - (var(--ln-card) * 3 + var(--ln-gap) * 2) + var(--ln-i) * (var(--ln-card) + var(--ln-gap)) - var(--ln-g));
+  --nb: calc(var(--nt) + var(--ln-card) + var(--ln-g) * 2);
+  --r: var(--radius-1); --rn: min(var(--radius-1), calc(var(--nw) / 2)); --rc: min(calc(var(--radius-3) + var(--ln-g)), calc(var(--nw) / 2));
+  position: absolute; z-index: 1; top: 96px; right: var(--space-1); bottom: var(--space-1); left: calc(var(--space-1) + var(--ln-deck) + var(--ln-g));
+  overflow: hidden;
+  clip-path: inset(0 round var(--radius-1));
+  clip-path: shape(from var(--r) 0,
+    hline to calc(100% - var(--r)), arc to 100% var(--r) of var(--r) cw,
+    vline to calc(100% - var(--r)), arc to calc(100% - var(--r)) 100% of var(--r) cw,
+    hline to var(--r), arc to 0 calc(100% - var(--r)) of var(--r) cw,
+    vline to calc(var(--nb) + var(--rn)), arc to var(--rn) var(--nb) of var(--rn) cw,
+    hline to calc(var(--nw) - var(--rc)), arc to var(--nw) calc(var(--nb) - var(--rc)) of var(--rc) ccw,
+    vline to calc(var(--nt) + var(--rc)), arc to calc(var(--nw) - var(--rc)) var(--nt) of var(--rc) ccw,
+    hline to var(--rn), arc to 0 calc(var(--nt) - var(--rn)) of var(--rn) cw,
+    vline to var(--r), arc to var(--r) 0 of var(--r) cw, close);
+}
+/* each shot is cut by --t (from the top, overlapping the next shot's leading edge by 2px) and --b (from the bottom),
+   so at the frame's edge only one shot is ever drawn */
+#lineup .ln-shot { position: absolute; inset: 0; clip-path: inset(max(0px, calc(var(--t, 0) * 1% - 2px)) 0 calc(var(--b, 0) * 1%) 0); }
+#lineup .ln-shot + .ln-shot { --b: 100; }
+#lineup .ln-shot img { width: 100%; height: 100%; object-fit: cover; }
+#lineup .ln-shot:nth-child(1) img { object-position: 50% 45%; }
+#lineup .ln-shot:nth-child(2) img { object-position: 60% 70%; }
+#lineup .ln-shot:nth-child(3) img { object-position: 40% 60%; }
+@media (max-width: 900px) {
+  #lineup { --ln-card: 92px; --ln-gap: 8px; --ln-shift: 0px; }
+  #lineup .ln-stage { height: auto; min-height: 100svh; padding: 84px 14px 14px; display: grid; grid-template-rows: auto auto auto; gap: 16px; }
+  #lineup .ln-head { width: auto; gap: 10px; grid-row: 1; }
+  #lineup .ln-head .m-text-3 { font-size: clamp(34px, 9vw, 48px); }
+  #lineup .ln-frame { position: relative; inset: auto; grid-row: 2; height: 36svh; min-height: 250px; --nw: 0px; clip-path: inset(0 round 22px); }
+  #lineup .ln-deck { position: relative; inset: auto; grid-row: 3; width: auto; align-self: end; }
+  #lineup .ln-card { grid-template-columns: 72px 1fr; gap: 12px; padding: 8px; }
+  #lineup .ln-card__thumb { width: 72px; }
+  #lineup .ln-card__desc { display: none; }
+  #lineup .ln-card__top .m-text-7 { font-size: 26px; }
+  #lineup .ln-specs { gap: 12px; }
+}
+}

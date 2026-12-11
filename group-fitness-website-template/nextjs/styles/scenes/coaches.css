@@ -1,0 +1,23 @@
+/* scene:coaches: from the HTML version's <style data-8b-part="scene:coaches"> block */
+@layer template.scenes {
+[data-8b-live] #coaches { view-timeline: --coaches-t block; view-timeline-inset: 0; }
+[data-8b-live] #coaches::after { content: ""; display: block; height: var(--coaches-distance, 0px); }
+[data-8b-live] #coaches .co__stage { position: sticky; top: 0; min-height: 100svh; display: grid; align-content: center; padding-block: 96px 48px; }
+[data-8b-live] #coaches .co__track { display: flex; align-items: center; gap: 4vw; width: max-content; animation-name: coaches-slide; animation-timeline: --coaches-t; animation-range: cover 100vh cover calc(100vh + max(1px, var(--coaches-distance, 1px))); animation-timing-function: linear; animation-fill-mode: both; }
+[data-8b-live] #coaches .co__head { display: grid; grid-template-columns: 1fr; width: min(30vw, 420px); margin: 0; }
+[data-8b-live] #coaches .co__card { width: min(28vw, 400px, calc((100svh - 330px) * 1.05)); }
+[data-8b-live] #coaches .co__sun, [data-8b-live] #coaches .co__photo { animation-timeline: --coaches-t; animation-range: cover calc(100vh + var(--coaches-from, 0px)) cover calc(100vh + var(--coaches-to, 1px)); animation-timing-function: linear; animation-fill-mode: both; }
+[data-8b-live] #coaches .co__sun { animation-name: coaches-sun; }
+[data-8b-live] #coaches .co__photo { animation-name: coaches-photo; transform: none; }
+[data-8b-live] #coaches .co__card:nth-child(even) .co__photo { --coaches-photo-from: -16deg; --coaches-photo-to: 4deg; }
+[data-8b-live] #coaches .co__card:nth-child(odd) .co__photo { --coaches-photo-from: 16deg; --coaches-photo-to: -4deg; }
+@keyframes coaches-slide { 0% { translate: 0px 0px; } 100% { translate: calc(-1 * var(--coaches-distance, 0px)) 0px; } }
+@keyframes coaches-sun { 0% { rotate: calc(-220deg * var(--coaches-left, 1)); } 100% { rotate: 0deg; } }
+@keyframes coaches-photo { 0% { rotate: calc(var(--coaches-photo-to) + (var(--coaches-photo-from) - var(--coaches-photo-to)) * var(--coaches-left, 1)); translate: calc(30% * var(--coaches-left, 1)) 0px; } 100% { rotate: var(--coaches-photo-to); translate: 0px 0px; } }
+@media (max-width: 760px) {
+  [data-8b-live] #coaches .co__stage { padding-block: 80px 32px; }
+  [data-8b-live] #coaches .co__head { width: 82vw; }
+  [data-8b-live] #coaches .co__card { width: 74vw; }
+  [data-8b-live] #coaches .co__visual { width: 100%; }
+}
+}

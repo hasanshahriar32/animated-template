@@ -1,0 +1,22 @@
+/* scene:shows: from the HTML version's <style data-8b-part="scene:shows"> block */
+@layer template.scenes {
+@media (prefers-reduced-motion: no-preference) {
+  [data-8b-live] #shows .sh-pin { height: calc(100svh + var(--sh-dist, 0px)); }
+  [data-8b-live] #shows .sh-view { position: sticky; top: 0; display: flex; align-items: center; height: 100svh; overflow: hidden; }
+  [data-8b-live] #shows .sh-track { display: flex; gap: 8px; width: max-content; }
+  [data-8b-live] #shows .sh-track .m-card { flex: none; width: clamp(280px, 26vw, 380px); height: min(72svh, 600px); }
+  [data-8b-live] #shows .sh-track .m-card:nth-child(3),[data-8b-live]  #shows .sh-track .m-card:nth-child(5) { width: clamp(440px, 46vw, 680px); }
+  @media (max-width: 900px) {
+    [data-8b-live] #shows .sh-track .m-card { width: 74vw; height: 64svh; }
+    [data-8b-live] #shows .sh-track .m-card:nth-child(3),[data-8b-live]  #shows .sh-track .m-card:nth-child(5) { width: 88vw; }
+  }
+}
+}
+@layer template.scenes {
+[data-8b-live] #shows .sh-pin { view-timeline: --shows-t1 block; view-timeline-inset: 0; }
+[data-8b-live] #shows .sh-track, [data-8b-live] #shows .sh-track > li > .m-card__img { animation-timeline: --shows-t1; animation-timing-function: linear; animation-fill-mode: both; }
+[data-8b-live] #shows .sh-track { animation-name: shows-track-translate; animation-range: cover 100vh cover calc(100% - 100vh); transform: none; }
+[data-8b-live] #shows .sh-track > li > .m-card__img { animation-name: shows-img-m-card-img-filter; animation-range: cover calc(100vh + var(--shows-at, 0) * (100% - 200vh)) cover calc(100vh + (var(--shows-at, 0) + .22) * (100% - 200vh)); }
+@keyframes shows-track-translate { 0% { translate: 0px 0px; } 100% { translate: calc(-1 * var(--sh-dist, 0px)) 0px; } }
+@keyframes shows-img-m-card-img-filter { 0% { filter: grayscale(1) brightness(0.72); } 100% { filter: grayscale(0) brightness(1); } }
+}

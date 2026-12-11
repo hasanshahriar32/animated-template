@@ -60,7 +60,7 @@ No agent? Click **[Use this template](https://github.com/new?template_name=burge
 ## Questions
 
 **Is it a restaurant website template with online ordering?**  
-No. It shows the menu, not a basket: six burgers and six sides and drinks with prices, and no cart, payment or order form. The See the menu button can point to an ordering page you already use, and the demo's collection and booking lines are for you to replace.
+No. It shows the menu, not a basket: six burgers and six sides and drinks with prices, and no cart, payment or order form. The See the menu button can point to an ordering page you already use, and the demo's collection and booking lines are for you to replace. The nextjs folder in the repository carries the same CSS scenes over as [Next.js scroll effects](https://8b.com/templates/animated-nextjs/), with no animation package added.
 
 **Where does the booth booking form send its requests?**  
 Nowhere yet. On submit it validates name, mobile, date, time and party size, then displays a thank-you line promising a text within the hour and empties the fields. Set up Formspree or Netlify Forms using AGENTS.md's steps, or link out to OpenTable, SevenRooms or Resy; either way, rewrite that promise.
@@ -76,6 +76,15 @@ Choose it for a counter-service bar that wants noise and colour; a sit-down tabl
 
 - Replace what is marked `data-8b-placeholder` (social preview image, favicon, phone, map, email, form, social) and the invented demo facts; [AGENTS.md](AGENTS.md) lists them.
 - The form sends nothing yet: connect it to Formspree or Netlify Forms, or remove it.
+
+## Next.js version
+
+The same page as a Next.js 16 project (React 19, TypeScript, Tailwind CSS v4 set up, static export) is in [`nextjs/`](nextjs/), with its own README.md and AGENTS.md:
+
+```bash
+npx degit 8bsite/burger-restaurant-website-template/nextjs my-site
+cd my-site && npm install && npm run dev
+```
 
 ## Tech
 

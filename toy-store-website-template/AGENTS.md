@@ -10,19 +10,11 @@ curl -LO https://raw.githubusercontent.com/8bsite/toy-store-website-template/mai
 curl -LO https://raw.githubusercontent.com/8bsite/toy-store-website-template/main/LICENSE
 curl -LO https://raw.githubusercontent.com/8bsite/toy-store-website-template/main/CREDITS.md
 ```
-Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previews/`.
+Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews/` or `nextjs/`. `nextjs/` is the same page as a Next.js project with Tailwind CSS v4 set up, for a React app or an AI builder such as Lovable, v0 or Bolt; it has its own README.md and AGENTS.md. Work in one of the two.
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The motion parts `motion-gate` (head: sets `data-8b-live` on `<html>` only with scroll-driven animation support and no reduced motion), `motion-kit` and `motion`, and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
-- Selectors the scripts use:
-  - `section-script:navigation`: `.nav__menu` `.nav__close` `.nav__links`
-  - `section-script:tinker`: `.tk-run` `.tk-ribbon` `.tk-session` `.tk-card`
-  - `section-script:swap`: `.sw-frame` `.sw-notes` `data-x` `data-y`
-  - `scene-script:shelves`: `.sh-view` `.sh-track` `.sh-list`
-  - `scene-script:squad`: `.sq-deck` `.sq-card`
-  - `scene-script:tinker`: `.tk-run` `.tk-ribbon` `.tk-ball` `.tk-session` `data-stops`
-  - `scene-script:gifts`: `.gf-card` `.gf-burst`
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `squiggle` is 8.
 - The 3 by 3 puzzle is nine .op-tile elements, each showing one ninth of the same photo through its --c and --r custom properties; the ninth tile (class op-tile--last) is the one that drops in last. The CSS gives tiles one to six and the ninth their own sliding paths by :nth-of-type, so keep nine tiles in a 3 by 3 grid in this order. To change the photo, change the src on all nine images.
 - The wordmark "squiggle" in the footer is sized by style="--len:8", the number of characters of the word; update it when you rename the shop.

@@ -1,0 +1,42 @@
+/* section:paint: from the HTML version's <style data-8b-part="section:paint"> block */
+@layer template.sections {
+#paint { position: relative; }
+#paint .pt-stage { position: relative; }
+#paint .pt-track { display: grid; }
+#paint .pt-field { position: relative; min-height: 100svh; display: grid; grid-template-columns: repeat(12, 1fr); grid-template-rows: 1fr auto; column-gap: var(--space-1); row-gap: 18px; padding: 92px var(--space-1) var(--space-1); overflow: hidden; color: var(--color-4); }
+#paint .pt-field--1 { background: var(--color-9); }
+#paint .pt-field--2 { background: var(--color-10); }
+#paint .pt-field--3 { background: var(--color-11); color: var(--color-2); }
+#paint .pt-field--4 { background: var(--color-5); }
+#paint .pt-copy { grid-column: 1 / 6; grid-row: 1; align-self: start; display: grid; gap: 14px; max-width: 40ch; }
+#paint .pt-title { margin-bottom: 28px; max-width: 11ch; }
+#paint .pt-swatch { display: inline-flex; align-items: center; gap: 10px; }
+#paint .pt-swatch::before { content: ""; width: 16px; height: 16px; border-radius: 50%; background: currentColor; }
+#paint .pt-media { grid-column: 7 / 13; grid-row: 1; position: relative; min-height: 300px; }
+#paint .pt-frame {
+  --r: var(--radius-1); --nw: min(250px, 46%); --nh: 76px; --rn: min(var(--r), calc(var(--nh) / 2));
+  position: absolute; inset: 0; overflow: hidden;
+  clip-path: inset(0 round var(--radius-1));
+  clip-path: shape(from var(--r) 0,
+    hline to calc(100% - var(--r)), arc to 100% var(--r) of var(--r) cw,
+    vline to calc(100% - var(--r)), arc to calc(100% - var(--r)) 100% of var(--r) cw,
+    hline to calc(var(--nw) + var(--rn)), arc to var(--nw) calc(100% - var(--rn)) of var(--rn) cw,
+    vline to calc(100% - var(--nh) + var(--rn)), arc to calc(var(--nw) - var(--rn)) calc(100% - var(--nh)) of var(--rn) ccw,
+    hline to var(--rn), arc to 0 calc(100% - var(--nh) - var(--rn)) of var(--rn) cw,
+    vline to var(--r), arc to var(--r) 0 of var(--r) cw, close);
+}
+#paint .pt-frame img { position: absolute; top: 0; left: -8%; width: 116%; max-width: none; height: 100%; object-fit: cover; }
+#paint .pt-order { position: absolute; left: 0; bottom: 0; }
+#paint .pt-name { grid-column: 1 / -1; grid-row: 2; font-size: min(25vw, calc((100vw - 48px) / (var(--len) * .6))); font-weight: 500; line-height: .74; letter-spacing: -.06em; white-space: nowrap; margin-bottom: -.04em; }
+#paint .pt-field :focus-visible { outline-color: var(--color-4); }
+#paint .pt-field--3 :focus-visible { outline-color: var(--color-2); }
+@media (max-width: 760px) {
+  #paint .pt-field { grid-template-columns: 1fr; grid-template-rows: auto 1fr auto; padding: 80px 14px 16px; row-gap: 14px; }
+  #paint .pt-copy { grid-column: 1; gap: 8px; }
+  #paint .pt-title { margin-bottom: 8px; }
+  #paint .pt-copy .m-text { font-size: 15px; }
+  #paint .pt-media { grid-column: 1; grid-row: 2; min-height: 220px; }
+  #paint .pt-frame { --nw: min(190px, 56%); --nh: 60px; }
+  #paint .pt-name { grid-row: 3; font-size: calc((100vw - 28px) / (var(--len) * .6)); }
+}
+}

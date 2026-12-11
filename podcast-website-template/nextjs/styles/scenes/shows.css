@@ -1,0 +1,16 @@
+/* scene:shows: from the HTML version's <style data-8b-part="scene:shows"> block */
+@property --shows-spread { syntax: '<number>'; inherits: true; initial-value: 0; }
+@layer template.scenes {
+[data-8b-live] #shows { view-timeline: --shows block; view-timeline-inset: 0; }
+[data-8b-live] #shows::after { content: ""; display: block; height: var(--shows-distance, 0px); }
+[data-8b-live] #shows .sh-stage { position: sticky; top: 0; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; overflow: clip; padding-block: clamp(32px, 7svh, 80px); }
+[data-8b-live] #shows .sh-head { margin-bottom: clamp(24px, 4svh, 48px); }
+[data-8b-live] #shows .sh-track { display: flex; width: max-content; gap: clamp(28px, 3.6vw, 52px); transition: --shows-spread .5s cubic-bezier(.25, 1, .5, 1); animation: shows-track linear both; animation-timeline: --shows; animation-range: cover 100vh cover calc(100vh + max(1px, var(--shows-distance, 0px))); }
+[data-8b-live] #shows .sh-cell { width: clamp(236px, 21vw, 300px); flex: none; }
+[data-8b-live] #shows .sh-ghost { position: absolute; inset: 0; border-radius: var(--radius-1); pointer-events: none; transform: translateX(calc(var(--shows-spread) * var(--sh-g) * 1px)) scale(calc(1 - var(--sh-g) * .07)); opacity: calc(.72 - var(--sh-g) * .17); }
+@media (max-width: 899px) {
+  [data-8b-live] #shows .sh-cell { width: min(68vw, 300px); }
+  [data-8b-live] #shows .sh-tile img { aspect-ratio: 4 / 3.6; }
+}
+@keyframes shows-track { from { translate: 0px 0px; } to { translate: calc(var(--shows-distance, 0px) * -1) 0px; } }
+}

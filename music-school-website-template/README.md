@@ -1,6 +1,6 @@
 # Free HTML music school website template with scroll animations and no libraries
 
-Music school website template: one free HTML file for an online lesson studio, with five instrument programs, five mentors, masterclass tickets, a sheet-music shop, three plans and a free-lesson booking form. The look is white with thin black outlines, beige cards and one orange accent. Its scroll motion runs on CSS with no JavaScript libraries.
+Music school website template: one free HTML file for an online lesson school, with five instrument programs, five mentors, masterclass tickets, a shop, three plans and a booking form. Of the free music school templates here, it suits a school teaching online, one mentor to one student. White with thin black outlines, beige cards, one orange accent; CSS-only scroll motion.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE) ![one HTML file: no build](https://img.shields.io/badge/one%20HTML%20file-no%20build-orange) ![dependencies: none](https://img.shields.io/badge/dependencies-none-brightgreen)
 
@@ -61,26 +61,35 @@ No agent? Click **[Use this template](https://github.com/new?template_name=music
 ## Questions
 
 **Where does the free-lesson booking form send its messages?**  
-Nowhere yet. The script checks the required name and email, shows a thank-you line and clears the fields without sending anything. Connect Formspree or Netlify Forms with the steps in AGENTS.md, and edit the line, which promises a reply within a day.
+Nowhere yet. The script checks the required name and email, shows a thank-you line and clears the fields without sending anything. Connect Formspree or Netlify Forms with the steps in AGENTS.md, and edit the line, which promises a reply within a day. A React project can begin with the repository's nextjs folder, a [free React Next.js template](https://8b.com/templates/free-react/) with the same page, free under MIT.
+
+**What should a music school website show first?**  
+The instrument, the age it starts at and a way to book a trial. This template opens with a dark lesson panel with three steps, a Book a free lesson button and a Choose an instrument link that jumps to five program cards with ages and lesson lengths. Keep those two actions first when you swap the copy.
 
 **Can I get a site like this without editing code?**  
 Yes, through [8B's AI website builder](https://8b.com/). You describe the school in a sentence and its engine designs a new site, its own design and not this template. Designing and restyling are free; publishing with hosting, full HTML export and AI edits in chat are on Pro at $9 a month billed yearly. It also runs inside Claude and ChatGPT.
 
-**What happens on a phone, in Firefox or with reduced motion?**  
-On a phone the program cards and the plans stack in a column. Browsers without CSS scroll-driven animations, Firefox today, and reduced motion get the finished static page: the opening shows without its load-in, nothing is dealt or held, scrolling is plain and the disc shows the last cover. The nav still hides on scroll and hover effects stay.
-
 ## Is it the right base?
 
-It suits a school selling weekly lessons on monthly plans, with tickets and a shop on the same page. This build looks and scrolls the same with no animation library and no script from a CDN: about 30 KB of code gzipped, against 77 KB and four more requests for the GSAP version. For [a site that mostly lists gigs and event dates](https://8b.com/templates/ondo/), another template fits better. Weak spots: Log in and Add only jump to the form; there is no cart or calendar.
+Among music teacher website templates it suits a school selling weekly lessons on monthly plans, with tickets and a shop on the same page. This build needs no animation library or CDN script: about 30 KB of code gzipped, against 77 KB for the GSAP version. For [a site that mostly lists gigs and event dates](https://8b.com/templates/ondo/), another template fits better. Weak spots: Log in and Add only jump to the form; there is no cart or calendar.
 
 ## Before you publish
 
 - Replace what is marked `data-8b-placeholder` (social preview image, favicon, form, email, phone) and the invented demo facts; [AGENTS.md](AGENTS.md) lists them.
 - The form sends nothing yet: connect it to Formspree or Netlify Forms, or remove it.
 
+## Next.js version
+
+The same page as a Next.js 16 project (React 19, TypeScript, Tailwind CSS v4 set up, static export) is in [`nextjs/`](nextjs/), with its own README.md and AGENTS.md:
+
+```bash
+npx degit 8bsite/music-school-website-template/nextjs my-site
+cd my-site && npm install && npm run dev
+```
+
 ## Tech
 
-No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 128 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 121+ (it uses color-mix(), :has(), cascade layers, small/dynamic viewport units). Without scroll-driven animations (Firefox today) the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
+No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 127 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 121+ (it uses color-mix(), container query units, :has(), cascade layers, small/dynamic viewport units). Without scroll-driven animations (Firefox today) the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
 
 A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, SplitText, Lenis 1.3.11 from jsDelivr, 114 KB; its scroll motion also plays in Firefox. Use one of the two files.
 

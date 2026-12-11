@@ -27,7 +27,7 @@ Then fill in the angle brackets and give your agent this prompt:
 Read AGENTS.md, then edit index.html. Make this the site for <my storage facility: name, town, unit sizes with area and weekly prices, number of units, access and desk hours, security, insurance terms, notice period, extra services, address, phone, email, company number>. Motion is CSS scroll-driven animation plus the inline motion kit: keep the gate script, the data-8b attributes AGENTS.md lists, the four unit faces and the four move-in sheets; add no library. Never invent prices, terms, insurance limits, reviews or contacts; ask me.
 ```
 
-A self storage website template that Claude Code, Cursor or Codex will edit needs facts only the operator holds: unit sizes, weekly prices, the unit count, desk hours, insurance terms and the address. The demo invents every one, with a Salford address and a company number. When you vibe code the edit, rename the sizes in the unit faces and in the form's select, and update --len on any display text you reword. As the facility fits one scroll, the routine suits [other sites built as one long scroll](https://8b.com/templates/one-page/).
+A self storage website template that Claude Code, Cursor or Codex will edit needs facts only the operator holds: unit sizes, weekly prices, the unit count, desk hours, insurance terms and the address. The demo invents every one, with a Salford address and a company number. When you vibe code the edit, rename the sizes in the unit faces and in the form's select, and update --len on any display text you reword. As the facility fits one scroll, the routine suits other sites built as one long scroll, like a [one page template](https://8b.com/templates/one-page/) for self storage.
 
 No agent? Click **[Use this template](https://github.com/new?template_name=self-storage-website-template&template_owner=8bsite)**, edit `index.html` on GitHub and turn on **Settings > Pages**.
 
@@ -77,6 +77,15 @@ It suits a facility with a short price list and a form, not a live unit map. The
 
 - Replace what is marked `data-8b-placeholder` (social preview image, favicon, phone, email, form) and the invented demo facts; [AGENTS.md](AGENTS.md) lists them.
 - The form sends nothing yet: connect it to Formspree or Netlify Forms, or remove it.
+
+## Next.js version
+
+The same page as a Next.js 16 project (React 19, TypeScript, Tailwind CSS v4 set up, static export) is in [`nextjs/`](nextjs/), with its own README.md and AGENTS.md:
+
+```bash
+npx degit 8bsite/self-storage-website-template/nextjs my-site
+cd my-site && npm install && npm run dev
+```
 
 ## Tech
 

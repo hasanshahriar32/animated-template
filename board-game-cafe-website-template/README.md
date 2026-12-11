@@ -63,7 +63,7 @@ No agent? Click **[Use this template](https://github.com/new?template_name=board
 Nowhere yet. It checks the required fields, shows a thank-you line and clears itself, with no handler behind it. Connect Formspree or Netlify Forms with the steps in AGENTS.md, or delete the form and keep the phone and email. Also change the promise in the thank-you line to match your real reply time.
 
 **What do Firefox, reduced motion, a phone and no JavaScript show?**  
-In Firefox today and with reduced motion, [motion tied to scrolling](https://8b.com/templates/animated/), the opening load-in and smooth wheel scrolling are off, so the shelves, week and card read in place; hover fills and the bar's hide on scroll keep running. On phones the held week needs a tall screen. Without JavaScript the menu button cannot open.
+In Firefox today and with reduced motion, [website animation tied to scrolling](https://8b.com/templates/animated/), the opening load-in and smooth wheel scrolling are off, so the shelves, week and card read in place; hover fills and the bar's hide on scroll keep running. On phones the held week needs a tall screen. Without JavaScript the menu button cannot open.
 
 **Can I get a site like this without editing code?**  
 Not this exact file, but [8B's AI website builder](https://8b.com/) makes a site from a sentence, in a new design of its own. Designing and restyling are free. Publishing with hosting and SSL, full HTML export and AI edits in chat are on Pro at $9 a month billed yearly. It also runs inside Claude and ChatGPT through the 8B connector.
@@ -77,9 +77,18 @@ Choose this when the venue sells teaching, nights and food together and wants a 
 - Replace what is marked `data-8b-placeholder` (social preview image, favicon, email, phone, map, form, social) and the invented demo facts; [AGENTS.md](AGENTS.md) lists them.
 - The form sends nothing yet: connect it to Formspree or Netlify Forms, or remove it.
 
+## Next.js version
+
+The same page as a Next.js 16 project (React 19, TypeScript, Tailwind CSS v4 set up, static export) is in [`nextjs/`](nextjs/), with its own README.md and AGENTS.md:
+
+```bash
+npx degit 8bsite/board-game-cafe-website-template/nextjs my-site
+cd my-site && npm install && npm run dev
+```
+
 ## Tech
 
-No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 110 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 113+ (it uses color-mix(), container query units, cascade layers, small/dynamic viewport units). Without scroll-driven animations (Firefox today) the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
+No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 116 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 113+ (it uses color-mix(), container query units, cascade layers, small/dynamic viewport units). Without scroll-driven animations (Firefox today) the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
 
 A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, Lenis 1.3.27 from jsDelivr, 95 KB; its scroll motion also plays in Firefox. Use one of the two files.
 

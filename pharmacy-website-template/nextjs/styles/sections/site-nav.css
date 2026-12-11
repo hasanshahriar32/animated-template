@@ -1,0 +1,26 @@
+/* section:site-nav: from the HTML version's <style data-8b-part="section:site-nav"> block */
+@layer template.sections {
+#site-nav { position: fixed; z-index: 50; top: 0; left: 0; right: 0; background: var(--color-1); }
+#site-nav .nav__row { position: relative; display: flex; align-items: center; justify-content: center; height: calc(var(--l-nav-h) - var(--space-3)); padding: 0 var(--space-1); }
+#site-nav .nav__logo { display: grid; justify-items: center; gap: 1px; text-decoration: none; }
+#site-nav .nav__word { font-family: var(--font-1); font-size: 30px; font-weight: 400; line-height: 1; letter-spacing: .2em; margin-right: -.2em; }
+#site-nav .nav__caption { font-size: 8.5px; letter-spacing: .14em; }
+#site-nav .nav__links { position: absolute; right: var(--space-1); top: 50%; transform: translateY(-50%); display: flex; gap: 22px; }
+#site-nav .nav__quick { font-size: 13px; }
+#site-nav .nav__tabs { --nav-drop: 3px; position: relative; height: var(--space-3); margin: 0 var(--space-1); }
+/* Every tab stands on one base line, --nav-drop below the row: a resting tab is lowered onto it; a raised one (open or hovered) keeps its foot and its slant down to it. */
+#site-nav .nav__tabs .m-tab { --nav-foot: 0px; top: 0; z-index: calc(10 - var(--l-tab-i)); transform: translateY(calc(var(--nav-drop) - var(--nav-foot))); clip-path: polygon(0 0, calc(100% - var(--m-tab-slant)) 0, 100% calc(100% + var(--nav-foot)), 0 calc(100% + var(--nav-foot))); transition: transform .3s cubic-bezier(.3, .7, .1, 1), clip-path .3s cubic-bezier(.3, .7, .1, 1); }
+#site-nav .nav__tabs .m-tab::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: calc(2 * var(--nav-drop)); background: inherit; }
+#site-nav .nav__tabs .m-tab[aria-current="true"] { --nav-foot: var(--nav-drop); z-index: 20; }
+#site-nav .nav__tabs .m-tab:focus-visible { outline-color: var(--m-tab-ink, var(--color-3)); outline-offset: -4px; clip-path: none; }
+#site-nav .nav__tabs .m-tab:focus-visible::after { height: var(--nav-foot); }
+@media (hover: hover) { #site-nav .nav__tabs .m-tab:hover { --nav-foot: calc(2 * var(--nav-drop)); z-index: 30; } }
+@media (max-width: 760px) {
+  #site-nav .nav__row { justify-content: flex-start; }
+  #site-nav .nav__logo { justify-items: start; }
+  #site-nav .nav__word { font-size: 24px; }
+  #site-nav .nav__links { gap: 14px; }
+  #site-nav .nav__quick:first-child { display: none; }
+  #site-nav .nav__tabs .m-tab { font-size: 10.5px; padding-left: 2px; }
+}
+}

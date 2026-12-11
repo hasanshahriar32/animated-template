@@ -65,7 +65,7 @@ No agent? Click **[Use this template](https://github.com/new?template_name=bike-
 Not from this file; working with it takes an AI coding agent or a developer. For no code, give [8B's AI website builder](https://8b.com/) a line about your shop and it returns a new site in its own design. Designing is free. On Pro ($9 a month billed yearly) you also get AI edits, HTML export and publishing with hosting.
 
 **Does the booking form send anything?**  
-No. Name, email and date are required; once they are filled in, the page shows a thank-you line, disables the button and sends nothing. For real bookings, connect Formspree or Netlify Forms using the AGENTS.md steps, or send the Book buttons to your own booking page, and reword the promise to confirm within the hour.
+No. Name, email and date are required; once they are filled in, the page shows a thank-you line, disables the button and sends nothing. For real bookings, connect Formspree or Netlify Forms using the AGENTS.md steps, or send the Book buttons to your own booking page, and reword the promise to confirm within the hour. Anyone on Next.js can start from a [Tailwind template](https://8b.com/templates/tailwind/) copy of this page, one React component per section, in the repo's nextjs folder.
 
 **Is GSAP, Lenis or any other library needed for the bike stage?**  
 No. A short inline script supports the CSS scroll-driven animations, so riders load the same page at 25 KB gzipped against 70 KB, about a third of the code. Keep the data-8b-motion attributes, the gate script and four bike articles, because the CSS times each bike's wipe by its position. Route panels can be added or removed.
@@ -78,6 +78,15 @@ Of all the bike rental website templates, this is the lighter build: identical l
 
 - Replace what is marked `data-8b-placeholder` (social preview image, favicon, phone, email, form, social) and the invented demo facts; [AGENTS.md](AGENTS.md) lists them.
 - The form sends nothing yet: connect it to Formspree or Netlify Forms, or remove it.
+
+## Next.js version
+
+The same page as a Next.js 16 project (React 19, TypeScript, Tailwind CSS v4 set up, static export) is in [`nextjs/`](nextjs/), with its own README.md and AGENTS.md:
+
+```bash
+npx degit 8bsite/bike-rental-website-template/nextjs my-site
+cd my-site && npm install && npm run dev
+```
 
 ## Tech
 

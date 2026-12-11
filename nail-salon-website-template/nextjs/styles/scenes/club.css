@@ -1,0 +1,33 @@
+/* scene:club: from the HTML version's <style data-8b-part="scene:club"> block */
+@property --club-surface-glint { syntax: '<percentage>'; inherits: true; initial-value: 140%; }
+@layer template.scenes {
+@media (prefers-reduced-motion: no-preference) {
+  [data-8b-live] #club .club__cards { grid-template-columns: minmax(0, 34rem); }
+  [data-8b-live] #club .club__card { grid-area: 1 / 1; min-height: 24rem; }
+  [data-8b-live] #club .club__orb { display: block; }
+  @media (max-width: 860px) { [data-8b-live] #club .club__cards { grid-template-columns: 1fr; } [data-8b-live] #club .club__card { min-height: 22rem; } [data-8b-live] #club .club__orb { display: none; } }
+}
+[data-8b-live] #club .club-stage-room { view-timeline: --club-t1 block; view-timeline-inset: 0; }
+[data-8b-live] #club .club-stage-room > .club-stage-room-space { height: 160vh; }
+[data-8b-live] #club .club__stage { position: sticky; top: 0%; }
+[data-8b-live] #club .club__card--front, [data-8b-live] #club .club__card--back, [data-8b-live] #club .club__orb { animation-timeline: --club-t1; animation-range: cover 100vh cover 260vh; animation-timing-function: linear; animation-fill-mode: both; }
+[data-8b-live] #club .club__card--front { animation-name: club-front; transform-origin: 50% 100%; }
+[data-8b-live] #club .club__card--back { animation-name: club-back, club-back-glint; animation-timeline: --club-t1, --club-t1; animation-range: cover 100vh cover 260vh, cover 234.194vh cover 260vh; animation-timing-function: linear, linear(0, 0.0001, 0.0005, 0.0017, 0.004, 0.0078, 0.0135, 0.0214, 0.032, 0.0456, 0.0625, 0.0832, 0.108, 0.1373, 0.1715, 0.2109, 0.256, 0.3071, 0.3645, 0.4287, 0.5, 0.5713, 0.6355, 0.6929, 0.744, 0.7891, 0.8285, 0.8627, 0.892, 0.9168, 0.9375, 0.9544, 0.968, 0.9786, 0.9865, 0.9922, 0.996, 0.9983, 0.9995, 0.9999, 1); --surface-glint: var(--club-surface-glint); }
+[data-8b-live] #club .club__orb { animation-name: club-orb; }
+@keyframes club-front {
+  0% { transform: perspective(1100px) translateY(20vh) rotateY(0deg) rotateX(58deg) scale(.82); animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); }
+  32.258% { transform: perspective(1100px) translateY(0) rotateY(0deg) rotateX(0deg) scale(1); }
+  45.161% { transform: perspective(1100px) translateY(0) rotateY(0deg) rotateX(0deg) scale(1); animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0); }
+  67.742%, 100% { transform: perspective(1100px) translateY(0) rotateY(-90deg) rotateX(0deg) scale(1); }
+}
+@keyframes club-back {
+  0% { transform: perspective(1100px) rotateY(90deg); }
+  67.742% { transform: perspective(1100px) rotateY(90deg); animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); }
+  90.323%, 100% { transform: perspective(1100px) rotateY(0deg); }
+}
+@keyframes club-back-glint { 0% { --club-surface-glint: -40%; } 100% { --club-surface-glint: 140%; } }
+@keyframes club-orb {
+  0% { translate: 0px 30vh; scale: .7; }
+  96.774%, 100% { translate: -3vw 0px; scale: 1; }
+}
+}

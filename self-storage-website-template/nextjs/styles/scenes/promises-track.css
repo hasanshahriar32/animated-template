@@ -1,0 +1,26 @@
+/* scene:promises-track: from the HTML version's <style data-8b-part="scene:promises-track"> block */
+@layer template.scenes {
+@property --promises-travel { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --promises-d { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --promises-room { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --promises-w { syntax: '<number>'; inherits: true; initial-value: 1; }
+[data-8b-live] #promises { height: 100svh; padding: 0; overflow: clip; display: flex; align-items: center; margin-bottom: calc(var(--promises-room) * 1px); view-timeline: --promises-t block; view-timeline-inset: calc(var(--promises-d) * -1px) 0; animation-name: promises-pin, promises-slide; animation-timeline: --promises-t; animation-range: exit-crossing calc(var(--promises-d) * -1px) exit-crossing 0%; animation-timing-function: linear; animation-fill-mode: both; }
+[data-8b-live] #promises .pr__track { display: flex; flex-wrap: nowrap; align-items: center; gap: 6vw; width: max-content; height: 100%; padding: 0 6vw; translate: calc(var(--promises-travel) * -1px) 0; }
+[data-8b-live] #promises .pr__intro { width: 32vw; flex: none; }
+[data-8b-live] #promises .pr__promise { width: 66vw; height: 80svh; flex: none; grid-template-rows: 1fr auto; }
+[data-8b-live] #promises .pr__ghost { align-self: start; --promises-p: clamp(0, calc((var(--promises-travel) - var(--promises-left) + var(--promises-w)) / (var(--promises-w) * 0.7)), 1); translate: calc(22vw * (1 - var(--promises-p)) * (1 - var(--promises-p))) 0; }
+[data-8b-live] #promises .pr__note { --promises-q: calc(clamp(0, calc((var(--promises-travel) - var(--promises-left) + var(--promises-w) * 0.75) / (var(--promises-w) * 0.43)), 1) - 1); --promises-e: calc(1 + var(--promises-q) * var(--promises-q) * (2.6 * var(--promises-q) + 1.6)); transform: translateY(calc(40% * (1 - var(--promises-e)))) rotate(calc((-16 + 13 * var(--promises-e)) * 1deg)); }
+[data-8b-live] #promises .pr__pill { width: 58vw; height: 58svh; aspect-ratio: auto; flex: none; --promises-p: clamp(0, calc((var(--promises-travel) - var(--promises-left) + var(--promises-w)) / ((var(--promises-width) + var(--promises-w)) * 0.5)), 1); clip-path: inset(0% calc(37% * (1 - var(--promises-p))) 0% calc(37% * (1 - var(--promises-p))) round 999px); }
+[data-8b-live] #promises .pr__pill img { scale: calc(1.3 - 0.3 * var(--promises-p)); }
+[data-8b-live] #promises .pr__corridor { width: 30vw; height: 76svh; aspect-ratio: auto; flex: none; }
+[data-8b-live] #promises .pr__corridor img { translate: calc(-6% + 12% * clamp(0, calc((var(--promises-travel) - var(--promises-left) + var(--promises-w)) / (var(--promises-w) + var(--promises-width))), 1)) 0; }
+@media (max-width: 900px) {
+  [data-8b-live] #promises .pr__track { gap: 10vw; padding: 0 7vw; }
+  [data-8b-live] #promises .pr__intro { width: 84vw; }
+  [data-8b-live] #promises .pr__promise { width: 86vw; height: 78svh; }
+  [data-8b-live] #promises .pr__pill { width: 84vw; height: 46svh; }
+  [data-8b-live] #promises .pr__corridor { width: 72vw; height: 66svh; }
+}
+@keyframes promises-pin { 0% { translate: 0px 0px; } 100% { translate: 0px calc(var(--promises-d) * 1px); } }
+@keyframes promises-slide { 0% { --promises-travel: 0; } 100% { --promises-travel: var(--promises-d); } }
+}

@@ -27,7 +27,7 @@ Then fill in the angle brackets and give your agent this prompt:
 Read AGENTS.md, then edit index.html. Make this the site for <my cinema or club: name, screens and seat counts, this week's films with times, ticket and member prices, membership terms, bar menu and hours, programmers, address, ticketing link>. Replace films, showings, prices and photos first. Motion is CSS plus the inline kit: keep the gate script, section ids, data-8b attributes, one still per programme day and four booth frames; add no library. Set the wordmark's len to the name's length. Never invent showtimes, prices, ratings, reviews or contacts.
 ```
 
-A movie theater website template pays off with Claude Code, Cursor or Codex, as in any [agent-led build](https://8b.com/templates/vibe-coding/), once you hand over what only the venue knows: film titles and times, screen sizes, ticket and member prices, the bar menu and hours. The demo's 12A rating, Leith address and both programmers are made up too. Aim each of the 14 showing links at its booking page. Keep one still for each programme day, paired by position, and four frames in the film gate, whose steps the CSS counts.
+A movie theater website template pays off with Claude Code, Cursor or Codex, as in any agent-led [vibe coding landing page](https://8b.com/templates/vibe-coding/) build, once you hand over what only the venue knows: film titles and times, screen sizes, ticket and member prices, the bar menu and hours. The demo's 12A rating, Leith address and both programmers are made up too. Aim each of the 14 showing links at its booking page. Keep one still for each programme day, paired by position, and four frames in the film gate, whose steps the CSS counts.
 
 No agent? Click **[Use this template](https://github.com/new?template_name=movie-theater-website-template&template_owner=8bsite)**, edit `index.html` on GitHub and turn on **Settings > Pages**.
 
@@ -77,6 +77,15 @@ Pick it for a changing timetable plus a few steady offers, in a dark film-edge l
 
 - Replace what is marked `data-8b-placeholder` (social preview image, favicon, email, map, phone, form, social) and the invented demo facts; [AGENTS.md](AGENTS.md) lists them.
 - The form sends nothing yet: connect it to Formspree or Netlify Forms, or remove it.
+
+## Next.js version
+
+The same page as a Next.js 16 project (React 19, TypeScript, Tailwind CSS v4 set up, static export) is in [`nextjs/`](nextjs/), with its own README.md and AGENTS.md:
+
+```bash
+npx degit 8bsite/movie-theater-website-template/nextjs my-site
+cd my-site && npm install && npm run dev
+```
 
 ## Tech
 

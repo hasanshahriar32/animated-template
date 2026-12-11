@@ -245,6 +245,11 @@ button, input { font: inherit; color: inherit; }
 .skip:focus-visible { transform: none; }
 }
 </style>
+<style data-8b-part="8b-style">
+@property --i { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --n { syntax: '<number>'; inherits: true; initial-value: 0; }
+@layer base { [data-8b-items] > * { --i: calc(sibling-index() - 1); --n: sibling-count(); } }
+</style>
 <style data-8b-part="system">
 @layer atoms {
 .m-text { font-family: var(--font-2); font-size: 16px; font-weight: 400; line-height: 1.55; letter-spacing: 0; text-transform: none; font-style: normal; }
@@ -295,8 +300,8 @@ button, input { font: inherit; color: inherit; }
 <style data-8b-part="section:nav">
 @layer sections {
 #nav { position: fixed; z-index: 50; inset: 0 0 auto; transition: transform .45s cubic-bezier(.3, .7, .2, 1), background-color .3s; }
-#nav[data-hidden] { transform: translateY(-110%); }
-#nav[data-scrolled] { background: color-mix(in srgb, var(--color-1) 92%, transparent); }
+:root #nav:where(#nav[data-8b-hidden]) { transform: translateY(-110%); }
+:root #nav:where(#nav:has(> .nav-mark-1):has(> .nav-mark-1.is-in)) { background: color-mix(in srgb, var(--color-1) 92%, transparent); }
 #nav .nav-bar { display: flex; align-items: center; gap: 28px; height: 72px; padding: 0 var(--space-1); }
 #nav .nav-logo { display: inline-flex; flex-direction: column; text-decoration: none; transform: rotate(-4deg); }
 #nav .nav-logo .m-text-3 { font-size: 30px; font-weight: 800; letter-spacing: -.02em; }
@@ -321,8 +326,8 @@ button, input { font: inherit; color: inherit; }
   #nav .nav-bar { height: 64px; gap: 14px; }
   #nav .nav-links, #nav .nav-cta, #nav .nav-search { display: none; }
   #nav .nav-menu { display: inline-grid; }
-  #nav .nav-sheet { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; gap: 26px; padding: 96px var(--space-1) 40px; background: var(--color-3); color: var(--color-6); overflow-y: auto; visibility: hidden; transform: translateY(-100%); transition: transform .5s cubic-bezier(.3, .7, .2, 1), visibility 0s .5s; }
-  #nav .nav-sheet[data-open] { visibility: visible; transform: none; transition: transform .5s cubic-bezier(.3, .7, .2, 1); }
+  #nav .nav-sheet { position: fixed; inset: 0; z-index: 60; width: auto; height: auto; margin: 0; border: 0; display: flex; flex-direction: column; gap: 26px; padding: 96px var(--space-1) 40px; background: var(--color-3); color: var(--color-6); overflow-y: auto; visibility: hidden; transform: translateY(-100%); transition: transform .5s cubic-bezier(.3, .7, .2, 1), visibility 0s .5s; }
+  #nav .nav-sheet:popover-open { visibility: visible; transform: none; transition: transform .5s cubic-bezier(.3, .7, .2, 1); }
   #nav .nav-sheet a { text-decoration: none; font-size: 48px; }
   #nav .nav-sheet :focus-visible { outline-color: var(--color-4); }
   #nav .nav-close { position: absolute; top: 12px; right: var(--space-1); }
@@ -349,19 +354,10 @@ button, input { font: inherit; color: inherit; }
 #process .pr-step:nth-child(even) .pr-photo { transform: rotate(2.5deg); }
 #process .pr-step .m-text { max-width: 34ch; }
 #process .pr-line { display: none; }
+#process .pr-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 6px; }
 @media (max-width: 899px) {
   #process .pr-track { grid-template-columns: minmax(0, 1fr); }
 }
-#process .pr-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 6px; }
-@media (prefers-reduced-motion: no-preference) {
-  #process .pr-intro > * { animation: process-up .8s cubic-bezier(.2, .8, .2, 1) backwards; }
-  #process .pr-intro > :nth-child(2) { animation-delay: .1s; }
-  #process .pr-intro > :nth-child(3) { animation-delay: .2s; }
-  #process .pr-intro > :nth-child(4) { animation-delay: .26s; }
-  #process .pr-step { animation: process-up .8s cubic-bezier(.2, .8, .2, 1) .3s backwards; }
-  #process .pr-step:nth-child(2) { animation-delay: .4s; }
-}
-@keyframes process-up { from { translate: 0 26px; opacity: 0; } }
 }
 </style>
 <style data-8b-part="section:crew">
@@ -393,8 +389,7 @@ button, input { font: inherit; color: inherit; }
 #heavy .hv-list { display: grid; gap: 6px; }
 #heavy .hv-item { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 2px 14px; padding: 16px 18px; border-radius: 16px; transition: background-color .35s, transform .35s; }
 #heavy .hv-item .hv-num { grid-row: span 2; display: grid; place-items: center; width: 44px; height: 44px; border: 2px solid var(--color-2); border-radius: 50%; font-size: 20px; }
-#heavy .hv-item[data-active] { background: var(--color-4); transform: rotate(-1.5deg); }
-#heavy .hv-frame { position: relative; justify-self: center; width: min(100%, 62svh); aspect-ratio: 4 / 5; border-radius: 26px; overflow: hidden; background: var(--color-7); }
+#heavy .hv-frame { position: relative; justify-self: center; width: min(100%, 62svh); aspect-ratio: 4 / 5; border-radius: 26px; overflow: clip; background: var(--color-7); }
 #heavy .hv-zoom { position: absolute; inset: 0; transform-origin: 0 0; }
 #heavy .hv-zoom img { width: 100%; height: 100%; object-fit: cover; }
 #heavy .hv-marks { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--color-5); stroke-width: 3.5; stroke-linecap: round; }
@@ -528,90 +523,149 @@ button, input { font: inherit; color: inherit; }
 }
 }
 </style>
-<style data-8b-part="motion">
+<style data-8b-part="motion" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] { --ease-6a9d03: linear(0, 0.1254, 0.2419, 0.3497, 0.4492, 0.5406, 0.6243, 0.7005, 0.7696, 0.8318, 0.8875, 0.9369, 0.9804, 1.0182, 1.0507, 1.0781, 1.1008, 1.119, 1.1331, 1.1433, 1.15, 1.1534, 1.1539, 1.1517, 1.1472, 1.1406, 1.1323, 1.1225, 1.1116, 1.0998, 1.0875, 1.0749, 1.0624, 1.0502, 1.0387, 1.0281, 1.0188, 1.011, 1.0051, 1.0013, 1); }
-[data-8b-live] [data-8b-motion~="slap"] { animation-name: motion-slap-scale, motion-slap-rotate, motion-slap-translate, motion-slap-opacity, motion-slap-visibility; animation-duration: 0.55s; animation-delay: calc(0s + var(--slap-delay, 0s)); animation-timing-function: var(--ease-6a9d03), var(--ease-6a9d03), var(--ease-6a9d03), var(--ease-6a9d03), linear; animation-fill-mode: both; animation-play-state: paused; transform: none; }
-[data-8b-live] [data-8b-motion~="slap"].is-in { animation-play-state: running; }
-[data-8b-live] [data-8b-motion~="scrawl"] :is(path, line, polyline, circle) { animation: motion-scrawl 0.7s cubic-bezier(0.645, 0.045, 0.355, 1) backwards paused; }
-[data-8b-live] [data-8b-motion~="scrawl"].is-in :is(path, line, polyline, circle) { animation-play-state: running; }
-[data-8b-live] [data-8b-motion~="peel"] { view-timeline: --motion-peel block; view-timeline-inset: 0; animation-name: motion-peel-rotate, motion-peel-translate; animation-timeline: --motion-peel; animation-range: cover 0% cover calc(50% - 5vh); animation-timing-function: linear; animation-fill-mode: both; transform: none; }
+html { --ease-3bae0a: linear(0, 0.106 2.1%, 0.2102 4.3%, 0.3076 6.5%, 0.3985 8.7%, 0.483 10.9%, 0.5648 13.2%, 0.6401 15.5%, 0.7092 17.8%, 0.7722 20.1%, 0.8318 22.5%, 0.8854 24.9%, 0.9332 27.3%, 0.9771 29.8%, 1.0154 32.3%, 1.0495 34.9%, 1.0781 37.5%, 1.0983 39.7%, 1.1157 42%, 1.1301 44.4%, 1.1408 46.8%, 1.1485 49.3%, 1.1528 51.8%, 1.154 54.4%, 1.1521 57.2%, 1.1427 61.8%, 1.1246 67%, 1.1022 72%, 1.0446 83.7%, 1.0206 89.5%, 1.0116 92.3%, 1.0051 95%, 1.0012 97.6%, 1); }
+[data-8b-motion~="slap"] { animation-name: motion-slap-scale, motion-slap-rotate, motion-slap-translate, motion-slap-opacity, motion-slap-visibility; animation-duration: 0.55s; animation-delay: calc(0s + var(--slap-delay, 0s)); animation-timing-function: var(--ease-3bae0a), var(--ease-3bae0a), var(--ease-3bae0a), var(--ease-3bae0a), linear; animation-fill-mode: both; animation-play-state: paused; transform: none; }
+[data-8b-motion~="slap"].is-in { animation-play-state: running; }
+[data-8b-motion~="peel"] { view-timeline: --motion-peel block; view-timeline-inset: 0; animation-name: motion-peel-rotate, motion-peel-translate; animation-timeline: --motion-peel; animation-range: cover 0% cover calc(50% - 5vh); animation-timing-function: linear; animation-fill-mode: both; transform: none; }
 @keyframes motion-slap-scale { 0% { scale: 1.22; } 100% { scale: 1; } }
 @keyframes motion-slap-rotate { 0% { rotate: var(--slap-rotate-from, -17deg); } 100% { rotate: var(--slap-rotate-to, -5deg); } }
 @keyframes motion-slap-translate { 0% { translate: 0px -26px; } 100% { translate: 0px 0px; } }
 @keyframes motion-slap-opacity { 0% { opacity: 0; } 100% { opacity: 1; } }
-@keyframes motion-slap-visibility { 0% { visibility: hidden; } 0.002% { visibility: visible; animation-timing-function: linear(0, 0.1254, 0.2419, 0.3497, 0.4492, 0.5406, 0.6243, 0.7005, 0.7696, 0.8318, 0.8875, 0.9369, 0.9804, 1.0182, 1.0507, 1.0781, 1.1008, 1.119, 1.1331, 1.1433, 1.15, 1.1534, 1.1539, 1.1517, 1.1472, 1.1406, 1.1323, 1.1225, 1.1116, 1.0998, 1.0875, 1.0749, 1.0624, 1.0502, 1.0387, 1.0281, 1.0188, 1.011, 1.0051, 1.0013, 1); } 100% { visibility: visible; } }
-@keyframes motion-scrawl { from { stroke-dasharray: var(--scrawl-len); stroke-dashoffset: var(--scrawl-len); } to { stroke-dasharray: var(--scrawl-len); stroke-dashoffset: 0; } }
+@keyframes motion-slap-visibility { 0% { visibility: hidden; } 0.002% { visibility: visible; animation-timing-function: linear(0, 0.106 2.1%, 0.2102 4.3%, 0.3076 6.5%, 0.3985 8.7%, 0.483 10.9%, 0.5648 13.2%, 0.6401 15.5%, 0.7092 17.8%, 0.7722 20.1%, 0.8318 22.5%, 0.8854 24.9%, 0.9332 27.3%, 0.9771 29.8%, 1.0154 32.3%, 1.0495 34.9%, 1.0781 37.5%, 1.0983 39.7%, 1.1157 42%, 1.1301 44.4%, 1.1408 46.8%, 1.1485 49.3%, 1.1528 51.8%, 1.154 54.4%, 1.1521 57.2%, 1.1427 61.8%, 1.1246 67%, 1.1022 72%, 1.0446 83.7%, 1.0206 89.5%, 1.0116 92.3%, 1.0051 95%, 1.0012 97.6%, 1); } 100% { visibility: visible; } }
 @keyframes motion-peel-rotate { 0% { rotate: 5deg; } 100% { rotate: -3deg; } }
 @keyframes motion-peel-translate { 0% { translate: 0px 14%; } 100% { translate: 0px 0px; } }
+[data-8b-motion~="mark"] { display: block; position: absolute; inset-inline-start: 0; width: 0; height: 0; pointer-events: none; }
+/* scrawl: each stroke carries its drawn length (--scrawl-len, the path's length + 2, as GSAP measured it); strokes after the first start 0.12 s apart; the dash is cleared once drawn */
+[data-8b-motion~="scrawl"] :is(path, line, polyline, circle) { stroke-dasharray: var(--scrawl-len, 1000px); stroke-dashoffset: var(--scrawl-len, 1000px); }
+[data-8b-motion~="scrawl"].is-in :is(path, line, polyline, circle) { animation-name: motion-scrawl; animation-duration: 0.7s; animation-delay: calc((sibling-index() - 1) * 0.12s); animation-timing-function: linear; animation-fill-mode: both; }
+@keyframes motion-scrawl {
+  0% { stroke-dasharray: var(--scrawl-len, 1000px); stroke-dashoffset: var(--scrawl-len, 1000px); animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0); }
+  50% { stroke-dasharray: var(--scrawl-len, 1000px); stroke-dashoffset: calc(var(--scrawl-len, 1000px) / 2); animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); }
+  99.99% { stroke-dasharray: var(--scrawl-len, 1000px); stroke-dashoffset: 0px; }
+  100% { stroke-dasharray: none; stroke-dashoffset: 0px; }
+}
+}
 }
 </style>
-<style data-8b-part="scene:process-track">
+<style data-8b-part="scene:process-track" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@property --process-p { syntax: '<number>'; inherits: false; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] #process { padding: 0; height: calc(100svh + var(--process-run, 0px)); view-timeline: --process-t block; view-timeline-inset: 0; }
-[data-8b-live] #process .pr-stage { position: sticky; top: 0; display: flex; align-items: center; height: 100svh; overflow: hidden; }
-[data-8b-live] #process .pr-track { display: flex; align-items: center; gap: 7vw; width: max-content; padding: 0 10vw 0 var(--space-1); animation: process-strip linear both; animation-timeline: --process-t; animation-range: exit-crossing 0px exit-crossing var(--process-run, 1px); }
-[data-8b-live] #process .pr-intro { flex: none; width: min(38vw, 540px); }
-[data-8b-live] #process .pr-steps { display: flex; align-items: center; gap: 7vw; }
-[data-8b-live] #process .pr-step { flex: none; width: min(28vw, 380px); }
-[data-8b-live] #process .pr-step:nth-child(odd) { margin-top: -16vh; }
-[data-8b-live] #process .pr-step:nth-child(even) { margin-top: 16vh; }
-[data-8b-live] #process .pr-line { display: block; position: absolute; z-index: -1; left: min(30vw, 420px); right: 6vw; top: 22%; width: auto; height: 56%; fill: none; stroke: var(--color-2); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 2 12; animation: process-line linear both; animation-timeline: --process-t; animation-range: exit-crossing 0px exit-crossing calc(var(--process-run, 1px) * .9); }
-[data-8b-live] #process .pr-photo { animation: process-photo linear both; animation-timeline: --process-t; animation-range: exit-crossing var(--process-from, 0px) exit-crossing var(--process-to, 1px); }
-@keyframes process-strip { from { translate: 0px 0px; } to { translate: calc(-1 * var(--process-run, 1px)) 0px; } }
+@keyframes process-run { from { --process-p: 0; } to { --process-p: 1; } }
 @keyframes process-line { from { clip-path: inset(0% 100% 0% 0%); } to { clip-path: inset(0% 0% 0% 0%); } }
-@keyframes process-photo { from { rotate: calc(var(--process-turn, 0deg) * var(--process-left, 1)); scale: calc(1 - .16 * var(--process-left, 1)); } to { rotate: calc(var(--process-turn, 0deg) * var(--process-rest, 0)); scale: calc(1 - .16 * var(--process-rest, 0)); } }
+@keyframes process-rise { from { translate: 0 26px; opacity: 0; } }
+#process { padding: 0; view-timeline: --process-strip block; --process-run: max(1px, var(--pr-track-sw, 100vw) - 100vw); }
+#process::after { content: ""; display: block; height: var(--process-run); }
+#process .pr-stage { position: sticky; top: 0; display: flex; align-items: center; height: 100svh; overflow: clip; }
+#process .pr-track { display: flex; align-items: center; gap: 7vw; width: max-content; padding: 0 10vw 0 var(--space-1); }
+#process .pr-intro { flex: none; width: min(38vw, 540px); }
+#process .pr-steps { display: flex; align-items: center; gap: 7vw; }
+#process .pr-step { flex: none; width: min(28vw, 380px); }
+#process .pr-step:nth-child(odd) { margin-top: -16vh; }
+#process .pr-step:nth-child(even) { margin-top: 16vh; }
+#process .pr-line { display: block; position: absolute; z-index: -1; left: min(30vw, 420px); right: 6vw; top: 22%; width: auto; height: 56%; fill: none; stroke: var(--color-2); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 2 12; }
 @media (max-width: 899px) {
   /* phones: the intro fills the first screen, so no sliver of step one shows at the edge */
-  [data-8b-live] #process .pr-intro { width: calc(100vw - 2 * var(--space-1)); }
-  [data-8b-live] #process .pr-step { width: 74vw; }
-  [data-8b-live] #process .pr-step:nth-child(odd), [data-8b-live] #process .pr-step:nth-child(even) { margin-top: 0; }
+  #process .pr-intro { width: calc(100vw - 2 * var(--space-1)); }
+  #process .pr-step { width: 74vw; }
+  #process .pr-step:nth-child(odd), #process .pr-step:nth-child(even) { margin-top: 0; }
+}
+#process .pr-track, #process .pr-photo { animation-name: process-run; animation-timeline: --process-strip; animation-range: contain 0% contain 100%; animation-timing-function: linear; animation-fill-mode: both; }
+#process .pr-track { translate: calc(var(--process-p) * -1 * var(--process-run)) 0; }
+#process .pr-photo {
+  --process-q: clamp(0, (var(--process-p) * var(--process-run) - var(--pr-step-x, 0px) + 96vw) / (var(--pr-step-w, 1px) / 2 + 44vw), 1);
+  rotate: calc((1 - var(--process-q)) * (mod(var(--i), 2) * 24deg - 12deg));
+  scale: calc(0.84 + 0.16 * var(--process-q));
+}
+#process .pr-line { animation-name: process-line; animation-timeline: --process-strip; animation-range: contain 0% contain 90%; animation-timing-function: linear; animation-fill-mode: both; }
+#process .pr-intro > * { animation: process-rise .8s cubic-bezier(.2, .8, .2, 1) backwards; }
+#process .pr-intro > :nth-child(2) { animation-delay: .1s; }
+#process .pr-intro > :nth-child(3) { animation-delay: .2s; }
+#process .pr-intro > :nth-child(4) { animation-delay: .26s; }
+#process .pr-step { animation: process-rise .8s cubic-bezier(.2, .8, .2, 1) .3s backwards; }
+#process .pr-step:nth-child(2) { animation-delay: .4s; }
 }
 }
 </style>
-<style data-8b-part="scene:crew-unpack">
+<style data-8b-part="scene:crew-unpack" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@property --crew-p { syntax: '<number>'; inherits: false; initial-value: 1; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] #crew .cw-wall { view-timeline: --crew-t1 block; view-timeline-inset: 0; }
-[data-8b-live] #crew .cw-wall > li { animation-timeline: --crew-t1; animation-range: cover calc(15vh - 1.5vh * var(--i) + 3.75% * var(--i)) cover calc(31.25% + 3.75% * var(--i) + 2.5vh - 1.5vh * var(--i)); animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; transform: none; }
-@keyframes crew-li-cw-item-translate { 0% { translate: var(--crew-x, 0px) var(--crew-y, 0px); } 100% { translate: 0px 0px; } }
-@keyframes crew-li-cw-item-rotate { 0% { rotate: var(--crew-li-cw-item-rotate-from, -24deg); } 100% { rotate: var(--crew-li-cw-item-rotate-to, -6deg); } }
-@keyframes crew-li-cw-item-scale { 0% { scale: 0.8; } 100% { scale: 1; } }
-[data-8b-live] #crew .cw-wall > li { animation-name: crew-li-cw-item-translate, crew-li-cw-item-rotate, crew-li-cw-item-scale; }
+@keyframes crew-deal { from { --crew-p: 0; rotate: var(--crew-turn, 0deg); scale: 0.8; } to { --crew-p: 1; rotate: 0deg; scale: 1; } }
+#crew .cw-wall { view-timeline: --crew-wall block; }
+#crew .cw-wall > li {
+  --crew-run: calc(0.5 + (var(--n) - 1) * 0.06);
+  animation-name: crew-deal; animation-timeline: --crew-wall; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both;
+  animation-range: cover calc(15vh + var(--i) * 0.06 / var(--crew-run) * (50% - 20vh)) cover calc(15vh + (var(--i) * 0.06 + 0.5) / var(--crew-run) * (50% - 20vh));
+  translate: calc((1 - var(--crew-p)) * 0.9 * (var(--cw-wall-x, 0px) + var(--cw-wall-w, 0px) / 2 - var(--cw-item-x, 0px) - var(--cw-item-w, 0px) / 2)) calc((1 - var(--crew-p)) * 0.9 * (min(var(--cw-wall-h, 0px), 100vh) / 2 + var(--cw-wall-y, 0px) - var(--cw-item-y, 0px) - var(--cw-item-h, 0px) / 2));
+}
+}
 }
 </style>
-<style data-8b-part="scene:heavy-tour">
+<style data-8b-part="scene:heavy-tour" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] #heavy { --heavy-top: calc(50vh - var(--heavy-stage, 0px) / 2); view-timeline: --heavy-t block; view-timeline-inset: 0; }
-[data-8b-live] #heavy::after { content: ""; display: block; height: 300vh; }
-[data-8b-live] #heavy .hv-stage { position: sticky; top: var(--heavy-top); }
-[data-8b-live] #heavy .hv-zoom { animation: heavy-zoom linear(0, 0.0001, 0.0005, 0.0017, 0.004, 0.0078, 0.0135, 0.0214, 0.032, 0.0456, 0.0625, 0.0832, 0.108, 0.1373, 0.1715, 0.2109, 0.256, 0.3071, 0.3645, 0.4287, 0.5, 0.5713, 0.6355, 0.6929, 0.744, 0.7891, 0.8285, 0.8627, 0.892, 0.9168, 0.9375, 0.9544, 0.968, 0.9786, 0.9865, 0.9922, 0.996, 0.9983, 0.9995, 0.9999, 1) both; animation-timeline: --heavy-t; animation-range: exit-crossing calc(var(--heavy-head, 0px) - var(--heavy-top)) exit-crossing calc(var(--heavy-head, 0px) - var(--heavy-top) + 300vh); }
-[data-8b-live] #heavy .hv-marks ellipse { stroke-dasharray: var(--heavy-len, none); animation: heavy-ring linear both; animation-timeline: --heavy-t; animation-range: exit-crossing calc(var(--heavy-head, 0px) - var(--heavy-top) + 300vh * (1.6 * var(--heavy-ring, 0) + .6) / 7.4) exit-crossing calc(var(--heavy-head, 0px) - var(--heavy-top) + 300vh * (1.6 * var(--heavy-ring, 0) + 1.1) / 7.4); }
 @keyframes heavy-zoom {
-  0%, 100% { translate: 0% 0%; scale: 1; }
-  13.5135%, 21.6216% { translate: var(--heavy-x0) var(--heavy-y0); scale: 2.2; }
-  35.1351%, 43.2432% { translate: var(--heavy-x1) var(--heavy-y1); scale: 2.2; }
-  56.7568%, 64.8649% { translate: var(--heavy-x2) var(--heavy-y2); scale: 2.2; }
-  78.3784%, 86.4865% { translate: var(--heavy-x3) var(--heavy-y3); scale: 2.2; }
+  0% { translate: 0% 0%; scale: 1; animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0); }
+  6.7568% { translate: -32.2% -4.7%; scale: 1.6; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); }
+  13.5135% { translate: -64.4% -9.4%; scale: 2.2; animation-timing-function: linear; }
+  21.6216% { translate: -64.4% -9.4%; scale: 2.2; animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0); }
+  28.3784% { translate: -63.3% -43.5%; scale: 2.2; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); }
+  35.1351% { translate: -62.2% -77.6%; scale: 2.2; animation-timing-function: linear; }
+  43.2432% { translate: -62.2% -77.6%; scale: 2.2; animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0); }
+  50% { translate: -34.7% -71%; scale: 2.2; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); }
+  56.7568% { translate: -7.2% -64.4%; scale: 2.2; animation-timing-function: linear; }
+  64.8649% { translate: -7.2% -64.4%; scale: 2.2; animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0); }
+  71.6216% { translate: -33.6% -92.2%; scale: 2.2; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); }
+  78.3784% { translate: -60% -120%; scale: 2.2; animation-timing-function: linear; }
+  86.4865% { translate: -60% -120%; scale: 2.2; animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0); }
+  93.2432% { translate: -30% -60%; scale: 1.6; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); }
+  100% { translate: 0% 0%; scale: 1; }
 }
-@keyframes heavy-ring { from { stroke-dashoffset: var(--heavy-len); } to { stroke-dashoffset: 0; } }
+@keyframes heavy-ring { from { stroke-dashoffset: var(--hv-len); } to { stroke-dashoffset: 0px; } }
+#heavy { view-timeline: --heavy-tour block; --heavy-tail: calc(50vh + var(--hv-stage-h, 600px) / 2 + var(--space-2)); }
+#heavy::after { content: ""; display: block; height: 300vh; }
+#heavy .hv-stage { position: sticky; top: calc(50vh - var(--hv-stage-h, 600px) / 2); }
 @media (max-width: 899px) {
-  [data-8b-live] #heavy { --heavy-top: 16px; }
+  #heavy { --heavy-tail: calc(16px + var(--hv-stage-h, 600px) + var(--space-2)); }
+  #heavy .hv-stage { top: 16px; }
+}
+#heavy .hv-zoom { animation-name: heavy-zoom; animation-timeline: --heavy-tour; animation-range: cover calc(100% - var(--heavy-tail) - 300vh) cover calc(100% - var(--heavy-tail)); animation-timing-function: linear; animation-fill-mode: both; }
+#heavy .hv-marks > * {
+  --heavy-at: calc(100% - var(--heavy-tail) - 300vh + 300vh * (1.6 * (sibling-index() - 1) + 0.6) / 7.4);
+  stroke-dasharray: var(--hv-len);
+  animation-name: heavy-ring; animation-timeline: --heavy-tour; animation-range: cover var(--heavy-at) cover calc(var(--heavy-at) + 300vh * 0.5 / 7.4); animation-timing-function: linear; animation-fill-mode: both;
+}
+#heavy > .hv-at { top: auto; bottom: calc(var(--heavy-tail) + 300vh * (1 - var(--hv-t) / 7.4)); }
+#heavy:has(> .hv-at-1-on.is-in):not(:has(> .hv-at-1-off.is-in)) .hv-item:nth-child(1),
+#heavy:has(> .hv-at-2-on.is-in):not(:has(> .hv-at-2-off.is-in)) .hv-item:nth-child(2),
+#heavy:has(> .hv-at-3-on.is-in):not(:has(> .hv-at-3-off.is-in)) .hv-item:nth-child(3),
+#heavy:has(> .hv-at-4-on.is-in):not(:has(> .hv-at-4-off.is-in)) .hv-item:nth-child(4) { background: var(--color-4); transform: rotate(-1.5deg); }
 }
 }
 </style>
-<style data-8b-part="scene:drops-marker">
+<style data-8b-part="scene:drops-marker" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] #drops .ds-row[data-next] { background: none; }
-[data-8b-live] #drops .ds-mark { display: block; position: absolute; z-index: 0; left: 0; right: 0; top: 0; height: 100px; background: var(--color-4); clip-path: polygon(0 8%, 30% 0, 62% 6%, 100% 0, 99% 50%, 100% 94%, 70% 100%, 36% 93%, 0 100%, 1% 50%); transform-origin: 0 0; }
+#drops .ds-row { position: static; }
+#drops .ds-row[data-next] { background: none; }
+#drops .ds-at { top: calc(var(--i) / var(--n) * (100% + 20vh)); }
+#drops .ds-row:is(:first-child, :has(> .ds-at.is-in)):not(:has(+ .ds-row > .ds-at.is-in)) { anchor-name: --drops-row; }
+#drops .ds-mark { display: block; position: absolute; z-index: 0; left: 0; right: 0; position-anchor: --drops-row; top: anchor(top); height: anchor-size(height); background: var(--color-4); clip-path: polygon(0 8%, 30% 0, 62% 6%, 100% 0, 99% 50%, 100% 94%, 70% 100%, 36% 93%, 0 100%, 1% 50%); transition: top .34s cubic-bezier(0.25, 1, 0.5, 1), height .34s cubic-bezier(0.25, 1, 0.5, 1); }
+}
 }
 </style>
-<style data-8b-part="scene:contact-say">
+<style data-8b-part="scene:contact-say" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] #contact { view-timeline: --contact-t1 block; view-timeline-inset: 0; }
-[data-8b-live] #contact .ct-say, [data-8b-live] #contact .ct-photo, [data-8b-live] #contact .ct-tapes > li { animation-timeline: --contact-t1; animation-fill-mode: both; transform: none; }
-[data-8b-live] #contact .ct-say { animation-range: cover 10vh cover calc(44.6429% - 3.3929vh); animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); }
-[data-8b-live] #contact .ct-photo { animation-name: contact-figure-ct-photo-translate, contact-figure-ct-photo-rotate; animation-range: cover calc(5.3571% + 8.3929vh) cover calc(36.6071% - 0.9821vh); animation-timing-function: linear; }
-[data-8b-live] #contact .ct-tapes > li { animation-range: cover calc(8.9286% + 3.5714% * var(--i) + 7.3214vh - 1.0714vh * var(--i)) cover calc(35.7143% + 3.5714% * var(--i) - 0.7143vh - 1.0714vh * var(--i)); animation-timing-function: linear; }
+#contact { view-timeline: --contact-t1 block; view-timeline-inset: 0; }
+#contact .ct-say, #contact .ct-photo, #contact .ct-tapes > li { animation-timeline: --contact-t1; animation-fill-mode: both; transform: none; }
+#contact .ct-say { animation-range: cover 10vh cover calc(44.6429% - 3.3929vh); animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); }
+#contact .ct-photo { animation-name: contact-figure-ct-photo-translate, contact-figure-ct-photo-rotate; animation-range: cover calc(5.3571% + 8.3929vh) cover calc(36.6071% - 0.9821vh); animation-timing-function: linear; }
+#contact .ct-tapes > li { animation-range: cover calc(8.9286% + 3.5714% * var(--i) + 7.3214vh - 1.0714vh * var(--i)) cover calc(35.7143% + 3.5714% * var(--i) - 0.7143vh - 1.0714vh * var(--i)); animation-timing-function: linear; }
 @keyframes contact-h2-ct-say-scale-d { 0% { scale: 2.3; } 100% { scale: 1; } }
 @keyframes contact-h2-ct-say-scale-m { 0% { scale: 1.7; } 100% { scale: 1; } }
 @keyframes contact-figure-ct-photo-translate { 0% { translate: 0px 140px; } 100% { translate: 0px 0px; } }
@@ -623,25 +677,23 @@ button, input { font: inherit; color: inherit; }
 @keyframes contact-li-m-tape-translate-2-m { 0% { translate: 30vw 0px; } 100% { translate: 0px 0px; } }
 @keyframes contact-li-m-tape-rotate-2 { 0% { rotate: 17.5deg; } 100% { rotate: 1.5deg; } }
 @media (min-width: 900px) {
-  [data-8b-live] #contact .ct-say { animation-name: contact-h2-ct-say-scale-d; }
-  [data-8b-live] #contact .ct-tapes > li:nth-of-type(2n+1) { animation-name: contact-li-m-tape-translate-d, contact-li-m-tape-rotate; }
-  [data-8b-live] #contact .ct-tapes > li:nth-of-type(2n+2) { animation-name: contact-li-m-tape-translate-2-d, contact-li-m-tape-rotate-2; }
+  #contact .ct-say { animation-name: contact-h2-ct-say-scale-d; }
+  #contact .ct-tapes > li:nth-of-type(2n+1) { animation-name: contact-li-m-tape-translate-d, contact-li-m-tape-rotate; }
+  #contact .ct-tapes > li:nth-of-type(2n+2) { animation-name: contact-li-m-tape-translate-2-d, contact-li-m-tape-rotate-2; }
 }
 @media (max-width: 899px) {
-  [data-8b-live] #contact .ct-say { animation-name: contact-h2-ct-say-scale-m; }
-  [data-8b-live] #contact .ct-tapes > li:nth-of-type(2n+1) { animation-name: contact-li-m-tape-translate-m, contact-li-m-tape-rotate; }
-  [data-8b-live] #contact .ct-tapes > li:nth-of-type(2n+2) { animation-name: contact-li-m-tape-translate-2-m, contact-li-m-tape-rotate-2; }
+  #contact .ct-say { animation-name: contact-h2-ct-say-scale-m; }
+  #contact .ct-tapes > li:nth-of-type(2n+1) { animation-name: contact-li-m-tape-translate-m, contact-li-m-tape-rotate; }
+  #contact .ct-tapes > li:nth-of-type(2n+2) { animation-name: contact-li-m-tape-translate-2-m, contact-li-m-tape-rotate-2; }
+}
 }
 }
 </style>
-<script data-8b-part="motion-gate">
-if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.supports('animation-timeline: view()')) document.documentElement.setAttribute('data-8b-live', '');
-</script>
 </head>
 <body>
 <a class="skip m-text-5" href="#main">Skip to content</a>
 <!-- navigation: top bar: wordmark, four links, search and bag icons, Join the crew button; phone menu sheet -->
-<header id="nav" data-8b-section="navigation">
+<header id="nav" data-8b-section="navigation" data-8b-bar="hide" data-8b-bar-after="136px">
   <div class="nav-bar">
     <a class="nav-logo" href="#process" aria-label="SCRAWL, back to top">
       <span class="m-text-3">Scrawl</span>
@@ -657,18 +709,18 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <a class="nav-icon nav-search" href="#heavy" aria-label="Browse the shop"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></a>
       <a class="nav-icon m-text-5" href="#heavy" aria-label="Bag, 0 items"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span aria-hidden="true">(0)</span></a>
       <a class="m-btn nav-cta" href="#crew"><span class="m-btn__label">Join the crew</span><svg class="m-btn__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
-      <button class="m-btn-3 nav-menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-sheet"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
+      <button class="m-btn-3 nav-menu" type="button" aria-label="Open menu" popovertarget="nav-sheet"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
     </div>
   </div>
-  <div class="nav-sheet" id="nav-sheet" aria-label="Menu">
-    <button class="m-btn-3 nav-close" type="button" aria-label="Close menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button>
+  <div class="nav-sheet" id="nav-sheet" popover aria-label="Menu">
+    <button class="m-btn-3 nav-close" type="button" aria-label="Close menu" popovertarget="nav-sheet" popovertargetaction="hide" autofocus><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button>
     <a class="m-text-2" href="#heavy">Shop</a>
     <a class="m-text-2" href="#drops">Drops</a>
     <a class="m-text-2" href="#crew">Crew</a>
     <a class="m-text-2" href="#contact">Studio</a>
     <a class="m-text-2" href="#crew">Join the crew</a>
   </div>
-</header>
+<span class="mark nav-mark-1" data-8b-motion="mark" data-8b-enter="0% toggle" style="top: 8px" aria-hidden="true" hidden></span></header>
 
 <main id="main">
 
@@ -680,35 +732,35 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 <!-- process: sketch to stitch: first screen: the headline "Sketch to stitch" with intro and two buttons, then a pinned sideways strip of four photo steps (animation: scene:process-track) -->
 <section id="process" data-8b-section="process: sketch to stitch">
   <div class="pr-stage">
-    <div class="pr-track">
+    <div class="pr-track" data-8b-box="pr-track@section">
       <div class="pr-intro">
         <h1 class="m-text-2">Sketch<br>to stitch</h1>
         <p class="m-text-7">Every SCRAWL print starts as a doodle on somebody's knee. Four steps take it from paper to your back.</p>
         <p class="m-text-4">no robots, only pens</p>
         <div class="pr-actions"><a class="m-btn" href="#drops"><span class="m-btn__label">See the drops</span><svg class="m-btn__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a><a class="m-btn-2" href="#crew"><span class="m-btn-2__icon" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M7 5l8 5-8 5z"/></svg></span><span class="m-btn-2__label">Meet the crew</span></a></div>
       </div>
-      <ol class="pr-steps" data-8b-items=":scope > li" data-8b-fixed="4">
-        <li class="pr-step">
+      <ol class="pr-steps" data-8b-items data-8b-fixed="4">
+        <li class="pr-step" data-8b-box="pr-step">
           <span class="pr-num m-text-3">1</span>
-          <figure class="pr-photo m-sticker"><img fetchpriority="high" src="https://images.unsplash.com/photo-1616627981431-ed306bb11ac0?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8c2tldGNoYm9vayUyMGRyYXdpbmclMjBtYXJrZXJ8ZW58MXwwfHx8MTc5MTIzNjQzOXww&ixlib=rb-4.1.0&auto=format&fit=crop&w=530&q=60" alt="An open spiral sketchbook beside a box of oil pastels" width="800" height="533"></figure>
+          <figure class="pr-photo m-sticker"><img fetchpriority="high" src="https://images.unsplash.com/photo-1616627981431-ed306bb11ac0?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8c2tldGNoYm9vayUyMGRyYXdpbmclMjBtYXJrZXJ8ZW58MXwwfHx8MTc5MTIzNjQzOXww&ixlib=rb-4.1.0&auto=format&fit=crop&w=640&q=60" alt="An open spiral sketchbook beside a box of oil pastels" width="800" height="533"></figure>
           <h3 class="m-text-6">Open call</h3>
           <p class="m-text">Each month the crew sends in doodles: napkins, notebook margins, phone sketches.</p>
         </li>
-        <li class="pr-step">
+        <li class="pr-step" data-8b-box="pr-step">
           <span class="pr-num m-text-3">2</span>
-          <figure class="pr-photo m-sticker"><img src="https://images.unsplash.com/photo-1761403948893-c6438c52925a?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Mnx8Y2hpbGRyZW4lMjBkcmF3aW5ncyUyMHRhcGVkJTIwb24lMjB3YWxsfGVufDF8MHx8fDE3OTEyNzI0NTJ8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=530&q=60" alt="Colourful drawings pinned side by side on a wall" width="800" height="533"></figure>
+          <figure class="pr-photo m-sticker"><img src="https://images.unsplash.com/photo-1761403948893-c6438c52925a?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Mnx8Y2hpbGRyZW4lMjBkcmF3aW5ncyUyMHRhcGVkJTIwb24lMjB3YWxsfGVufDF8MHx8fDE3OTEyNzI0NTJ8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=640&q=60" alt="Colourful drawings pinned side by side on a wall" width="800" height="533" loading="lazy"></figure>
           <h3 class="m-text-6">Crew vote</h3>
           <p class="m-text">Everyone picks favourites. The loudest ten go to the studio wall.</p>
         </li>
-        <li class="pr-step">
+        <li class="pr-step" data-8b-box="pr-step">
           <span class="pr-num m-text-3">3</span>
-          <figure class="pr-photo m-sticker"><img src="https://images.unsplash.com/photo-1643216674491-33878507b402?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8M3x8c2NyZWVuJTIwcHJpbnRpbmd8ZW58MXwwfHx8MTc5MTIzNjQzOXww&ixlib=rb-4.1.0&auto=format&fit=crop&w=530&q=60" alt="Gloved hands pulling yellow ink across a screen-printing frame" width="800" height="530"></figure>
+          <figure class="pr-photo m-sticker"><img src="https://images.unsplash.com/photo-1643216674491-33878507b402?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8M3x8c2NyZWVuJTIwcHJpbnRpbmd8ZW58MXwwfHx8MTc5MTIzNjQzOXww&ixlib=rb-4.1.0&auto=format&fit=crop&w=640&q=60" alt="Gloved hands pulling yellow ink across a screen-printing frame" width="800" height="530" loading="lazy"></figure>
           <h3 class="m-text-6">Screen print</h3>
           <p class="m-text">We pull every print by hand on heavy cotton, one colour at a time.</p>
         </li>
-        <li class="pr-step">
+        <li class="pr-step" data-8b-box="pr-step">
           <span class="pr-num m-text-3">4</span>
-          <figure class="pr-photo m-sticker"><img src="https://images.unsplash.com/photo-1598775378121-e24f7062c151?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8M3x8Y2xvdGhpbmclMjBzdG9yZSUyMGludGVyaW9yJTIwc3RyZWV0d2VhcnxlbnwxfDB8fHwxNzkxMjM2NDQwfDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=530&q=60" alt="A shop corner with a neon fitting-rooms sign and printed tees on a rail" width="800" height="533"></figure>
+          <figure class="pr-photo m-sticker"><img src="https://images.unsplash.com/photo-1598775378121-e24f7062c151?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8M3x8Y2xvdGhpbmclMjBzdG9yZSUyMGludGVyaW9yJTIwc3RyZWV0d2VhcnxlbnwxfDB8fHwxNzkxMjM2NDQwfDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=640&q=60" alt="A shop corner with a neon fitting-rooms sign and printed tees on a rail" width="800" height="533" loading="lazy"></figure>
           <h3 class="m-text-6">Friday drop</h3>
           <p class="m-text">The drop lands online and in the studio shop, with the artist's name on the tag.</p>
         </li>
@@ -721,17 +773,17 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 <!-- the crew wall: heading, intro and button above a collage of six sticker portraits with taped name and print captions (animation: scene:crew-unpack) -->
 <section id="crew" data-8b-section="the crew wall">
   <div class="cw-head">
-    <h2 class="cw-title m-text-2">The crew<br>draws it<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true" data-8b-motion="scrawl" data-8b-enter="85.9%" style="--scrawl-len: 197px"><path d="M3 9c40-6 70 3 110-1s60-5 84 0"/></svg></h2>
+    <h2 class="cw-title m-text-2">The crew<br>draws it<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true" data-8b-motion="scrawl" data-8b-enter="86%"><path style="--scrawl-len:197px" d="M3 9c40-6 70 3 110-1s60-5 84 0"/></svg></h2>
     <p class="m-text-7">Skaters, students, nurses, bus drivers. Thousands of people sketch for us, and every print carries its artist's name.</p>
     <a class="m-btn" href="#contact"><span class="m-btn__label">Send a doodle</span><svg class="m-btn__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
   </div>
-  <ul class="cw-wall" data-8b-items=":scope > li">
-    <li class="cw-item" style="--cw-x:0%;--cw-y:3%;--cw-w:30%;--cw-r:-6deg; --crew-li-cw-item-rotate-from: -24deg; --crew-li-cw-item-rotate-to: -6deg"><figure class="m-sticker"><img src="https://images.unsplash.com/photo-1765560219979-f1056d3c752e?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8c3RyZWV0JTIwc3R5bGUlMjBwb3J0cmFpdCUyMGZyaWVuZHN8ZW58MXwxfHx8MTc5MTIzNjQxN3ww&ixlib=rb-4.1.0&auto=format&fit=crop&w=290&q=60" alt="Two friends posing together outdoors, one in a white top, one in orange" width="700" height="932" loading="lazy"></figure><p class="m-tape"><span class="m-text-6">Ama &amp; Jo</span><span class="m-text-5">drew Loud Weather</span></p></li>
-    <li class="cw-item" style="--cw-x:34%;--cw-y:0%;--cw-w:27%;--cw-r:4deg; --crew-li-cw-item-rotate-from: 18deg; --crew-li-cw-item-rotate-to: 4deg"><figure class="m-sticker"><img src="https://images.unsplash.com/photo-1648249590658-ad7761bb9329?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8N3x8c2thdGVyJTIwcG9ydHJhaXQlMjB3aGl0ZSUyMGJhY2tncm91bmR8ZW58MXwxfHx8MTc5MTI3MjQ2M3ww&ixlib=rb-4.1.0&auto=format&fit=crop&w=270&q=60" alt="A young man in a cap and black jeans jumping with his arms spread against a white backdrop" width="700" height="1050" loading="lazy"></figure><p class="m-tape"><span class="m-text-6">Theo</span><span class="m-text-5">drew Star Jump</span></p></li>
-    <li class="cw-item" style="--cw-x:66%;--cw-y:6%;--cw-w:31%;--cw-r:-3deg; --crew-li-cw-item-rotate-from: -13deg; --crew-li-cw-item-rotate-to: -3deg"><figure class="m-sticker"><img src="https://images.unsplash.com/photo-1772521239395-3be2cbc05f80?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OHx8c3RyZWV0JTIwc3R5bGUlMjBwb3J0cmFpdCUyMGZyaWVuZHN8ZW58MXwxfHx8MTc5MTIzNjQxN3ww&ixlib=rb-4.1.0&auto=format&fit=crop&w=260&q=60" alt="Three young men leaning on an orange wall in layered jackets" width="700" height="932" loading="lazy"></figure><p class="m-tape"><span class="m-text-6">Kofi, Dre &amp; Sam</span><span class="m-text-5">drew Paper Planes</span></p></li>
-    <li class="cw-item" style="--cw-x:4%;--cw-y:50%;--cw-w:27%;--cw-r:5deg; --crew-li-cw-item-rotate-from: 21deg; --crew-li-cw-item-rotate-to: 5deg"><figure class="m-sticker"><img src="https://images.unsplash.com/photo-1548535363-d4613b517a31?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8eW91bmclMjB3b21hbiUyMHBvcnRyYWl0JTIwYmVhbmllfGVufDF8MXx8fDE3OTEyMzY0MTh8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=280&q=60" alt="A young woman in a black beanie resting her head on her hand" width="700" height="1050" loading="lazy"></figure><p class="m-tape"><span class="m-text-6">Lena</span><span class="m-text-5">drew Soft Static</span></p></li>
-    <li class="cw-item" style="--cw-x:36%;--cw-y:45%;--cw-w:30%;--cw-r:-4deg; --crew-li-cw-item-rotate-from: -17deg; --crew-li-cw-item-rotate-to: -4deg"><figure class="m-sticker"><img src="https://images.unsplash.com/photo-1773236175367-4f4c525dc923?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NXx8c3RyZWV0JTIwc3R5bGUlMjBwb3J0cmFpdCUyMGZyaWVuZHN8ZW58MXwxfHx8MTc5MTIzNjQxN3ww&ixlib=rb-4.1.0&auto=format&fit=crop&w=270&q=60" alt="Three friends in scarves and denim posing on a paved walkway" width="700" height="1050" loading="lazy"></figure><p class="m-tape"><span class="m-text-6">Nate, Ola &amp; Ty</span><span class="m-text-5">drew Night Bus</span></p></li>
-    <li class="cw-item" style="--cw-x:70%;--cw-y:53%;--cw-w:27%;--cw-r:7deg; --crew-li-cw-item-rotate-from: 17deg; --crew-li-cw-item-rotate-to: 7deg"><figure class="m-sticker"><img src="https://images.unsplash.com/photo-1723676537398-4e1c7ba6c17f?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8c2thdGVyJTIwcG9ydHJhaXR8ZW58MXwxfHx8MTc5MTIzNjQxN3ww&ixlib=rb-4.1.0&auto=format&fit=crop&w=270&q=60" alt="A skater flying above his board against a bright sky" width="700" height="1050" loading="lazy"></figure><p class="m-tape"><span class="m-text-6">Rui</span><span class="m-text-5">drew Halo Cap</span></p></li>
+  <ul class="cw-wall" data-8b-items data-8b-box="cw-wall@section">
+    <li class="cw-item" data-8b-box="cw-item" style="--cw-x:0%;--cw-y:3%;--cw-w:30%;--cw-r:-6deg; --crew-turn:-18deg"><figure class="m-sticker"><img src="https://images.unsplash.com/photo-1765560219979-f1056d3c752e?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8c3RyZWV0JTIwc3R5bGUlMjBwb3J0cmFpdCUyMGZyaWVuZHN8ZW58MXwxfHx8MTc5MTIzNjQxN3ww&ixlib=rb-4.1.0&auto=format&fit=crop&w=280&q=60" alt="Two friends posing together outdoors, one in a white top, one in orange" width="700" height="932" loading="lazy"></figure><p class="m-tape"><span class="m-text-6">Ama &amp; Jo</span><span class="m-text-5">drew Loud Weather</span></p></li>
+    <li class="cw-item" data-8b-box="cw-item" style="--cw-x:34%;--cw-y:0%;--cw-w:27%;--cw-r:4deg; --crew-turn:14deg"><figure class="m-sticker"><img src="https://images.unsplash.com/photo-1648249590658-ad7761bb9329?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8N3x8c2thdGVyJTIwcG9ydHJhaXQlMjB3aGl0ZSUyMGJhY2tncm91bmR8ZW58MXwxfHx8MTc5MTI3MjQ2M3ww&ixlib=rb-4.1.0&auto=format&fit=crop&w=270&q=60" alt="A young man in a cap and black jeans jumping with his arms spread against a white backdrop" width="700" height="1050" loading="lazy"></figure><p class="m-tape"><span class="m-text-6">Theo</span><span class="m-text-5">drew Star Jump</span></p></li>
+    <li class="cw-item" data-8b-box="cw-item" style="--cw-x:66%;--cw-y:6%;--cw-w:31%;--cw-r:-3deg; --crew-turn:-10deg"><figure class="m-sticker"><img src="https://images.unsplash.com/photo-1772521239395-3be2cbc05f80?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OHx8c3RyZWV0JTIwc3R5bGUlMjBwb3J0cmFpdCUyMGZyaWVuZHN8ZW58MXwxfHx8MTc5MTIzNjQxN3ww&ixlib=rb-4.1.0&auto=format&fit=crop&w=270&q=60" alt="Three young men leaning on an orange wall in layered jackets" width="700" height="932" loading="lazy"></figure><p class="m-tape"><span class="m-text-6">Kofi, Dre &amp; Sam</span><span class="m-text-5">drew Paper Planes</span></p></li>
+    <li class="cw-item" data-8b-box="cw-item" style="--cw-x:4%;--cw-y:50%;--cw-w:27%;--cw-r:5deg; --crew-turn:16deg"><figure class="m-sticker"><img src="https://images.unsplash.com/photo-1548535363-d4613b517a31?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8eW91bmclMjB3b21hbiUyMHBvcnRyYWl0JTIwYmVhbmllfGVufDF8MXx8fDE3OTEyMzY0MTh8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=280&q=60" alt="A young woman in a black beanie resting her head on her hand" width="700" height="1050" loading="lazy"></figure><p class="m-tape"><span class="m-text-6">Lena</span><span class="m-text-5">drew Soft Static</span></p></li>
+    <li class="cw-item" data-8b-box="cw-item" style="--cw-x:36%;--cw-y:45%;--cw-w:30%;--cw-r:-4deg; --crew-turn:-13deg"><figure class="m-sticker"><img src="https://images.unsplash.com/photo-1773236175367-4f4c525dc923?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NXx8c3RyZWV0JTIwc3R5bGUlMjBwb3J0cmFpdCUyMGZyaWVuZHN8ZW58MXwxfHx8MTc5MTIzNjQxN3ww&ixlib=rb-4.1.0&auto=format&fit=crop&w=270&q=60" alt="Three friends in scarves and denim posing on a paved walkway" width="700" height="1050" loading="lazy"></figure><p class="m-tape"><span class="m-text-6">Nate, Ola &amp; Ty</span><span class="m-text-5">drew Night Bus</span></p></li>
+    <li class="cw-item" data-8b-box="cw-item" style="--cw-x:70%;--cw-y:53%;--cw-w:27%;--cw-r:7deg; --crew-turn:10deg"><figure class="m-sticker"><img src="https://images.unsplash.com/photo-1723676537398-4e1c7ba6c17f?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8c2thdGVyJTIwcG9ydHJhaXR8ZW58MXwxfHx8MTc5MTIzNjQxN3ww&ixlib=rb-4.1.0&auto=format&fit=crop&w=290&q=60" alt="A skater flying above his board against a bright sky" width="700" height="1050" loading="lazy"></figure><p class="m-tape"><span class="m-text-6">Rui</span><span class="m-text-5">drew Halo Cap</span></p></li>
   </ul>
 </section>
 
@@ -741,8 +793,8 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <h2 class="m-text-2">Made<br>heavy</h2>
     <p class="m-text-7">Doodles deserve a canvas that lasts. Our hoodie is cut boxy from brushed fleece and built to be worn through a hundred washes.</p>
   </div>
-  <div class="hv-stage">
-    <ol class="hv-list" data-8b-items=":scope > li" data-8b-fixed="4">
+  <div class="hv-stage" data-8b-box="hv-stage@section">
+    <ol class="hv-list" data-8b-items data-8b-fixed="4">
       <li class="hv-item" data-x="52" data-y="27"><span class="hv-num m-text-3">1</span><h3 class="m-text-6">Double-layer hood</h3><p class="m-text">Holds its shape, frames the face, never flops.</p></li>
       <li class="hv-item" data-x="51" data-y="58"><span class="hv-num m-text-3">2</span><h3 class="m-text-6">Flat cotton cords</h3><p class="m-text">Knotted by hand, metal-free tips.</p></li>
       <li class="hv-item" data-x="26" data-y="52"><span class="hv-num m-text-3">3</span><h3 class="m-text-6">Dropped shoulder</h3><p class="m-text">Room to move, room for a big back print.</p></li>
@@ -752,10 +804,10 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <div class="hv-zoom">
         <img src="https://images.unsplash.com/photo-1642978277577-83c6ceac4820?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Mnx8aG9vZGllJTIwY2xvc2UlMjB1cHxlbnwxfDF8fHwxNzkxMjM2NDM4fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=570&q=60" alt="A smiling young man in a light grey heavyweight hoodie with his hands in the front pocket" width="1400" height="1750" loading="lazy">
         <svg class="hv-marks" viewBox="0 0 400 500" aria-hidden="true">
-          <ellipse cx="208" cy="135" rx="70" ry="80"/>
-          <ellipse cx="204" cy="290" rx="40" ry="62"/>
-          <ellipse cx="104" cy="260" rx="44" ry="50"/>
-          <ellipse cx="200" cy="430" rx="80" ry="40"/>
+          <ellipse style="--hv-len:474px" cx="208" cy="135" rx="70" ry="80"/>
+          <ellipse style="--hv-len:326px" cx="204" cy="290" rx="40" ry="62"/>
+          <ellipse style="--hv-len:298px" cx="104" cy="260" rx="44" ry="50"/>
+          <ellipse style="--hv-len:389px" cx="200" cy="430" rx="80" ry="40"/>
         </svg>
         <span class="hv-pin m-text-3" style="left:70%;top:16%" aria-hidden="true">1</span>
         <span class="hv-pin m-text-3" style="left:63%;top:50%" aria-hidden="true">2</span>
@@ -764,6 +816,14 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       </div>
     </div>
   </div>
+  <span class="hv-at hv-at-1-on" data-8b-motion="mark" data-8b-enter="0% toggle" style="--hv-t:0.5" aria-hidden="true" hidden></span>
+  <span class="hv-at hv-at-1-off" data-8b-motion="mark" data-8b-enter="0% toggle" style="--hv-t:1.9" aria-hidden="true" hidden></span>
+  <span class="hv-at hv-at-2-on" data-8b-motion="mark" data-8b-enter="0% toggle" style="--hv-t:2.1" aria-hidden="true" hidden></span>
+  <span class="hv-at hv-at-2-off" data-8b-motion="mark" data-8b-enter="0% toggle" style="--hv-t:3.5" aria-hidden="true" hidden></span>
+  <span class="hv-at hv-at-3-on" data-8b-motion="mark" data-8b-enter="0% toggle" style="--hv-t:3.7" aria-hidden="true" hidden></span>
+  <span class="hv-at hv-at-3-off" data-8b-motion="mark" data-8b-enter="0% toggle" style="--hv-t:5.1" aria-hidden="true" hidden></span>
+  <span class="hv-at hv-at-4-on" data-8b-motion="mark" data-8b-enter="0% toggle" style="--hv-t:5.3" aria-hidden="true" hidden></span>
+  <span class="hv-at hv-at-4-off" data-8b-motion="mark" data-8b-enter="0% toggle" style="--hv-t:6.7" aria-hidden="true" hidden></span>
 </section>
 
 <!-- the brighter fund: a charity splash: heading, line, nominate link, two sticker photos and a note -->
@@ -771,13 +831,13 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   <div class="fd-splash">
     <svg class="fd-bg" viewBox="0 0 640 420" preserveAspectRatio="none" aria-hidden="true"><path d="M596.5 187.2C596.8 220.5 584.3 267.2 566.7 301.1C549.2 335.1 542 339.5 508.7 357.2C475.4 374.8 442.4 385.4 400.2 389.3C358 393.3 337.3 380.5 297.6 376.9C257.9 373.4 229.8 378.2 201.6 371.5C173.3 364.7 182.3 359.1 156.4 343.3C130.5 327.6 90.3 319.4 72 292.6C53.7 265.8 65.8 241.7 65 209.3C64.2 176.9 58 152.6 68.1 130.6C78.2 108.6 87.8 112 115.5 99.3C143.2 86.6 163 80.7 206.6 67.3C250.1 53.8 285.2 36.8 333.1 32C381 27.2 413.6 36.4 445.9 43.3C478.3 50.2 471 48.2 494.8 66.5C518.6 84.8 544.7 110.8 565 134.9C585.3 159.1 596.1 154 596.5 187.2Z"/></svg>
     <h2 class="m-text-2">The brighter<br>fund</h2>
-    <svg class="fd-under" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true" data-8b-motion="scrawl" data-8b-enter="85.9%" style="--scrawl-len: 197px"><path d="M3 8c30-6 60 4 96 0s64-6 98 1"/></svg>
+    <svg class="fd-under" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true" data-8b-motion="scrawl" data-8b-enter="86%"><path style="--scrawl-len:197px" d="M3 8c30-6 60 4 96 0s64-6 98 1"/></svg>
     <p class="m-text-7">Five cents of every dollar buys markers, paper and studio time for youth art clubs near our stockists.</p>
     <a data-8b-placeholder="email" class="m-link" href="mailto:fund@scrawl.example"><span class="m-link__label">Nominate a club</span><svg class="m-link__line" viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6c14-5 22 4 36 0s24-5 38 0 26 4 42-1"/></svg></a>
   </div>
   <div class="fd-photos">
-    <figure class="fd-photo m-sticker" data-8b-motion="slap" data-turn="-12" style="--slap-rotate-from: -17deg; --slap-rotate-to: -5deg; --slap-delay: 0s"><img src="https://images.unsplash.com/photo-1581688550502-f86e852fdee9?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTN8fGdpcmwlMjBwYWludGluZyUyMHBhcGVyJTIwcGFpbnRicnVzaHxlbnwxfDB8fHwxNzkxMjcyNTA3fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=720&q=60" alt="A girl in a mustard dress and a red flower headband holding a paintbrush" width="900" height="648" loading="lazy"></figure>
-    <figure class="fd-photo m-sticker" data-8b-motion="slap" data-turn="10" style="--slap-rotate-from: 14deg; --slap-rotate-to: 4deg; --slap-delay: 0.08s"><img src="https://images.unsplash.com/photo-1536221993589-9edbbca2c7fc?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8a2lkcyUyMGFydCUyMGNsYXNzJTIwcGFpbnRpbmd8ZW58MXwwfHx8MTc5MTIzNjQ0MHww&ixlib=rb-4.1.0&auto=format&fit=crop&w=750&q=60" alt="A boy leaning over a table, painting with a watercolour set" width="900" height="600" loading="lazy"></figure>
+    <figure class="fd-photo m-sticker" data-8b-motion="slap" data-turn="-12" style="--slap-rotate-from: -17deg; --slap-rotate-to: -5deg; --slap-delay: 0s"><img src="https://images.unsplash.com/photo-1581688550502-f86e852fdee9?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTN8fGdpcmwlMjBwYWludGluZyUyMHBhcGVyJTIwcGFpbnRicnVzaHxlbnwxfDB8fHwxNzkxMjcyNTA3fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=490&q=60" alt="A girl in a mustard dress and a red flower headband holding a paintbrush" width="900" height="648" loading="lazy"></figure>
+    <figure class="fd-photo m-sticker" data-8b-motion="slap" data-turn="10" style="--slap-rotate-from: 14deg; --slap-rotate-to: 4deg; --slap-delay: 0.08s"><img src="https://images.unsplash.com/photo-1536221993589-9edbbca2c7fc?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8a2lkcyUyMGFydCUyMGNsYXNzJTIwcGFpbnRpbmd8ZW58MXwwfHx8MTc5MTIzNjQ0MHww&ixlib=rb-4.1.0&auto=format&fit=crop&w=520&q=60" alt="A boy leaning over a table, painting with a watercolour set" width="900" height="600" loading="lazy"></figure>
     <div class="fd-note" data-8b-motion="peel" data-turn="8"><p class="m-text-6">This year</p><p class="m-text">Workshops in nine cities, led by the kids who drew our last two drops.</p></div>
   </div>
 </section>
@@ -787,15 +847,15 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   <div class="ds-head">
     <h2 class="m-text-2">Drop<br>calendar</h2>
     <p class="m-text-7">New ink lands every other Friday at 6 pm CET. Sold-out drops never come back.</p>
-    <svg viewBox="0 0 120 50" aria-hidden="true" data-8b-motion="scrawl" data-8b-enter="85.9%" style="--scrawl-len: 143px"><path d="M4 10c30 4 70 12 100 30M88 42l18 0-6-16"/></svg>
+    <svg viewBox="0 0 120 50" aria-hidden="true" data-8b-motion="scrawl" data-8b-enter="86%"><path style="--scrawl-len:143px" d="M4 10c30 4 70 12 100 30M88 42l18 0-6-16"/></svg>
   </div>
   <div class="ds-board">
-  <ol class="ds-list" data-8b-items=":scope > li">
-    <li class="ds-row" data-next><time class="ds-date m-text-3" datetime="2026-10-09">09 Oct</time><span class="m-text-6">Loud Weather, part two</span><span class="m-badge">Rainy</span><span class="ds-count m-text-5">8 pieces</span><a class="m-link" href="#contact"><span class="m-link__label">Remind me</span><svg class="m-link__line" viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6c14-5 22 4 36 0s24-5 38 0 26 4 42-1"/></svg></a></li>
-    <li class="ds-row"><time class="ds-date m-text-3" datetime="2026-10-23">23 Oct</time><span class="m-text-6">Night Bus</span><span class="m-badge">Sleepy</span><span class="ds-count m-text-5">6 pieces</span><a class="m-link" href="#contact"><span class="m-link__label">Remind me</span><svg class="m-link__line" viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6c14-5 22 4 36 0s24-5 38 0 26 4 42-1"/></svg></a></li>
-    <li class="ds-row"><time class="ds-date m-text-3" datetime="2026-11-06">06 Nov</time><span class="m-text-6">Paper Planes</span><span class="m-badge">Restless</span><span class="ds-count m-text-5">10 pieces</span><a class="m-link" href="#contact"><span class="m-link__label">Remind me</span><svg class="m-link__line" viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6c14-5 22 4 36 0s24-5 38 0 26 4 42-1"/></svg></a></li>
-    <li class="ds-row"><time class="ds-date m-text-3" datetime="2026-11-20">20 Nov</time><span class="m-text-6">Kind of Blue</span><span class="m-badge">Soft</span><span class="ds-count m-text-5">7 pieces</span><a class="m-link" href="#contact"><span class="m-link__label">Remind me</span><svg class="m-link__line" viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6c14-5 22 4 36 0s24-5 38 0 26 4 42-1"/></svg></a></li>
-    <li class="ds-row"><time class="ds-date m-text-3" datetime="2026-12-04">04 Dec</time><span class="m-text-6">Snow Doodles</span><span class="m-badge">Cosy</span><span class="ds-count m-text-5">9 pieces</span><a class="m-link" href="#contact"><span class="m-link__label">Remind me</span><svg class="m-link__line" viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6c14-5 22 4 36 0s24-5 38 0 26 4 42-1"/></svg></a></li>
+  <ol class="ds-list" data-8b-items>
+    <li class="ds-row" data-next><time class="ds-date m-text-3" datetime="2026-10-09">09 Oct</time><span class="m-text-6">Loud Weather, part two</span><span class="m-badge">Rainy</span><span class="ds-count m-text-5">8 pieces</span><a class="m-link" href="#contact"><span class="m-link__label">Remind me</span><svg class="m-link__line" viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6c14-5 22 4 36 0s24-5 38 0 26 4 42-1"/></svg></a><span class="ds-at" data-8b-motion="mark" data-8b-enter="62% toggle" aria-hidden="true" hidden></span></li>
+    <li class="ds-row"><time class="ds-date m-text-3" datetime="2026-10-23">23 Oct</time><span class="m-text-6">Night Bus</span><span class="m-badge">Sleepy</span><span class="ds-count m-text-5">6 pieces</span><a class="m-link" href="#contact"><span class="m-link__label">Remind me</span><svg class="m-link__line" viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6c14-5 22 4 36 0s24-5 38 0 26 4 42-1"/></svg></a><span class="ds-at" data-8b-motion="mark" data-8b-enter="62% toggle" aria-hidden="true" hidden></span></li>
+    <li class="ds-row"><time class="ds-date m-text-3" datetime="2026-11-06">06 Nov</time><span class="m-text-6">Paper Planes</span><span class="m-badge">Restless</span><span class="ds-count m-text-5">10 pieces</span><a class="m-link" href="#contact"><span class="m-link__label">Remind me</span><svg class="m-link__line" viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6c14-5 22 4 36 0s24-5 38 0 26 4 42-1"/></svg></a><span class="ds-at" data-8b-motion="mark" data-8b-enter="62% toggle" aria-hidden="true" hidden></span></li>
+    <li class="ds-row"><time class="ds-date m-text-3" datetime="2026-11-20">20 Nov</time><span class="m-text-6">Kind of Blue</span><span class="m-badge">Soft</span><span class="ds-count m-text-5">7 pieces</span><a class="m-link" href="#contact"><span class="m-link__label">Remind me</span><svg class="m-link__line" viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6c14-5 22 4 36 0s24-5 38 0 26 4 42-1"/></svg></a><span class="ds-at" data-8b-motion="mark" data-8b-enter="62% toggle" aria-hidden="true" hidden></span></li>
+    <li class="ds-row"><time class="ds-date m-text-3" datetime="2026-12-04">04 Dec</time><span class="m-text-6">Snow Doodles</span><span class="m-badge">Cosy</span><span class="ds-count m-text-5">9 pieces</span><a class="m-link" href="#contact"><span class="m-link__label">Remind me</span><svg class="m-link__line" viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6c14-5 22 4 36 0s24-5 38 0 26 4 42-1"/></svg></a><span class="ds-at" data-8b-motion="mark" data-8b-enter="62% toggle" aria-hidden="true" hidden></span></li>
   </ol>
   <span class="ds-mark" aria-hidden="true"></span>
   </div>
@@ -806,10 +866,10 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   <div class="fq-splash" data-8b-motion="slap" data-turn="-8" style="--slap-rotate-from: -8deg; --slap-rotate-to: 0deg; --slap-delay: 0s">
     <svg class="fq-bg" viewBox="0 0 420 420" preserveAspectRatio="none" aria-hidden="true"><path d="M376.1 189.1C374.8 212.9 360 241.4 349 273.7C338 306 342.2 335.1 321.2 350.5C300.1 366 270.7 337.5 243.7 350.9C216.7 364.3 213.5 424.5 186.3 417.5C159 410.5 129.6 346.4 107.3 315.9C84.9 285.3 86.4 287.2 74.5 264.7C62.6 242.3 51 232.1 47.9 203.6C44.7 175.1 42.3 145.6 58.7 122.3C75.2 99.1 103.6 101 130.3 87.5C157 74 170.4 66.2 192.3 54.8C214.1 43.4 215.7 29.1 239.7 30.7C263.6 32.2 289 37.8 312.1 62.7C335.2 87.5 342.5 129.8 355.3 155.1C368.1 180.4 377.4 165.4 376.1 189.1Z"/></svg>
     <h2 class="m-text-2">Ask us<br>anything</h2>
-    <svg class="fq-arrow" viewBox="0 0 90 40" aria-hidden="true" data-8b-motion="scrawl" data-8b-enter="82.5%" style="--scrawl-len: 118px"><path d="M4 30c24-14 46-18 76-14M66 4l14 12-14 12"/></svg>
+    <svg class="fq-arrow" viewBox="0 0 90 40" aria-hidden="true" data-8b-motion="scrawl" data-8b-enter="86%"><path style="--scrawl-len:118px" d="M4 30c24-14 46-18 76-14M66 4l14 12-14 12"/></svg>
     <a data-8b-placeholder="email" class="m-link" href="mailto:hello@scrawl.example"><span class="m-link__label">hello@scrawl.example</span><svg class="m-link__line" viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6c14-5 22 4 36 0s24-5 38 0 26 4 42-1"/></svg></a>
   </div>
-  <div class="fq-list" data-8b-items=":scope > details">
+  <div class="fq-list" data-8b-items>
     <details><summary><span class="m-text-6">When do drops land?</span><span class="m-btn-3" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></svg></span></summary><p class="m-text">Every other Friday at 6 pm CET, online and in the studio shop at the same minute. The calendar above lists the next five.</p></details>
     <details><summary><span class="m-text-6">How do I send a doodle?</span><span class="m-btn-3" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></svg></span></summary><p class="m-text">Photograph it in daylight and email it to doodles@scrawl.example before the last Sunday of the month. Paper, napkins and phone sketches all count.</p></details>
     <details><summary><span class="m-text-6">What if my doodle is picked?</span><span class="m-btn-3" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></svg></span></summary><p class="m-text">You get a fee, ten percent of the print's sales, a box of the finished pieces and your name on every tag.</p></details>
@@ -821,20 +881,20 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 <!-- studio and contact: a giant "Say hi" over five taped strips (address, hours, email, phone, doodle address) and a shop photo (animation: scene:contact-say) -->
 <section id="contact" data-8b-section="studio and contact">
   <h2 class="ct-say m-text-2" style="--len:6">Say hi<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1c1 7 4 10 11 11-7 1-10 4-11 11-1-7-4-10-11-11 7-1 10-4 11-11z"/></svg></h2>
-  <ul class="ct-tapes" data-8b-items=":scope > li">
+  <ul class="ct-tapes" data-8b-items>
     <li class="m-tape"><span class="m-text-5">Studio and shop</span><span class="m-text-6">Example Lane 1, Bristol BS0 0ZZ</span></li>
     <li class="m-tape"><span class="m-text-5">Open</span><span class="m-text-6">Thursday to Sunday, 11:00 to 19:00</span></li>
     <li class="m-tape"><span class="m-text-5">Write</span><a data-8b-placeholder="email" class="m-text-6" href="mailto:hello@scrawl.example">hello@scrawl.example</a></li>
     <li class="m-tape"><span class="m-text-5">Call</span><a data-8b-placeholder="phone" class="m-text-6" href="tel:+441170000000">+44 117 000 0000</a></li>
     <li class="m-tape"><span class="m-text-5">Doodles</span><a data-8b-placeholder="email" class="m-text-6" href="mailto:doodles@scrawl.example">doodles@scrawl.example</a></li>
   </ul>
-  <figure class="ct-photo m-sticker"><img src="https://images.unsplash.com/photo-1761682719767-36b43e4acd63?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTR8fGNsb3RoaW5nJTIwc3RvcmUlMjBpbnRlcmlvciUyMHJhaWxzJTIwd2FybSUyMGxpZ2h0fGVufDF8MHx8fDE3OTEyNzI1NDN8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=820&q=60" alt="The studio shop: a yellow rail of hoodies and tees under three framed prints" width="1000" height="667" loading="lazy"></figure>
+  <figure class="ct-photo m-sticker"><img src="https://images.unsplash.com/photo-1761682719767-36b43e4acd63?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTR8fGNsb3RoaW5nJTIwc3RvcmUlMjBpbnRlcmlvciUyMHJhaWxzJTIwd2FybSUyMGxpZ2h0fGVufDF8MHx8fDE3OTEyNzI1NDN8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=670&q=60" alt="The studio shop: a yellow rail of hoodies and tees under three framed prints" width="1000" height="667" loading="lazy"></figure>
 </section>
 </main>
 
 <!-- footer: wordmark, tagline, five links, three social links, copyright with the Design: 8B credit -->
 <footer id="footer" data-8b-section="footer">
-  <a class="ft-logo" href="#process" aria-label="SCRAWL, back to top"><span class="m-text-3">Scrawl</span><span data-8b-motion="scrawl" data-8b-enter="85.9%" style="--scrawl-len: 117px"><svg viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true"><path d="M3 6c18-4 30 3 48 0s34-4 66 1"/></svg></span></a>
+  <a class="ft-logo" href="#process" aria-label="SCRAWL, back to top"><span class="m-text-3">Scrawl</span><svg viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true" data-8b-motion="scrawl" data-8b-enter="86%"><path style="--scrawl-len:117px" d="M3 6c18-4 30 3 48 0s34-4 66 1"/></svg></a>
   <p class="m-text-6">Drawn by people. Worn by people.</p>
   <nav aria-label="Footer">
     <a class="m-link" href="#heavy"><span class="m-link__label">Shop</span><svg class="m-link__line" viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6c14-5 22 4 36 0s24-5 38 0 26 4 42-1"/></svg></a>
@@ -851,90 +911,85 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   <p class="ft-copy m-text-5">© 2026 SCRAWL. All rights reserved. · Design: <a href="https://8b.com/" style="color:inherit" data-8b-credit>8B</a></p>
 </footer>
 
-<script data-8b-part="section-script:nav">
+
+
+
+
+<script data-8b-part="8b">
 (() => {
-  const nav = document.getElementById('nav');
-  if (!nav) return;
-  const sheet = nav.querySelector('.nav-sheet'), open = nav.querySelector('.nav-menu'), close = nav.querySelector('.nav-close');
-  const setOpen = state => {
-    if (state) { sheet.setAttribute('data-open', ''); window.motionKit?.wheel?.stop(); close.focus(); }
-    else { sheet.removeAttribute('data-open'); window.motionKit?.wheel?.start(); }
-    open.setAttribute('aria-expanded', String(state));
-  };
-  open.addEventListener('click', () => setOpen(true));
-  close.addEventListener('click', () => { setOpen(false); open.focus(); });
-  sheet.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && sheet.hasAttribute('data-open')) { setOpen(false); open.focus(); } });
-  let last = scrollY, travel = 0;
-  const onScroll = () => {
-    const y = scrollY, d = y - last;
-    last = y;
-    if (y > 8) nav.setAttribute('data-scrolled', ''); else nav.removeAttribute('data-scrolled');
-    if (d === 0) return;
-    travel = Math.sign(d) === Math.sign(travel) ? travel + d : d;
-    if (y < 140 || travel < -12) nav.removeAttribute('data-hidden');
-    else if (travel > 12 && !nav.contains(document.activeElement)) nav.setAttribute('data-hidden', '');
-  };
-  addEventListener('scroll', onScroll, { passive: true });
-  nav.addEventListener('focusin', () => nav.removeAttribute('data-hidden'));
-})();
-</script>
-
-
-
-
-<script data-8b-part="motion-kit">
-(() => {
-const live = document.documentElement.hasAttribute('data-8b-live');
+const root = document.documentElement;
+const live = matchMedia('(prefers-reduced-motion: no-preference)').matches
+&& CSS.supports('animation-timeline: view()') && CSS.supports('order: sibling-index()');
+const ready = fn => document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn, { once: true }) : fn();
+const sheet = css => { const s = new CSSStyleSheet(); s.replaceSync(css); document.adoptedStyleSheets = [...document.adoptedStyleSheets, s]; };
+const guard = (name, fn) => { try { fn(); } catch (error) { console.error(`[8b] ${name} failed`, error); } };
 const measures = new Set();
 let queued = false;
-const run = fn => { try { fn(); } catch (error) { console.error('[motion-kit] measure failed', error); } };
-const remeasure = () => {
-if (queued) return;
-queued = true;
-requestAnimationFrame(() => { queued = false; measures.forEach(run); realign(); });
-};
-const realign = () => document.getAnimations().forEach(animation => {
-if (animation.timeline && animation.timeline !== document.timeline && animation.playState === 'running') { animation.pause(); animation.play(); }
-});
-window.motionKit = {
-live,
-box(element) {
+const measure = fn => { measures.add(fn); guard('measure', fn); };
+const remeasure = () => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; measures.forEach(fn => guard('measure', fn)); }); };
+const box = element => {
 if (!(element instanceof HTMLElement)) { const r = element.getBoundingClientRect(); return { x: r.left + scrollX, y: r.top + scrollY, w: r.width, h: r.height }; }
 let x = 0, y = 0, node = element;
 while (node) { x += node.offsetLeft; y += node.offsetTop; node = node.offsetParent; }
 return { x, y, w: element.offsetWidth, h: element.offsetHeight };
-},
-set(element, vars) { for (const [name, value] of Object.entries(vars)) element.style.setProperty(name, String(value)); },
-measure(fn) { if (!live) return; measures.add(fn); run(fn); },
-scene(id, fn) {
-if (!live) return;
-try { fn(); } catch (error) {
-console.error(`[motion-kit] scene ${id} failed; its section stays static`, error);
-document.querySelector(`style[data-8b-part="scene:${id}"]`)?.setAttribute('media', 'not all');
-}
-}
 };
-if (!live) { window.motionReady = Promise.resolve(); return; }
-const number = () => document.querySelectorAll('[data-8b-items]').forEach(group => {
-let items;
-try { items = [...group.querySelectorAll(group.getAttribute('data-8b-items'))]; } catch { return; }
-items.forEach((item, index) => { item.style.setProperty('--i', index); item.style.setProperty('--n', items.length); });
-});
-number();
-measures.add(number);
-requestAnimationFrame(realign);
+let settled;
+window.motionReady = new Promise(resolve => { settled = resolve; });
+
+ready(() => {
+if (live) guard('copies', () => document.querySelectorAll('[data-8b-copies]').forEach(element => {
+const [count, mode] = element.getAttribute('data-8b-copies').trim().split(/\s+/);
+const n = Math.max(0, parseInt(count, 10) || 0);
+const sources = mode === 'children' ? [...element.children] : [element];
+const clean = copy => {
+copy.removeAttribute('data-8b-copies');
+copy.setAttribute('aria-hidden', 'true');
+copy.setAttribute('inert', '');
+copy.classList.add('is-copy');
+[copy, ...copy.querySelectorAll('[id]')].forEach(node => node.removeAttribute('id'));
+[copy, ...copy.querySelectorAll('[data-8b-box]')].forEach(node => node.removeAttribute('data-8b-box'));
+copy.querySelectorAll('img').forEach(img => { img.alt = ''; img.removeAttribute('fetchpriority'); });
+if (copy.tagName === 'IMG') { copy.alt = ''; copy.removeAttribute('fetchpriority'); }
+};
+sources.forEach(source => { source.style.setProperty('--copy', 0); source.style.setProperty('--copies', n); });
+let anchor = element;
+for (let k = 1; k <= n; k++) {
+const made = sources.map(source => { const copy = source.cloneNode(true); clean(copy); copy.style.setProperty('--copy', k); return copy; });
+if (mode === 'children') element.append(...made);
+else { anchor.after(made[0]); anchor = made[0]; }
+}
+}));
+
 new ResizeObserver(remeasure).observe(document.body);
-document.fonts?.ready.then(remeasure);
+document.fonts.ready.then(remeasure);
 addEventListener('load', remeasure);
-window.motionReady = (document.fonts?.ready ?? Promise.resolve()).then(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-})();
-(() => {
-const kit = window.motionKit;
-if (!kit.live || !matchMedia('(pointer: fine)').matches) return;
-let target = scrollY, current = scrollY, last = 0, running = false, paused = false;
+
+guard('box', () => {
+const boxes = [...document.querySelectorAll('[data-8b-box]')];
+measure(() => {
+const writes = [[root, '--doc-h', root.scrollHeight + 'px']], bases = new Map();
+for (const element of boxes) {
+const section = element.closest('[data-8b-section]') || root;
+if (!bases.has(section)) bases.set(section, box(section));
+const own = box(element), base = bases.get(section);
+const values = { x: own.x - base.x, y: own.y - base.y, px: own.x, py: own.y, w: own.w, h: own.h, cw: element.clientWidth, ch: element.clientHeight, sw: element.scrollWidth, sh: element.scrollHeight };
+for (const token of element.getAttribute('data-8b-box').trim().split(/\s+/)) {
+const [name, where] = token.split('@');
+const target = where === 'section' ? section : where === 'html' ? root : element;
+for (const [key, value] of Object.entries(values)) {
+const rounded = Math.round(value * 100) / 100;
+writes.push([target, `--${name}-${key}`, rounded + 'px'], [target, `--${name}-${key}-n`, rounded]);
+}
+}
+}
+for (const [target, name, value] of writes) target.style.setProperty(name, value);
+});
+});
+
+if (live && matchMedia('(pointer: fine)').matches) guard('wheel', () => {
+let target = scrollY, current = scrollY, last = 0, running = false;
 const inner = (node, dy) => {
-for (; node && node !== document.body && node !== document.documentElement; node = node.parentElement) {
+for (; node && node !== document.body && node !== root; node = node.parentElement) {
 if (!/(auto|scroll)/.test(getComputedStyle(node).overflowY) || node.scrollHeight <= node.clientHeight) continue;
 if (dy > 0 ? node.scrollTop + node.clientHeight < node.scrollHeight - 1 : node.scrollTop > 0) return true;
 }
@@ -948,143 +1003,138 @@ scrollTo({ top: current, behavior: 'instant' });
 if (current !== target) requestAnimationFrame(step); else running = false;
 };
 addEventListener('wheel', event => {
-if (paused || event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY) || inner(event.target, event.deltaY)) return;
+if (event.ctrlKey || document.querySelector(':popover-open') || Math.abs(event.deltaX) > Math.abs(event.deltaY) || inner(event.target, event.deltaY)) return;
 event.preventDefault();
 if (!running) target = current = scrollY;
 const unit = event.deltaMode === 1 ? 40 : event.deltaMode === 2 ? innerHeight : 1;
-target = Math.max(0, Math.min(document.documentElement.scrollHeight - innerHeight, target + event.deltaY * unit * 0.95));
+target = Math.max(0, Math.min(root.scrollHeight - innerHeight, target + event.deltaY * unit * 0.95));
 if (!running) { running = true; last = performance.now(); requestAnimationFrame(step); }
 }, { passive: false });
-kit.wheel = { stop() { paused = true; }, start() { paused = false; } };
-})();
-(() => {
-const kit = window.motionKit;
-if (!kit.live) return;
-const at = element => {
-const own = /^(\d{1,3}(?:\.\d+)?)%$/.exec((element.getAttribute('data-8b-enter') || '').trim());
-return own && +own[1] <= 100 ? own[1] / 100 : 0.88;
-};
-let pending = [...document.querySelectorAll('[data-8b-motion]')].map(element => ({ element, y: 0, at: at(element) }));
-let queued = false;
+});
+
+if (live) guard('enter', () => {
+const at = element => { const own = parseFloat(element.getAttribute('data-8b-enter')); return own >= 0 && own <= 100 ? own / 100 : 0.88; };
+let pending = [...document.querySelectorAll('[data-8b-motion]')].map(element => ({ element, y: 0, at: at(element), back: /\btoggle\b/.test(element.getAttribute('data-8b-enter')) }));
+let checking = false;
 const check = () => {
-queued = false;
-pending = pending.filter(item => {
-if (item.y > scrollY + innerHeight * item.at) return true;
-item.element.classList.add('is-in');
-return false;
-});
+checking = false;
+pending = pending.filter(item => { const out = item.y >= scrollY + innerHeight * item.at; item.element.classList.toggle('is-in', !out); return out || item.back; });
 };
-const queue = () => { if (!queued) { queued = true; requestAnimationFrame(check); } };
-kit.measure(() => { pending.forEach(item => { item.y = kit.box(item.element).y; }); queue(); });
+const queue = () => { if (!checking) { checking = true; requestAnimationFrame(check); } };
+measure(() => { pending.forEach(item => { item.y = box(item.element).y; }); queue(); });
 addEventListener('scroll', queue, { passive: true });
-})();
-(() => {
-const kit = window.motionKit;
-kit.track = () => {};
-if (!kit.live) return;
-const named = { top: 0, center: 0.5, bottom: 1 };
-const point = text => text.trim().split(/\s+/).map(word => named[word] ?? parseFloat(word) / 100);
-kit.track = (element, start, end, fn) => {
-const [s0, v0] = point(start), [s1, v1] = point(end);
-let queued = false;
-const run = () => {
-queued = false;
-const box = element.getBoundingClientRect(), vh = innerHeight;
-const d0 = box.top + box.height * s0 - vh * v0, d1 = box.top + box.height * s1 - vh * v1;
-fn(d1 === d0 ? (d0 <= 0 ? 1 : 0) : Math.min(1, Math.max(0, -d0 / (d1 - d0))));
+});
+
+if (live) guard('split', () => {
+sheet('[data-8b-split=lines]>.line{display:block;overflow:clip;padding-block:.12em;margin-block:-.12em}[data-8b-split=lines]>.line:not(:last-child){margin-bottom:0}[data-8b-split=lines]>.line+.line{margin-top:-.24em}.line+.line>.line__in{text-indent:0}:where(h1,h2,h3,h4,h5,h6,p,div,blockquote,figcaption,dd,dt):where([data-8b-split="lines"]:has(>.line)){display:flow-root}.line__in{display:block}.kit-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}');
+const sources = new WeakMap(), widths = new WeakMap(), segmenter = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
+const span = (className, text) => { const element = document.createElement('span'); element.className = className; if (text != null) element.textContent = text; return element; };
+const split = element => {
+const mode = element.getAttribute('data-8b-split'), again = sources.has(element);
+if (again) element.innerHTML = sources.get(element); else sources.set(element, element.innerHTML);
+const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT), texts = [];
+while (walker.nextNode()) texts.push(walker.currentNode);
+let index = 0;
+for (const node of texts) {
+const fragment = document.createDocumentFragment();
+for (const piece of node.data.split(/(\s+)/)) {
+if (!piece) continue;
+if (/^\s+$/.test(piece)) { fragment.append(piece); continue; }
+const word = span('w');
+if (mode === 'chars') {
+word.setAttribute('aria-hidden', 'true');
+for (const part of segmenter.segment(piece)) { const c = span('c', part.segment); c.style.setProperty('--i', index++); word.append(c); }
+} else { word.textContent = piece; if (mode === 'words') word.style.setProperty('--i', index++); }
+fragment.append(word);
+}
+node.replaceWith(fragment);
+}
+if (mode === 'chars') element.append(span('kit-sr', element.textContent.replace(/\s+/g, ' ').trim()));
+if (mode === 'lines') {
+const lines = [];
+let top = null;
+for (const child of [...element.childNodes]) {
+const probe = child.nodeType === 1 ? child : null;
+const y = probe ? probe.getBoundingClientRect().top : top;
+if (probe && (top === null || Math.abs(y - top) > 2)) { lines.push([]); top = y; }
+if (!lines.length) lines.push([]);
+lines.at(-1).push(child);
+}
+lines.forEach((nodes, i) => { const line = span('line'), inner = span('line__in'); line.style.setProperty('--i', i); nodes[0].before(line); inner.append(...nodes); line.append(inner); });
+index = lines.length;
+widths.set(element, element.clientWidth);
+}
+element.style.setProperty('--n', index);
+if (again) element.getAnimations({ subtree: true }).forEach(animation => { if (animation.timeline === document.timeline) try { animation.finish(); } catch {} });
 };
-addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(run); } }, { passive: true });
-kit.measure(run);
+const pending = [];
+let busy = false;
+const drain = () => {
+if (busy) return;
+const element = pending.shift();
+if (!element) return;
+busy = true;
+setTimeout(() => { guard('split', () => split(element)); busy = false; drain(); }, 0);
 };
+const near = new IntersectionObserver(entries => entries.forEach(entry => { if (!entry.isIntersecting) return; near.unobserve(entry.target); pending.push(entry.target); drain(); }), { rootMargin: '100% 0px' });
+document.fonts.ready.then(() => document.querySelectorAll('[data-8b-split]').forEach(element => near.observe(element)));
+measures.add(() => document.querySelectorAll('[data-8b-split="lines"]').forEach(element => { if (sources.has(element) && widths.get(element) !== element.clientWidth) { pending.push(element); drain(); } }));
+});
+
+if (live) guard('loops', () => {
+sheet('[data-8b-off],[data-8b-off]::before,[data-8b-off]::after{animation-play-state:paused!important}');
+const seen = new Set(), loops = new Map(), started = new Set();
+let looking = false;
+const watch = new IntersectionObserver(entries => {
+entries.forEach(entry => entry.isIntersecting ? seen.add(entry.target) : seen.delete(entry.target));
+loops.forEach((section, element) => element.toggleAttribute('data-8b-off', !seen.has(element) && !seen.has(section)));
+});
+const look = animations => animations.forEach(animation => {
+const element = animation.effect?.target;
+if (!element || loops.has(element) || animation.timeline !== document.timeline || animation.effect.getTiming().iterations !== Infinity) return;
+const section = element.closest('[data-8b-section],section,header,footer') || element;
+loops.set(element, section); watch.observe(element); watch.observe(section);
+});
+look(document.getAnimations());
+addEventListener('load', () => look(document.getAnimations()));
+document.addEventListener('animationstart', event => {
+started.add(event.target);
+if (!looking) { looking = true; requestAnimationFrame(() => { looking = false; started.forEach(element => look(element.getAnimations({ subtree: true }))); started.clear(); }); }
+}, true);
+});
+
+document.querySelectorAll('[data-8b-bar~="hide"]').forEach(bar => guard('bar', () => {
+let after = 0, last = scrollY, travel = 0, frame = 0;
+measure(() => {
+const value = (bar.getAttribute('data-8b-bar-after') || '0px').trim();
+if (/h$/.test(value)) after = parseFloat(value) * bar.offsetHeight;
+else if (/px$|^\d/.test(value)) after = parseFloat(value);
+else { const element = document.querySelector(value); after = element ? box(element).y + element.offsetHeight - bar.offsetHeight : 0; }
+});
+const update = () => {
+frame = 0;
+const y = scrollY, dy = y - last;
+last = y;
+if (y <= after || document.querySelector(':popover-open')) { bar.removeAttribute('data-8b-hidden'); travel = 0; return; }
+if (Math.sign(dy) !== Math.sign(travel)) travel = 0;
+travel += dy;
+if (travel > 6) bar.setAttribute('data-8b-hidden', '');
+else if (travel < -6) bar.removeAttribute('data-8b-hidden');
+};
+addEventListener('scroll', () => { if (!frame) frame = requestAnimationFrame(update); }, { passive: true });
+bar.addEventListener('focusin', () => bar.removeAttribute('data-8b-hidden'));
+update();
+}));
+
+document.addEventListener('click', event => {
+const link = event.target.closest?.('a[href]');
+const open = link?.closest(':popover-open');
+if (open) open.hidePopover();
+});
+
+if (live) document.fonts.ready.then(() => requestAnimationFrame(() => requestAnimationFrame(settled))); else settled();
+});
 })();
-</script>
-<script data-8b-part="scene-script:process-track">
-motionKit.scene('process-track', () => {
-  const section = document.getElementById('process');
-  const track = section.querySelector('.pr-track'), steps = [...section.querySelectorAll('.pr-step')];
-  motionKit.measure(() => {
-    const run = Math.max(1, track.scrollWidth - innerWidth);
-    motionKit.set(section, { '--process-run': run + 'px' });
-    steps.forEach((step, i) => {
-      const start = step.offsetLeft - innerWidth * .96, end = step.offsetLeft + step.offsetWidth / 2 - innerWidth * .52;
-      const from = Math.min(run - 1, Math.max(0, start)), to = Math.max(from + 1, Math.min(run, end));
-      motionKit.set(step.querySelector('.pr-photo'), {
-        '--process-turn': (i % 2 ? 12 : -12) + 'deg',
-        '--process-left': (end - from) / (end - start),
-        '--process-rest': (end - to) / (end - start),
-        '--process-from': from + 'px',
-        '--process-to': to + 'px'
-      });
-    });
-  });
-});
-</script>
-<script data-8b-part="scene-script:crew-unpack">
-motionKit.scene('crew-unpack', () => {
-  const wall = document.querySelector('#crew .cw-wall'), items = [...wall.querySelectorAll('.cw-item')];
-  motionKit.measure(() => items.forEach(item => motionKit.set(item, {
-    '--crew-x': (wall.offsetWidth / 2 - (item.offsetLeft + item.offsetWidth / 2)) * .9 + 'px',
-    '--crew-y': (Math.min(wall.offsetHeight, innerHeight) / 2 - (item.offsetTop + item.offsetHeight / 2)) * .9 + 'px'
-  })));
-});
-</script>
-<script data-8b-part="scene-script:heavy-tour">
-motionKit.scene('heavy-tour', () => {
-  const section = document.getElementById('heavy');
-  const head = section.querySelector('.hv-head'), stage = section.querySelector('.hv-stage'), zoom = section.querySelector('.hv-zoom');
-  const items = [...section.querySelectorAll('.hv-item')], rings = [...section.querySelectorAll('.hv-marks ellipse')];
-  const S = 2.2, step = 1.6, duration = items.length * step + 1;
-  const pan = percent => Math.min(0, Math.max(100 - 100 * S, 100 * (.5 - percent / 100 * S))) + '%';
-  items.forEach((item, i) => motionKit.set(zoom, { ['--heavy-x' + i]: pan(+item.dataset.x), ['--heavy-y' + i]: pan(+item.dataset.y) }));
-  rings.forEach((ring, i) => motionKit.set(ring, { '--heavy-len': Math.ceil(ring.getTotalLength()) + 2 + 'px', '--heavy-ring': i }));
-  let before = 0, active = -1;
-  motionKit.measure(() => {
-    const place = head.offsetTop + head.offsetHeight + parseFloat(getComputedStyle(head).marginBottom);
-    motionKit.set(section, { '--heavy-head': place + 'px', '--heavy-stage': stage.offsetHeight + 'px' });
-    before = place - parseFloat(getComputedStyle(stage).top);
-  });
-  const setActive = index => {
-    if (index === active) return;
-    items.forEach((item, i) => i === index ? item.setAttribute('data-active', '') : item.removeAttribute('data-active'));
-    active = index;
-  };
-  motionKit.track(section, 'top 0%', 'bottom 100%', progress => {
-    const time = (progress * (section.offsetHeight - innerHeight) - before) / (innerHeight * 3) * duration;
-    const index = Math.floor((time - .5) / step);
-    setActive(time > .5 && index < items.length && (time - .5) % step < step - .2 ? index : -1);
-  });
-});
-</script>
-<script data-8b-part="scene-script:drops-marker">
-motionKit.scene('drops-marker', () => {
-  const list = document.querySelector('#drops .ds-list'), mark = document.querySelector('#drops .ds-mark');
-  const rows = [...list.querySelectorAll('.ds-row')];
-  let current = -1, progress = 0, sweep;
-  const indexAt = value => Math.min(rows.length - 1, Math.max(0, Math.floor(value * rows.length)));
-  const rest = index => ({ y: rows[index].offsetTop + 'px', height: rows[index].offsetHeight / (mark.offsetHeight || 100) });
-  const write = ({ y, height }) => motionKit.set(mark, { translate: '0px ' + y, scale: '1 ' + height });
-  motionKit.measure(() => {
-    sweep?.cancel();
-    current = indexAt(progress);
-    write(rest(current));
-  });
-  motionKit.track(list, 'top 62%', 'bottom 42%', value => {
-    progress = value;
-    const index = indexAt(value);
-    if (index === current) return;
-    current = index;
-    const style = getComputedStyle(mark), [width, height = width] = style.scale.split(' '), y = style.translate;
-    const to = rest(index), next = '0px ' + to.y;
-    sweep?.cancel();
-    write(to);
-    sweep = mark.animate([
-      { translate: y, scale: width + ' ' + height, transformOrigin: '100% 0%', easing: 'cubic-bezier(.55, .055, .675, .19)', offset: 0 },
-      { translate: y, scale: '0 ' + height, transformOrigin: '100% 0%', offset: .32 },
-      { translate: next, scale: '0 ' + to.height, transformOrigin: '0% 0%', easing: 'cubic-bezier(.165, .84, .44, 1)', offset: .32 },
-      { translate: next, scale: '1 ' + to.height, transformOrigin: '0% 0%', offset: 1 }
-    ], 500);
-  });
-});
 </script>
 </body>
 </html>

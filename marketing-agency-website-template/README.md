@@ -27,7 +27,7 @@ Then fill in the angle brackets and give your agent this prompt:
 Read AGENTS.md, then edit index.html. Make this the site for <my agency: name, city, yearly publication, findings and chapters, live event dates, titles and guests, team names and roles, hours, address, contacts>. Replace the figures, signals, shifts, session dates and nav live link first, then the team. Keep the gate script in the head, every id, the data-8b-section and data-8b-motion attributes and the classes AGENTS.md lists; add no animation library. Keep six signals, five field photos and the footer --len. Never invent figures, dates, names or contacts; ask me.
 ```
 
-Used as a marketing agency website template for Claude Code, the job moves quickest once the agent has the studio's facts: the research figures, every signal with its market count, the session dates and guests, the team names and the address. The demo made all of those up. When you vibe code in Cursor or Codex, have the agent rename the studio in every letter case across [the single agency page](https://8b.com/templates/one-page/), set the footer wordmark's --len, fix the dates by hand and swap the four portraits and their alt texts.
+Used as a marketing agency website template for Claude Code, the job moves quickest once the agent has the studio's facts: the research figures, every signal with its market count, the session dates and guests, the team names and the address. The demo made all of those up. When you vibe code in Cursor or Codex, have the agent rename the studio in every letter case across the [one page agency website](https://8b.com/templates/one-page/), set the footer wordmark's --len, fix the dates by hand and swap the four portraits and their alt texts.
 
 No agent? Click **[Use this template](https://github.com/new?template_name=marketing-agency-website-template&template_owner=8bsite)**, edit `index.html` on GitHub and turn on **Settings > Pages**.
 
@@ -63,7 +63,7 @@ No agent? Click **[Use this template](https://github.com/new?template_name=marke
 ## Questions
 
 **Can I use it as a webinar landing page?**  
-Partly. The sessions section lists four dated evenings, but each Save a seat button only jumps to the contact form: there is no registration step, countdown or stream embed, so it is not a webinar registration landing page on its own. Point the buttons at your event or ticket page.
+Partly. The sessions section lists four dated evenings, but each Save a seat button only jumps to the contact form: there is no registration step, countdown or stream embed, so it is not a webinar registration landing page on its own. Point the buttons at your event or ticket page. Teams on React find this page again in the nextjs folder as a [Next.js business website](https://8b.com/templates/nextjs/), ready to deploy as static files.
 
 **Do the forms send anything?**  
 No. Submitting the report form only checks the email, and the contact form only checks name, email and message; both then display a short thank-you message and reset their fields. Nothing is sent or stored. Formspree or Netlify Forms can be connected by following AGENTS.md, or you can delete a form with its script.
@@ -79,6 +79,15 @@ Choose it when the studio's case rests on its research and the aim is report dow
 
 - Replace what is marked `data-8b-placeholder` (social preview image, favicon, form, email, phone) and the invented demo facts; [AGENTS.md](AGENTS.md) lists them.
 - The form sends nothing yet: connect it to Formspree or Netlify Forms, or remove it.
+
+## Next.js version
+
+The same page as a Next.js 16 project (React 19, TypeScript, Tailwind CSS v4 set up, static export) is in [`nextjs/`](nextjs/), with its own README.md and AGENTS.md:
+
+```bash
+npx degit 8bsite/marketing-agency-website-template/nextjs my-site
+cd my-site && npm install && npm run dev
+```
 
 ## Tech
 

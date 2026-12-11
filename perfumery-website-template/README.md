@@ -27,7 +27,7 @@ Then fill in the angle brackets and give your agent this prompt:
 Read AGENTS.md, then edit index.html. Make this the site for <my perfumery: name, address, how I sell, my signature scents with notes, sizes and prices, where each material is grown, who chooses the scents, session and sample set prices, shipping and returns, opening hours>. Replace first the name, the six origins, the four extrait cards and the three people. Keep the section ids, the classes AGENTS.md lists, the head's gate script, six origin tiles, four cabinet cards and six vials; add no animation library. Never invent prices or contacts.
 ```
 
-A perfumery website template for Claude Code, Cursor or Codex needs you to hand the agent the facts only the perfumer has: extrait names, notes, sizes and prices, origins and seasons, session terms, batch status, shipping and returns. The demo invents all of them, along with the three people and the address. Update the Noses heading's --len whenever its text changes. Keep the section ids and the six, four and six counts of tiles, cards and vials.
+A perfumery website template for Claude Code, Cursor or Codex needs you to hand the agent the facts only the perfumer has: extrait names, notes, sizes and prices, origins and seasons, session terms, batch status, shipping and returns. The demo invents all of them, along with the three people and the address. Update the Noses heading's --len whenever its text changes. Keep the section ids and the six, four and six counts of tiles, cards and vials. A Next.js build of this page sits in the nextjs folder as a [Tailwind CSS landing page](https://8b.com/templates/tailwind/), with v4 set up and a component for each section.
 
 No agent? Click **[Use this template](https://github.com/new?template_name=perfumery-website-template&template_owner=8bsite)**, edit `index.html` on GitHub and turn on **Settings > Pages**.
 
@@ -78,6 +78,15 @@ It suits a small shop with a few signature products and a dark, quiet page. A je
 
 - Replace what is marked `data-8b-placeholder` (social preview image, favicon, email, form, phone) and the invented demo facts; [AGENTS.md](AGENTS.md) lists them.
 - The form sends nothing yet: connect it to Formspree or Netlify Forms, or remove it.
+
+## Next.js version
+
+The same page as a Next.js 16 project (React 19, TypeScript, Tailwind CSS v4 set up, static export) is in [`nextjs/`](nextjs/), with its own README.md and AGENTS.md:
+
+```bash
+npx degit 8bsite/perfumery-website-template/nextjs my-site
+cd my-site && npm install && npm run dev
+```
 
 ## Tech
 

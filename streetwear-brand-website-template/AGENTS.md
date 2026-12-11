@@ -10,17 +10,11 @@ curl -LO https://raw.githubusercontent.com/8bsite/streetwear-brand-website-templ
 curl -LO https://raw.githubusercontent.com/8bsite/streetwear-brand-website-template/main/LICENSE
 curl -LO https://raw.githubusercontent.com/8bsite/streetwear-brand-website-template/main/CREDITS.md
 ```
-Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previews/`.
+Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews/` or `nextjs/`. `nextjs/` is the same page as a Next.js project with Tailwind CSS v4 set up, for a React app or an AI builder such as Lovable, v0 or Bolt; it has its own README.md and AGENTS.md. Work in one of the two.
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The motion parts `motion-gate` (head: sets `data-8b-live` on `<html>` only with scroll-driven animation support and no reduced motion), `motion-kit` and `motion`, and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
-- Selectors the scripts use:
-  - `section-script:nav`: `.nav-sheet` `.nav-menu` `.nav-close`
-  - `scene-script:process-track`: `.pr-track` `.pr-step` `.pr-photo`
-  - `scene-script:crew-unpack`: `.cw-wall` `.cw-item`
-  - `scene-script:heavy-tour`: `.hv-head` `.hv-stage` `.hv-zoom` `.hv-item` `.hv-marks` `data-x` `data-y`
-  - `scene-script:drops-marker`: `.ds-list` `.ds-mark` `.ds-row`
+- The parts `tokens`, `base`, `system`, `layers`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `Say hi` is 6.
 - The process strip has four steps (the CSS colours each step number by position) and the hoodie tour has four details: the CSS zoom keyframes stop at four positions, the script pairs each list item and each marker ring by position, each pin sits by its ring through left and top, and each item has data-x and data-y (percent of the photo) as its zoom target, so move items, rings and pins together with the photo.
 - The crew wall positions each portrait with inline custom properties (--cw-x, --cw-y, --cw-w, --cw-r); the contact heading carries style="--len:6", the character count of "Say hi", so update it with the text. Each marker stroke that draws itself carries --scrawl-len, its path length: set it again if you redraw the stroke.

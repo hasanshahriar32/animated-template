@@ -1,0 +1,192 @@
+/* system: from the HTML version's <style data-8b-part="system"> block */
+@layer template.atoms {
+@property --plot-x { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --plot-r { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --plot-tlw { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --plot-tlh { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --plot-trw { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --plot-trh { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --plot-brw { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --plot-brh { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --plot-blw { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --plot-blh { syntax: '<length>'; inherits: false; initial-value: 0px; }
+
+.m-plot {
+  /* --plot-r rounds the outer corners, --plot-n every corner of a notch; a notch smaller than its corners widens to fit
+     them, so a notch growing from nothing or closing to nothing stays rounded and never folds over itself. */
+  --plot-r: var(--radius-1);
+  --plot-n: var(--radius-1);
+  --plot-rtl: min(var(--plot-n), var(--plot-tlh) / 2);
+  --plot-rtr: min(var(--plot-n), var(--plot-trh) / 2);
+  --plot-rbr: min(var(--plot-n), var(--plot-brh) / 2);
+  --plot-rbl: min(var(--plot-n), var(--plot-blh) / 2);
+  --plot-etl: max(var(--plot-r), var(--plot-rtl));
+  --plot-etr: max(var(--plot-r), var(--plot-rtr));
+  --plot-ebr: max(var(--plot-r), var(--plot-rbr));
+  --plot-ebl: max(var(--plot-r), var(--plot-rbl));
+  --plot-wtl: max(var(--plot-tlw), var(--plot-etl) + var(--plot-rtl));
+  --plot-wtr: max(var(--plot-trw), var(--plot-etr) + var(--plot-rtr));
+  --plot-wbr: max(var(--plot-brw), var(--plot-ebr) + var(--plot-rbr));
+  --plot-wbl: max(var(--plot-blw), var(--plot-ebl) + var(--plot-rbl));
+  clip-path: inset(0 var(--plot-x) round var(--plot-r));
+}
+/* Only where shape() exists: a declaration with var() is never dropped while parsing, so an unknown shape() would
+   leave no clip at all instead of the rounded inset above. */
+@supports (clip-path: shape(from 0 0, line to 1px 1px)) {
+.m-plot {
+  clip-path: shape(
+    from var(--plot-x) calc(var(--plot-tlh) + var(--plot-etl)),
+    arc to calc(var(--plot-x) + var(--plot-etl)) var(--plot-tlh) of var(--plot-etl) cw,
+    hline to calc(var(--plot-x) + var(--plot-wtl) - var(--plot-rtl)),
+    arc to calc(var(--plot-x) + var(--plot-wtl)) calc(var(--plot-tlh) - var(--plot-rtl)) of var(--plot-rtl) ccw,
+    vline to var(--plot-rtl),
+    arc to calc(var(--plot-x) + var(--plot-wtl) + var(--plot-rtl)) 0 of var(--plot-rtl) cw,
+    hline to calc(100% - var(--plot-x) - var(--plot-wtr) - var(--plot-rtr)),
+    arc to calc(100% - var(--plot-x) - var(--plot-wtr)) var(--plot-rtr) of var(--plot-rtr) cw,
+    vline to calc(var(--plot-trh) - var(--plot-rtr)),
+    arc to calc(100% - var(--plot-x) - var(--plot-wtr) + var(--plot-rtr)) var(--plot-trh) of var(--plot-rtr) ccw,
+    hline to calc(100% - var(--plot-x) - var(--plot-etr)),
+    arc to calc(100% - var(--plot-x)) calc(var(--plot-trh) + var(--plot-etr)) of var(--plot-etr) cw,
+    vline to calc(100% - var(--plot-brh) - var(--plot-ebr)),
+    arc to calc(100% - var(--plot-x) - var(--plot-ebr)) calc(100% - var(--plot-brh)) of var(--plot-ebr) cw,
+    hline to calc(100% - var(--plot-x) - var(--plot-wbr) + var(--plot-rbr)),
+    arc to calc(100% - var(--plot-x) - var(--plot-wbr)) calc(100% - var(--plot-brh) + var(--plot-rbr)) of var(--plot-rbr) ccw,
+    vline to calc(100% - var(--plot-rbr)),
+    arc to calc(100% - var(--plot-x) - var(--plot-wbr) - var(--plot-rbr)) 100% of var(--plot-rbr) cw,
+    hline to calc(var(--plot-x) + var(--plot-wbl) + var(--plot-rbl)),
+    arc to calc(var(--plot-x) + var(--plot-wbl)) calc(100% - var(--plot-rbl)) of var(--plot-rbl) cw,
+    vline to calc(100% - var(--plot-blh) + var(--plot-rbl)),
+    arc to calc(var(--plot-x) + var(--plot-wbl) - var(--plot-rbl)) calc(100% - var(--plot-blh)) of var(--plot-rbl) ccw,
+    hline to calc(var(--plot-x) + var(--plot-ebl)),
+    arc to var(--plot-x) calc(100% - var(--plot-blh) - var(--plot-ebl)) of var(--plot-ebl) cw,
+    close);
+}
+}
+/* A notch's content (.m-plot__tab with its corner: --tl, --tr, --br or --bl) has no ground of its own where shape() cuts
+   the notch, so it never covers the notch's rounded corners: the page or the panel's .m-plot__ground shows through.
+   Without shape() the panel stays a plain rounded field and the tab takes the page ground over its corner. */
+@supports not (clip-path: shape(from 0 0, line to 1px 1px)) {
+  .m-plot__tab { background: var(--color-1); }
+  .m-plot__tab--tl { border-radius: 0 0 var(--radius-1) 0; }
+  .m-plot__tab--tr { border-radius: 0 0 0 var(--radius-1); }
+  .m-plot__tab--br { border-radius: var(--radius-1) 0 0 0; }
+  .m-plot__tab--bl { border-radius: 0 var(--radius-1) 0 0; }
+}
+/* The wrapper of a panel that passes over other content (positioned, the size of the panel): its page ground fills the
+   notches, so their content stays on the page ground and their corners stay rounded over whatever lies beneath. In a
+   stack the ground reaches --plot-lift above the panel, at least the step between stacked panels, so the panel beneath
+   never shows a slice over this one's stepped top. */
+.m-plot__ground { isolation: isolate; }
+.m-plot__ground::before {
+  content: ""; position: absolute; z-index: -1; inset: calc(-1 * var(--plot-lift, 0px)) 0 0 0;
+  background: var(--color-1); border-radius: var(--radius-1);
+}
+
+.m-surface { background: var(--color-3); color: var(--color-2); }
+
+.m-surface-2 { background: var(--color-5); color: var(--color-1); }
+
+.m-surface-3 { background: var(--color-6); color: var(--color-2); }
+
+.m-surface-4 { background: var(--color-2); color: var(--color-1); }
+.m-surface-4 :focus-visible, .m-surface-2 :focus-visible { outline-color: var(--color-3); }
+
+.m-text-7 { font-family: var(--font-1); font-size: clamp(30px, 3.9vw, 58px); font-weight: 400; line-height: 1.12; letter-spacing: -0.03em; text-transform: none; font-style: normal; }
+
+.m-text { font-family: var(--font-1); font-size: 17px; font-weight: 400; line-height: 1.55; letter-spacing: 0; text-transform: none; font-style: normal; }
+
+.m-text-2 { font-family: var(--font-1); font-size: clamp(40px, 5.4vw, 78px); font-weight: 400; line-height: 1.02; letter-spacing: -0.038em; text-transform: none; font-style: normal; }
+
+.m-text-3 { font-family: var(--font-1); font-size: clamp(32px, 4vw, 58px); font-weight: 400; line-height: 1.04; letter-spacing: -0.032em; text-transform: none; font-style: normal; }
+
+.m-text-4 { font-family: var(--font-1); font-size: 14px; font-weight: 500; line-height: 1.35; letter-spacing: 0; text-transform: none; font-style: normal; }
+
+.m-text-5 { font-family: var(--font-1); font-size: clamp(18px, 1.5vw, 21px); font-weight: 400; line-height: 1.42; letter-spacing: -0.008em; text-transform: none; font-style: normal; }
+
+.m-text-6 { font-family: var(--font-1); font-size: clamp(21px, 1.9vw, 27px); font-weight: 500; line-height: 1.15; letter-spacing: -0.018em; text-transform: none; font-style: normal; }
+
+.m-btn {
+  position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center;
+  min-height: 52px; padding: 0 26px; border: 0; border-radius: var(--radius-2);
+  background: var(--color-2); color: var(--color-1); text-decoration: none; cursor: pointer;
+  font-family: var(--font-1); font-size: 16px; font-weight: 500; line-height: 1; letter-spacing: 0;
+  overflow: hidden; transition: color .35s ease;
+}
+.m-btn::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; background: var(--color-3);
+  clip-path: inset(100% 100% 0 0 round var(--radius-1)); transition: clip-path .5s cubic-bezier(.6, 0, .2, 1);
+}
+.m-btn__label { position: relative; }
+@media (hover: hover) {
+  .m-btn:hover { color: var(--color-2); }
+  .m-btn:hover::before { clip-path: inset(0 0 0 0 round var(--radius-1)); }
+}
+
+.m-btn-2 {
+  position: relative; isolation: isolate; display: inline-flex; align-items: center; gap: 8px;
+  min-height: 42px; padding: 0 18px 0 14px; border: 1.5px dashed currentColor; border-radius: var(--radius-2);
+  background: transparent; color: inherit; text-decoration: none; cursor: pointer;
+  font-family: var(--font-1); font-size: 15px; font-weight: 500; line-height: 1; letter-spacing: 0; white-space: nowrap;
+  transition: border-color .3s ease, color .3s ease;
+}
+.m-btn-2::before {
+  content: ""; position: absolute; inset: -1.5px; z-index: -1; border-radius: var(--radius-2); background: var(--color-2);
+  clip-path: inset(100% 100% 0 0 round var(--radius-1)); transition: clip-path .5s cubic-bezier(.6, 0, .2, 1);
+}
+.m-btn-2__icon {
+  display: grid; place-items: center; width: 20px; height: 20px; border: 1.5px solid currentColor; border-radius: 50%;
+}
+.m-btn-2__icon::before {
+  content: ""; width: 7px; height: 7px; border-top: 1.5px solid currentColor; border-right: 1.5px solid currentColor;
+  transform: translate(-1px, 1px) rotate(0deg); transition: transform .4s ease;
+}
+@media (hover: hover) {
+  .m-btn-2:hover { border-style: solid; border-color: var(--color-2); color: var(--color-3); }
+  .m-btn-2:hover::before { clip-path: inset(0 0 0 0 round var(--radius-1)); }
+  .m-btn-2:hover .m-btn-2__icon::before { transform: translate(-1px, 1px) rotate(45deg); }
+}
+
+.m-link {
+  color: inherit; text-decoration: none; font-weight: 500;
+  background-image: linear-gradient(90deg, currentColor 0 100%), repeating-linear-gradient(90deg, currentColor 0 5px, transparent 5px 9px);
+  background-size: 0% 1.5px, 100% 1.5px; background-position: 0 100%, 0 100%; background-repeat: no-repeat;
+  padding-bottom: 3px; transition: background-size .45s cubic-bezier(.6, 0, .2, 1);
+}
+@media (hover: hover) { .m-link:hover { background-size: 100% 1.5px, 100% 1.5px; } }
+
+.m-link-2 {
+  display: inline-flex; align-items: center; gap: 6px; color: inherit; text-decoration: none;
+  font-family: var(--font-1); font-size: 15px; font-weight: 500; line-height: 1.3; letter-spacing: 0; text-transform: none; font-style: normal;
+  background-image: linear-gradient(90deg, currentColor 0 100%), repeating-linear-gradient(90deg, currentColor 0 5px, transparent 5px 9px);
+  background-size: 0% 1.5px, 0% 1.5px; background-position: 0 100%, 0 100%; background-repeat: no-repeat;
+  padding: 4px 0; transition: background-size .45s cubic-bezier(.6, 0, .2, 1);
+}
+@media (hover: hover) { .m-link-2:hover { background-size: 100% 1.5px, 100% 1.5px; } }
+
+.m-round {
+  position: relative; isolation: isolate; display: inline-grid; place-items: center; width: 48px; height: 48px; padding: 0;
+  border: 1.5px solid currentColor; border-radius: 50%; background: transparent; color: inherit; cursor: pointer; overflow: hidden;
+  transition: color .3s ease;
+}
+.m-round::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; background: var(--color-2);
+  clip-path: inset(100% 100% 0 0 round 50%); transition: clip-path .5s cubic-bezier(.6, 0, .2, 1);
+}
+.m-round__icon { width: 12px; height: 12px; border-top: 1.5px solid currentColor; border-right: 1.5px solid currentColor; transform: translate(-2px, 2px); transition: transform .45s cubic-bezier(.6, 0, .2, 1); }
+.m-round[data-icon="close"] .m-round__icon { width: 18px; height: 18px; border: 0; transform: none; background: linear-gradient(45deg, transparent calc(50% - .75px), currentColor calc(50% - .75px) calc(50% + .75px), transparent calc(50% + .75px)), linear-gradient(-45deg, transparent calc(50% - .75px), currentColor calc(50% - .75px) calc(50% + .75px), transparent calc(50% + .75px)); }
+@media (hover: hover) {
+  .m-round:hover { color: var(--color-3); }
+  .m-round:hover::before { clip-path: inset(0 0 0 0 round 50%); }
+  .m-round:hover .m-round__icon { transform: translate(-2px, 2px) rotate(45deg); }
+  .m-round[data-icon="close"]:hover .m-round__icon { transform: rotate(90deg); }
+}
+
+.m-field { display: grid; gap: 6px; }
+.m-field__label { font-family: var(--font-1); font-size: 14px; font-weight: 500; line-height: 1.35; }
+.m-field__input {
+  width: 100%; min-height: 50px; padding: 12px 16px; border: 1.5px dashed var(--color-2); border-radius: calc(var(--radius-1) * .7);
+  background: var(--color-1); color: var(--color-2); font-size: 16px; line-height: 1.4; transition: border-color .3s ease;
+}
+textarea.m-field__input { min-height: 120px; resize: vertical; }
+.m-field__input:focus-visible { outline: 2px solid var(--color-2); outline-offset: 2px; border-style: solid; }
+}

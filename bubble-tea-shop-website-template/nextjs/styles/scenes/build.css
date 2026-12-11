@@ -1,0 +1,10 @@
+/* scene:build: from the HTML version's <style data-8b-part="scene:build"> block */
+@layer template.scenes {
+[data-8b-live] #build .build__stack { view-timeline: --build-stack block; view-timeline-inset: 0; }
+[data-8b-live] #build .layer { --build-at: calc(var(--layer-i) * var(--build-step, 0px)); --build-stick: calc(var(--nav-offset, 6rem) + var(--layer-i) * var(--build-band)); }
+[data-8b-live] #build .layer:not(:first-child) { animation-name: build-layer-scale, build-layer-translate; animation-timeline: --build-stack; animation-range: cover var(--build-at) cover calc(var(--build-at) + 100vh - var(--build-stick)); animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; transform: none; }
+[data-8b-live] #build .layer:not(:last-child) > .layer__card { --build-next: calc(var(--build-at) + var(--build-step, 0px)); --build-land: calc(100vh - var(--build-stick) - var(--build-band)); animation-name: build-card-recede; animation-timeline: --build-stack; animation-range: cover calc(var(--build-next) + .45 * var(--build-land)) cover calc(var(--build-next) + var(--build-land)); animation-timing-function: linear; animation-fill-mode: both; transform: none; }
+@keyframes build-layer-scale { 0% { scale: 0.84; } 100% { scale: 1; } }
+@keyframes build-layer-translate { 0% { translate: 0px 8%; } 100% { translate: 0px 0px; } }
+@keyframes build-card-recede { 0% { scale: 1; } 100% { scale: 0.955; } }
+}

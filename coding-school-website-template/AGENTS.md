@@ -10,16 +10,11 @@ curl -LO https://raw.githubusercontent.com/8bsite/coding-school-website-template
 curl -LO https://raw.githubusercontent.com/8bsite/coding-school-website-template/main/LICENSE
 curl -LO https://raw.githubusercontent.com/8bsite/coding-school-website-template/main/CREDITS.md
 ```
-Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previews/`.
+Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews/` or `nextjs/`. `nextjs/` is the same page as a Next.js project with Tailwind CSS v4 set up, for a React app or an AI builder such as Lovable, v0 or Bolt; it has its own README.md and AGENTS.md. Work in one of the two.
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The motion parts `motion-gate` (head: sets `data-8b-live` on `<html>` only with scroll-driven animation support and no reduced motion), `motion-kit` and `motion`, and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
-- Selectors the scripts use:
-  - `section-script:nav`: `.nav__menu` `.menu__close`
-  - `section-script:contact`: `.contact__form` `.contact__done`
-  - `scene-script:course`: `.course__stage` `.course__track` `.mod__planes` `.mod`
-  - `scene-script:fees`: `.plan`
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - The pixel glyph in the nav, the careers heading, the graduates heading, the FAQ heading and the footer is five empty i elements styled in CSS, and the week strip is 24 empty list items in a 24-column grid that the course scene fills one by one: keep all five and all 24.
 - The opening and the contact backdrop are .plane elements whose heap position comes from custom properties (--tx, --ty, --r, --s) scaled by the heap-to-order value --k: --k is fixed at 1 in the opening, and the contact scene animates it from 0 to 1 through the registered property --contact-k. Each module panel has two .mod__plane spans with their own CSS rotation. Recolour all of them in the plane rules or the colour variables, not with images.
 - The track in the curriculum section is as wide as its five panels; the motion kit measures it, so adding or removing a module changes the scroll distance on its own, but the week strip stays at 24 squares.
@@ -37,7 +32,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 - Apply and Check eligibility buttons on the three fee plans: now #contact, the contact form; owner's target: your application form or funding checker, or keep them on the form.
 - Apply now button in the top bar and in the menu: now #contact; owner's target: your application page if you have one.
 - The contact form: now action="#"; a small script stops the submit and shows a thank-you line, nothing is sent; owner's target: a form endpoint (Formspree, Netlify Forms, your own) and remove the preventDefault script.
-- The form in `#contact` (fields `name`, `email`, `phone`, `topic`, `message`) sends nothing; `section-script:contact` handles its submit in the page (read it before you connect a service). Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it and the script.
+- The form in `#contact` (fields `name`, `email`, `phone`, `topic`, `message`) sends nothing. Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it.
 - The name Refactor (any letter case); the favicon letter and colours in `<link rel="icon">`.
 - Photos (16, Unsplash: opening 1, curriculum 5, schedule 3, mentors 4, capstones 3): `src`, no `srcset`/`sizes`, `width`/`height` to the ratio, `alt`, CREDITS.md.
 - `<title>`, meta description, og tags.

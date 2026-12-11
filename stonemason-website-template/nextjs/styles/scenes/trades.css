@@ -1,0 +1,28 @@
+/* scene:trades: from the HTML version's <style data-8b-part="scene:trades"> block */
+@layer template.scenes {
+  @media (prefers-reduced-motion: no-preference) {
+    [data-8b-live] #trades .tr-panel { position: sticky; top: calc(clamp(70px, 11svh, 104px) + var(--tr-i) * 14px); }
+    @media (max-width: 760px) { [data-8b-live] #trades .tr-list { gap: 110px; } }
+  }
+}
+@layer template.scenes {
+[data-8b-live] #trades { timeline-scope: --trades-t1, --trades-t2; }
+[data-8b-live] #trades .tr-list > li:nth-of-type(2) { view-timeline: --trades-t1 block; view-timeline-inset: 0; }
+[data-8b-live] #trades .tr-list > li:nth-of-type(3) { view-timeline: --trades-t2 block; view-timeline-inset: 0; }
+[data-8b-live] #trades .tr-list > li:nth-of-type(-n+2) > .tr-card, [data-8b-live] #trades .tr-list > li:is(:nth-of-type(2), :nth-of-type(3)) > .tr-card > .tr-photo > img { animation-timing-function: linear; animation-fill-mode: both; transform: none; }
+[data-8b-live] #trades .tr-list > li:nth-of-type(1) > .tr-card { animation-name: trades-article-tr-card-scale, trades-article-tr-card-filter; animation-timeline: --trades-t1; }
+[data-8b-live] #trades .tr-list > li:nth-of-type(2) > .tr-card > .tr-photo > img { animation-name: trades-figure-tr-photo-img-scale; animation-timeline: --trades-t1; }
+[data-8b-live] #trades .tr-list > li:nth-of-type(2) > .tr-card { animation-name: trades-article-tr-card-scale, trades-article-tr-card-filter; animation-timeline: --trades-t2; }
+[data-8b-live] #trades .tr-list > li:nth-of-type(3) > .tr-card > .tr-photo > img { animation-name: trades-figure-tr-photo-img-scale; animation-timeline: --trades-t2; }
+@keyframes trades-article-tr-card-scale { 0% { scale: 1; } 100% { scale: 0.9; } }
+@keyframes trades-article-tr-card-filter { 0% { filter: brightness(1); } 100% { filter: brightness(0.55); } }
+@keyframes trades-figure-tr-photo-img-scale { 0% { scale: 1.18; } 100% { scale: 1; } }
+@media (min-width: 761px) {
+  [data-8b-live] #trades .tr-list > li:nth-of-type(1) > .tr-card, [data-8b-live] #trades .tr-list > li:nth-of-type(2) > .tr-card > .tr-photo > img { animation-range: cover 0% cover calc(100vh - 102px); }
+  [data-8b-live] #trades .tr-list > li:nth-of-type(2) > .tr-card, [data-8b-live] #trades .tr-list > li:nth-of-type(3) > .tr-card > .tr-photo > img { animation-range: cover 0% cover calc(100vh - 116px); }
+}
+@media (max-width: 760px) {
+  [data-8b-live] #trades .tr-list > li:nth-of-type(1) > .tr-card, [data-8b-live] #trades .tr-list > li:nth-of-type(2) > .tr-card > .tr-photo > img { animation-range: cover 0% cover calc(100vh - 103.3px); }
+  [data-8b-live] #trades .tr-list > li:nth-of-type(2) > .tr-card, [data-8b-live] #trades .tr-list > li:nth-of-type(3) > .tr-card > .tr-photo > img { animation-range: cover 0% cover calc(100vh - 117.3px); }
+}
+}

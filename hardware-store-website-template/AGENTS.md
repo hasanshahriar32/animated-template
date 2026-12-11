@@ -10,16 +10,11 @@ curl -LO https://raw.githubusercontent.com/8bsite/hardware-store-website-templat
 curl -LO https://raw.githubusercontent.com/8bsite/hardware-store-website-template/main/LICENSE
 curl -LO https://raw.githubusercontent.com/8bsite/hardware-store-website-template/main/CREDITS.md
 ```
-Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previews/`.
+Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews/` or `nextjs/`. `nextjs/` is the same page as a Next.js project with Tailwind CSS v4 set up, for a React app or an AI builder such as Lovable, v0 or Bolt; it has its own README.md and AGENTS.md. Work in one of the two.
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The motion parts `motion-gate` (head: sets `data-8b-live` on `<html>` only with scroll-driven animation support and no reduced motion), `motion-kit` and `motion`, and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits.
-- Selectors the scripts use:
-  - `section-script:navigation`: `.nav__menu` `.menu__close` `data-ground`
-  - `section-script:opening`: `.opening__stage`
-  - `section-script:visit`: `.visit__form` `.visit__fields` `.visit__done`
-  - `scene-script:classes`: `.classes__deck`
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits.
 - `style="--len:N"` = characters in that display line, spaces included: `Sixpenny` is 8.
 - The opening's 26 tiles are positioned by inline custom properties on each tile (--x, --y, --w, --h, --delay, --phase) and fly along a CSS keyframe; to add or remove tiles, copy a tile and give it its own position and a different delay.
 - The footer wordmark is sized from style="--len:8", the number of characters of the name; set it to the length of the new name.
@@ -39,7 +34,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 - Call the counter, Book by phone and Reserve by phone links: now a tel: link to the counter phone; owner's target: your phone, or a booking page for the classes and hire.
 - What the counter does and Come and say hello links: now #counter and #visit; owner's target: keep them.
 - Sign me up button of the newsletter form: now a script checks the email and swaps the form for a thank-you line; nothing is sent (the form has action="#visit"); owner's target: your newsletter service form (Mailchimp, Buttondown, Formspree) or remove the form.
-- The form in `#visit` (fields `email`) sends nothing; `section-script:visit` handles its submit in the page (read it before you connect a service). Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it and the script.
+- The form in `#visit` (fields `email`) sends nothing. Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it.
 - The name Sixpenny Hardware (any letter case); the favicon letter and colours in `<link rel="icon">`.
 - Photos (47, Unsplash: opening 19, departments 5, counter 2, aisles 6, brought 6, owner 2, classes 4, hire 1, visit 1, faq 1): `src`, no `srcset`/`sizes`, `width`/`height` to the ratio, `alt`, CREDITS.md.
 - `<title>`, meta description, og tags.

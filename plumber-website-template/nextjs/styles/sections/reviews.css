@@ -1,0 +1,26 @@
+/* section:reviews: from the HTML version's <style data-8b-part="section:reviews"> block */
+@layer template.sections {
+#reviews { padding: clamp(72px, 9vw, 140px) 0; }
+#reviews .rv__head { container-type: inline-size; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 12px; align-items: end; margin: 0 var(--space-1) clamp(36px, 5vw, 64px); }
+#reviews .rv__title { grid-column: 1 / 9; display: grid; }
+#reviews .rv__title > span { display: block; white-space: nowrap; font-size: min(10cqw, calc(66cqw / (var(--len) * 0.53))); }
+#reviews .rv__title > span:nth-child(2) { justify-self: end; }
+#reviews .rv__lead { grid-column: 9 / -1; max-width: 30ch; padding-bottom: .4em; }
+#reviews .rv__viewport { padding: 0 var(--space-1); }
+#reviews .rv__row { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 14px; }
+#reviews .rv__card { height: 100%; display: grid; align-content: space-between; gap: 28px; }
+#reviews .rv__card .m-text-4 { color: var(--color-8); }
+#reviews .rv__who { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+@media (prefers-reduced-motion: no-preference) {
+  #reviews .rv__viewport.is-looping { overflow: hidden; padding: 0; }
+  #reviews .is-looping .rv__row { display: flex; gap: 0; width: max-content; animation: rv-loop 70s linear infinite; }
+  #reviews .is-looping .rv__item { width: clamp(280px, 30vw, 400px); padding-left: 14px; }
+  #reviews .is-looping:hover .rv__row, #reviews .is-looping:focus-within .rv__row, #reviews .is-looping.is-off .rv__row { animation-play-state: paused; }
+}
+@keyframes rv-loop { to { transform: translateX(-50%); } }
+@media (max-width: 760px) {
+  #reviews .rv__head { grid-template-columns: 1fr; row-gap: 18px; }
+  #reviews .rv__title, #reviews .rv__lead { grid-column: 1 / -1; }
+  #reviews .rv__title > span { font-size: min(15cqw, calc(100cqw / (var(--len) * 0.53))); }
+}
+}

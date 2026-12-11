@@ -27,7 +27,7 @@ Then fill in the angle brackets and give your agent this prompt:
 Read AGENTS.md, then edit index.html. Make this the site for <my studio: name, city, address, classes with lengths and levels, weekly timetable with coaches, pass prices and rules, a monthly event, desk hours, how members book>. Replace the brand name, classes, timetable, passes, coaches and quotes first. Motion is CSS scroll-driven animation plus the inline motion kit: keep the gate script, ids, data-8b-* attributes and the classes AGENTS.md lists; set --len on the event word and footer wordmark; add no animation library. Never invent prices or hours; ask me.
 ```
 
-Before Claude Code, Cursor or Codex touches this group fitness website template, it needs the facts: class names and lengths, the weekly timetable, pass prices, coach names, desk hours, address and how members book. Swap those in along with the brand name, then set --len on the event word and the footer wordmark. The timetable line says twenty-four classes while the columns hold 22, so correct the line. If you vibe code it, never invent prices or dates.
+Before Claude Code, Cursor or Codex touches this group fitness website template, it needs the facts: class names and lengths, the weekly timetable, pass prices, coach names, desk hours, address and how members book. Swap those in along with the brand name, then set --len on the event word and the footer wordmark. The timetable line says twenty-four classes while the columns hold 22, so correct the line. If you vibe code it, never invent prices or dates. The nextjs folder holds the page as a [React design template](https://8b.com/templates/react/), one component per section, and it takes the same facts.
 
 No agent? Click **[Use this template](https://github.com/new?template_name=group-fitness-website-template&template_owner=8bsite)**, edit `index.html` on GitHub and turn on **Settings > Pages**.
 
@@ -79,6 +79,15 @@ Pick it for a studio with a loud personality and a short list of classes. A gym 
 
 - Replace what is marked `data-8b-placeholder` (social preview image, favicon, form, phone, email, social) and the invented demo facts; [AGENTS.md](AGENTS.md) lists them.
 - The form sends nothing yet: connect it to Formspree or Netlify Forms, or remove it.
+
+## Next.js version
+
+The same page as a Next.js 16 project (React 19, TypeScript, Tailwind CSS v4 set up, static export) is in [`nextjs/`](nextjs/), with its own README.md and AGENTS.md:
+
+```bash
+npx degit 8bsite/group-fitness-website-template/nextjs my-site
+cd my-site && npm install && npm run dev
+```
 
 ## Tech
 

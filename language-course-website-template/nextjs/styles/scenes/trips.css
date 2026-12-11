@@ -1,0 +1,16 @@
+/* scene:trips: from the HTML version's <style data-8b-part="scene:trips"> block */
+@layer template.scenes {
+[data-8b-live] #trips { view-timeline: --trips-scroll block; view-timeline-inset: 0; }
+[data-8b-live] #trips::after { content: ""; display: block; height: var(--trips-travel, 0px); }
+[data-8b-live] #trips .tr__stage { position: sticky; top: 0; min-height: 100svh; align-content: center; padding-block: 64px 48px; }
+[data-8b-live] #trips .tr__track { display: flex; width: max-content; animation-name: trips-track; animation-timeline: --trips-scroll; animation-range: cover 100vh cover calc(100vh + var(--trips-travel, 0px)); animation-timing-function: linear; animation-fill-mode: both; }
+[data-8b-live] #trips .tr__trip { width: min(32vw, 430px); }
+[data-8b-live] #trips .tr__photo { aspect-ratio: 16 / 10; }
+[data-8b-live] #trips .tr__stamp { --trips-landed: pow(clamp(0, var(--trips-moved) * var(--trips-per, 0) - var(--trips-from, 0), 1), 4); scale: calc(2.4 - 1.4 * var(--trips-landed)); rotate: calc(-50deg + 62deg * var(--trips-landed)); opacity: var(--trips-landed); }
+@property --trips-moved { syntax: '<number>'; inherits: true; initial-value: 0; }
+@keyframes trips-track { to { translate: calc(var(--trips-travel, 0px) * -1) 0; --trips-moved: 1; } }
+@media (max-width: 759px) {
+  [data-8b-live] #trips .tr__trip { width: 78vw; }
+  [data-8b-live] #trips .tr__stage { gap: 28px; padding-block: 56px 32px; }
+}
+}

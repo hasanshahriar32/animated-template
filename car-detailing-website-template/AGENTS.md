@@ -10,22 +10,11 @@ curl -LO https://raw.githubusercontent.com/8bsite/car-detailing-website-template
 curl -LO https://raw.githubusercontent.com/8bsite/car-detailing-website-template/main/LICENSE
 curl -LO https://raw.githubusercontent.com/8bsite/car-detailing-website-template/main/CREDITS.md
 ```
-Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previews/`.
+Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews/` or `nextjs/`. `nextjs/` is the same page as a Next.js project with Tailwind CSS v4 set up, for a React app or an AI builder such as Lovable, v0 or Bolt; it has its own README.md and AGENTS.md. Work in one of the two.
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The motion parts `motion-gate` (head: sets `data-8b-live` on `<html>` only with scroll-driven animation support and no reduced motion), `motion-kit` and `motion`, and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
-- Selectors the scripts use:
-  - `section-script:nav`: `.nav__toggle` `.nav__overlay` `.nav__close`
-  - `section-script:opening`: `.opening__word` `.opening__shine-text` `.opening__mark-box`
-  - `section-script:measure`: `.measure__row`
-  - `section-script:contact`: `.contact__form` `.contact__status` `data-sent` `data-error`
-  - `scene-script:opening-assembly`: `.opening__frame` `.opening__img`
-  - `scene-script:treatments-focus`: `.treat__name`
-  - `scene-script:measure-scan`: `.measure__rows`
-  - `scene-script:process-week`: `.process__days` `.process__day` `.process__shot`
-  - `scene-script:reviews-stair`: `.reviews__stage` `.reviews__track` `.reviews__card`
-  - `scene-script:footer-mark`: `.footer__mark`
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `Vernis` is 6, `Paint correction` is 16, `Ceramic coating` is 15, `Interior care` is 13.
 - The wordmark and the three treatment names are sized by style="--len:N", the number of characters with spaces included (6 for Vernis in the opening and the footer, 16, 15 and 13 for the treatment names). Change N when you change a name.
 - The sheen on the opening wordmark is a copy of the word that section-script:opening fills from the wordmark's text, so change the wordmark in one place only.
@@ -41,7 +30,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 - See the work link on the first screen: now #work; owner's target: keep, or point to your gallery or Instagram.
 - Request an inspection button in the form: now does not send anything: the form action is #, and section-script:contact checks name plus phone or email and shows the thank-you line; owner's target: a form service (Formspree, Netlify Forms) or your own endpoint, or a link to your booking system.
 - Phone and email links in the contact details, the footer and the phone menu: now tel: and mailto: placeholders; owner's target: your real phone number and email address.
-- The form in `#contact` (fields `name`, `phone`, `email`, `car`, `treatment`, `when`, `notes`) sends nothing; `section-script:contact` handles its submit in the page (read it before you connect a service). Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it and the script.
+- The form in `#contact` (fields `name`, `phone`, `email`, `car`, `treatment`, `when`, `notes`) sends nothing. Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it.
 - The name Vernis (any letter case); the favicon letter and colours in `<link rel="icon">`.
 - Photos (16, Unsplash: opening 1, treatments 3, work 5, studio 1, process 5, aftercare 1): `src`, no `srcset`/`sizes`, `width`/`height` to the ratio, `alt`, CREDITS.md.
 - `<title>`, meta description, og tags.

@@ -27,7 +27,7 @@ Then fill in the angle brackets and give your agent this prompt:
 Read AGENTS.md, then edit index.html. Make this the site for <my stonemasonry yard: name, town, trades, stones cut, how a job runs, team and roles, recent jobs, lettering prices, area covered, hours, phone, email, company number>. Replace first the name, Corsham details, stones, masons, jobs, prices and client quotes. Keep the ids and classes AGENTS.md lists, the gate script, the data-8b attributes, three trade panels, the SVG mark paths and the footer wordmark's len; add no animation library. Never invent prices, licences, quotes or contacts; ask me.
 ```
 
-Give the agent the facts only the yard has: stones, areas covered, prices, hours, team names, jobs, company number and client quotes. It should replace the name in the bar, the footer wordmark and the copyright line, change both wordmark halves together with the len number, and swap the 17 stock photos. Each mason mark is an SVG path drawn on scroll, so it stays a path. A single file is easy ground for vibe coding in Claude Code or Cursor.
+Give the agent the facts only the yard has: stones, areas covered, prices, hours, team names, jobs, company number and client quotes. It should replace the name in the bar, the footer wordmark and the copyright line, change both wordmark halves together with the len number, and swap the 17 stock photos. Each mason mark is an SVG path drawn on scroll, so it stays a path. A single file is easy ground for vibe coding in Claude Code or Cursor, and the repo's nextjs folder offers a [React JS website template for stone yards](https://8b.com/templates/react/) with one component per section for the same job.
 
 No agent? Click **[Use this template](https://github.com/new?template_name=stonemason-website-template&template_owner=8bsite)**, edit `index.html` on GitHub and turn on **Settings > Pages**.
 
@@ -76,6 +76,15 @@ This is the right base for a yard with several trades, a named team and a record
 
 - Replace what is marked `data-8b-placeholder` (social preview image, favicon, phone, email, form) and the invented demo facts; [AGENTS.md](AGENTS.md) lists them.
 - The form sends nothing yet: connect it to Formspree or Netlify Forms, or remove it.
+
+## Next.js version
+
+The same page as a Next.js 16 project (React 19, TypeScript, Tailwind CSS v4 set up, static export) is in [`nextjs/`](nextjs/), with its own README.md and AGENTS.md:
+
+```bash
+npx degit 8bsite/stonemason-website-template/nextjs my-site
+cd my-site && npm install && npm run dev
+```
 
 ## Tech
 

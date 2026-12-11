@@ -10,18 +10,11 @@ curl -LO https://raw.githubusercontent.com/8bsite/tile-store-website-template/ma
 curl -LO https://raw.githubusercontent.com/8bsite/tile-store-website-template/main/LICENSE
 curl -LO https://raw.githubusercontent.com/8bsite/tile-store-website-template/main/CREDITS.md
 ```
-Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previews/`.
+Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews/` or `nextjs/`. `nextjs/` is the same page as a Next.js project with Tailwind CSS v4 set up, for a React app or an AI builder such as Lovable, v0 or Bolt; it has its own README.md and AGENTS.md. Work in one of the two.
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The motion parts `motion-gate` (head: sets `data-8b-live` on `<html>` only with scroll-driven animation support and no reduced motion), `motion-kit` and `motion`, and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits.
-- Selectors the scripts use:
-  - `section-script:navigation`: `.nav__menu` `.nav__list`
-  - `section-script:samples`: `.sp__form` `.sp__msg` `data-limit` `data-missing` `data-sent`
-  - `scene-script:bonds`: `.bd__name` `.bd__track`
-  - `scene-script:rooms`: `.rm__item` `.rm__marker`
-  - `scene-script:glazes`: `.gz__stage` `.gz__rail` `.gz__bay`
-  - `scene-script:service`: `.sv__steps` `.sv__step`
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits.
 - The blue, yellow and red fields, the ruled cells and the bond wall are CSS, not images: recolour them through the colour variables in :root (yellow is --color-3, blue --color-4, red --color-5).
 - The bond wall has four rows of seven cells, and each row's slide to half bond and third bond is written in the bonds scene CSS as a share of the wall's width for seven equal cells; keep seven cells of equal size in every row (five show at once on a wide screen, 3.5 on phones), or a shifted row opens a gap at the right and the joints miss.
 - The four room photos are stacked layers, and the rooms scene CSS gives each of .rm__room--1 to .rm__room--4 its own clip-path keyframes: keep exactly four photos, one per caption, in the same order as the list.
@@ -39,7 +32,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 - Basket icon in the top bar: now #opening, with a count of 0 that nothing updates; owner's target: your shop basket, or remove the icon if you do not sell online.
 - Directions link in the contact section: now a Google Maps search for the city only; owner's target: the map URL of your showroom.
 - How a job runs link in the fitters section: now #service; owner's target: keep it, or your fitting page.
-- The form in `#samples` (fields `sample`, `name`, `email`, `postcode`) sends nothing; `section-script:samples` handles its submit in the page (read it before you connect a service). Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it and the script.
+- The form in `#samples` (fields `sample`, `name`, `email`, `postcode`) sends nothing. Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it.
 - The name TEGEL (any letter case); the favicon letter and colours in `<link rel="icon">`.
 - Photos (26, Unsplash: opening 1, bonds 5, materials 6, rooms 4, samples 1, glazes 5, fitters 3, contact 1): `src`, no `srcset`/`sizes`, `width`/`height` to the ratio, `alt`, CREDITS.md.
 - `<title>`, meta description, og tags.

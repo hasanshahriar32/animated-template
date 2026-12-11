@@ -10,17 +10,11 @@ curl -LO https://raw.githubusercontent.com/8bsite/home-renovation-website-templa
 curl -LO https://raw.githubusercontent.com/8bsite/home-renovation-website-template/main/LICENSE
 curl -LO https://raw.githubusercontent.com/8bsite/home-renovation-website-template/main/CREDITS.md
 ```
-Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previews/`.
+Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews/` or `nextjs/`. `nextjs/` is the same page as a Next.js project with Tailwind CSS v4 set up, for a React app or an AI builder such as Lovable, v0 or Bolt; it has its own README.md and AGENTS.md. Work in one of the two.
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The motion parts `motion-gate` (head: sets `data-8b-live` on `<html>` only with scroll-driven animation support and no reduced motion), `motion-kit` and `motion`, and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
-- Selectors the scripts use:
-  - `section-script:nav`: `.nv-menu` `.nv-close`
-  - `section-script:opening`: `.op-stage`
-  - `section-script:contact`: `.ct-form` `.ct-status`
-  - `scene-script:method`: `.mt-steps`
-  - `scene-script:projects`: `.pj-track`
+- The parts `tokens`, `base`, `system`, `layers`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `squarefoot` is 10.
 - The footer wordmark has style="--len:10", the number of characters in "squarefoot"; change it with the name. The nav wordmark is plain text.
 - The method contact sheet is a 2×2 grid of exactly four photos and the motion CSS zooms to a quarter per photo, so keep four photos and four steps (the scene script lights each step's number by its position). The rooms plan has six rooms and the footer and letter each have four tiles.
@@ -38,7 +32,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 - phone button in the questions folder, the phone note in the nav and menu, and the contact and footer phone links: now tel: link to the placeholder 0161 000 0000; owner's target: your real phone number in the tel: href and the visible text.
 - Email links in the contact list and the footer: now mailto: link to the placeholder hello@squarefoot.example; owner's target: your real address.
 - Privacy and Terms links in the footer: now #footer; owner's target: your privacy policy and terms pages.
-- The form in `#contact` (fields `name`, `phone`, `email`, `postcode`, `room`, `message`) sends nothing; `section-script:contact` handles its submit in the page (read it before you connect a service). Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it and the script.
+- The form in `#contact` (fields `name`, `phone`, `email`, `postcode`, `room`, `message`) sends nothing. Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it.
 - The name Squarefoot (any letter case); the favicon letter and colours in `<link rel="icon">`.
 - Photos (13, Unsplash: opening 1, method 4, projects 5, diary 2, contact 1): `src`, no `srcset`/`sizes`, `width`/`height` to the ratio, `alt`, CREDITS.md.
 - `<title>`, meta description, og tags.

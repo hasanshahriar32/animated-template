@@ -1,0 +1,17 @@
+/* scene:contact: from the HTML version's <style data-8b-part="scene:contact"> block */
+@property --contact-plot-trw { syntax: '<length>'; inherits: true; initial-value: 0px; }
+@property --contact-plot-trh { syntax: '<length>'; inherits: true; initial-value: 0px; }
+@layer template.scenes {
+[data-8b-live] { --ease-power2-inout: linear(0, 0.0001, 0.0005, 0.0017, 0.004, 0.0078, 0.0135, 0.0214, 0.032, 0.0456, 0.0625, 0.0832, 0.108, 0.1373, 0.1715, 0.2109, 0.256, 0.3071, 0.3645, 0.4287, 0.5, 0.5713, 0.6355, 0.6929, 0.744, 0.7891, 0.8285, 0.8627, 0.892, 0.9168, 0.9375, 0.9544, 0.968, 0.9786, 0.9865, 0.9922, 0.996, 0.9983, 0.9995, 0.9999, 1); }
+[data-8b-live] #contact { view-timeline: --contact-t1 block; view-timeline-inset: 0; }
+[data-8b-live] #contact-title { transition: font-weight 0.6s ease-out; }
+[data-8b-live] #contact:not([data-settled]) #contact-title { font-weight: 720; }
+@keyframes contact-notch-w { from { --contact-plot-trw: 0px; } to { --contact-plot-trw: min(34cqw, 420px); } }
+@keyframes contact-notch-h { from { --contact-plot-trh: 0px; } to { --contact-plot-trh: 248px; } }
+@keyframes contact-tab { from { translate: -35% 0px; } to { translate: 0px 0px; } }
+@media (min-width: 861px) {
+  [data-8b-live] #contact .ct__panel, [data-8b-live] #contact .ct__tab { animation-timeline: --contact-t1; animation-range: cover 10vh cover 80vh; animation-fill-mode: both; }
+  [data-8b-live] #contact .ct__panel { animation-name: contact-notch-w, contact-notch-h; animation-timing-function: var(--ease-power2-inout); --plot-trw: var(--contact-plot-trw); --plot-trh: var(--contact-plot-trh); }
+  [data-8b-live] #contact .ct__tab { animation-name: contact-tab; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); transform: none; }
+}
+}

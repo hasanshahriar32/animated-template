@@ -10,19 +10,11 @@ curl -LO https://raw.githubusercontent.com/8bsite/swimming-pool-website-template
 curl -LO https://raw.githubusercontent.com/8bsite/swimming-pool-website-template/main/LICENSE
 curl -LO https://raw.githubusercontent.com/8bsite/swimming-pool-website-template/main/CREDITS.md
 ```
-Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previews/`.
+Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews/` or `nextjs/`. `nextjs/` is the same page as a Next.js project with Tailwind CSS v4 set up, for a React app or an AI builder such as Lovable, v0 or Bolt; it has its own README.md and AGENTS.md. Work in one of the two.
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The motion parts `motion-gate` (head: sets `data-8b-live` on `<html>` only with scroll-driven animation support and no reduced motion), `motion-kit` and `motion`, and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits.
-- Selectors the scripts use:
-  - `section-script:nav`: `.nav-menu` `.nav-close`
-  - `section-script:visit`: `.vs-tile--form` `.vs-status` `data-error` `data-sent`
-  - `scene-script:sessions`: `.ss-pin` `.ss-lane` `.ss-track` `.ss-swimmer`
-  - `scene-script:club`: `.cl-steps` `.cl-step` `.cl-photo`
-  - `scene-script:deck`: `.dk-room` `.dk-stage` `.dk-letters` `.dk-window` `.c`
-  - `scene-script:kiosk`: `.ks-wrap` `.ks-feature__photo` `.ks-chain`
-  - `scene-script:visit`: `.vs-board` `.vs-tile`
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `Lounge` is 6.
 - The sessions, club and kiosk motion measures the lanes, steps and chain photos from their lists, so it works with other counts, but the CSS is set for these: the club steps have nth-child heights and a 4-column grid for four, the kiosk chain items are 27% wide, sized for four photos, and the five lane paces repeat after five.
 - The big LOUNGE word and the footer wordmark take their size from style="--len:6", the number of characters: update it when you change those words. The O of the footer wordmark is a CSS disc, not a letter.
@@ -41,7 +33,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 - Join the cold club button in the winter section: now #prices; owner's target: your cold club sign-up page.
 - Ask about tickets links under the three evening events: now #visit; owner's target: the ticket page for each event.
 - Newsletter link in the footer: now a mailto link with the subject Newsletter; owner's target: your mailing-list sign-up page.
-- The form in `#visit` (fields `name`, `email`, `message`) sends nothing; `section-script:visit` handles its submit in the page (read it before you connect a service). Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it and the script.
+- The form in `#visit` (fields `name`, `email`, `message`) sends nothing. Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it.
 - The name Splosh (any letter case); the favicon letter and colours in `<link rel="icon">`.
 - Photos (25, Unsplash: opening 1, sessions 5, club 4, cold 2, deck 4, kiosk 5, story 2, nights 1, visit 1): `src`, no `srcset`/`sizes`, `width`/`height` to the ratio, `alt`, CREDITS.md.
 - `<title>`, meta description, og tags.

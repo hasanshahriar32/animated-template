@@ -1,0 +1,24 @@
+/* scene:day-track: from the HTML version's <style data-8b-part="scene:day-track"> block */
+@layer template.scenes {
+@property --day-dawn { syntax: '<percentage>'; inherits: false; initial-value: 70%; }
+@property --day-dusk { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
+[data-8b-live] .dy-room { height: calc(100svh + var(--day-distance, 0px)); view-timeline: --day-room block; view-timeline-inset: 0; }
+[data-8b-live] #day { position: sticky; top: 0; height: 100svh; background-color: color-mix(in srgb, color-mix(in srgb, var(--color-3) var(--day-dawn), var(--color-1)), var(--color-2) var(--day-dusk)); animation: day-ground linear both; animation-timeline: --day-room; animation-range: contain 0% contain 100%; }
+[data-8b-live] #day .dy-track { display: flex; align-items: center; gap: clamp(16px, 2vw, 28px); width: max-content; height: 100%; padding: 84px var(--space-1) 36px; animation: day-track-x linear both; animation-timeline: --day-room; animation-range: contain 0% contain 100%; }
+[data-8b-live] #day .dy-intro { flex: none; width: min(40vw, 540px); margin: 0 4vw 0 0; }
+[data-8b-live] #day .dy-step { flex: none; width: clamp(280px, 29vw, 400px); height: min(66vh, 540px); grid-template-rows: minmax(0, 1fr) auto; }
+[data-8b-live] #day .dy-photo { aspect-ratio: auto; min-height: 0; }
+[data-8b-live] #day .dy-card { min-height: 11.5em; }
+@media (max-width: 760px) {
+  [data-8b-live] #day .dy-intro { width: 78vw; }
+  [data-8b-live] #day .dy-step { width: 78vw; }
+}
+@keyframes day-track-x { 0% { translate: 0px 0px; } 100% { translate: calc(-1 * var(--day-distance, 0px)) 0px; } }
+@keyframes day-ground {
+  0% { --day-dawn: 70%; --day-dusk: 0%; }
+  25% { --day-dawn: 0%; --day-dusk: 0%; }
+  50% { --day-dawn: 0%; --day-dusk: 35%; }
+  75% { --day-dawn: 0%; --day-dusk: 72%; }
+  100% { --day-dawn: 0%; --day-dusk: 100%; }
+}
+}

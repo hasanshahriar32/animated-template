@@ -114,6 +114,11 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 }
 </style>
+<style data-8b-part="8b-style">
+@property --i { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --n { syntax: '<number>'; inherits: true; initial-value: 0; }
+@layer base { [data-8b-items] > * { --i: calc(sibling-index() - 1); --n: sibling-count(); } }
+</style>
 <style data-8b-part="system">
 @layer atoms {
 .m-text { font-family: var(--font-2); font-size: clamp(15px, 0.35vw + 13.6px, 17px); font-weight: 400; line-height: 1.5; letter-spacing: 0; text-transform: none; font-style: normal; }
@@ -177,8 +182,7 @@ textarea.m-field__input { resize: vertical; min-height: 3.6em; }
 <style data-8b-part="section:nav">
 @layer sections {
 #nav { position: fixed; inset: 0 0 auto 0; z-index: 40; display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; gap: 16px; padding: 16px var(--space-1) 14px; color: var(--color-2); transition: translate .55s cubic-bezier(.3,.7,.2,1), background-color .4s ease; }
-#nav[data-solid] { background: var(--color-1); }
-#nav[data-hidden] { translate: 0 -110%; }
+:root #nav:where(#nav[data-8b-hidden]) { translate: 0 -110%; }
 #nav .nav-logo { justify-self: start; display: block; font-family: var(--font-1); font-size: 25px; font-weight: 400; line-height: 0.8; letter-spacing: -0.02em; text-decoration: none; }
 #nav .nav-logo span { display: block; }
 #nav .nav-logo span:nth-child(2) { padding-left: 0.42em; }
@@ -212,6 +216,10 @@ textarea.m-field__input { resize: vertical; min-height: 3.6em; }
   #nav .nav-logo { font-size: 22px; }
 }
 }
+@layer sections {
+#nav #menu[popover]:not(:popover-open) { display: none; }
+}
+@layer base { #nav :where(#menu[popover]) { position: static; inset: auto; margin: 0; border: 0; padding: 0; width: auto; height: auto; max-width: none; max-height: none; overflow: visible; color: inherit; background-color: transparent; } }
 </style>
 <style data-8b-part="section:opening">
 @layer sections {
@@ -251,17 +259,6 @@ textarea.m-field__input { resize: vertical; min-height: 3.6em; }
 #opening .op-strip:nth-child(even) { height: clamp(260px, 52vh, 430px); }
 #opening .op-strip__word { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; font-size: clamp(20px, 1.9vw, 28px); }
 #opening .op-strip__tag { color: var(--color-6); }
-@media (prefers-reduced-motion: no-preference) {
-  #opening .op-line__in { animation: op-rise 1s cubic-bezier(.2,.7,.2,1) backwards; }
-  #opening .op-line--2 .op-line__in { animation-delay: .08s; }
-  #opening .op-line--3 .op-line__in { animation-delay: .16s; }
-  #opening .op-arch__in { animation: op-arch-in 1.1s cubic-bezier(.2,.7,.2,1) backwards; }
-  #opening .op-card__float { animation: op-card-in 1s .1s cubic-bezier(.2,.7,.2,1) backwards, op-float 7s 1.1s ease-in-out infinite; }
-  #opening .op-card--r .op-card__float { animation: op-card-in-r 1s .15s cubic-bezier(.2,.7,.2,1) backwards, op-float 8s 1.15s ease-in-out infinite reverse; }
-  #opening .op-arch__img { animation: op-pan 11s ease-in-out infinite alternate; }
-  #opening .op-dome-wrap { animation: op-dome-in 1.1s cubic-bezier(.2,.7,.2,1) backwards; }
-  #opening .op-note, #opening .op-act { animation: op-fade 1s .25s ease backwards; }
-}
 @keyframes op-rise { from { transform: translateY(0.32em); } }
 @keyframes op-arch-in { from { transform: translateY(48px) scale(0.96); } }
 @keyframes op-card-in { from { transform: translateX(-70px); opacity: 0; } }
@@ -344,8 +341,8 @@ textarea.m-field__input { resize: vertical; min-height: 3.6em; }
 #shelf .sh-thread { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--color-8); stroke-width: 1.1; pointer-events: none; }
 #shelf .sh-copy { position: relative; grid-column: 2 / span 6; display: grid; gap: 30px; align-content: start; }
 #shelf .sh-title { font-size: clamp(56px, 8.4vw, 132px); }
-#shelf .sh-title__a, #shelf .sh-title__b { display: block; }
-#shelf .sh-title__b { padding-left: 0.9em; }
+#shelf .sh-title span:not(.w) { display: block; }
+#shelf .sh-title > span + span { padding-left: 0.9em; }
 #shelf .sh-lead { max-width: 24ch; }
 #shelf .sh-text { max-width: 38ch; margin-left: 12%; }
 #shelf .sh-num { display: inline-grid; place-items: center; width: 1.9em; height: 1.9em; margin: -0.4em 0.15em; border: 1px solid var(--color-8); border-radius: 50%; background: var(--color-5); font-family: var(--font-1); font-size: 1.45em; line-height: 1; color: var(--color-3); vertical-align: middle; }
@@ -406,7 +403,7 @@ textarea.m-field__input { resize: vertical; min-height: 3.6em; }
 #accord :focus-visible { outline-color: var(--color-1); }
 #accord .ac-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px 48px; margin-bottom: 6vh; }
 #accord .ac-title { font-size: clamp(60px, 10vw, 156px); }
-#accord .ac-title__a { display: block; padding-left: 0.08em; font-size: 0.42em; line-height: 1; }
+#accord .ac-title span:not(.w, .line, .line__in) { display: block; padding-left: 0.08em; font-size: 0.42em; line-height: 1; }
 #accord .ac-frame { position: relative; height: clamp(420px, 78vh, 760px); border-radius: var(--radius-1); overflow: hidden; background: var(--color-1); }
 #accord .ac-gap { position: absolute; top: 0; bottom: 0; left: 32%; right: 32%; overflow: hidden; }
 #accord .ac-gap img { width: 100%; height: 100%; object-fit: cover; }
@@ -547,7 +544,7 @@ textarea.m-field__input { resize: vertical; min-height: 3.6em; }
 #visit .vs-thread { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--color-5); stroke-width: 1.2; pointer-events: none; }
 #visit .vs-inner { position: relative; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 7vh 7vw; }
 #visit .vs-title { grid-column: 1 / -1; font-size: clamp(52px, 8.4vw, 132px); }
-#visit .vs-title__b { display: block; padding-left: 1.6em; }
+#visit .vs-title span:not(.w, .line, .line__in) { display: block; padding-left: 1.6em; }
 #visit .vs-form { display: grid; gap: 26px; align-content: start; }
 #visit .vs-consent { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start; max-width: 46ch; }
 #visit .vs-consent input { width: 18px; height: 18px; margin: 1px 0 0; accent-color: var(--color-1); }
@@ -561,7 +558,7 @@ textarea.m-field__input { resize: vertical; min-height: 3.6em; }
 @media (max-width: 860px) {
   #visit { padding-top: 12vh; }
   #visit .vs-inner { grid-template-columns: 1fr; }
-  #visit .vs-title__b { padding-left: 0.6em; }
+  #visit .vs-title span:not(.w, .line, .line__in) { padding-left: 0.6em; }
   #visit .m-field { grid-template-columns: 1fr; gap: 2px; }
 }
 }
@@ -592,36 +589,48 @@ textarea.m-field__input { resize: vertical; min-height: 3.6em; }
 }
 }
 </style>
-<style data-8b-part="motion">
+<style data-8b-part="motion" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@property --motion-settle-i { syntax: '<number>'; inherits: true; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] { --ease-expo-out: linear(0, 0.1587, 0.2915, 0.403, 0.4969, 0.576, 0.6429, 0.6996, 0.7476, 0.7883, 0.8229, 0.8523, 0.8772, 0.8983, 0.9162, 0.9312, 0.9438, 0.9544, 0.9632, 0.9705, 0.9766, 0.9815, 0.9855, 0.9887, 0.9913, 0.9933, 0.9949, 0.9962, 0.9971, 0.9979, 0.9984, 0.9989, 0.9992, 0.9994, 0.9996, 0.9997, 0.9998, 0.9999, 0.9999, 1, 1); --ease-power3-out: linear(0, 0.0963, 0.1855, 0.2679, 0.3439, 0.4138, 0.478, 0.5367, 0.5904, 0.6392, 0.6836, 0.7237, 0.7599, 0.7924, 0.8215, 0.8474, 0.8704, 0.8907, 0.9085, 0.924, 0.9375, 0.9491, 0.959, 0.9674, 0.9744, 0.9802, 0.985, 0.9888, 0.9919, 0.9943, 0.9961, 0.9974, 0.9984, 0.9991, 0.9995, 0.9998, 0.9999, 1, 1, 1, 1); }
-[data-8b-live] [data-8b-motion~="rise"] .line__in { animation-name: motion-rise-line-in-translate; animation-duration: 1.15s; animation-delay: calc(0s + 0.09s * var(--i)); animation-timing-function: var(--ease-expo-out); animation-fill-mode: both; animation-play-state: paused; transform: none; }
-[data-8b-live] [data-8b-motion~="rise"].is-in .line__in { animation-play-state: running; }
-[data-8b-live] [data-8b-motion~="rise"].is-in > .line { animation-name: motion-rise-line-unmask; animation-duration: 1ms; animation-delay: calc(1.15s + 0.09s * var(--i)); animation-timing-function: linear; animation-fill-mode: both; }
-[data-8b-live] [data-8b-motion~="settle"] > * { animation-name: motion-settle-translate, motion-settle-opacity; animation-duration: 0.9s; animation-delay: calc(0.09s * var(--m-text-3-i, 0)); animation-timing-function: var(--ease-power3-out); animation-fill-mode: both; animation-play-state: paused; }
-[data-8b-live] [data-8b-motion~="settle"].is-in > * { animation-play-state: running; }
-[data-8b-live] #footer .ft-card { overflow-x: clip; overflow-y: clip; }
-[data-8b-live] [data-8b-motion~="thread"] { view-timeline: --motion-thread block; view-timeline-inset: 0; }
-[data-8b-live] [data-8b-motion~="thread"] path { animation-name: motion-thread-path-strokedashoffset, motion-thread-path-strokedasharray; animation-timeline: --motion-thread; animation-range: cover 15vh cover calc(100% - 40vh); animation-timing-function: linear; animation-fill-mode: both; }
+html { --ease-expo-out: linear(0, 0.086 1.3%, 0.1291 2%, 0.1702 2.7%, 0.2463 4.1%, 0.3201 5.6%, 0.3864 7.1%, 0.4501 8.7%, 0.5071 10.3%, 0.5612 12%, 0.6122 13.8%, 0.6574 15.6%, 0.7016 17.6%, 0.7404 19.6%, 0.776 21.7%, 0.8084 23.9%, 0.8376 26.2%, 0.8648 28.7%, 0.8861 31%, 0.9058 33.5%, 0.9231 36.1%, 0.9385 38.9%, 0.9516 41.8%, 0.9629 44.9%, 0.9723 48.2%, 0.98 51.7%, 0.9903 59%, 0.9964 68%, 0.9991 79.6%, 1); }
+[data-8b-motion~="rise"] .line__in { animation-name: motion-rise-line-in-translate; animation-duration: 1.15s; animation-delay: calc(0s + 0.09s * var(--i)); animation-timing-function: var(--ease-expo-out); animation-fill-mode: both; animation-play-state: paused; transform: none; }
+[data-8b-motion~="rise"].is-in .line__in { animation-play-state: running; }
+[data-8b-motion~="settle"] > * { --motion-settle-i: calc(sibling-index() - 1); animation-name: motion-settle-in; animation-duration: 0.9s; animation-delay: calc(0.09s * var(--motion-settle-i)); animation-timing-function: linear(0, 0.0776 2%, 0.1542 4.1%, 0.2259 6.2%, 0.2929 8.3%, 0.3555 10.4%, 0.4165 12.6%, 0.4731 14.8%, 0.5277 17.1%, 0.578 19.4%, 0.626 21.8%, 0.6699 24.2%, 0.7097 26.6%, 0.7473 29.1%, 0.7824 31.7%, 0.8137 34.3%, 0.8425 37%, 0.8669 39.6%, 0.8884 42.2%, 0.9085 45%, 0.9258 47.8%, 0.9409 50.7%, 0.9544 53.8%, 0.9658 57%, 0.9752 60.3%, 0.9883 67.1%, 0.9961 75%, 0.9994 84.3%, 1); animation-fill-mode: both; animation-play-state: paused; }
+[data-8b-motion~="settle"].is-in > * { animation-play-state: running; }
+#footer .ft-card { overflow-x: clip; overflow-y: clip; }
+[data-8b-motion~="thread"] { view-timeline: --motion-thread block; view-timeline-inset: 0; }
+[data-8b-motion~="thread"] path { animation-name: motion-thread-path-strokedashoffset, motion-thread-path-strokedasharray; animation-timeline: --motion-thread; animation-range: cover 15vh cover calc(100% - 40vh); animation-timing-function: linear; animation-fill-mode: both; }
+@keyframes motion-settle-in { 0% { opacity: 0; translate: calc(-28px - 14px * var(--motion-settle-i)) 0px; } 100% { opacity: 1; translate: 0px 0px; } }
 @keyframes motion-rise-line-in-translate { 0% { translate: 0px calc(108% + 0.1296em); } 100% { translate: 0px 0px; } }
-@keyframes motion-rise-line-unmask { 0% { overflow: clip; } 100% { overflow: visible; } }
-@keyframes motion-settle-translate { 0% { translate: calc(-28px - 14px * var(--m-text-3-i, 0)) 0px; } 100% { translate: 0px 0px; } }
-@keyframes motion-settle-opacity { 0% { opacity: 0; } 100% { opacity: 1; } }
 @keyframes motion-thread-path-strokedashoffset { 0% { stroke-dashoffset: 1px; } 100% { stroke-dashoffset: 0px; } }
 @keyframes motion-thread-path-strokedasharray { 0% { stroke-dasharray: 1px; } 100% { stroke-dasharray: 1px; } }
 }
+}
 </style>
-<style data-8b-part="scene:opening">
+<style data-8b-part="scene:opening" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer sections {
+  #opening .op-line__in { animation: op-rise 1s cubic-bezier(.2,.7,.2,1) backwards; }
+  #opening .op-line--2 .op-line__in { animation-delay: .08s; }
+  #opening .op-line--3 .op-line__in { animation-delay: .16s; }
+  #opening .op-arch__in { animation: op-arch-in 1.1s cubic-bezier(.2,.7,.2,1) backwards; }
+  #opening .op-card__float { animation: op-card-in 1s .1s cubic-bezier(.2,.7,.2,1) backwards, op-float 7s 1.1s ease-in-out infinite; }
+  #opening .op-card--r .op-card__float { animation: op-card-in-r 1s .15s cubic-bezier(.2,.7,.2,1) backwards, op-float 8s 1.15s ease-in-out infinite reverse; }
+  #opening .op-arch__img { animation: op-pan 11s ease-in-out infinite alternate; }
+  #opening .op-dome-wrap { animation: op-dome-in 1.1s cubic-bezier(.2,.7,.2,1) backwards; }
+  #opening .op-note, #opening .op-act { animation: op-fade 1s .25s ease backwards; }
+}
 @layer scenes {
-[data-8b-live] #opening { view-timeline: --opening-t1 block; view-timeline-inset: 0; }
-[data-8b-live] #opening .op-dome, [data-8b-live] #opening .op-line--1, [data-8b-live] #opening .op-line--3, [data-8b-live] #opening .op-line--2, [data-8b-live] #opening .op-card--l, [data-8b-live] #opening .op-card--r, [data-8b-live] #opening .op-arch, [data-8b-live] #opening .op-act, [data-8b-live] #opening .op-copy, [data-8b-live] #opening .op-strips > li { animation-timeline: --opening-t1; animation-fill-mode: both; transform: none; }
-[data-8b-live] #opening .op-dome { animation-range: cover 100vh cover calc(77.6786% - 55.3571vh); animation-timing-function: linear; }
-[data-8b-live] #opening .op-line--1, [data-8b-live] #opening .op-line--3, [data-8b-live] #opening .op-line--2 { animation-range: cover 100vh cover calc(89.2857% - 78.5714vh); animation-timing-function: linear; }
-[data-8b-live] #opening .op-card--l, [data-8b-live] #opening .op-card--r { animation-range: cover 100vh cover calc(62.5% - 25vh); animation-timing-function: linear; }
-[data-8b-live] #opening .op-arch { animation-name: opening-div-op-arch-translate, opening-div-op-arch-scale; animation-range: cover 100vh cover calc(53.5714% - 7.1429vh); animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0.3333); }
-[data-8b-live] #opening .op-act { animation-name: op-fade, opening-div-op-act-translate; animation-duration: 1s, auto; animation-delay: 0.25s, 0s; animation-timeline: auto, --opening-t1; animation-range: normal, cover 100vh cover calc(44.6429% + 10.7143vh); animation-timing-function: ease, cubic-bezier(0.3333, 0, 0.6667, 0.3333); animation-fill-mode: backwards, both; }
-[data-8b-live] #opening .op-copy { animation-name: opening-div-op-copy-translate; animation-range: cover calc(31.25% + 37.5vh) cover calc(80.3571% - 60.7143vh); animation-timing-function: linear; }
-[data-8b-live] #opening .op-strips > li { animation-range: cover calc(37.5% + 4.4643% * var(--i) + 25vh - 8.9286vh * var(--i)) cover calc(86.6071% + 4.4643% * var(--i) - 73.2143vh - 8.9286vh * var(--i)); animation-timing-function: linear; transform-origin: 50% 100%; }
+#opening { view-timeline: --opening-t1 block; view-timeline-inset: 0; }
+#opening .op-dome, #opening .op-line--1, #opening .op-line--3, #opening .op-line--2, #opening .op-card--l, #opening .op-card--r, #opening .op-arch, #opening .op-act, #opening .op-copy, #opening .op-strips > li { animation-timeline: --opening-t1; animation-fill-mode: both; transform: none; }
+#opening .op-dome { animation-range: cover 100vh cover calc(77.6786% - 55.3571vh); animation-timing-function: linear; }
+#opening .op-line--1, #opening .op-line--3, #opening .op-line--2 { animation-range: cover 100vh cover calc(89.2857% - 78.5714vh); animation-timing-function: linear; }
+#opening .op-card--l, #opening .op-card--r { animation-range: cover 100vh cover calc(62.5% - 25vh); animation-timing-function: linear; }
+#opening .op-arch { animation-name: opening-div-op-arch-translate, opening-div-op-arch-scale; animation-range: cover 100vh cover calc(53.5714% - 7.1429vh); animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0.3333); }
+#opening .op-act { animation-name: opening-div-op-act-translate, op-fade; animation-duration: auto, 1s; animation-delay: 0s, .25s; animation-timeline: --opening-t1, auto; animation-fill-mode: both, backwards; animation-range: cover 100vh cover calc(44.6429% + 10.7143vh), normal; animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0.3333), ease; }
+#opening .op-copy { animation-name: opening-div-op-copy-translate; animation-range: cover calc(31.25% + 37.5vh) cover calc(80.3571% - 60.7143vh); animation-timing-function: linear; }
+#opening .op-strips > li { animation-range: cover calc(37.5% + 4.4643% * var(--i) + 25vh - 8.9286vh * var(--i)) cover calc(86.6071% + 4.4643% * var(--i) - 73.2143vh - 8.9286vh * var(--i)); animation-timing-function: linear; transform-origin: 50% 100%; }
 @keyframes opening-div-op-dome-scale-d { 0% { scale: 1; animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0.3333); } 51.7241% { scale: 1.15 1.5; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); } 100% { scale: 1.6 0.02; } }
 @keyframes opening-div-op-dome-scale-m { 0% { scale: 1; animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0.3333); } 51.7241% { scale: 1.15 1.9; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); } 100% { scale: 1.6 0.02; } }
 @keyframes opening-span-op-line-translate-d { 0% { translate: 0px 0px; } 100% { translate: -24vw -10vh; } }
@@ -643,150 +652,188 @@ textarea.m-field__input { resize: vertical; min-height: 3.6em; }
 @keyframes opening-div-op-arch-scale { 0% { scale: 1; } 100% { scale: 0.78; } }
 @keyframes opening-div-op-act-translate { 0% { translate: 0px 0px; } 100% { translate: 0px 30vh; } }
 @keyframes opening-div-op-copy-translate { 0% { translate: 0px -12vh; } 100% { translate: 0px 0px; } }
-@keyframes opening-li-op-strip-translate-d { 0% { translate: calc(var(--opening-strip-x, 0px) + (var(--i) - (var(--n) - 1) / 2) * 26px) 30vh; } 100% { translate: 0px 0px; } }
-@keyframes opening-li-op-strip-translate-m { 0% { translate: calc(var(--opening-strip-x, 0px) + (var(--i) - (var(--n) - 1) / 2) * 14px) 22vh; } 100% { translate: 0px 0px; } }
-@keyframes opening-li-op-strip-rotate-d { 0% { rotate: var(--opening-li-op-strip-rotate-from, -18deg); } 100% { rotate: 0deg; } }
-@keyframes opening-li-op-strip-rotate-m { 0% { rotate: var(--opening-li-op-strip-rotate-from-m, -13.5deg); } 100% { rotate: 0deg; } }
+@keyframes opening-strip-in-d { 0% { translate: calc(((var(--n) - 1) / 2 - var(--i)) * (100% + clamp(10px, 1.8vw, 26px) - 26px)) 30vh; rotate: calc((var(--i) - (var(--n) - 1) / 2) * 12deg); } 100% { translate: 0px 0px; rotate: 0deg; } }
+@keyframes opening-strip-in-m { 0% { translate: calc(((var(--n) - 1) / 2 - var(--i)) * (100% + 10px - 14px)) 22vh; rotate: calc((var(--i) - (var(--n) - 1) / 2) * 9deg); } 100% { translate: 0px 0px; rotate: 0deg; } }
 @media (min-width: 768px) {
-  [data-8b-live] #opening .op-dome { animation-name: opening-div-op-dome-scale-d; }
-  [data-8b-live] #opening .op-line--1 { animation-name: opening-span-op-line-translate-d, opening-span-op-line-scale; }
-  [data-8b-live] #opening .op-line--3 { animation-name: opening-span-op-line-translate-2-d, opening-span-op-line-scale; }
-  [data-8b-live] #opening .op-line--2 { animation-name: opening-span-op-line-translate-3-d, opening-span-op-line-scale-3-d; }
-  [data-8b-live] #opening .op-card--l { animation-name: opening-div-op-card-translate-d, opening-div-op-card-rotate; }
-  [data-8b-live] #opening .op-card--r { animation-name: opening-div-op-card-translate-2-d, opening-div-op-card-rotate-2; }
-  [data-8b-live] #opening .op-strips > li { animation-name: opening-li-op-strip-translate-d, opening-li-op-strip-rotate-d; }
+  #opening .op-dome { animation-name: opening-div-op-dome-scale-d; }
+  #opening .op-line--1 { animation-name: opening-span-op-line-translate-d, opening-span-op-line-scale; }
+  #opening .op-line--3 { animation-name: opening-span-op-line-translate-2-d, opening-span-op-line-scale; }
+  #opening .op-line--2 { animation-name: opening-span-op-line-translate-3-d, opening-span-op-line-scale-3-d; }
+  #opening .op-card--l { animation-name: opening-div-op-card-translate-d, opening-div-op-card-rotate; }
+  #opening .op-card--r { animation-name: opening-div-op-card-translate-2-d, opening-div-op-card-rotate-2; }
+  #opening .op-strips > li { animation-name: opening-strip-in-d; }
 }
 @media (max-width: 767px) {
-  [data-8b-live] #opening .op-dome { animation-name: opening-div-op-dome-scale-m; }
-  [data-8b-live] #opening .op-line--1 { animation-name: opening-span-op-line-translate-m, opening-span-op-line-scale; }
-  [data-8b-live] #opening .op-line--3 { animation-name: opening-span-op-line-translate-2-m, opening-span-op-line-scale; }
-  [data-8b-live] #opening .op-line--2 { animation-name: opening-span-op-line-translate-3-m, opening-span-op-line-scale-3-m; }
-  [data-8b-live] #opening .op-card--l { animation-name: opening-div-op-card-translate-m, opening-div-op-card-rotate; }
-  [data-8b-live] #opening .op-card--r { animation-name: opening-div-op-card-translate-2-m, opening-div-op-card-rotate-2; }
-  [data-8b-live] #opening .op-strips > li { animation-name: opening-li-op-strip-translate-m, opening-li-op-strip-rotate-m; }
+  #opening .op-dome { animation-name: opening-div-op-dome-scale-m; }
+  #opening .op-line--1 { animation-name: opening-span-op-line-translate-m, opening-span-op-line-scale; }
+  #opening .op-line--3 { animation-name: opening-span-op-line-translate-2-m, opening-span-op-line-scale; }
+  #opening .op-line--2 { animation-name: opening-span-op-line-translate-3-m, opening-span-op-line-scale-3-m; }
+  #opening .op-card--l { animation-name: opening-div-op-card-translate-m, opening-div-op-card-rotate; }
+  #opening .op-card--r { animation-name: opening-div-op-card-translate-2-m, opening-div-op-card-rotate-2; }
+  #opening .op-strips > li { animation-name: opening-strip-in-m; }
+}
 }
 }
 </style>
-<style data-8b-part="scene:origins">
+<style data-8b-part="scene:origins" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@property --origins-zoom { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --origins-fly { syntax: '<number>'; inherits: false; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-@media (prefers-reduced-motion: no-preference) {
-  [data-8b-live] #origins .or-track { height: 240vh; }
-  [data-8b-live] #origins .or-stage { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; align-content: end; padding-bottom: 14px; overflow: clip; }
-}
+  #origins .or-track { height: 240vh; }
+  #origins .or-stage { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; align-content: end; padding-bottom: 14px; overflow: clip; }
 }
 @layer scenes {
-[data-8b-live] { --ease-power2-inout: linear(0, 0.0001, 0.0005, 0.0017, 0.004, 0.0078, 0.0135, 0.0214, 0.032, 0.0456, 0.0625, 0.0832, 0.108, 0.1373, 0.1715, 0.2109, 0.256, 0.3071, 0.3645, 0.4287, 0.5, 0.5713, 0.6355, 0.6929, 0.744, 0.7891, 0.8285, 0.8627, 0.892, 0.9168, 0.9375, 0.9544, 0.968, 0.9786, 0.9865, 0.9922, 0.996, 0.9983, 0.9995, 0.9999, 1); --ease-power3-out: linear(0, 0.0963, 0.1855, 0.2679, 0.3439, 0.4138, 0.478, 0.5367, 0.5904, 0.6392, 0.6836, 0.7237, 0.7599, 0.7924, 0.8215, 0.8474, 0.8704, 0.8907, 0.9085, 0.924, 0.9375, 0.9491, 0.959, 0.9674, 0.9744, 0.9802, 0.985, 0.9888, 0.9919, 0.9943, 0.9961, 0.9974, 0.9984, 0.9991, 0.9995, 0.9998, 0.9999, 1, 1, 1, 1); }
-[data-8b-live] #origins .or-track { view-timeline: --origins-t1 block; view-timeline-inset: 0; }
-[data-8b-live] #origins .or-tile--c > .or-fig > .or-photo, [data-8b-live] #origins .or-tile--a, [data-8b-live] #origins .or-tile--b, [data-8b-live] #origins .or-tile--d, [data-8b-live] #origins .or-tile--e, [data-8b-live] #origins .or-tile--f, [data-8b-live] #origins .or-tile--c > .or-fig > .or-meta { animation-timeline: --origins-t1; animation-fill-mode: both; transform: none; }
-[data-8b-live] #origins .or-tile--c > .or-fig > .or-photo { animation-range: cover calc(3.8462% + 92.3077vh) cover calc(63.4615% - 26.9231vh); animation-timing-function: var(--ease-power2-inout); }
-[data-8b-live] #origins .or-tile--a { animation-range: cover calc(19.2308% + 61.5385vh) cover calc(63.4615% - 26.9231vh); }
-[data-8b-live] #origins .or-tile--b { animation-range: cover calc(25.9615% + 48.0769vh) cover calc(70.1923% - 40.3846vh); }
-[data-8b-live] #origins .or-tile--d { animation-range: cover calc(32.6923% + 34.6154vh) cover calc(76.9231% - 53.8462vh); }
-[data-8b-live] #origins .or-tile--e { animation-range: cover calc(39.4231% + 21.1538vh) cover calc(83.6538% - 67.3077vh); }
-[data-8b-live] #origins .or-tile--f { animation-range: cover calc(46.1538% + 7.6923vh) cover calc(90.3846% - 80.7692vh); }
-[data-8b-live] #origins .or-tile--c > .or-fig > .or-meta { animation-name: origins-figcaption-or-meta-opacity, origins-figcaption-or-meta-translate; animation-range: cover calc(63.4615% - 26.9231vh) cover calc(76.9231% - 53.8462vh); animation-timing-function: linear; }
-@keyframes origins-div-or-photo-translate { 0% { translate: var(--origins-x, 0px) var(--origins-y, 0px); } 100% { translate: 0px 0px; } }
-@keyframes origins-div-or-photo-scale { 0% { scale: var(--origins-scale, 1); } 100% { scale: 1; } }
-@keyframes origins-li-or-tile-translate { 0% { translate: var(--origins-x, 0px) var(--origins-y, 0px); } 100% { translate: 0px 0px; } }
-@keyframes origins-li-or-tile-rotate { 0% { rotate: var(--origins-rotate); } 100% { rotate: 0deg; } }
-@keyframes origins-li-or-tile-scale { 0% { scale: 0.82; } 100% { scale: 1; } }
+html { --ease-power2-inout: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); --ease-power3-out: linear(0, 0.0776 2%, 0.1542 4.1%, 0.2259 6.2%, 0.2929 8.3%, 0.3555 10.4%, 0.4165 12.6%, 0.4731 14.8%, 0.5277 17.1%, 0.578 19.4%, 0.626 21.8%, 0.6699 24.2%, 0.7097 26.6%, 0.7473 29.1%, 0.7824 31.7%, 0.8137 34.3%, 0.8425 37%, 0.8669 39.6%, 0.8884 42.2%, 0.9085 45%, 0.9258 47.8%, 0.9409 50.7%, 0.9544 53.8%, 0.9658 57%, 0.9752 60.3%, 0.9883 67.1%, 0.9961 75%, 0.9994 84.3%, 1); }
+#origins .or-track { view-timeline: --origins-t1 block; view-timeline-inset: 0; }
+#origins .or-tile--c > .or-fig > .or-photo, #origins .or-tile:not(.or-tile--c), #origins .or-tile--c > .or-fig > .or-meta { animation-timeline: --origins-t1; animation-duration: auto; animation-fill-mode: both; transform: none; }
+#origins .or-tile--c > .or-fig > .or-photo { animation-range: cover calc(3.8462% + 92.3077vh) cover calc(63.4615% - 26.9231vh); }
+#origins .or-tile--a { animation-range: cover calc(19.2308% + 61.5385vh) cover calc(63.4615% - 26.9231vh); }
+#origins .or-tile--b { animation-range: cover calc(25.9615% + 48.0769vh) cover calc(70.1923% - 40.3846vh); }
+#origins .or-tile--d { animation-range: cover calc(32.6923% + 34.6154vh) cover calc(76.9231% - 53.8462vh); }
+#origins .or-tile--e { animation-range: cover calc(39.4231% + 21.1538vh) cover calc(83.6538% - 67.3077vh); }
+#origins .or-tile--f { animation-range: cover calc(46.1538% + 7.6923vh) cover calc(90.3846% - 80.7692vh); }
+#origins .or-tile--c > .or-fig > .or-meta { animation-name: origins-figcaption-or-meta-opacity, origins-figcaption-or-meta-translate; animation-range: cover calc(63.4615% - 26.9231vh) cover calc(76.9231% - 53.8462vh); animation-timing-function: linear; }
+/* the hero photo starts centred on the stage, covering it (x 1.04), and settles into its slot: offsets from the boxes 8b.js measures */
+#origins .or-tile--c > .or-fig > .or-photo {
+  animation-name: origins-zoom; animation-timing-function: var(--ease-power2-inout);
+  --origins-hx: calc(var(--origins-stage-x) + var(--origins-stage-cw) / 2 - var(--origins-hero-x) - var(--origins-hero-w) / 2);
+  --origins-hy: calc(var(--origins-stage-y) + var(--origins-stage-ch) / 2 - var(--origins-hero-y) - var(--origins-hero-h) / 2);
+  --origins-cover: calc(max(var(--origins-stage-cw) / var(--origins-hero-w), var(--origins-stage-ch) / var(--origins-hero-h)) * 1.04);
+  translate: calc(var(--origins-zoom) * var(--origins-hx)) calc(var(--origins-zoom) * var(--origins-hy));
+  scale: calc(1 + var(--origins-zoom) * (var(--origins-cover) - 1));
+}
+/* every other tile flies in from the stage centre's far side along its own direction, 0.62 of the stage diagonal away */
+#origins .or-tile:not(.or-tile--c) {
+  animation-name: origins-fly; animation-timing-function: var(--ease-power3-out);
+  --origins-dx: calc(var(--origins-tile-x) + var(--origins-tile-w) / 2 - var(--origins-stage-x) - var(--origins-stage-cw) / 2);
+  --origins-dy: calc(var(--origins-tile-y) + var(--origins-tile-h) / 2 - var(--origins-stage-y) - var(--origins-stage-ch) / 2);
+  --origins-reach: calc(hypot(var(--origins-stage-cw), var(--origins-stage-ch)) * 0.62 / hypot(var(--origins-dx), var(--origins-dy)));
+  translate: calc(var(--origins-fly) * var(--origins-dx) * var(--origins-reach)) calc(var(--origins-fly) * var(--origins-dy) * var(--origins-reach));
+  rotate: calc(var(--origins-fly) * var(--origins-turn, 0deg));
+  scale: calc(1 - 0.18 * var(--origins-fly));
+}
+@keyframes origins-zoom { 0% { --origins-zoom: 1; } 100% { --origins-zoom: 0; } }
+@keyframes origins-fly { 0% { --origins-fly: 1; } 100% { --origins-fly: 0; } }
 @keyframes origins-figcaption-or-meta-opacity { 0% { opacity: 0; } 100% { opacity: 1; } }
 @keyframes origins-figcaption-or-meta-translate { 0% { translate: 0px 18px; } 100% { translate: 0px 0px; } }
-[data-8b-live] #origins .or-tile--c > .or-fig > .or-photo { animation-name: origins-div-or-photo-translate, origins-div-or-photo-scale; }
-[data-8b-live] #origins .or-tile--a, [data-8b-live] #origins .or-tile--b, [data-8b-live] #origins .or-tile--d, [data-8b-live] #origins .or-tile--e, [data-8b-live] #origins .or-tile--f { animation-name: origins-li-or-tile-translate, origins-li-or-tile-rotate, origins-li-or-tile-scale; animation-timing-function: var(--ease-power3-out); }
-[data-8b-live] #origins .or-tile--a { --origins-rotate: -7deg; }
-[data-8b-live] #origins .or-tile--b { --origins-rotate: 5deg; }
-[data-8b-live] #origins .or-tile--d { --origins-rotate: 8deg; }
-[data-8b-live] #origins .or-tile--e { --origins-rotate: -6deg; }
-[data-8b-live] #origins .or-tile--f { --origins-rotate: 4deg; }
+}
 }
 </style>
-<style data-8b-part="scene:cabinet">
+<style data-8b-part="scene:cabinet" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@property --cabinet-shut { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --cabinet-deal { syntax: '<number>'; inherits: false; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-@media (prefers-reduced-motion: no-preference) {
-  [data-8b-live] #cabinet .cb-track { height: 330vh; }
-  [data-8b-live] #cabinet .cb-stage { position: sticky; top: 0; height: 100vh; height: 100svh; padding-top: max(9vh, 104px); padding-bottom: 3vh; }
-  [data-8b-live] #cabinet .cb-card { box-shadow: var(--shadow-1); }
-}
+  #cabinet .cb-track { height: 330vh; }
+  #cabinet .cb-stage { position: sticky; top: 0; height: 100vh; height: 100svh; padding-top: max(9vh, 104px); padding-bottom: 3vh; }
+  #cabinet .cb-card { box-shadow: var(--shadow-1); }
 @media (prefers-reduced-motion: no-preference) and (max-width: 767.98px) {
-  [data-8b-live] #cabinet .cb-stage { padding-top: 92px; padding-bottom: 10px; }
+  #cabinet .cb-stage { padding-top: 92px; padding-bottom: 10px; }
 }
 }
 @layer scenes {
-[data-8b-live] { --ease-power1-inout: linear(0, 0.0013, 0.005, 0.0112, 0.02, 0.0313, 0.045, 0.0612, 0.08, 0.1013, 0.125, 0.1512, 0.18, 0.2112, 0.245, 0.2813, 0.32, 0.3613, 0.405, 0.4512, 0.5, 0.5487, 0.595, 0.6388, 0.68, 0.7188, 0.755, 0.7887, 0.82, 0.8488, 0.875, 0.8988, 0.92, 0.9387, 0.955, 0.9688, 0.98, 0.9888, 0.995, 0.9988, 1); --ease-power2-inout: linear(0, 0.0001, 0.0005, 0.0017, 0.004, 0.0078, 0.0135, 0.0214, 0.032, 0.0456, 0.0625, 0.0832, 0.108, 0.1373, 0.1715, 0.2109, 0.256, 0.3071, 0.3645, 0.4287, 0.5, 0.5713, 0.6355, 0.6929, 0.744, 0.7891, 0.8285, 0.8627, 0.892, 0.9168, 0.9375, 0.9544, 0.968, 0.9786, 0.9865, 0.9922, 0.996, 0.9983, 0.9995, 0.9999, 1); }
-[data-8b-live] #cabinet .cb-track { view-timeline: --cabinet-t1 block; view-timeline-inset: 0; }
-[data-8b-live] #cabinet .cb-word { animation-name: cabinet-span-cb-word-translate; animation-timing-function: var(--ease-power1-inout); animation-timeline: --cabinet-t1; animation-range: cover calc(4.1667% + 91.6667vh) cover calc(87.5% - 75vh); animation-fill-mode: both; transform: none; }
-[data-8b-live] #cabinet .cb-deck > li { animation-timeline: --cabinet-t1; animation-range: cover calc(10.4167% + 21.875% * var(--i) + 79.1667vh - 43.75vh * var(--i)) cover calc(28.125% + 21.875% * var(--i) + 43.75vh - 43.75vh * var(--i)); animation-timing-function: var(--ease-power2-inout), cubic-bezier(0.65, 0, 0.35, 1), cubic-bezier(0.65, 0, 0.35, 1); animation-fill-mode: both; transform: none; }
-@keyframes cabinet-span-cb-word-translate { 0% { translate: var(--cabinet-x, 0px) 0px; } 100% { translate: 0px 0px; } }
-@keyframes cabinet-li-cb-card-translate { 0% { translate: var(--cabinet-x, 0px) var(--cabinet-y, 0px); } 100% { translate: 0px 0px; } }
-@keyframes cabinet-li-cb-card-rotate { 0% { rotate: var(--cabinet-li-cb-card-rotate-from, -4deg); } 100% { rotate: 0deg; } }
+html { --ease-power1-inout: linear(0, 0.0019 3.1%, 0.0077 6.2%, 0.0173 9.3%, 0.0313 12.5%, 0.0487 15.6%, 0.0699 18.7%, 0.095 21.8%, 0.125 25%, 0.1602 28.3%, 0.201 31.7%, 0.2464 35.1%, 0.2964 38.5%, 0.3478 41.7%, 0.4032 44.9%, 0.4551 47.7%, 0.5713 53.7%, 0.6163 56.2%, 0.6589 58.7%, 0.7066 61.7%, 0.7508 64.7%, 0.7913 67.7%, 0.8295 70.8%, 0.8689 74.4%, 0.9041 78.1%, 0.933 81.7%, 0.9574 85.4%, 0.9758 89%, 0.9893 92.7%, 0.9973 96.3%, 1); --ease-power2-inout: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); }
+#cabinet .cb-track { view-timeline: --cabinet-t1 block; view-timeline-inset: 0; }
+/* the two words start closed up in the middle (0.24em apart) and part to the edges: half the free space of the title line, from the boxes 8b.js measures */
+#cabinet-title > .cb-word { animation-name: cabinet-shut; animation-duration: auto; animation-timeline: --cabinet-t1; animation-range: cover calc(4.1667% + 91.6667vh) cover calc(87.5% - 75vh); animation-timing-function: var(--ease-power1-inout); animation-fill-mode: both; transform: none;
+  --cabinet-free: calc((var(--cabinet-wb-x) - var(--cabinet-wa-x) - var(--cabinet-wa-w) - 0.24em) / 2);
+  translate: calc(var(--cabinet-shut) * var(--cabinet-free)) 0px; }
+#cabinet-title > .cb-word ~ .cb-word { translate: calc(var(--cabinet-shut) * var(--cabinet-free) * -1) 0px; }
+/* the cards are dealt from one deck at the centre of the grid: one column step is the card's own width plus the gap */
+#cabinet .cb-deck > li { animation-name: cabinet-deal-d, cabinet-li-cb-card-scale; animation-duration: auto; animation-timeline: --cabinet-t1; animation-range: cover calc(10.4167% + 21.875% * var(--i) + 79.1667vh - 43.75vh * var(--i)) cover calc(28.125% + 21.875% * var(--i) + 43.75vh - 43.75vh * var(--i)); animation-timing-function: var(--ease-power2-inout); animation-fill-mode: both; transform: none; }
+@keyframes cabinet-shut { 0% { --cabinet-shut: 1; } 100% { --cabinet-shut: 0; } }
+@keyframes cabinet-deal-d { 0% { translate: calc(((var(--n) - 1) / 2 - var(--i)) * (100% + 20px)) 0px; rotate: var(--cabinet-turn, 0deg); } 100% { translate: 0px 0px; rotate: 0deg; } }
+@keyframes cabinet-deal-m { 0% { --cabinet-deal: 1; rotate: var(--cabinet-turn, 0deg); } 100% { --cabinet-deal: 0; rotate: 0deg; } }
 @keyframes cabinet-li-cb-card-scale { 0% { scale: 1.06; } 100% { scale: 1; } }
-[data-8b-live] #cabinet .cb-deck > li { animation-name: cabinet-li-cb-card-translate, cabinet-li-cb-card-rotate, cabinet-li-cb-card-scale; }
+@media (max-width: 767.98px) {
+  /* 2×2 grid: a column step is the card width plus the gap; a row's distance to the deck centre is half of what the deck is taller than the card */
+  #cabinet .cb-deck > li { animation-name: cabinet-deal-m, cabinet-li-cb-card-scale; translate: calc(var(--cabinet-deal) * (0.5 - mod(var(--i), 2)) * (100% + 10px)) calc(var(--cabinet-deal) * (0.5 - round(down, var(--i) / 2, 1)) * (var(--cabinet-deck-h) - 100%)); }
+}
+}
 }
 </style>
-<style data-8b-part="scene:accord">
+<style data-8b-part="scene:accord" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] { --ease-power2-inout: linear(0, 0.0001, 0.0005, 0.0017, 0.004, 0.0078, 0.0135, 0.0214, 0.032, 0.0456, 0.0625, 0.0832, 0.108, 0.1373, 0.1715, 0.2109, 0.256, 0.3071, 0.3645, 0.4287, 0.5, 0.5713, 0.6355, 0.6929, 0.744, 0.7891, 0.8285, 0.8627, 0.892, 0.9168, 0.9375, 0.9544, 0.968, 0.9786, 0.9865, 0.9922, 0.996, 0.9983, 0.9995, 0.9999, 1); }
-[data-8b-live] #accord .ac-frame { view-timeline: --accord-t1 block; view-timeline-inset: 0; }
-[data-8b-live] #accord .ac-half--l, [data-8b-live] #accord .ac-half--r, [data-8b-live] #accord .ac-gap > img { animation-timeline: --accord-t1; animation-range: cover 18vh cover calc(50% + 8vh); animation-fill-mode: both; transform: none; }
-[data-8b-live] #accord .ac-half--l, [data-8b-live] #accord .ac-half--r { animation-timing-function: var(--ease-power2-inout); }
-[data-8b-live] #accord .ac-gap > img { animation-name: accord-div-ac-gap-img-scale; animation-timing-function: linear; }
-@keyframes accord-div-ac-half-translate-d { 0% { translate: 36% 0px; } 100% { translate: 0px 0px; } }
+html { --ease-power2-inout: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); }
+#accord .ac-frame { view-timeline: --accord-t1 block; view-timeline-inset: 0; }
+#accord .ac-half--l, #accord .ac-half--r, #accord .ac-gap > img { animation-timeline: --accord-t1; animation-range: cover 18vh cover calc(50% + 8vh); animation-fill-mode: both; transform: none; }
+#accord .ac-half--l, #accord .ac-half--r { animation-timing-function: var(--ease-power2-inout); }
+#accord .ac-gap > img { animation-name: accord-div-ac-gap-img-scale; animation-timing-function: linear; }
+@keyframes accord-div-ac-half-translate-d { 0% { translate: 36.011% 0px; } 100% { translate: 0px 0px; } }
 @keyframes accord-div-ac-half-translate-m { 0% { translate: 40% 0px; } 100% { translate: 0px 0px; } }
-@keyframes accord-div-ac-half-translate-2-d { 0% { translate: -36% 0px; } 100% { translate: 0px 0px; } }
+@keyframes accord-div-ac-half-translate-2-d { 0% { translate: -36.011% 0px; } 100% { translate: 0px 0px; } }
 @keyframes accord-div-ac-half-translate-2-m { 0% { translate: -40% 0px; } 100% { translate: 0px 0px; } }
 @keyframes accord-div-ac-gap-img-scale { 0% { scale: 1.45; } 100% { scale: 1; } }
 @media (min-width: 768px) {
-  [data-8b-live] #accord .ac-half--l { animation-name: accord-div-ac-half-translate-d; }
-  [data-8b-live] #accord .ac-half--r { animation-name: accord-div-ac-half-translate-2-d; }
+  #accord .ac-half--l { animation-name: accord-div-ac-half-translate-d; }
+  #accord .ac-half--r { animation-name: accord-div-ac-half-translate-2-d; }
 }
 @media (max-width: 767px) {
-  [data-8b-live] #accord .ac-half--l { animation-name: accord-div-ac-half-translate-m; }
-  [data-8b-live] #accord .ac-half--r { animation-name: accord-div-ac-half-translate-2-m; }
+  #accord .ac-half--l { animation-name: accord-div-ac-half-translate-m; }
+  #accord .ac-half--r { animation-name: accord-div-ac-half-translate-2-m; }
+}
 }
 }
 </style>
-<style data-8b-part="scene:noses">
+<style data-8b-part="scene:noses" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] #noses { view-timeline: --noses-t1 block; view-timeline-inset: 0; }
-[data-8b-live] #noses .ns-list > li > .ns-arch { view-timeline-inset: 0; animation-name: noses-div-ns-arch-clippath; animation-range: cover calc(6vh + 4vh * var(--i)) cover calc(66vh + 4vh * var(--i)); animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; }
-[data-8b-live] #noses .ns-list > li:nth-of-type(1) > .ns-arch { view-timeline: --noses-t2 block; animation-timeline: --noses-t2; }
-[data-8b-live] #noses .ns-list > li:nth-of-type(3) > .ns-arch { view-timeline: --noses-t3 block; animation-timeline: --noses-t3; }
-[data-8b-live] #noses .ns-list > li:nth-of-type(2) > .ns-arch { view-timeline: --noses-t4 block; animation-timeline: --noses-t4; }
-[data-8b-live] #noses-title { animation-name: noses-noses-title-translate; animation-timeline: --noses-t1; animation-range: cover 0% cover 80vh; animation-timing-function: linear; animation-fill-mode: both; transform: none; }
-[data-8b-live] #noses .ns-list > li > .ns-arch > img { animation-name: noses-div-ns-arch-img-scale, noses-div-ns-arch-img-translate; animation-range: cover calc(6vh + 4vh * var(--i)) cover calc(66vh + 4vh * var(--i)); animation-timing-function: linear; animation-fill-mode: both; transform: none; }
-[data-8b-live] #noses .ns-list > li:nth-of-type(1) > .ns-arch > img { animation-timeline: --noses-t2; }
-[data-8b-live] #noses .ns-list > li:nth-of-type(3) > .ns-arch > img { animation-timeline: --noses-t3; }
-[data-8b-live] #noses .ns-list > li:nth-of-type(2) > .ns-arch > img { animation-timeline: --noses-t4; }
+#noses { view-timeline: --noses-t1 block; view-timeline-inset: 0; }
+#noses .ns-list > li > .ns-arch { view-timeline-inset: 0; animation-name: noses-div-ns-arch-clippath; animation-range: cover calc(6vh + 4vh * var(--i)) cover calc(66vh + 4vh * var(--i)); animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; }
+#noses .ns-list > li:nth-of-type(1) > .ns-arch { view-timeline: --noses-t2 block; animation-timeline: --noses-t2; }
+#noses .ns-list > li:nth-of-type(3) > .ns-arch { view-timeline: --noses-t3 block; animation-timeline: --noses-t3; }
+#noses .ns-list > li:nth-of-type(2) > .ns-arch { view-timeline: --noses-t4 block; animation-timeline: --noses-t4; }
+#noses-title { animation-name: noses-noses-title-translate; animation-timeline: --noses-t1; animation-range: cover 0% cover 80vh; animation-timing-function: linear; animation-fill-mode: both; transform: none; }
+#noses .ns-list > li > .ns-arch > img { animation-name: noses-div-ns-arch-img-scale, noses-div-ns-arch-img-translate; animation-range: cover calc(6vh + 4vh * var(--i)) cover calc(66vh + 4vh * var(--i)); animation-timing-function: linear; animation-fill-mode: both; transform: none; }
+#noses .ns-list > li:nth-of-type(1) > .ns-arch > img { animation-timeline: --noses-t2; }
+#noses .ns-list > li:nth-of-type(3) > .ns-arch > img { animation-timeline: --noses-t3; }
+#noses .ns-list > li:nth-of-type(2) > .ns-arch > img { animation-timeline: --noses-t4; }
 @keyframes noses-noses-title-translate { 0% { translate: 16% 0px; } 100% { translate: 0px 0px; } }
 @keyframes noses-div-ns-arch-clippath { 0% { clip-path: inset(58% 40% 0% round 999px 999px 0px 0px); } 100% { clip-path: inset(0% round 999px 999px 0px 0px); } }
 @keyframes noses-div-ns-arch-img-scale { 0% { scale: 1.35; } 100% { scale: 1; } }
 @keyframes noses-div-ns-arch-img-translate { 0% { translate: 0px 6%; } 100% { translate: 0px 0px; } }
 }
+}
 </style>
-<style data-8b-part="scene:blind-set">
-@property --blind-set-r { syntax: "<number>"; inherits: true; initial-value: 0; }
+<style data-8b-part="scene:blind-set" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@property --blind-set-r { syntax: '<length>'; inherits: true; initial-value: 0px; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] #blind-set .bs-visual { view-timeline: --blind-set-t1 block; view-timeline-inset: 0; }
-[data-8b-live] #blind-set .bs-photo { --blind-set-g: var(--color-1) calc(var(--blind-set-r) * 1vw), transparent calc(var(--blind-set-r) * 1vw + 1px); -webkit-mask-image: radial-gradient(circle at 20% 30%, var(--blind-set-g)), radial-gradient(circle at 50% 30%, var(--blind-set-g)), radial-gradient(circle at 80% 30%, var(--blind-set-g)), radial-gradient(circle at 20% 72%, var(--blind-set-g)), radial-gradient(circle at 50% 72%, var(--blind-set-g)), radial-gradient(circle at 80% 72%, var(--blind-set-g)); mask-image: radial-gradient(circle at 20% 30%, var(--blind-set-g)), radial-gradient(circle at 50% 30%, var(--blind-set-g)), radial-gradient(circle at 80% 30%, var(--blind-set-g)), radial-gradient(circle at 20% 72%, var(--blind-set-g)), radial-gradient(circle at 50% 72%, var(--blind-set-g)), radial-gradient(circle at 80% 72%, var(--blind-set-g)); animation-name: blind-set-aperture-d; animation-timeline: --blind-set-t1; animation-range: cover 20vh cover calc(100% - 55vh); animation-timing-function: linear(0, 0, 0.0001, 0.0004, 0.001, 0.002, 0.0034, 0.0054, 0.008, 0.0114, 0.0156, 0.0208, 0.027, 0.0343, 0.0429, 0.0527, 0.064, 0.0768, 0.0911, 0.1072, 0.125, 0.1447, 0.1664, 0.1901, 0.216, 0.2441, 0.2746, 0.3075, 0.343, 0.3811, 0.4219, 0.4655, 0.512, 0.5615, 0.6141, 0.6699, 0.729, 0.7915, 0.8574, 0.9269, 1); animation-fill-mode: both; }
-[data-8b-live] #blind-set .bs-slots > li { animation-name: blind-set-slot-rotate, blind-set-slot-scale; animation-timeline: --blind-set-t1; animation-range: cover calc(6% * var(--i) + 20vh - 4.5vh * var(--i)) cover calc(50% + 6% * var(--i) - 17.5vh - 4.5vh * var(--i)); animation-timing-function: linear; animation-fill-mode: both; --blind-set-rotate: -14deg; }
-[data-8b-live] #blind-set .bs-slots > li:nth-child(even) { --blind-set-rotate: 14deg; }
-@keyframes blind-set-aperture-d { 0% { --blind-set-r: 3.8; } 100% { --blind-set-r: 30; } }
-@keyframes blind-set-aperture-m { 0% { --blind-set-r: 10; } 100% { --blind-set-r: 52; } }
-@keyframes blind-set-slot-rotate { 0% { rotate: var(--blind-set-rotate); } 100% { rotate: 0deg; } }
-@keyframes blind-set-slot-scale { 0% { scale: 0.7; } 100% { scale: 1; } }
+#blind-set .bs-visual { view-timeline: --blind-set-t block; view-timeline-inset: 0; }
+#blind-set .bs-photo {
+  --bs-g: var(--color-1) var(--blind-set-r), transparent calc(var(--blind-set-r) + 1px);
+  -webkit-mask-image: radial-gradient(circle at 20% 30%, var(--bs-g)), radial-gradient(circle at 50% 30%, var(--bs-g)), radial-gradient(circle at 80% 30%, var(--bs-g)), radial-gradient(circle at 20% 72%, var(--bs-g)), radial-gradient(circle at 50% 72%, var(--bs-g)), radial-gradient(circle at 80% 72%, var(--bs-g));
+  mask-image: radial-gradient(circle at 20% 30%, var(--bs-g)), radial-gradient(circle at 50% 30%, var(--bs-g)), radial-gradient(circle at 80% 30%, var(--bs-g)), radial-gradient(circle at 20% 72%, var(--bs-g)), radial-gradient(circle at 50% 72%, var(--bs-g)), radial-gradient(circle at 80% 72%, var(--bs-g));
+  animation-name: blind-set-open-d; animation-duration: auto; animation-timeline: --blind-set-t; animation-range: cover 20vh cover calc(100% - 55vh); animation-timing-function: linear(0 0%, 0.0001 5%, 0.001 10%, 0.0034 15%, 0.008 20%, 0.0156 25%, 0.027 30%, 0.0429 35%, 0.064 40%, 0.0911 45%, 0.125 50%, 0.1664 55%, 0.216 60%, 0.2746 65%, 0.343 70%, 0.4219 75%, 0.512 80%, 0.6141 85%, 0.729 90%, 0.8574 95%, 1 100%); animation-fill-mode: both;
+}
+#blind-set .bs-slots > li { animation-name: blind-set-slot-in; animation-duration: auto; animation-timeline: --blind-set-t; animation-range: cover calc(20vh + 0.06 * var(--i) * (100% - 75vh)) cover calc(20vh + (0.06 * var(--i) + 0.5) * (100% - 75vh)); animation-timing-function: linear; animation-fill-mode: both; }
+@keyframes blind-set-open-d { 0% { --blind-set-r: 3.8vw; } 100% { --blind-set-r: 30vw; } }
+@keyframes blind-set-open-m { 0% { --blind-set-r: 10vw; } 100% { --blind-set-r: 52vw; } }
+@keyframes blind-set-slot-in { 0% { scale: 0.7; rotate: calc((mod(var(--i), 2) * 28 - 14) * 1deg); } 100% { scale: 1; rotate: 0deg; } }
 @media (max-width: 860px) {
-  [data-8b-live] #blind-set .bs-photo { -webkit-mask-image: radial-gradient(circle at 28% 18%, var(--blind-set-g)), radial-gradient(circle at 72% 18%, var(--blind-set-g)), radial-gradient(circle at 28% 50%, var(--blind-set-g)), radial-gradient(circle at 72% 50%, var(--blind-set-g)), radial-gradient(circle at 28% 82%, var(--blind-set-g)), radial-gradient(circle at 72% 82%, var(--blind-set-g)); mask-image: radial-gradient(circle at 28% 18%, var(--blind-set-g)), radial-gradient(circle at 72% 18%, var(--blind-set-g)), radial-gradient(circle at 28% 50%, var(--blind-set-g)), radial-gradient(circle at 72% 50%, var(--blind-set-g)), radial-gradient(circle at 28% 82%, var(--blind-set-g)), radial-gradient(circle at 72% 82%, var(--blind-set-g)); animation-name: blind-set-aperture-m; }
+  #blind-set .bs-photo {
+    -webkit-mask-image: radial-gradient(circle at 28% 18%, var(--bs-g)), radial-gradient(circle at 72% 18%, var(--bs-g)), radial-gradient(circle at 28% 50%, var(--bs-g)), radial-gradient(circle at 72% 50%, var(--bs-g)), radial-gradient(circle at 28% 82%, var(--bs-g)), radial-gradient(circle at 72% 82%, var(--bs-g));
+    mask-image: radial-gradient(circle at 28% 18%, var(--bs-g)), radial-gradient(circle at 72% 18%, var(--bs-g)), radial-gradient(circle at 28% 50%, var(--bs-g)), radial-gradient(circle at 72% 50%, var(--bs-g)), radial-gradient(circle at 28% 82%, var(--bs-g)), radial-gradient(circle at 72% 82%, var(--bs-g));
+    animation-name: blind-set-open-m;
+  }
+}
 }
 }
 </style>
-<script data-8b-part="motion-gate">
-if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.supports('animation-timeline: view()')) document.documentElement.setAttribute('data-8b-live', '');
-</script>
+<style data-8b-part="scene:nav" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer scenes {
+#nav { animation-name: nav-solid; animation-duration: auto; animation-timeline: scroll(root); animation-range: 85vh 100%; animation-timing-function: linear; animation-fill-mode: forwards; }
+@keyframes nav-solid { 0%, 100% { background-color: var(--color-1); } }
+}
+}
+</style>
 </head>
 <body class="m-text">
-<!-- navigation: the name at the left, Origins, Cabinet and Book a session links and a menu button; a full-screen menu with five links, address and hours -->
-<header id="nav" data-8b-section="navigation">
+<!-- navigation: the name at the left, Origins, Cabinet and Book a session links and a menu button; a full-screen menu with five links, address and hours (animation: scene:nav) -->
+<header id="nav" data-8b-section="navigation" data-8b-bar="hide" data-8b-bar-after="136px">
   <a class="nav-logo" href="#opening" aria-label="The Resin Cabinet, back to the top"><span>The</span><span>Resin</span><span>Cabinet</span></a>
   <nav class="nav-mid" aria-label="Main">
     <a class="nav-pill" href="#origins">Origins</a>
@@ -794,15 +841,15 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   </nav>
   <div class="nav-end">
     <a class="nav-pill nav-book" href="#visit">Book a session</a>
-    <button class="m-icon nav-toggle" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="menu"><span class="m-icon__line"></span><span class="m-icon__line"></span><span class="m-icon__line"></span></button>
+    <button class="m-icon nav-toggle" type="button" aria-label="Open the menu" popovertarget="menu"><span class="m-icon__line"></span><span class="m-icon__line"></span><span class="m-icon__line"></span></button>
   </div>
-  <div class="nav-menu" id="menu" hidden>
+  <div class="nav-menu" id="menu" popover>
     <div class="nav-menu__top">
       <p class="m-text-6">The Resin Cabinet</p>
-      <button class="m-icon nav-close" type="button" aria-label="Close the menu"><span class="m-icon__line"></span><span class="m-icon__line"></span><span class="m-icon__line"></span></button>
+      <button class="m-icon nav-close" type="button" aria-label="Close the menu" popovertarget="menu" popovertargetaction="hide" autofocus><span class="m-icon__line"></span><span class="m-icon__line"></span><span class="m-icon__line"></span></button>
     </div>
     <nav aria-label="Menu">
-      <ul class="nav-menu__list" data-8b-items=":scope > li">
+      <ul class="nav-menu__list" data-8b-items>
         <li><a class="m-text-2 m-link-2" href="#origins">Origins</a></li>
         <li><a class="m-text-2 m-link-2" href="#cabinet">Cabinet</a></li>
         <li><a class="m-text-2 m-link-2" href="#accord">Accord</a></li>
@@ -841,11 +888,11 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
         <p class="op-copy__text m-text">You smell four strips at a time. No bottles, no prices, no labels on the table. Only once you have chosen by nose do we turn the card and tell you what it is, who made it and where it grew.</p>
         <a class="m-link m-text-4" href="#questions">How a blind session works</a>
       </div>
-      <ul class="op-strips" data-8b-items=":scope > li" aria-label="Four strips on the table" data-8b-fixed="4">
-        <li class="op-strip" style="--opening-li-op-strip-rotate-from: -18deg; --opening-li-op-strip-rotate-from-m: -13.5deg"><span class="op-strip__word m-text-6">Rain on cut bark</span><span class="op-strip__tag m-text-4">A</span></li>
-        <li class="op-strip" style="--opening-li-op-strip-rotate-from: -6deg; --opening-li-op-strip-rotate-from-m: -4.5deg"><span class="op-strip__word m-text-6">A match just struck</span><span class="op-strip__tag m-text-4">B</span></li>
-        <li class="op-strip" style="--opening-li-op-strip-rotate-from: 6deg; --opening-li-op-strip-rotate-from-m: 4.5deg"><span class="op-strip__word m-text-6">Cold iris root</span><span class="op-strip__tag m-text-4">C</span></li>
-        <li class="op-strip" style="--opening-li-op-strip-rotate-from: 18deg; --opening-li-op-strip-rotate-from-m: 13.5deg"><span class="op-strip__word m-text-6">Skin after dark</span><span class="op-strip__tag m-text-4">D</span></li>
+      <ul class="op-strips" data-8b-items aria-label="Four strips on the table" data-8b-fixed="4">
+        <li class="op-strip"><span class="op-strip__word m-text-6">Rain on cut bark</span><span class="op-strip__tag m-text-4">A</span></li>
+        <li class="op-strip"><span class="op-strip__word m-text-6">A match just struck</span><span class="op-strip__tag m-text-4">B</span></li>
+        <li class="op-strip"><span class="op-strip__word m-text-6">Cold iris root</span><span class="op-strip__tag m-text-4">C</span></li>
+        <li class="op-strip"><span class="op-strip__word m-text-6">Skin after dark</span><span class="op-strip__tag m-text-4">D</span></li>
       </ul>
     </div>
   </div>
@@ -857,41 +904,41 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <p class="or-cap m-text-3" data-8b-motion="settle" data-8b-enter="90%"><span style="--m-text-3-i:0">Grown far</span><span style="--m-text-3-i:1">from the shop,</span><span style="--m-text-3-i:2">visited in person /</span></p>
   </div>
   <div class="or-track">
-    <div class="or-stage">
-      <ul class="or-grid" data-8b-items=":scope > li" data-8b-fixed="6">
-        <li class="or-tile or-tile--a">
+    <div class="or-stage" data-8b-box="origins-stage@section">
+      <ul class="or-grid" data-8b-items data-8b-fixed="6">
+        <li class="or-tile or-tile--a" data-8b-box="origins-tile" style="--origins-turn: -7deg">
           <figure class="or-fig">
-            <div class="or-photo"><img src="https://images.unsplash.com/photo-1736186682724-f365f927d293?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OHx8amFzbWluZSUyMGZsb3dlcnMlMjBoYXJ2ZXN0fGVufDF8MHx8fDE3OTE0Mzk5OTN8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=390&q=60" width="1600" height="901" alt="Cupped hands holding freshly picked jasmine flowers" loading="lazy"></div>
+            <div class="or-photo"><img src="https://images.unsplash.com/photo-1736186682724-f365f927d293?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OHx8amFzbWluZSUyMGZsb3dlcnMlMjBoYXJ2ZXN0fGVufDF8MHx8fDE3OTE0Mzk5OTN8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=410&q=60" width="1600" height="901" alt="Cupped hands holding freshly picked jasmine flowers" loading="lazy"></div>
             <figcaption class="or-meta"><span class="or-name m-text-6">Jasmine sambac</span><span class="or-place m-text-4">Fayoum, Egypt · August</span></figcaption>
           </figure>
         </li>
-        <li class="or-tile or-tile--b">
+        <li class="or-tile or-tile--b" data-8b-box="origins-tile" style="--origins-turn: 5deg">
           <figure class="or-fig">
-            <div class="or-photo"><img src="https://images.unsplash.com/photo-1788518450532-d5a0a12c8ed6?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NXx8ZHJ5JTIwbWVkaXRlcnJhbmVhbiUyMGhpbGxzJTIwc2hydWJzfGVufDF8MHx8fDE3OTE0NDAwMTV8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=460&q=60" width="1600" height="1067" alt="Dry cistus scrub on a coastal hillside at dusk" loading="lazy"></div>
+            <div class="or-photo"><img src="https://images.unsplash.com/photo-1788518450532-d5a0a12c8ed6?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NXx8ZHJ5JTIwbWVkaXRlcnJhbmVhbiUyMGhpbGxzJTIwc2hydWJzfGVufDF8MHx8fDE3OTE0NDAwMTV8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=530&q=60" width="1600" height="1067" alt="Dry cistus scrub on a coastal hillside at dusk" loading="lazy"></div>
             <figcaption class="or-meta"><span class="or-name m-text-6">Labdanum</span><span class="or-place m-text-4">Andalusia, Spain · July</span></figcaption>
           </figure>
         </li>
-        <li class="or-tile or-tile--c">
+        <li class="or-tile or-tile--c" data-8b-box="origins-tile">
           <figure class="or-fig">
-            <div class="or-photo"><img src="https://images.unsplash.com/photo-1545969376-184e17d64041?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OXx8cm9zZSUyMHBldGFscyUyMGhhcnZlc3QlMjBiYXNrZXR8ZW58MXwwfHx8MTc5MTQ0MDAxNXww&ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=60" width="1600" height="1067" alt="Baskets heaped with rose petals during a night harvest" loading="lazy"></div>
+            <div class="or-photo" data-8b-box="origins-hero@section"><img src="https://images.unsplash.com/photo-1545969376-184e17d64041?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OXx8cm9zZSUyMHBldGFscyUyMGhhcnZlc3QlMjBiYXNrZXR8ZW58MXwwfHx8MTc5MTQ0MDAxNXww&ixlib=rb-4.1.0&auto=format&fit=crop&w=580&q=60" width="1600" height="1067" alt="Baskets heaped with rose petals during a night harvest" loading="lazy"></div>
             <figcaption class="or-meta"><span class="or-name m-text-6">Rose centifolia, picked in the dark</span><span class="or-place m-text-4">Isparta, Türkiye · May</span></figcaption>
           </figure>
         </li>
-        <li class="or-tile or-tile--d">
+        <li class="or-tile or-tile--d" data-8b-box="origins-tile" style="--origins-turn: 8deg">
           <figure class="or-fig">
-            <div class="or-photo"><img src="https://images.unsplash.com/photo-1779111205945-1aa9c8be0327?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8aXJpcyUyMGZsb3dlciUyMGZpZWxkfGVufDF8MHx8fDE3OTE0Mzk5OTN8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=290&q=60" width="1600" height="1067" alt="A field of pale purple irises in bloom" loading="lazy"></div>
+            <div class="or-photo"><img src="https://images.unsplash.com/photo-1779111205945-1aa9c8be0327?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8aXJpcyUyMGZsb3dlciUyMGZpZWxkfGVufDF8MHx8fDE3OTE0Mzk5OTN8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=330&q=60" width="1600" height="1067" alt="A field of pale purple irises in bloom" loading="lazy"></div>
             <figcaption class="or-meta"><span class="or-name m-text-6">Orris</span><span class="or-place m-text-4">Tuscany · every third summer</span></figcaption>
           </figure>
         </li>
-        <li class="or-tile or-tile--e">
+        <li class="or-tile or-tile--e" data-8b-box="origins-tile" style="--origins-turn: -6deg">
           <figure class="or-fig">
-            <div class="or-photo"><img src="https://images.unsplash.com/photo-1786040721789-ac866dfa20c5?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Mnx8Y2VkYXIlMjBmb3Jlc3QlMjBtaXN0fGVufDF8MHx8fDE3OTE0Mzk5OTN8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=420&q=60" width="1600" height="1200" alt="Cedars on a hillside wrapped in mist" loading="lazy"></div>
+            <div class="or-photo"><img src="https://images.unsplash.com/photo-1786040721789-ac866dfa20c5?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Mnx8Y2VkYXIlMjBmb3Jlc3QlMjBtaXN0fGVufDF8MHx8fDE3OTE0Mzk5OTN8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=470&q=60" width="1600" height="1200" alt="Cedars on a hillside wrapped in mist" loading="lazy"></div>
             <figcaption class="or-meta"><span class="or-name m-text-6">Atlas cedar</span><span class="or-place m-text-4">Middle Atlas · fallen wood</span></figcaption>
           </figure>
         </li>
-        <li class="or-tile or-tile--f">
+        <li class="or-tile or-tile--f" data-8b-box="origins-tile" style="--origins-turn: 4deg">
           <figure class="or-fig">
-            <div class="or-photo"><img src="https://images.unsplash.com/photo-1622100394397-f9bfe7c3f2fc?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Mnx8c2FsdCUyMHBhbnMlMjBoYXJ2ZXN0fGVufDF8MHx8fDE3OTE0NDAwODZ8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=340&q=60" width="1600" height="1200" alt="Cones of sea salt drying in grey salt pans" loading="lazy"></div>
+            <div class="or-photo"><img src="https://images.unsplash.com/photo-1622100394397-f9bfe7c3f2fc?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Mnx8c2FsdCUyMHBhbnMlMjBoYXJ2ZXN0fGVufDF8MHx8fDE3OTE0NDAwODZ8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=390&q=60" width="1600" height="1200" alt="Cones of sea salt drying in grey salt pans" loading="lazy"></div>
             <figcaption class="or-meta"><span class="or-name m-text-6">Sea salt</span><span class="or-place m-text-4">Guérande · September</span></figcaption>
           </figure>
         </li>
@@ -905,7 +952,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 <section id="shelf" data-8b-section="shelf" aria-labelledby="shelf-title">
   <svg class="sh-thread" viewBox="0 0 1440 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true" data-8b-motion="thread"><path pathLength="1" d="M-20 120 C 240 60, 520 160, 600 300 S 420 560, 700 640 S 1260 520, 1180 760 S 900 1040, 1460 960"/></svg>
   <div class="sh-copy">
-    <h2 class="sh-title m-text-2" id="shelf-title" data-8b-motion="rise" data-8b-split="lines"><span class="sh-title__a">No Window,</span> <span class="sh-title__b">No Sign</span></h2>
+    <h2 class="sh-title m-text-2" id="shelf-title" data-8b-motion="rise" data-8b-split="lines"><span>No Window,</span> <span>No Sign</span></h2>
     <p class="sh-lead m-text-5">The shop is one room up a stair in Leith.</p>
     <p class="sh-text m-text">There are <span class="sh-num">41</span> scents on the shelf at the moment, from eleven small houses and our own bench. None of them is on display. They live in a cabinet of numbered drawers and come out one strip at a time, so the room smells of nothing until you ask.</p>
     <div class="sh-act">
@@ -923,11 +970,11 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 <section id="cabinet" data-8b-section="cabinet" aria-labelledby="cabinet-title">
   <div class="cb-track">
     <div class="cb-stage">
-      <h2 class="cb-title m-text-2" id="cabinet-title"><span class="cb-word">The</span> <span class="cb-word">Cabinet</span></h2>
+      <h2 class="cb-title m-text-2" id="cabinet-title"><span class="cb-word" data-8b-box="cabinet-wa@section">The</span> <span class="cb-word" data-8b-box="cabinet-wb@section">Cabinet</span></h2>
       <p class="cb-lead m-text">Our own four extraits, made on the bench at the back of the room. Each one is still served unnamed first.</p>
-      <ul class="cb-deck" data-8b-items=":scope > li" data-8b-fixed="4">
-        <li class="cb-card" style="--cabinet-li-cb-card-rotate-from: -4deg">
-          <figure class="cb-photo"><img src="https://images.unsplash.com/photo-1709660628819-c8f1cb5d818b?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8M3x8cGVyZnVtZSUyMHRlc3RpbmclMjBzdHJpcHxlbnwxfDF8fHwxNzkxNDM5OTM1fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=320&q=60" width="1600" height="2169" alt="A square bottle of dark amber extrait under a pipette" loading="lazy"></figure>
+      <ul class="cb-deck" data-8b-items data-8b-fixed="4" data-8b-box="cabinet-deck@section">
+        <li class="cb-card" style="--cabinet-turn: -4deg">
+          <figure class="cb-photo"><img src="https://images.unsplash.com/photo-1709660628819-c8f1cb5d818b?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8M3x8cGVyZnVtZSUyMHRlc3RpbmclMjBzdHJpcHxlbnwxfDF8fHwxNzkxNDM5OTM1fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=280&q=60" width="1600" height="2169" alt="A square bottle of dark amber extrait under a pipette" loading="lazy"></figure>
           <div class="cb-body">
             <p class="cb-no m-text-4">No. 11</p>
             <h3 class="m-text-6">Wet Cedar</h3>
@@ -939,8 +986,8 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
             <p class="cb-price m-text-4">50 ml extrait · £148</p>
           </div>
         </li>
-        <li class="cb-card" style="--cabinet-li-cb-card-rotate-from: 3deg">
-          <figure class="cb-photo"><img src="https://images.unsplash.com/photo-1709662369900-130507781728?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NXx8cGVyZnVtZSUyMHRlc3RpbmclMjBzdHJpcHxlbnwxfDF8fHwxNzkxNDM5OTM1fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=310&q=60" width="1600" height="2155" alt="A tall clear bottle being filled in a cool grey workshop" loading="lazy"></figure>
+        <li class="cb-card" style="--cabinet-turn: 3deg">
+          <figure class="cb-photo"><img src="https://images.unsplash.com/photo-1709662369900-130507781728?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NXx8cGVyZnVtZSUyMHRlc3RpbmclMjBzdHJpcHxlbnwxfDF8fHwxNzkxNDM5OTM1fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=280&q=60" width="1600" height="2155" alt="A tall clear bottle being filled in a cool grey workshop" loading="lazy"></figure>
           <div class="cb-body">
             <p class="cb-no m-text-4">No. 23</p>
             <h3 class="m-text-6">Low Smoke</h3>
@@ -952,8 +999,8 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
             <p class="cb-price m-text-4">50 ml extrait · £156</p>
           </div>
         </li>
-        <li class="cb-card" style="--cabinet-li-cb-card-rotate-from: -2deg">
-          <figure class="cb-photo"><img src="https://images.unsplash.com/photo-1709662217788-6a8a1b31562a?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Mnx8cGVyZnVtZSUyMHRlc3RpbmclMjBzdHJpcHxlbnwxfDF8fHwxNzkxNDM5OTM1fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=310&q=60" width="1600" height="2400" alt="A clear square bottle under a glass pipette, in black and white" loading="lazy"></figure>
+        <li class="cb-card" style="--cabinet-turn: -2deg">
+          <figure class="cb-photo"><img src="https://images.unsplash.com/photo-1709662217788-6a8a1b31562a?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Mnx8cGVyZnVtZSUyMHRlc3RpbmclMjBzdHJpcHxlbnwxfDF8fHwxNzkxNDM5OTM1fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=280&q=60" width="1600" height="2400" alt="A clear square bottle under a glass pipette, in black and white" loading="lazy"></figure>
           <div class="cb-body">
             <p class="cb-no m-text-4">No. 37</p>
             <h3 class="m-text-6">Salt Iris</h3>
@@ -965,8 +1012,8 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
             <p class="cb-price m-text-4">50 ml extrait · £172</p>
           </div>
         </li>
-        <li class="cb-card" style="--cabinet-li-cb-card-rotate-from: 5deg">
-          <figure class="cb-photo"><img src="https://images.unsplash.com/photo-1709662074619-a3f1e0da6b4c?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8N3x8cGVyZnVtZSUyMHRlc3RpbmclMjBzdHJpcHxlbnwxfDF8fHwxNzkxNDM5OTM1fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=320&q=60" width="1600" height="2132" alt="A gloved hand holding a square bottle as it is filled" loading="lazy"></figure>
+        <li class="cb-card" style="--cabinet-turn: 5deg">
+          <figure class="cb-photo"><img src="https://images.unsplash.com/photo-1709662074619-a3f1e0da6b4c?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8N3x8cGVyZnVtZSUyMHRlc3RpbmclMjBzdHJpcHxlbnwxfDF8fHwxNzkxNDM5OTM1fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=280&q=60" width="1600" height="2132" alt="A gloved hand holding a square bottle as it is filled" loading="lazy"></figure>
           <div class="cb-body">
             <p class="cb-no m-text-4">No. 40</p>
             <h3 class="m-text-6">Night Jasmine</h3>
@@ -987,11 +1034,11 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 <!-- accord: one photo of resin on bark that splits down the middle and slides apart to frame a finished bottle (animation: scene:accord) -->
 <section id="accord" data-8b-section="accord" aria-labelledby="accord-title">
   <div class="ac-head">
-    <h2 class="ac-title m-text-2" id="accord-title" data-8b-motion="rise" data-8b-split="lines"><span class="ac-title__a">The</span> Accord</h2>
+    <h2 class="ac-title m-text-2" id="accord-title" data-8b-motion="rise" data-8b-split="lines"><span>The</span> Accord</h2>
     <p class="m-text-3" data-8b-motion="settle" data-8b-enter="90%"><span style="--m-text-3-i:0">Material</span><span style="--m-text-3-i:1">and scent</span><span style="--m-text-3-i:2">are one thing /</span></p>
   </div>
   <div class="ac-frame">
-    <div class="ac-gap"><img src="https://images.unsplash.com/photo-1709662074692-5a6e790cd311?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8cGVyZnVtZSUyMHRlc3RpbmclMjBzdHJpcHxlbnwxfDF8fHwxNzkxNDM5OTM1fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=830&q=60" width="1600" height="2400" alt="A finished bottle of amber extrait on the bench" loading="lazy"></div>
+    <div class="ac-gap"><img src="https://images.unsplash.com/photo-1709662074692-5a6e790cd311?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8cGVyZnVtZSUyMHRlc3RpbmclMjBzdHJpcHxlbnwxfDF8fHwxNzkxNDM5OTM1fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=580&q=60" width="1600" height="2400" alt="A finished bottle of amber extrait on the bench" loading="lazy"></div>
     <div class="ac-half ac-half--l"><img src="https://images.unsplash.com/photo-1651847296846-38bd1ee301ef?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8M3x8cmVzaW4lMjB0ZWFycyUyMHRyZWUlMjBiYXJrfGVufDF8MHx8fDE3OTE0NDAwNTR8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=1290&q=60" width="1600" height="1067" alt="A bead of amber resin swelling from a cut in pine bark" loading="lazy"></div>
     <div class="ac-half ac-half--r"><img src="https://images.unsplash.com/photo-1651847296846-38bd1ee301ef?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8M3x8cmVzaW4lMjB0ZWFycyUyMHRyZWUlMjBiYXJrfGVufDF8MHx8fDE3OTE0NDAwNTR8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=1290&q=60" width="1600" height="1067" alt="" loading="lazy"></div>
   </div>
@@ -1008,7 +1055,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <h2 class="rs-title m-text-2" id="resting-title" data-8b-motion="rise" data-8b-split="lines">Now Resting</h2>
     <p class="rs-intro m-text">Small batches age in the dark before they are bottled. This is what sits on the back shelf this month, and when it may reach the strips.</p>
   </div>
-  <ol class="rs-list" data-8b-items=":scope > li">
+  <ol class="rs-list" data-8b-items>
     <li class="rs-row">
       <p class="rs-batch m-text-4">Batch 23</p>
       <h3 class="m-text-6">Low Smoke</h3>
@@ -1037,21 +1084,21 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 <section id="noses" data-8b-section="noses" aria-labelledby="noses-title">
   <h2 class="ns-word m-text-2" id="noses-title" style="--len:5">Noses</h2>
   <p class="ns-lead m-text-6">Three people choose what goes in the cabinet. None of them sells on commission.</p>
-  <ul class="ns-list" data-8b-items=":scope > li" data-8b-fixed="3">
+  <ul class="ns-list" data-8b-items data-8b-fixed="3">
     <li class="ns-person">
-      <div class="ns-arch"><img src="https://images.unsplash.com/photo-1764384700065-304c92b11e9c?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Mnx8d29tYW4lMjBwb3J0cmFpdCUyMGRhcmslMjBiYWNrZ3JvdW5kJTIwY2FsbXxlbnwxfDF8fHwxNzkxNDQwMDU0fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=630&q=60" width="1600" height="2400" alt="Portrait of Ines Marlow in profile, in low light" loading="lazy"></div>
+      <div class="ns-arch"><img src="https://images.unsplash.com/photo-1764384700065-304c92b11e9c?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Mnx8d29tYW4lMjBwb3J0cmFpdCUyMGRhcmslMjBiYWNrZ3JvdW5kJTIwY2FsbXxlbnwxfDF8fHwxNzkxNDQwMDU0fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=470&q=60" width="1600" height="2400" alt="Portrait of Ines Marlow in profile, in low light" loading="lazy"></div>
       <h3 class="m-text-6">Ines Marlow</h3>
       <p class="ns-role m-text-4">Founder and perfumer</p>
       <p class="ns-bio m-text">Trained in Grasse, left for Leith. Makes the four extraits and turns down most briefs.</p>
     </li>
     <li class="ns-person">
-      <div class="ns-arch"><img src="https://images.unsplash.com/photo-1631396327819-8683b8fda119?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8bWFuJTIwcG9ydHJhaXQlMjBjcmFmdHNtYW4lMjBhcHJvbnxlbnwxfDF8fHwxNzkxNDQwMDU0fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=630&q=60" width="1600" height="2400" alt="Portrait of Callum Reid in a leather apron at his workbench" loading="lazy"></div>
+      <div class="ns-arch"><img src="https://images.unsplash.com/photo-1631396327819-8683b8fda119?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8bWFuJTIwcG9ydHJhaXQlMjBjcmFmdHNtYW4lMjBhcHJvbnxlbnwxfDF8fHwxNzkxNDQwMDU0fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=470&q=60" width="1600" height="2400" alt="Portrait of Callum Reid in a leather apron at his workbench" loading="lazy"></div>
       <h3 class="m-text-6">Callum Reid</h3>
       <p class="ns-role m-text-4">Buyer</p>
       <p class="ns-bio m-text">Visits the growers. Keeps a notebook of every harvest that was too poor to buy.</p>
     </li>
     <li class="ns-person">
-      <div class="ns-arch"><img src="https://images.unsplash.com/photo-1759354192456-71975b190c51?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTJ8fHdvbWFuJTIwcG9ydHJhaXQlMjBkYXJrJTIwYmFja2dyb3VuZCUyMGNhbG18ZW58MXwxfHx8MTc5MTQ0MDA1NHww&ixlib=rb-4.1.0&auto=format&fit=crop&w=630&q=60" width="1600" height="2400" alt="Portrait of Sara Okafor looking down, warm light on her face" loading="lazy"></div>
+      <div class="ns-arch"><img src="https://images.unsplash.com/photo-1759354192456-71975b190c51?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTJ8fHdvbWFuJTIwcG9ydHJhaXQlMjBkYXJrJTIwYmFja2dyb3VuZCUyMGNhbG18ZW58MXwxfHx8MTc5MTQ0MDA1NHww&ixlib=rb-4.1.0&auto=format&fit=crop&w=470&q=60" width="1600" height="2400" alt="Portrait of Sara Okafor looking down, warm light on her face" loading="lazy"></div>
       <h3 class="m-text-6">Sara Okafor</h3>
       <p class="ns-role m-text-4">Session host</p>
       <p class="ns-bio m-text">Runs the blind sessions. Has never once told anyone what they ought to like.</p>
@@ -1066,7 +1113,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <h2 class="qs-title m-text-2" id="questions-title" data-8b-motion="rise" data-8b-split="lines">Questions</h2>
     <p class="m-text-3" data-8b-motion="settle" data-8b-enter="90%"><span style="--m-text-3-i:0">Asked most</span><span style="--m-text-3-i:1">often at</span><span style="--m-text-3-i:2">the table /</span></p>
   </div>
-  <div class="qs-list" data-8b-items=":scope > details">
+  <div class="qs-list" data-8b-items>
     <details class="qs-item">
       <summary><span class="m-text-6">What happens in a blind session?</span><span class="qs-mark" aria-hidden="true"></span></summary>
       <p class="qs-answer m-text">Fifty minutes at the table with a host and a dozen strips. You keep the ones you return to; we reveal names, makers and prices at the end. A session costs £25, taken off any bottle you buy.</p>
@@ -1101,7 +1148,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   </div>
   <div class="bs-visual">
     <div class="bs-photo"><img src="https://images.unsplash.com/photo-1559964396-7e83e6308bab?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OHx8c21hbGwlMjBnbGFzcyUyMHZpYWxzJTIwc2V0fGVufDF8MHx8fDE3OTE0NDAwMzR8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=950&q=60" width="1600" height="1200" alt="Rows of small capped glass vials on a pale table" loading="lazy"></div>
-    <ol class="bs-slots" data-8b-items=":scope > li" data-8b-fixed="6" aria-label="The six vials">
+    <ol class="bs-slots" data-8b-items data-8b-fixed="6" aria-label="The six vials">
       <li><span class="m-text-6">1</span><span class="m-text-4">Resin</span></li>
       <li><span class="m-text-6">2</span><span class="m-text-4">Smoke</span></li>
       <li><span class="m-text-6">3</span><span class="m-text-4">Green</span></li>
@@ -1117,8 +1164,8 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   <img class="vs-ground" src="https://images.unsplash.com/photo-1770457732642-505ffd11c062?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTR8fGNyZWFtJTIwc2lsayUyMGZhYnJpYyUyMGZvbGRzfGVufDF8MHx8fDE3OTE0NDAwMzR8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=60" width="1600" height="900" alt="" loading="lazy">
   <svg class="vs-thread" viewBox="0 0 1440 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true" data-8b-motion="thread"><path pathLength="1" d="M-20 300 C 300 200, 600 380, 520 560 S 140 820, 600 880 S 1300 700, 1460 820"/></svg>
   <div class="vs-inner">
-    <h2 class="vs-title m-text-2" id="visit-title" data-8b-motion="rise" data-8b-split="lines">Request a <span class="vs-title__b">Blind Session</span></h2>
-    <form data-8b-placeholder="form" class="vs-form" action="#visit" method="post" novalidate>
+    <h2 class="vs-title m-text-2" id="visit-title" data-8b-motion="rise" data-8b-split="lines">Request a <span>Blind Session</span></h2>
+    <form data-8b-placeholder="form" class="vs-form" action="#visit" method="post">
       <label class="m-field"><span class="m-field__label"><span>Full</span><span>name</span></span><input class="m-field__input" name="name" type="text" autocomplete="name" placeholder="Alex Moray" required></label>
       <label class="m-field"><span class="m-field__label"><span>Email</span><span>address</span></span><input class="m-field__input" name="email" type="email" autocomplete="email" placeholder="alex@example.com" required></label>
       <label class="m-field"><span class="m-field__label"><span>Preferred</span><span>day</span></span><select class="m-field__input" name="day"><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Any of the three</option></select></label>
@@ -1150,7 +1197,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <p class="ft-note m-text-3"><span style="--m-text-3-i:0">An independent</span><span style="--m-text-3-i:1">perfumery, one room</span><span style="--m-text-3-i:2">up a stair /</span></p>
     <p class="ft-quiet m-text-4">No newsletter. We write when a batch is ready.</p>
     <nav class="ft-nav" aria-label="Footer">
-      <ul class="ft-links" data-8b-items=":scope > li">
+      <ul class="ft-links" data-8b-items>
         <li><a class="m-text-2 m-link-2" href="#origins">Origins</a></li>
         <li><a class="m-text-2 m-link-2" href="#cabinet">Cabinet</a></li>
         <li><a class="m-text-2 m-link-2" href="#accord">Accord</a></li>
@@ -1166,111 +1213,81 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   </div>
 </footer>
 
-<script data-8b-part="section-script:nav">
+<script data-8b-part="8b">
 (() => {
-  const nav = document.getElementById('nav');
-  const toggle = nav.querySelector('.nav-toggle');
-  const close = nav.querySelector('.nav-close');
-  const menu = document.getElementById('menu');
-  let lastY = window.scrollY, travel = 0, ticking = false;
-  const update = () => {
-    ticking = false;
-    const y = window.scrollY, delta = y - lastY;
-    lastY = y;
-    nav.toggleAttribute('data-solid', y > window.innerHeight * 0.85);
-    if (!menu.hidden) return;
-    if (y < 120) { nav.removeAttribute('data-hidden'); travel = 0; return; }
-    travel = Math.sign(delta) === Math.sign(travel) ? travel + delta : delta;
-    if (travel > 24) nav.setAttribute('data-hidden', '');
-    else if (travel < -12) nav.removeAttribute('data-hidden');
-  };
-  window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-  update();
-  const openMenu = () => {
-    nav.removeAttribute('data-hidden');
-    menu.hidden = false;
-    toggle.setAttribute('aria-expanded', 'true');
-    window.motionKit?.wheel?.stop();
-    close.focus();
-  };
-  const closeMenu = (focusToggle = true) => {
-    menu.hidden = true;
-    toggle.setAttribute('aria-expanded', 'false');
-    window.motionKit?.wheel?.start();
-    if (focusToggle) toggle.focus();
-  };
-  toggle.addEventListener('click', openMenu);
-  close.addEventListener('click', () => closeMenu());
-  menu.addEventListener('click', event => { if (event.target.closest('a')) closeMenu(false); });
-  document.addEventListener('keydown', event => { if (event.key === 'Escape' && !menu.hidden) closeMenu(); });
-})();
-</script>
-<script data-8b-part="section-script:visit">
-(() => {
-  const form = document.querySelector('#visit .vs-form');
-  if (!form) return;
-  const status = form.querySelector('.vs-status');
-  form.addEventListener('submit', event => {
-    event.preventDefault();
-    const field = name => form.elements.namedItem(name);
-    const valid = field('name').value.trim() && field('email').value.trim() && field('email').validity.valid && field('consent').checked;
-    status.textContent = valid ? status.dataset.sent : status.dataset.error;
-    if (valid) form.reset();
-  });
-})();
-</script>
-<script data-8b-part="motion-kit">
-(() => {
-const live = document.documentElement.hasAttribute('data-8b-live');
+const root = document.documentElement;
+const live = matchMedia('(prefers-reduced-motion: no-preference)').matches
+&& CSS.supports('animation-timeline: view()') && CSS.supports('order: sibling-index()');
+const ready = fn => document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn, { once: true }) : fn();
+const sheet = css => { const s = new CSSStyleSheet(); s.replaceSync(css); document.adoptedStyleSheets = [...document.adoptedStyleSheets, s]; };
+const guard = (name, fn) => { try { fn(); } catch (error) { console.error(`[8b] ${name} failed`, error); } };
 const measures = new Set();
 let queued = false;
-const run = fn => { try { fn(); } catch (error) { console.error('[motion-kit] measure failed', error); } };
-const remeasure = () => {
-if (queued) return;
-queued = true;
-requestAnimationFrame(() => { queued = false; measures.forEach(run); realign(); });
-};
-const realign = () => document.getAnimations().forEach(animation => {
-if (animation.timeline && animation.timeline !== document.timeline && animation.playState === 'running') { animation.pause(); animation.play(); }
-});
-window.motionKit = {
-live,
-box(element) {
+const measure = fn => { measures.add(fn); guard('measure', fn); };
+const remeasure = () => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; measures.forEach(fn => guard('measure', fn)); }); };
+const box = element => {
 if (!(element instanceof HTMLElement)) { const r = element.getBoundingClientRect(); return { x: r.left + scrollX, y: r.top + scrollY, w: r.width, h: r.height }; }
 let x = 0, y = 0, node = element;
 while (node) { x += node.offsetLeft; y += node.offsetTop; node = node.offsetParent; }
 return { x, y, w: element.offsetWidth, h: element.offsetHeight };
-},
-set(element, vars) { for (const [name, value] of Object.entries(vars)) element.style.setProperty(name, String(value)); },
-measure(fn) { if (!live) return; measures.add(fn); run(fn); },
-scene(id, fn) {
-if (!live) return;
-try { fn(); } catch (error) {
-console.error(`[motion-kit] scene ${id} failed; its section stays static`, error);
-document.querySelector(`style[data-8b-part="scene:${id}"]`)?.setAttribute('media', 'not all');
-}
-}
 };
-if (!live) { window.motionReady = Promise.resolve(); return; }
-const number = () => document.querySelectorAll('[data-8b-items]').forEach(group => {
-let items;
-try { items = [...group.querySelectorAll(group.getAttribute('data-8b-items'))]; } catch { return; }
-items.forEach((item, index) => { item.style.setProperty('--i', index); item.style.setProperty('--n', items.length); });
-});
-number();
-measures.add(number);
-requestAnimationFrame(realign);
+let settled;
+window.motionReady = new Promise(resolve => { settled = resolve; });
+
+ready(() => {
+if (live) guard('copies', () => document.querySelectorAll('[data-8b-copies]').forEach(element => {
+const [count, mode] = element.getAttribute('data-8b-copies').trim().split(/\s+/);
+const n = Math.max(0, parseInt(count, 10) || 0);
+const sources = mode === 'children' ? [...element.children] : [element];
+const clean = copy => {
+copy.removeAttribute('data-8b-copies');
+copy.setAttribute('aria-hidden', 'true');
+copy.setAttribute('inert', '');
+copy.classList.add('is-copy');
+[copy, ...copy.querySelectorAll('[id]')].forEach(node => node.removeAttribute('id'));
+[copy, ...copy.querySelectorAll('[data-8b-box]')].forEach(node => node.removeAttribute('data-8b-box'));
+copy.querySelectorAll('img').forEach(img => { img.alt = ''; img.removeAttribute('fetchpriority'); });
+if (copy.tagName === 'IMG') { copy.alt = ''; copy.removeAttribute('fetchpriority'); }
+};
+sources.forEach(source => { source.style.setProperty('--copy', 0); source.style.setProperty('--copies', n); });
+let anchor = element;
+for (let k = 1; k <= n; k++) {
+const made = sources.map(source => { const copy = source.cloneNode(true); clean(copy); copy.style.setProperty('--copy', k); return copy; });
+if (mode === 'children') element.append(...made);
+else { anchor.after(made[0]); anchor = made[0]; }
+}
+}));
+
 new ResizeObserver(remeasure).observe(document.body);
 document.fonts.ready.then(remeasure);
 addEventListener('load', remeasure);
-window.motionReady = document.fonts.ready.then(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-})();
-(() => {
-const kit = window.motionKit;
-if (!kit.live || !matchMedia('(pointer: fine)').matches) return;
-let target = scrollY, current = scrollY, last = 0, running = false, paused = false;
+
+guard('box', () => {
+const boxes = [...document.querySelectorAll('[data-8b-box]')];
+measure(() => {
+const writes = [[root, '--doc-h', root.scrollHeight + 'px']], bases = new Map();
+for (const element of boxes) {
+const section = element.closest('[data-8b-section]') || root;
+if (!bases.has(section)) bases.set(section, box(section));
+const own = box(element), base = bases.get(section);
+const values = { x: own.x - base.x, y: own.y - base.y, px: own.x, py: own.y, w: own.w, h: own.h, cw: element.clientWidth, ch: element.clientHeight, sw: element.scrollWidth, sh: element.scrollHeight };
+for (const token of element.getAttribute('data-8b-box').trim().split(/\s+/)) {
+const [name, where] = token.split('@');
+const target = where === 'section' ? section : where === 'html' ? root : element;
+for (const [key, value] of Object.entries(values)) {
+const rounded = Math.round(value * 100) / 100;
+writes.push([target, `--${name}-${key}`, rounded + 'px'], [target, `--${name}-${key}-n`, rounded]);
+}
+}
+}
+for (const [target, name, value] of writes) target.style.setProperty(name, value);
+});
+});
+
+if (live && matchMedia('(pointer: fine)').matches) guard('wheel', () => {
+let target = scrollY, current = scrollY, last = 0, running = false;
 const inner = (node, dy) => {
-for (; node && node !== document.body && node !== document.documentElement; node = node.parentElement) {
+for (; node && node !== document.body && node !== root; node = node.parentElement) {
 if (!/(auto|scroll)/.test(getComputedStyle(node).overflowY) || node.scrollHeight <= node.clientHeight) continue;
 if (dy > 0 ? node.scrollTop + node.clientHeight < node.scrollHeight - 1 : node.scrollTop > 0) return true;
 }
@@ -1284,44 +1301,31 @@ scrollTo({ top: current, behavior: 'instant' });
 if (current !== target) requestAnimationFrame(step); else running = false;
 };
 addEventListener('wheel', event => {
-if (paused || event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY) || inner(event.target, event.deltaY)) return;
+if (event.ctrlKey || document.querySelector(':popover-open') || Math.abs(event.deltaX) > Math.abs(event.deltaY) || inner(event.target, event.deltaY)) return;
 event.preventDefault();
 if (!running) target = current = scrollY;
 const unit = event.deltaMode === 1 ? 40 : event.deltaMode === 2 ? innerHeight : 1;
-target = Math.max(0, Math.min(document.documentElement.scrollHeight - innerHeight, target + event.deltaY * unit * 0.95));
+target = Math.max(0, Math.min(root.scrollHeight - innerHeight, target + event.deltaY * unit * 0.95));
 if (!running) { running = true; last = performance.now(); requestAnimationFrame(step); }
 }, { passive: false });
-kit.wheel = { stop() { paused = true; }, start() { paused = false; } };
-})();
-(() => {
-const kit = window.motionKit;
-if (!kit.live) return;
-const at = element => {
-const own = parseFloat(element.getAttribute('data-8b-enter'));
-return own >= 0 && own <= 100 ? own / 100 : 0.88;
-};
-let pending = [...document.querySelectorAll('[data-8b-motion]')].map(element => ({ element, y: 0, at: at(element) }));
-let queued = false;
-const check = () => {
-queued = false;
-pending = pending.filter(item => {
-if (item.y > scrollY + innerHeight * item.at) return true;
-item.element.classList.add('is-in');
-return false;
 });
+
+if (live) guard('enter', () => {
+const at = element => { const own = parseFloat(element.getAttribute('data-8b-enter')); return own >= 0 && own <= 100 ? own / 100 : 0.88; };
+let pending = [...document.querySelectorAll('[data-8b-motion]')].map(element => ({ element, y: 0, at: at(element), back: /\btoggle\b/.test(element.getAttribute('data-8b-enter')) }));
+let checking = false;
+const check = () => {
+checking = false;
+pending = pending.filter(item => { const out = item.y >= scrollY + innerHeight * item.at; item.element.classList.toggle('is-in', !out); return out || item.back; });
 };
-const queue = () => { if (!queued) { queued = true; requestAnimationFrame(check); } };
-kit.measure(() => { pending.forEach(item => { item.y = kit.box(item.element).y; }); queue(); });
+const queue = () => { if (!checking) { checking = true; requestAnimationFrame(check); } };
+measure(() => { pending.forEach(item => { item.y = box(item.element).y; }); queue(); });
 addEventListener('scroll', queue, { passive: true });
-})();
-(() => {
-const kit = window.motionKit;
-if (!kit.live) return;
-const sheet = new CSSStyleSheet();
-sheet.replaceSync('[data-8b-split=lines]>.line{display:block;overflow:clip;padding-block:.12em;margin-block:-.12em}[data-8b-split=lines]>.line:not(:last-child){margin-bottom:0}[data-8b-split=lines]>.line+.line{margin-top:-.24em}.line+.line>.line__in{text-indent:0}:where(h1,h2,h3,h4,h5,h6,p,div,blockquote,figcaption,dd,dt):where([data-8b-split="lines"]:has(>.line)){display:flow-root}.line__in{display:block}.kit-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}');
-document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
-const sources = new WeakMap(), widths = new WeakMap();
-const graphemes = text => [...new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(text)].map(part => part.segment);
+});
+
+if (live) guard('split', () => {
+sheet('[data-8b-split=lines]>.line{display:block;overflow:clip;padding-block:.12em;margin-block:-.12em}[data-8b-split=lines]>.line:not(:last-child){margin-bottom:0}[data-8b-split=lines]>.line+.line{margin-top:-.24em}.line+.line>.line__in{text-indent:0}:where(h1,h2,h3,h4,h5,h6,p,div,blockquote,figcaption,dd,dt):where([data-8b-split="lines"]:has(>.line)){display:flow-root}.line__in{display:block}.kit-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}');
+const sources = new WeakMap(), widths = new WeakMap(), segmenter = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
 const span = (className, text) => { const element = document.createElement('span'); element.className = className; if (text != null) element.textContent = text; return element; };
 const split = element => {
 const mode = element.getAttribute('data-8b-split'), again = sources.has(element);
@@ -1337,11 +1341,8 @@ if (/^\s+$/.test(piece)) { fragment.append(piece); continue; }
 const word = span('w');
 if (mode === 'chars') {
 word.setAttribute('aria-hidden', 'true');
-for (const character of graphemes(piece)) { const c = span('c', character); c.style.setProperty('--i', index++); word.append(c); }
-} else {
-word.textContent = piece;
-if (mode === 'words') word.style.setProperty('--i', index++);
-}
+for (const part of segmenter.segment(piece)) { const c = span('c', part.segment); c.style.setProperty('--i', index++); word.append(c); }
+} else { word.textContent = piece; if (mode === 'words') word.style.setProperty('--i', index++); }
 fragment.append(word);
 }
 node.replaceWith(fragment);
@@ -1352,18 +1353,12 @@ const lines = [];
 let top = null;
 for (const child of [...element.childNodes]) {
 const probe = child.nodeType === 1 ? child : null;
-const at = probe ? probe.getBoundingClientRect().top : top;
-if (probe && (top === null || Math.abs(at - top) > 2)) { lines.push([]); top = at; }
+const y = probe ? probe.getBoundingClientRect().top : top;
+if (probe && (top === null || Math.abs(y - top) > 2)) { lines.push([]); top = y; }
 if (!lines.length) lines.push([]);
 lines.at(-1).push(child);
 }
-lines.forEach((nodes, i) => {
-const line = span('line'), inner = span('line__in');
-line.style.setProperty('--i', i);
-nodes[0].before(line);
-inner.append(...nodes);
-line.append(inner);
-});
+lines.forEach((nodes, i) => { const line = span('line'), inner = span('line__in'); line.style.setProperty('--i', i); nodes[0].before(line); inner.append(...nodes); line.append(inner); });
 index = lines.length;
 widths.set(element, element.clientWidth);
 }
@@ -1377,95 +1372,67 @@ if (busy) return;
 const element = pending.shift();
 if (!element) return;
 busy = true;
-setTimeout(() => { try { split(element); } catch (error) { console.error('[motion-kit] split failed', error); } busy = false; drain(); }, 0);
+setTimeout(() => { guard('split', () => split(element)); busy = false; drain(); }, 0);
 };
-const near = new IntersectionObserver(entries => entries.forEach(entry => {
-if (!entry.isIntersecting) return;
-near.unobserve(entry.target);
-pending.push(entry.target);
-drain();
-}), { rootMargin: '100% 0px' });
+const near = new IntersectionObserver(entries => entries.forEach(entry => { if (!entry.isIntersecting) return; near.unobserve(entry.target); pending.push(entry.target); drain(); }), { rootMargin: '100% 0px' });
 document.fonts.ready.then(() => document.querySelectorAll('[data-8b-split]').forEach(element => near.observe(element)));
-kit.measure(() => document.querySelectorAll('[data-8b-split="lines"]').forEach(element => {
-if (sources.has(element) && widths.get(element) !== element.clientWidth) { pending.push(element); drain(); }
-}));
-})();
-(() => {
-if (!window.motionKit.live) return;
-const sheet = new CSSStyleSheet();
-sheet.replaceSync('[data-8b-off],[data-8b-off]::before,[data-8b-off]::after{animation-play-state:paused!important}');
-document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
-const seen = new Set(), loops = new Map();
+measures.add(() => document.querySelectorAll('[data-8b-split="lines"]').forEach(element => { if (sources.has(element) && widths.get(element) !== element.clientWidth) { pending.push(element); drain(); } }));
+});
+
+if (live) guard('loops', () => {
+sheet('[data-8b-off],[data-8b-off]::before,[data-8b-off]::after{animation-play-state:paused!important}');
+const seen = new Set(), loops = new Map(), started = new Set();
+let looking = false;
 const watch = new IntersectionObserver(entries => {
 entries.forEach(entry => entry.isIntersecting ? seen.add(entry.target) : seen.delete(entry.target));
 loops.forEach((section, element) => element.toggleAttribute('data-8b-off', !seen.has(element) && !seen.has(section)));
 });
-const scan = () => document.getAnimations().forEach(animation => {
+const look = animations => animations.forEach(animation => {
 const element = animation.effect?.target;
-if (!element || loops.has(element) || animation.effect.getTiming().iterations !== Infinity || animation.timeline !== document.timeline) return;
-const section = element.closest('section,header,footer') || element;
-loops.set(element, section);
-watch.observe(element);
-watch.observe(section);
+if (!element || loops.has(element) || animation.timeline !== document.timeline || animation.effect.getTiming().iterations !== Infinity) return;
+const section = element.closest('[data-8b-section],section,header,footer') || element;
+loops.set(element, section); watch.observe(element); watch.observe(section);
 });
-scan();
-addEventListener('load', scan);
-document.addEventListener('animationstart', scan, true);
+look(document.getAnimations());
+addEventListener('load', () => look(document.getAnimations()));
+document.addEventListener('animationstart', event => {
+started.add(event.target);
+if (!looking) { looking = true; requestAnimationFrame(() => { looking = false; started.forEach(element => look(element.getAnimations({ subtree: true }))); started.clear(); }); }
+}, true);
+});
+
+document.querySelectorAll('[data-8b-bar~="hide"]').forEach(bar => guard('bar', () => {
+let after = 0, last = scrollY, travel = 0, frame = 0;
+measure(() => {
+const value = (bar.getAttribute('data-8b-bar-after') || '0px').trim();
+if (/h$/.test(value)) after = parseFloat(value) * bar.offsetHeight;
+else if (/px$|^\d/.test(value)) after = parseFloat(value);
+else { const element = document.querySelector(value); after = element ? box(element).y + element.offsetHeight - bar.offsetHeight : 0; }
+});
+const update = () => {
+frame = 0;
+const y = scrollY, dy = y - last;
+last = y;
+if (y <= after || document.querySelector(':popover-open')) { bar.removeAttribute('data-8b-hidden'); travel = 0; return; }
+if (Math.sign(dy) !== Math.sign(travel)) travel = 0;
+travel += dy;
+if (travel > 6) bar.setAttribute('data-8b-hidden', '');
+else if (travel < -6) bar.removeAttribute('data-8b-hidden');
+};
+addEventListener('scroll', () => { if (!frame) frame = requestAnimationFrame(update); }, { passive: true });
+bar.addEventListener('focusin', () => bar.removeAttribute('data-8b-hidden'));
+update();
+}));
+
+document.addEventListener('click', event => {
+const link = event.target.closest?.('a[href]');
+const open = link?.closest(':popover-open');
+if (open) open.hidePopover();
+});
+
+if (live) document.fonts.ready.then(() => requestAnimationFrame(() => requestAnimationFrame(settled))); else settled();
+});
 })();
-</script>
-<script data-8b-part="scene-script:opening">
-motionKit.scene('opening', () => {
-  const row = document.querySelector('#opening .op-strips');
-  const strips = [...row.querySelectorAll('.op-strip')];
-  motionKit.measure(() => strips.forEach(strip => motionKit.set(strip, { '--opening-strip-x': `${row.offsetWidth / 2 - (strip.offsetLeft + strip.offsetWidth / 2)}px` })));
-});
-</script>
-<script data-8b-part="scene-script:origins">
-motionKit.scene('origins', () => {
-  const section = document.getElementById('origins');
-  const stage = section.querySelector('.or-stage');
-  const photo = section.querySelector('.or-tile--c .or-photo');
-  const others = [...section.querySelectorAll('.or-tile:not(.or-tile--c)')];
-  const centre = element => {
-    let x = element.offsetWidth / 2, y = element.offsetHeight / 2, node = element;
-    while (node && node !== stage) { x += node.offsetLeft; y += node.offsetTop; node = node.offsetParent; }
-    return { x, y };
-  };
-  motionKit.measure(() => {
-    const width = stage.clientWidth, height = stage.clientHeight;
-    const own = centre(photo);
-    motionKit.set(photo, {
-      '--origins-x': `${width / 2 - own.x}px`,
-      '--origins-y': `${height / 2 - own.y}px`,
-      '--origins-scale': Math.max(width / photo.offsetWidth, height / photo.offsetHeight) * 1.04
-    });
-    const reach = Math.hypot(width, height) * 0.62;
-    others.forEach(tile => {
-      const { x, y } = centre(tile);
-      const dx = x - width / 2, dy = y - height / 2, length = Math.hypot(dx, dy) || 1;
-      motionKit.set(tile, { '--origins-x': `${dx / length * reach}px`, '--origins-y': `${dy / length * reach}px` });
-    });
-  });
-});
-</script>
-<script data-8b-part="scene-script:cabinet">
-motionKit.scene('cabinet', () => {
-  const section = document.getElementById('cabinet');
-  const title = section.querySelector('.cb-title');
-  const [first, second] = section.querySelectorAll('.cb-word');
-  const deck = section.querySelector('.cb-deck');
-  const cards = [...section.querySelectorAll('.cb-card')];
-  motionKit.measure(() => {
-    const gap = parseFloat(getComputedStyle(title).fontSize) * 0.24;
-    const closed = (title.clientWidth - first.offsetWidth - gap - second.offsetWidth) / 2;
-    motionKit.set(first, { '--cabinet-x': `${closed - first.offsetLeft}px` });
-    motionKit.set(second, { '--cabinet-x': `${closed + first.offsetWidth + gap - second.offsetLeft}px` });
-    cards.forEach(card => motionKit.set(card, {
-      '--cabinet-x': `${deck.clientWidth / 2 - (card.offsetLeft + card.offsetWidth / 2)}px`,
-      '--cabinet-y': `${deck.clientHeight / 2 - (card.offsetTop + card.offsetHeight / 2)}px`
-    }));
-  });
-});
 </script>
 </body>
 </html>

@@ -10,19 +10,11 @@ curl -LO https://raw.githubusercontent.com/8bsite/dance-studio-website-template/
 curl -LO https://raw.githubusercontent.com/8bsite/dance-studio-website-template/main/LICENSE
 curl -LO https://raw.githubusercontent.com/8bsite/dance-studio-website-template/main/CREDITS.md
 ```
-Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previews/`.
+Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews/` or `nextjs/`. `nextjs/` is the same page as a Next.js project with Tailwind CSS v4 set up, for a React app or an AI builder such as Lovable, v0 or Bolt; it has its own README.md and AGENTS.md. Work in one of the two.
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The motion parts `motion-gate` (head: sets `data-8b-live` on `<html>` only with scroll-driven animation support and no reduced motion), `motion-kit` and `motion`, and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
-- Selectors the scripts use:
-  - `section-script:contact`: `.ct__form` `.ct__done` `.ct__error`
-  - `section-script:navigation`: `.nav__menu` `.menu__close`
-  - `scene-script:styles`: `.st__cast` `.st__photo`
-  - `scene-script:first-class`: `.fc__map` `.fc__path` `.fc__line` `.fc__walker` `.fc__step` `.fc__num`
-  - `scene-script:showcase`: `.sh__pin` `.sh__track`
-  - `scene-script:pricing`: `.pr__pass`
-  - `scene-script:contact`: `.ct__disc`
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `Twirl` is 5.
 - The opening ring is built for exactly eight portraits: each figure carries its own --i (0 to 7) and sits 45 degrees apart. The styles line-up and the six styles list are matched one to one by position (the CSS times each photo from its --i), and the four first-class steps are placed along a drawn path by their --x and --y values.
 - The footer wordmark is sized from style="--len:5" (the number of characters in the name): update --len when you rename. The top-bar wordmark has a fixed size.
@@ -39,7 +31,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 - Timetable link in the top bar: now #timetable; owner's target: keep, or your online timetable and booking system.
 - How a first class goes link on the first screen: now #first-class; owner's target: keep as is.
 - Phone and email links in the contact section and the footer: now tel:+441130000000 and mailto:hello@twirl.example; owner's target: your studio phone and email.
-- The form in `#contact` (fields `name`, `email`, `style`, `night`, `message`) sends nothing; `section-script:contact` handles its submit in the page (read it before you connect a service). Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it and the script.
+- The form in `#contact` (fields `name`, `email`, `style`, `night`, `message`) sends nothing. Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it.
 - The name Twirl (any letter case); the favicon letter and colours in `<link rel="icon">`.
 - Photos (26, Unsplash: opening 8, styles 6, first-class 1, teachers 5, showcase 6): `src`, no `srcset`/`sizes`, `width`/`height` to the ratio, `alt`, CREDITS.md.
 - `<title>`, meta description, og tags.

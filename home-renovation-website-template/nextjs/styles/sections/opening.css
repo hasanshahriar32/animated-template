@@ -1,0 +1,76 @@
+/* section:opening: from the HTML version's <style data-8b-part="section:opening"> block */
+@layer template.sections {
+#opening { position: relative; --op-top: max(52svh, 430px); --op-side: var(--space-1); }
+#opening .op-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; background-color: var(--color-1); }
+#opening .op-grid { position: absolute; inset: -6%; transform-origin: 50% 70%; background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--color-2) 11%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--color-2) 11%, transparent) 1px, transparent 1px),
+    linear-gradient(to right, color-mix(in srgb, var(--color-2) 5%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--color-2) 5%, transparent) 1px, transparent 1px);
+  background-size: calc(var(--space-1) * 5) calc(var(--space-1) * 5), calc(var(--space-1) * 5) calc(var(--space-1) * 5), var(--space-1) var(--space-1), var(--space-1) var(--space-1); }
+#opening .op-print { position: absolute; inset: 0; }
+#opening .op-frame { --op-k: 1; position: absolute; inset: 0; clip-path: inset(calc(var(--op-k) * var(--op-top)) calc(var(--op-k) * var(--op-side)) 0 calc(var(--op-k) * var(--op-side))); }
+#opening .op-pic { display: contents; }
+#opening .op-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-position: 42% 60%; transform-origin: 26% 52%; }
+#opening .op-beam { position: absolute; top: -20%; left: 8%; width: 22%; height: 140%; transform: skewX(-16deg); background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-7) 55%, transparent) 45%, color-mix(in srgb, var(--color-7) 55%, transparent) 55%, transparent); mix-blend-mode: soft-light; pointer-events: none; }
+#opening .op-dim { position: absolute; inset: 0; background: var(--color-4); mix-blend-mode: multiply; opacity: 0; pointer-events: none; }
+#opening .op-first { position: relative; z-index: 1; margin-top: -100svh; height: 100svh; display: flex; flex-direction: column; align-items: center; padding: clamp(92px, 14svh, 132px) 24px 0; text-align: center; }
+#opening .op-title { position: relative; max-width: 11.5em; }
+#opening .op-line { display: block; }
+#opening .op-note { position: absolute; width: 11em; color: var(--color-8); white-space: normal; }
+#opening .op-note--a { right: calc(100% + 14px); top: 0.35em; transform: rotate(-4deg); text-align: right; }
+#opening .op-note--b { left: calc(100% + 8px); bottom: 0.1em; transform: rotate(-3deg); text-align: left; }
+#opening .op-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 28px; margin-top: clamp(22px, 4svh, 36px); }
+#opening .op-second { position: relative; z-index: 1; min-height: 100svh; display: flex; align-items: center; justify-content: flex-end; padding: 112px 7vw 72px; }
+#opening .op-sheet { width: min(540px, 100%); padding: 30px 32px 28px; transform: rotate(-1.5deg); }
+#opening .op-plan { width: 100%; height: auto; margin-bottom: 22px; fill: none; stroke: var(--color-3); stroke-width: 2; stroke-linecap: square; }
+#opening .op-plan .thin { stroke-width: 1; stroke-dasharray: 1; stroke-dashoffset: 0; }
+#opening .op-plan path { stroke-dasharray: 1; stroke-dashoffset: 0; }
+#opening .op-sheet h2 { margin-bottom: 14px; }
+#opening .op-sheet .m-note { margin-top: 16px; color: var(--color-8); }
+@media (prefers-reduced-motion: no-preference) {
+  #opening .op-line { animation: op-rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+  #opening .op-line + .op-line { animation-delay: 0.08s; }
+  #opening .op-note { animation: op-write 0.75s 0.35s ease-out backwards; }
+  #opening .op-actions { animation: op-rise 0.8s 0.18s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+  #opening .op-print { animation: op-lift 1s 0.06s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+}
+@keyframes op-rise { from { transform: translateY(0.4em); } }
+@keyframes op-lift { from { transform: translateY(56px); } }
+@keyframes op-write { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@media (max-width: 1180px) { #opening .op-note { width: auto; white-space: nowrap; } #opening .op-note--a { right: auto; left: 0.2em; top: -1.6em; } #opening .op-note--b { left: auto; right: 0; bottom: -1.7em; } }
+@media (max-width: 860px) {
+  #opening { --op-top: max(44svh, 340px); --op-side: 12px; }
+  #opening .op-first { padding-top: 104px; }
+  #opening .op-title { font-size: clamp(36px, 10.4vw, 64px); }
+  #opening .op-photo { object-position: 22% 50%; }
+  #opening .op-note--a { top: -1.9em; left: 50%; transform: translateX(-50%) rotate(-3deg); }
+  #opening .op-note--b { position: static; display: block; margin-top: 12px; transform: rotate(-2deg); text-align: center; white-space: normal; }
+  #opening .op-actions { margin-top: 22px; }
+  #opening .op-second { justify-content: center; padding: 96px 16px 48px; }
+  #opening .op-sheet { padding: 22px 20px; }
+}
+/* Flicker fix (2026-10-29, checked on the user's phone): the parts the intro and the opening scene move hold their own layers from load on, and the scene keeps 3D transforms at its ends, so neither the end of the intro nor the return to the top repaints the first screen. */
+#opening .op-photo, #opening .op-grid, #opening .op-sheet { will-change: transform; } #opening .op-dim { will-change: opacity; }
+#opening .op-second { margin-top: -100svh; }
+#opening .op-frame { --op-k: 0; }
+#opening .op-photo { transform: translateX(5%) scale(1.5); }
+#opening .op-dim { opacity: .55; }
+#opening .op-sheet h1 { margin-bottom: 14px; }
+#opening .op-actions { justify-content: flex-start; gap: 12px 24px; margin-top: 22px; }
+@media (max-width: 860px) {
+  #opening .op-actions { margin-top: 18px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #opening .op-print { animation: rw-fade .9s ease backwards; }
+  #opening .op-sheet { animation: rw-drop .8s .2s cubic-bezier(.2, .7, .2, 1) backwards; }
+  #opening .op-plan path { animation: rw-draw .7s ease-out backwards; animation-delay: calc(.6s + var(--i, 0) * .06s); }
+  #opening .op-plan path:nth-child(2) { --i: 1; } #opening .op-plan path:nth-child(3) { --i: 2; }
+  #opening .op-plan path:nth-child(4) { --i: 3; } #opening .op-plan path:nth-child(5) { --i: 4; }
+  #opening .op-plan path:nth-child(6) { --i: 5; } #opening .op-plan path:nth-child(7) { --i: 6; }
+  #opening .op-plan path:nth-child(8) { --i: 7; }
+}
+@keyframes rw-fade { from { opacity: 0; } }
+@keyframes rw-drop { from { transform: translateY(-24px) rotate(2.5deg); opacity: 0; } }
+@keyframes rw-draw { from { stroke-dashoffset: 1; } }
+}

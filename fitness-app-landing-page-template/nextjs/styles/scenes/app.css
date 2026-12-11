@@ -1,0 +1,24 @@
+/* scene:app: from the HTML version's <style data-8b-part="scene:app"> block */
+@layer template.scenes {
+[data-8b-live] #app .m-text-2 { --m-wd: 150; }
+[data-8b-live] #app .ap-phone { aspect-ratio: 300 / 620; }
+[data-8b-live] #app .ap-screen { height: 100%; }
+[data-8b-live] #app .ap-strip { position: relative; height: 100%; }
+[data-8b-live] #app .ap-view { position: absolute; inset: 0; aspect-ratio: auto; }
+[data-8b-live] #app .ap-view + .ap-view { border-top: 0; animation-name: app-wipe; }
+[data-8b-live] #app .ap-view + .ap-view > * { animation-name: app-rise; }
+[data-8b-live] #app .ap-grid { timeline-scope: --app-run; }
+[data-8b-live] #app .ap-view + .ap-view, [data-8b-live] #app .ap-view + .ap-view > * { animation-timeline: --app-run; animation-range: cover calc(var(--app-from) + var(--app-at) * (var(--app-to) - var(--app-from))) cover calc(var(--app-from) + (var(--app-at) + var(--app-for)) * (var(--app-to) - var(--app-from))); animation-timing-function: linear(0, 0.0001, 0.0005, 0.0017, 0.004, 0.0078, 0.0135, 0.0214, 0.032, 0.0456, 0.0625, 0.0832, 0.108, 0.1373, 0.1715, 0.2109, 0.256, 0.3071, 0.3645, 0.4287, 0.5, 0.5713, 0.6355, 0.6929, 0.744, 0.7891, 0.8285, 0.8627, 0.892, 0.9168, 0.9375, 0.9544, 0.968, 0.9786, 0.9865, 0.9922, 0.996, 0.9983, 0.9995, 0.9999, 1); animation-fill-mode: both; }
+@keyframes app-wipe { 0% { clip-path: inset(100% 0% 0%); } 100% { clip-path: inset(0%); } }
+@keyframes app-rise { 0% { translate: 0px 40px; } 100% { translate: 0px 0px; } }
+@media (min-width: 768px) {
+  [data-8b-live] #app { --app-from: calc(var(--app-first) + 50vh); --app-to: calc(var(--app-last) + 50vh); }
+  [data-8b-live] #app .ap-stage { position: sticky; top: calc(50svh - 330px); }
+  [data-8b-live] #app .ap-notes { view-timeline: --app-run block; }
+}
+@media (max-width: 767.98px) {
+  [data-8b-live] #app { --app-from: 84vh; --app-to: calc(100% - 85vh); }
+  [data-8b-live] #app .ap-stage { display: block; height: 190svh; view-timeline: --app-run block; }
+  [data-8b-live] #app .ap-phone { position: sticky; top: max(72px, calc(50svh - 280px)); margin: 0 auto; }
+}
+}

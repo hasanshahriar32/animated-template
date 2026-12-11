@@ -10,17 +10,11 @@ curl -LO https://raw.githubusercontent.com/8bsite/nonprofit-website-template/mai
 curl -LO https://raw.githubusercontent.com/8bsite/nonprofit-website-template/main/LICENSE
 curl -LO https://raw.githubusercontent.com/8bsite/nonprofit-website-template/main/CREDITS.md
 ```
-Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previews/`.
+Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews/` or `nextjs/`. `nextjs/` is the same page as a Next.js project with Tailwind CSS v4 set up, for a React app or an AI builder such as Lovable, v0 or Bolt; it has its own README.md and AGENTS.md. Work in one of the two.
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The motion parts `motion-gate` (head: sets `data-8b-live` on `<html>` only with scroll-driven animation support and no reduced motion), `motion-kit` and `motion`, and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
-- Selectors the scripts use:
-  - `section-script:site-nav`: `.nav__menu` `.menu__close`
-  - `section-script:give`: `data-give-form` `data-give-message`
-  - `section-script:contact`: `data-signup-form` `data-signup-message`
-  - `scene-script:saturday-strip`: `.saturday__track` `.saturday__row`
-  - `scene-script:streets-fill`: `.streets__names` `.street`
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `Spare Hour` is 10.
 - The footer wordmark gets its size from style="--len:10", the number of characters in Spare Hour including the space: update it when the name changes.
 - The drawer is built for six folders: each folder has its own scroll keyframes, picked by its cause class (folder--food, --reading, --river, --repairs, --company, --gardens), and the scroll run is set for five steps (--drawer-steps: 5, about 64% of a screen each). To add, remove or reorder folders, write matching keyframes and update --drawer-steps. The streets-fill script reads the neighbourhood names, so their number is free; the causes row has six cards in a stepped profile that CSS sets by position.
@@ -38,7 +32,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 - Give now button in the donation picker: now nothing is sent: it shows a preview message; owner's target: your donation page or payment link, with the chosen amount and the monthly checkbox passed on.
 - The search and gift icon buttons in the nav: now #hours and #give; owner's target: keep them or point them at your own pages.
 - The form in `#give` (fields `amount`, `monthly`) sends nothing and takes no payment; `section-script:give` does not validate it: it only stops the submit and shows the preview message. Point Give now at your own donation page or payment link (pass the amount and the monthly choice), or delete the form and the script.
-- The form in `#contact` (fields `name`, `email`, `neighbourhood`, `free`) sends nothing; `section-script:contact` handles its submit in the page (read it before you connect a service). Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it and the script.
+- The form in `#contact` (fields `name`, `email`, `neighbourhood`, `free`) sends nothing. Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it.
 - The name Spare Hour (any letter case); the favicon letter and colours in `<link rel="icon">`.
 - Photos (24, Unsplash: causes 6, saturday 6, voices 3, for-groups 1, give 3, contact 5): `src`, no `srcset`/`sizes`, `width`/`height` to the ratio, `alt`, CREDITS.md.
 - `<title>`, meta description, og tags.

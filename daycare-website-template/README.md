@@ -27,7 +27,7 @@ Then fill in the angle brackets and give your agent this prompt:
 Read AGENTS.md, then edit index.html. Make this the site for <my nursery: name, address, ages taken, rooms with ratios, fees and funded hours, opening hours, garden, settling plan, menu, open-morning dates, legal name>. Replace first the name, rooms, fees, menu, staff and the footer registration line. Motion is CSS plus the inline kit: keep the gate script, ids, data-8b attributes and listed classes, add no library, and set the wordmark --len. Ask me for missing facts; never invent ratios, prices, funding rules, hours, staff, inspections or contacts.
 ```
 
-If you [vibe code the site with an agent](https://8b.com/templates/vibe-coding/), a daycare website template for Claude Code, Cursor or Codex goes fastest when you hand the agent the facts only the setting has: ages taken, rooms and ratios, fees, funded hours, opening times, the menu week, open-morning dates and the registered name. The demo invents all of them, including the staff names, the Ofsted registration line in the footer and the funding rules. Ratios and funding differ by country, so the agent should ask rather than guess.
+If you build the site with an agent from a [vibe coding template](https://8b.com/templates/vibe-coding/), a daycare website template for Claude Code, Cursor or Codex goes fastest when you hand the agent the facts only the setting has: ages taken, rooms and ratios, fees, funded hours, opening times, the menu week, open-morning dates and the registered name. The demo invents all of them, including the staff names, the Ofsted registration line in the footer and the funding rules. Ratios and funding differ by country, so the agent should ask rather than guess.
 
 No agent? Click **[Use this template](https://github.com/new?template_name=daycare-website-template&template_owner=8bsite)**, edit `index.html` on GitHub and turn on **Settings > Pages**.
 
@@ -81,6 +81,15 @@ Choose it when one friendly page should show rooms, fees and a way to book a vis
 
 - Replace what is marked `data-8b-placeholder` (social preview image, favicon, phone, email, form) and the invented demo facts; [AGENTS.md](AGENTS.md) lists them.
 - The form sends nothing yet: connect it to Formspree or Netlify Forms, or remove it.
+
+## Next.js version
+
+The same page as a Next.js 16 project (React 19, TypeScript, Tailwind CSS v4 set up, static export) is in [`nextjs/`](nextjs/), with its own README.md and AGENTS.md:
+
+```bash
+npx degit 8bsite/daycare-website-template/nextjs my-site
+cd my-site && npm install && npm run dev
+```
 
 ## Tech
 

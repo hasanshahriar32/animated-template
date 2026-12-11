@@ -1,0 +1,17 @@
+/* scene:glazes: from the HTML version's <style data-8b-part="scene:glazes"> block */
+@layer template.scenes {
+@property --glazes-p { syntax: "<number>"; inherits: true; initial-value: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-8b-live] #glazes { --gz-travel: 0px; height: calc(100svh + var(--gz-travel)); }
+  [data-8b-live] #glazes .gz__stage { position: sticky; top: 0; height: 100svh; }
+  [data-8b-live] #glazes .gz__rail { display: flex; width: max-content; }
+  [data-8b-live] #glazes .gz__bay { width: min(36vw, 500px); }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 899px) {
+  [data-8b-live] #glazes .gz__bay { width: 82vw; grid-template-rows: minmax(0, 1fr) auto; }
+}
+[data-8b-live] #glazes { view-timeline: --glazes-t1 block; view-timeline-inset: 0; animation-name: glazes-track; animation-timeline: --glazes-t1; animation-range: contain 0% contain 100%; animation-timing-function: linear; animation-fill-mode: both; }
+[data-8b-live] #glazes .gz__rail { translate: calc(var(--glazes-p) * var(--gz-travel) * -1) 0; }
+[data-8b-live] #glazes .gz__field .fill { clip-path: inset(calc((1 - clamp(0, var(--gz-rise-at, 1) + var(--glazes-p) * var(--gz-rise-by, 0), 1)) * 100%) 0% 0% 0%); }
+@keyframes glazes-track { from { --glazes-p: 0; } to { --glazes-p: 1; } }
+}

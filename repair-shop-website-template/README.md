@@ -1,6 +1,6 @@
 # Free HTML repair shop website template with scroll animations and no libraries
 
-Repair shop website template: one free HTML file for a phone, laptop or console repair business, with a twelve-row diagnosis checklist, a price wall, refurbished stock, office pickups, repair by post and a booking form. The look is near-black and white with one electric blue, and the wordmark is drawn from rounded dashes. Its scroll motion runs on CSS with no JavaScript libraries, and an AGENTS.md lets an AI agent rewrite it for your shop.
+Repair shop website template: one free HTML file for a phone, laptop or console repair business, with a twelve-row diagnosis checklist, a price wall, refurbished stock, office pickups, repair by post and a booking form. The look is near-black and white with one electric blue, and the wordmark is drawn from rounded dashes. Its scroll motion runs on CSS with no JavaScript libraries, and an AGENTS.md lets an AI agent make it your repair website.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE) ![one HTML file: no build](https://img.shields.io/badge/one%20HTML%20file-no%20build-orange) ![dependencies: none](https://img.shields.io/badge/dependencies-none-brightgreen)
 
@@ -66,7 +66,7 @@ No agent? Click **[Use this template](https://github.com/new?template_name=repai
 It covers both. The price wall has three groups: five phone repairs, five laptop repairs and three for tablets and consoles. The twelve diagnosis checks lean towards phones, with Face ID and Cameras and flash among them, so a laptop-only shop should rename a few. The demo prices are in pounds with VAT included, so change the currency and the tax wording too.
 
 **How do I change the prices and bench times?**  
-Edit the cells of the HTML table in the prices section. Each dash bar takes its length from a --m value in minutes, where 180 is the full three hour scale, so change --m together with the printed time. Rows can be added or removed freely. The note under the table about water damage and data recovery is plain text.
+Edit the cells of the HTML table in the prices section. Each dash bar takes its length from a --m value in minutes, where 180 is the full three hour scale, so change --m together with the printed time. Rows can be added or removed freely. The note under the table about water damage and data recovery is plain text. The Next.js build reads the workshop palette from DESIGN.md as one [Tailwind design token](https://8b.com/templates/tailwind-design-system/) per colour and keeps the raw values in tokens.css.
 
 **Does the booking form send anything?**  
 No, not yet. Pressing Book a slot only runs a check on the name and contact fields, then prints the thank-you or the error text next to the button; no request leaves the page. To receive bookings, connect Formspree or Netlify Forms, or delete the form with its script and keep the email link. Rewrite the promised confirmation within the hour as well.
@@ -80,11 +80,20 @@ It fits where a visible price list and a bench customers can watch decide the sa
 - Replace what is marked `data-8b-placeholder` (social preview image, favicon, phone, email, form) and the invented demo facts; [AGENTS.md](AGENTS.md) lists them.
 - The form sends nothing yet: connect it to Formspree or Netlify Forms, or remove it.
 
+## Next.js version
+
+The same page as a Next.js 16 project (React 19, TypeScript, Tailwind CSS v4 set up, static export) is in [`nextjs/`](nextjs/), with its own README.md and AGENTS.md:
+
+```bash
+npx degit 8bsite/repair-shop-website-template/nextjs my-site
+cd my-site && npm install && npm run dev
+```
+
 ## Tech
 
-No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 119 KB, no build step. Chrome and Edge 108+, Safari 16+, Firefox 110+ (it uses container query units, cascade layers, small/dynamic viewport units). Without scroll-driven animations (Firefox today) the scroll motion and the smooth wheel are off and each section shows its finished layout, while any load-in or looping animation still plays; with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
+No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 173 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 113+ (it uses color-mix(), container query units, cascade layers, small/dynamic viewport units). Without scroll-driven animations (Firefox today) the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
 
-A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, SplitText, Lenis 1.3.27 from jsDelivr, 109 KB; its scroll motion also plays in Firefox. Use one of the two files.
+A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, SplitText, Lenis 1.3.27 from jsDelivr, 108 KB; its scroll motion also plays in Firefox. Use one of the two files.
 
 ## License
 

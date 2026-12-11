@@ -10,18 +10,11 @@ curl -LO https://raw.githubusercontent.com/8bsite/language-course-website-templa
 curl -LO https://raw.githubusercontent.com/8bsite/language-course-website-template/main/LICENSE
 curl -LO https://raw.githubusercontent.com/8bsite/language-course-website-template/main/CREDITS.md
 ```
-Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previews/`.
+Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews/` or `nextjs/`. `nextjs/` is the same page as a Next.js project with Tailwind CSS v4 set up, for a React app or an AI builder such as Lovable, v0 or Bolt; it has its own README.md and AGENTS.md. Work in one of the two.
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The motion parts `motion-gate` (head: sets `data-8b-live` on `<html>` only with scroll-driven animation support and no reduced motion), `motion-kit` and `motion`, and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
-- Selectors the scripts use:
-  - `section-script:navigation`: `.nav__bar` `.nav__menu-btn` `.menu__close` `.menu__link`
-  - `section-script:level`: `.le__q` `.le__answer` `.le__wait` `aria-pressed` `.le__reply` `data-score` `data-from` `data-to`
-  - `section-script:contact`: `.co__form` `.co__thanks`
-  - `scene-script:opening`: `.op__head` `.op__bubble` `.op__statement`
-  - `scene-script:voices`: `.vo__board` `.vo__pad` `.vo__note`
-  - `scene-script:trips`: `.tr__stage` `.tr__track` `.tr__trip` `.tr__stamp`
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits.
 - `style="--len:N"` = characters in that display line, spaces included: `Small Talk` is 10.
 - The wordmark in the first screen is sized from style="--len:10", the number of characters of "Small Talk"; update it when you rename the brand, or the wordmark overflows or leaves a gap.
 - The torn edges are SVG paths in the hidden defs block (tear-1 to tear-4, lid, base, note) used as rims and clip paths; recolour the page through the variables in :root and keep the ids, since stickers and the quote notes reference them.
@@ -39,7 +32,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 - Phone and email links in the menu, contact and footer: now tel: and mailto: placeholders; owner's target: your real phone number and address.
 - Privacy link in the footer: now #contact; owner's target: your privacy policy page.
 - The form in `#level` is the level finder, not a contact form: it has no fields and sends nothing. `section-script:level` reads the `data-score` of the pressed reply in each `.le__q` and shows the `.le__answer` whose `data-from`/`data-to` range holds the sum. Keep it as it is, change the questions and groups, or delete the section and the script; it needs no form service.
-- The form in `#contact` (fields `name`, `email`, `language`, `when`, `note`) sends nothing; `section-script:contact` handles its submit in the page (read it before you connect a service). Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it and the script.
+- The form in `#contact` (fields `name`, `email`, `language`, `when`, `note`) sends nothing. Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it.
 - The name Small Talk (any letter case); the favicon letter and colours in `<link rel="icon">`.
 - Photos (18, Unsplash: opening 2, syllabus 6, teachers 4, trips 4, contact 1, footer 1): `src`, no `srcset`/`sizes`, `width`/`height` to the ratio, `alt`, CREDITS.md.
 - `<title>`, meta description, og tags.

@@ -10,17 +10,11 @@ curl -LO https://raw.githubusercontent.com/8bsite/perfumery-website-template/mai
 curl -LO https://raw.githubusercontent.com/8bsite/perfumery-website-template/main/LICENSE
 curl -LO https://raw.githubusercontent.com/8bsite/perfumery-website-template/main/CREDITS.md
 ```
-Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previews/`.
+Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews/` or `nextjs/`. `nextjs/` is the same page as a Next.js project with Tailwind CSS v4 set up, for a React app or an AI builder such as Lovable, v0 or Bolt; it has its own README.md and AGENTS.md. Work in one of the two.
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The motion parts `motion-gate` (head: sets `data-8b-live` on `<html>` only with scroll-driven animation support and no reduced motion), `motion-kit` and `motion`, and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
-- Selectors the scripts use:
-  - `section-script:nav`: `.nav-toggle` `.nav-close`
-  - `section-script:visit`: `.vs-form` `.vs-status` `data-sent` `data-error`
-  - `scene-script:opening`: `.op-strips` `.op-strip`
-  - `scene-script:origins`: `.or-stage` `.or-tile--c` `.or-photo` `.or-tile`
-  - `scene-script:cabinet`: `.cb-title` `.cb-word` `.cb-deck` `.cb-card`
+- The parts `tokens`, `base`, `system`, `layers`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `Noses` is 5.
 - The origins grid has six tiles placed by their classes (or-tile--a to or-tile--f, with one layout for desktop and one for phone), and the CSS scene targets each class: or-tile--c (the rose, in the middle column) starts full screen and the other five fly in at their own times. Add or remove tiles only together with their grid placement and their scene rules.
 - The cabinet deals four cards: each card carries its starting tilt inline (--cabinet-li-cb-card-rotate-from), and the CSS spaces the deal for four over a scroll track 330vh tall; a fifth card needs its own tilt, a new spacing and a longer track.
@@ -40,7 +34,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 - Smell all four at home first: the Blind Set link under the cabinet: now #blind-set; owner's target: keep it, or point it to your sample set product page.
 - Order the Blind Set button: now a mailto: link with the subject "The Blind Set"; owner's target: your shop or checkout link for the sample set.
 - Send request button of the booking form: now a script checks name, email and the consent box and shows a thank-you line; nothing is sent (the form has action="#visit"); owner's target: a form service (Formspree, Netlify Forms) or your booking system, or remove the form and keep the email and phone.
-- The form in `#visit` (fields `name`, `email`, `day`, `notes`, `consent`) sends nothing; `section-script:visit` handles its submit in the page (read it before you connect a service). Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it and the script.
+- The form in `#visit` (fields `name`, `email`, `day`, `notes`, `consent`) sends nothing. Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it.
 - The name The Resin Cabinet (any letter case); the favicon letter and colours in `<link rel="icon">`.
 - Photos (24, Unsplash: opening 3, origins 6, shelf 1, cabinet 4, accord 2, resting 3, noses 3, blind-set 1, visit 1): `src`, no `srcset`/`sizes`, `width`/`height` to the ratio, `alt`, CREDITS.md.
 - `<title>`, meta description, og tags.

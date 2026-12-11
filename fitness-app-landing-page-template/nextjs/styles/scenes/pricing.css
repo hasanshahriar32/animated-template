@@ -1,0 +1,14 @@
+/* scene:pricing: from the HTML version's <style data-8b-part="scene:pricing"> block */
+@layer template.scenes {
+[data-8b-live] #pricing .m-text-2 { --m-wd: 150; }
+[data-8b-live] #pricing .pr-plans { view-timeline: --pricing-list block; }
+[data-8b-live] #pricing .pr-plan { --pricing-off: calc((var(--n) - 1) / 2 - var(--i)); animation-timeline: --pricing-list; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; }
+@keyframes pricing-fan { 0% { translate: calc(var(--pricing-off) * (100% + 12px)) calc(max(var(--pricing-off), -1 * var(--pricing-off)) * 40px); rotate: calc(var(--pricing-off) * -9deg); } 100% { translate: 0px 0px; rotate: 0deg; } }
+@keyframes pricing-stack { 0% { translate: 0px calc(var(--i) * (100% + 12px) * -.85); rotate: calc(min(1, var(--i)) * (2 * mod(var(--i), 2) - 1) * 4deg); } 100% { translate: 0px 0px; rotate: 0deg; } }
+@media (min-width: 901px) {
+  [data-8b-live] #pricing .pr-plan { animation-name: pricing-fan; animation-range: cover 8vh cover 68vh; }
+}
+@media (max-width: 900.98px) {
+  [data-8b-live] #pricing .pr-plan { animation-name: pricing-stack; animation-range: cover 8vh cover calc(100% - 85vh); }
+}
+}

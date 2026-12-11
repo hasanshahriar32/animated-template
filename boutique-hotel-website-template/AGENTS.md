@@ -10,19 +10,11 @@ curl -LO https://raw.githubusercontent.com/8bsite/boutique-hotel-website-templat
 curl -LO https://raw.githubusercontent.com/8bsite/boutique-hotel-website-template/main/LICENSE
 curl -LO https://raw.githubusercontent.com/8bsite/boutique-hotel-website-template/main/CREDITS.md
 ```
-Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previews/`.
+Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews/` or `nextjs/`. `nextjs/` is the same page as a Next.js project with Tailwind CSS v4 set up, for a React app or an AI builder such as Lovable, v0 or Bolt; it has its own README.md and AGENTS.md. Work in one of the two.
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The motion parts `motion-gate` (head: sets `data-8b-live` on `<html>` only with scroll-driven animation support and no reduced motion), `motion-kit` and `motion`, and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
-- Selectors the scripts use:
-  - `section-script:contact`: `.contact__form` `.contact__status` `data-sent`
-  - `section-script:navigation`: `.nav__menu` `.menu__close`
-  - `section-script:opening`: `.opening__drift` `.opening__view`
-  - `section-script:footer`: `.footer__news` `.footer__sent` `data-sent`
-  - `scene-script:rooms`: `.rooms__line` `.rooms__name` `.m-text-2` `.rooms__track`
-  - `scene-script:harbour`: `.harbour__grid` `.harbour__tile`
-  - `scene-script:guestbook`: `.guestbook__line`
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `Ostro` is 5.
 - The rooms scene moves exactly three panels, with one name in the heading line per panel in the same order: CSS :nth-of-type rules, --rooms-n: 3 and the lit-name steps in scene-script:rooms are set for three.
 - The wordmark in the footer is sized by style="--len:5", the number of letters. Change N when you rename the house.
@@ -40,8 +32,8 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 - Subscribe button in the footer letter form: now does not send anything: section-script:footer checks the email and shows the thank-you line; owner's target: your newsletter service, or remove the form.
 - Instagram link in the footer: now https://www.instagram.com/ (the Instagram home page); owner's target: your Instagram profile, or remove it.
 - Phone and email links in the menu, the questions note, the contact lines and the footer: now tel: and mailto: placeholders; owner's target: your real phone number and email address.
-- The form in `#contact` (fields `arrive`, `leave`, `guests`, `room`, `name`, `email`, `message`) sends nothing; `section-script:contact` handles its submit in the page (read it before you connect a service). Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it and the script.
-- The form in `#footer` (fields `email`) sends nothing; `section-script:footer` handles its submit in the page (read it before you connect a service). Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it and the script.
+- The form in `#contact` (fields `arrive`, `leave`, `guests`, `room`, `name`, `email`, `message`) sends nothing. Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it.
+- The form in `#footer` (fields `email`) sends nothing. Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it.
 - The name Hotel Ostro (any letter case); the favicon letter and colours in `<link rel="icon">`.
 - Photos (30, Unsplash: opening 1, house 3, rooms 3, table 3, sea 4, harbour 15, contact 1): `src`, no `srcset`/`sizes`, `width`/`height` to the ratio, `alt`, CREDITS.md.
 - `<title>`, meta description, og tags.

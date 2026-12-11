@@ -1,0 +1,17 @@
+/* motion: from the HTML version's <style data-8b-part="motion"> block */
+@layer template.scenes {
+[data-8b-live] [data-8b-motion~="rise"] { animation-name: motion-rise-clippath, motion-rise-translate; animation-duration: 0.9s; animation-delay: 0s; animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); animation-fill-mode: both; animation-play-state: paused; transform: none; }
+[data-8b-live] [data-8b-motion~="rise"].is-in { animation-play-state: running; }
+@keyframes motion-rise-clippath { 0% { clip-path: inset(100% 0% 0%); } 99.998% { clip-path: inset(0%); } 100% { clip-path: none; } }
+@keyframes motion-rise-translate { 0% { translate: 0px 28px; } 100% { translate: 0px 0px; } }
+[data-8b-live] [data-8b-motion~="shift"] { view-timeline: --motion-shift block; view-timeline-inset: 0; }
+[data-8b-live] [data-8b-motion~="shift"] .line { animation-name: motion-shift; animation-timeline: --motion-shift; animation-range: cover 4vh cover 50vh; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; --motion-shift-from: -14%; }
+[data-8b-live] [data-8b-motion~="shift"] .line:nth-child(even) { --motion-shift-from: 14%; }
+@keyframes motion-shift { 0% { translate: var(--motion-shift-from) 0px; } 100% { translate: 0px 0px; } }
+[data-8b-live] [data-8b-motion~="marquee"].is-looping { display: flex; gap: 16px; width: max-content; animation: motion-marquee var(--motion-marquee-time, 30s) linear infinite; }
+[data-8b-live] [data-8b-motion~="marquee"].is-looping > * { flex: none; width: clamp(280px, 30vw, 400px); }
+@media (hover: hover) { [data-8b-live] [data-8b-motion~="marquee"].is-looping:hover { animation-play-state: paused; } }
+[data-8b-live] [data-8b-motion~="marquee"].is-looping:focus-within { animation-play-state: paused; }
+@media (max-width: 560px) { [data-8b-live] [data-8b-motion~="marquee"].is-looping > * { width: 80vw; } }
+@keyframes motion-marquee { 0% { translate: 0px 0px; } 100% { translate: calc(-1 * var(--motion-marquee-distance, 0px)) 0px; } }
+}

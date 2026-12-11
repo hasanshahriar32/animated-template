@@ -27,7 +27,7 @@ Then fill in the angle brackets and give your agent this prompt:
 Read AGENTS.md, then edit index.html. Make this the site for <my venue: name, city, seats, tonight's date and running order, the seven weekly shows with times and prices, house rules, open-mic rules, bar menu with prices, private hire rates, accessibility, address, box office hours, ticket and social links>. Replace the tonight panel and week rows first. Motion is CSS scroll-driven animation plus the inline motion kit: keep the gate script, section ids, data-8b-section, data-8b-motion, data-8b-items, the listed classes and --len; add no library. Never invent prices, times or reviews.
 ```
 
-Replace the tonight panel first: date, doors time, price, the four acts and the seats note. Then the seven week rows, the house rules, the six bar items and the hire packages. Keep the section ids, the data-8b-section, data-8b-motion and data-8b-items attributes and the class names AGENTS.md lists: the CSS and the inline motion kit read them. Ask the owner for capacity, address, box office hours, ticket links and accessibility details. A [vibe coding session in Claude Code](https://8b.com/templates/for-claude-code/) or Cursor should never invent them.
+Replace the tonight panel first: date, doors time, price, the four acts and the seats note. Then the seven week rows, the house rules, the six bar items and the hire packages. Keep the section ids, the data-8b-section, data-8b-motion and data-8b-items attributes and the class names AGENTS.md lists: the CSS and the inline motion kit read them. Ask the owner for capacity, address, box office hours, ticket links and accessibility details. A vibe coding session in Claude Code or Cursor, following the guide to [Claude Code website design](https://8b.com/templates/for-claude-code/), should never invent them.
 
 No agent? Click **[Use this template](https://github.com/new?template_name=comedy-club-website-template&template_owner=8bsite)**, edit `index.html` on GitHub and turn on **Settings > Pages**.
 
@@ -61,10 +61,10 @@ No agent? Click **[Use this template](https://github.com/new?template_name=comed
 Yes. It is one index.html under the MIT license, with no build step, no CMS and no JavaScript libraries: no script loads from a CDN. Fonts come from Google Fonts and the photos are Unsplash images listed in CREDITS.md, so you can use it for your own club or for client sites.
 
 **Can it work for a theatre or a live music venue?**  
-Yes, if the venue has a weekly bill, a bar and rooms to hire, all on [one page of shows and rooms](https://8b.com/templates/one-page/). For theater website design, rename the shows, swap the open mic for your own community night and change the house rules. A venue that needs seat maps or a booking calendar will need a ticketing service linked in.
+Yes, if the venue has a weekly bill, a bar and rooms to hire, all on a [one page event website](https://8b.com/templates/one-page/) for shows and rooms. For theater website design, rename the shows, swap the open mic for your own community night and change the house rules. A venue that needs seat maps or a booking calendar will need a ticketing service linked in.
 
 **Does the open-mic form send anything?**  
-No. The script checks the name and email, shows a thank-you line and resets the form; nothing leaves the page. Connect Formspree or Netlify Forms in the form tag and the script, or delete the form. The Book buttons are plain links until you point them at your ticketing page.
+No. The script checks the name and email, shows a thank-you line and resets the form; nothing leaves the page. Connect Formspree or Netlify Forms in the form tag and the script, or delete the form. The Book buttons are plain links until you point them at your ticketing page. React users can use the nextjs folder, which turns this page into a [free React design template](https://8b.com/templates/free-react/), MIT licensed, one component per section.
 
 ## Is it the right base?
 
@@ -75,9 +75,18 @@ Pick this comedy club website template for Claude Code or Cursor when one venue 
 - Replace what is marked `data-8b-placeholder` (social preview image, favicon, phone, email, form, map, social) and the invented demo facts; [AGENTS.md](AGENTS.md) lists them.
 - The form sends nothing yet: connect it to Formspree or Netlify Forms, or remove it.
 
+## Next.js version
+
+The same page as a Next.js 16 project (React 19, TypeScript, Tailwind CSS v4 set up, static export) is in [`nextjs/`](nextjs/), with its own README.md and AGENTS.md:
+
+```bash
+npx degit 8bsite/comedy-club-website-template/nextjs my-site
+cd my-site && npm install && npm run dev
+```
+
 ## Tech
 
-No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 121 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 121+ (it uses color-mix(), :has(), cascade layers, small/dynamic viewport units). Without scroll-driven animations (Firefox today) the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
+No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 122 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 121+ (it uses color-mix(), :has(), cascade layers, small/dynamic viewport units). Without scroll-driven animations (Firefox today) the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
 
 A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, Lenis 1.3.27 from jsDelivr, 113 KB; its scroll motion also plays in Firefox. Use one of the two files.
 

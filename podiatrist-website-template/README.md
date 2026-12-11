@@ -27,7 +27,7 @@ Then fill in the angle brackets and give your agent this prompt:
 Read AGENTS.md, then edit index.html. Make this the site for <my clinic: name, town, treatments, prices, hours, registration body, insurers, podiatrists, home visits, how people book>. Replace the clinic name, prices, staff, the three patient stories and the 23 photos first. Motion is CSS scroll-driven animation plus the inline kit: keep the gate script, section ids, data-8b-* attributes, the classes AGENTS.md lists and one condition photo per row in order; add no library. Ask me for missing facts; never invent prices, registrations, clinical claims, patient quotes or contacts.
 ```
 
-As a podiatrist website template to hand to Claude Code or Cursor, the quickest route is to vibe code it, once the agent has what only the clinic knows: name, address, hours, registration body, prices and times, staff, insurers and the home-visit radius. Every one of those is made up in the demo, as are the three patient quotes. Have the agent change the clinic name in the logo, phone menu, footer wordmark, copyright line and title tags, then swap the photos. Real patient stories need written consent.
+As a podiatrist website template to hand to Claude Code or Cursor, the quickest route is to vibe code it, once the agent has what only the clinic knows: name, address, hours, registration body, prices and times, staff, insurers and the home-visit radius. Every one of those is made up in the demo, as are the three patient quotes. Have the agent change the clinic name in the logo, phone menu, footer wordmark, copyright line and title tags, then swap the photos. Real patient stories need written consent. For React, the repository's nextjs folder turns this page into a [Next.js website template for a podiatry clinic](https://8b.com/templates/nextjs/) with the same sections.
 
 No agent? Click **[Use this template](https://github.com/new?template_name=podiatrist-website-template&template_owner=8bsite)**, edit `index.html` on GitHub and turn on **Settings > Pages**.
 
@@ -77,6 +77,15 @@ This podiatrist website template suits a clinic that wants a calm, rounded look.
 
 - Replace what is marked `data-8b-placeholder` (social preview image, favicon, phone, form, email) and the invented demo facts; [AGENTS.md](AGENTS.md) lists them.
 - The form sends nothing yet: connect it to Formspree or Netlify Forms, or remove it.
+
+## Next.js version
+
+The same page as a Next.js 16 project (React 19, TypeScript, Tailwind CSS v4 set up, static export) is in [`nextjs/`](nextjs/), with its own README.md and AGENTS.md:
+
+```bash
+npx degit 8bsite/podiatrist-website-template/nextjs my-site
+cd my-site && npm install && npm run dev
+```
 
 ## Tech
 

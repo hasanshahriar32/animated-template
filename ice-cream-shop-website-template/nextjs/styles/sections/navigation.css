@@ -1,0 +1,138 @@
+/* section:navigation: from the HTML version's <style data-8b-part="section:navigation"> block */
+@layer template.sections {
+#navigation .nav__top {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  z-index: 50;
+  translate: -50% 0;
+  transition: scale .35s cubic-bezier(.3, 1.4, .5, 1);
+  transform-origin: 50% 0;
+}
+#navigation[data-scrolled] .nav__top { scale: .86; }
+#navigation .nav__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 22px 9px;
+  border: 1.5px solid var(--color-2);
+  border-radius: var(--radius-1);
+  background: var(--color-1);
+  box-shadow: var(--shadow-1);
+  font-family: var(--font-1);
+  font-size: 28px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-decoration: none;
+}
+#navigation .nav__bottom {
+  position: fixed;
+  left: var(--space-1);
+  right: var(--space-1);
+  bottom: 18px;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  pointer-events: none;
+  transition: translate .45s cubic-bezier(.6, 0, .2, 1);
+}
+#navigation[data-hidden] .nav__bottom { translate: 0 calc(100% + 30px); }
+#navigation .nav__bottom > * { pointer-events: auto; }
+#navigation .nav__open {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 0 20px;
+  border: 1.5px solid var(--color-2);
+  border-radius: var(--radius-1);
+  background: var(--color-1);
+  box-shadow: var(--shadow-1);
+}
+#navigation .nav__open::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border: 1.5px solid var(--color-2);
+  border-radius: 50%;
+  background: var(--color-5);
+}
+#navigation .nav__bar {
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  padding: 0 10px;
+  border: 1.5px solid var(--color-2);
+  border-radius: var(--radius-1);
+  background: var(--color-3);
+  box-shadow: var(--shadow-1);
+}
+#navigation .nav__links { display: flex; gap: 2px; }
+#navigation .nav__link {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: var(--radius-1);
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: none;
+  background-image: linear-gradient(var(--color-5), var(--color-5));
+  background-size: 0% 100%;
+  background-repeat: no-repeat;
+  transition: background-size .35s cubic-bezier(.6, 0, .2, 1);
+}
+@media (hover: hover) {
+  #navigation .nav__link:hover { background-size: 100% 100%; }
+}
+#navigation .nav__menu { display: none; }
+#navigation .nav__overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 28px;
+  padding: 90px var(--space-1) 40px;
+  background: linear-gradient(160deg, var(--color-7), var(--color-8) 50%, var(--color-1));
+  overflow-y: auto;
+}
+#navigation .nav__overlay[hidden] { display: none; }
+#navigation .nav__overlay-links { display: grid; gap: 6px; }
+#navigation .nav__overlay-links a {
+  font-family: var(--font-1);
+  font-size: clamp(40px, 12vw, 64px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+#navigation .nav__close { position: absolute; top: 14px; right: var(--space-1); }
+@media (max-width: 960px) {
+  #navigation .nav__open, #navigation .nav__bar { display: none; }
+  #navigation .nav__bottom { justify-content: center; }
+  #navigation .nav__menu {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 56px;
+    padding: 0 22px;
+    border: 1.5px solid var(--color-2);
+    border-radius: var(--radius-1);
+    background: var(--color-3);
+    box-shadow: var(--shadow-1);
+    font-size: 17px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  #navigation .nav__menu-lines { display: grid; gap: 4px; width: 20px; }
+  #navigation .nav__menu-lines::before, #navigation .nav__menu-lines::after { content: ""; height: 2px; border-radius: 2px; background: var(--color-2); }
+}
+@media (max-width: 380px) {
+  #navigation .nav__cta .m-btn__label { font-size: 15px; }
+  #navigation .nav__menu { padding: 0 16px; }
+}
+}

@@ -1,0 +1,23 @@
+/* scene:saturday-strip: from the HTML version's <style data-8b-part="scene:saturday-strip"> block */
+@layer template.scenes {
+  @media (prefers-reduced-motion: no-preference) {
+    [data-8b-live] #saturday { padding-block: 0; }
+    [data-8b-live] #saturday .saturday__track { height: calc(100svh + var(--strip-run, 0px)); }
+    [data-8b-live] #saturday .saturday__stage { position: sticky; top: 0; height: 100svh; display: flex; align-items: center; overflow: clip; }
+    [data-8b-live] #saturday .saturday__row { display: flex; align-items: center; gap: clamp(32px, 5vw, 80px); width: max-content; max-width: none; margin: 0; }
+    [data-8b-live] #saturday .saturday__head { flex: none; width: min(460px, 82vw); }
+    [data-8b-live] #saturday .saturday__strip { display: flex; gap: clamp(16px, 2vw, 28px); }
+    [data-8b-live] #saturday .frame { flex: none; width: clamp(270px, 25vw, 340px); }
+    @media (max-width: 600px) {
+      [data-8b-live] #saturday .frame { width: 76vw; }
+      [data-8b-live] #saturday .frame__photo { aspect-ratio: 4 / 3.6; }
+    }
+  }
+}
+@layer template.scenes {
+@property --saturday-lean { syntax: "<number>"; inherits: true; initial-value: 0; }
+[data-8b-live] #saturday .frame__photo { --m-tab-at: calc(36% + var(--saturday-lean) * 24%); }
+[data-8b-live] #saturday .saturday__track { view-timeline: --saturday-t1 block; view-timeline-inset: 0; }
+[data-8b-live] #saturday .wrap { animation-name: saturday-div-wrap-translate; animation-timeline: --saturday-t1; animation-range: cover 100vh cover calc(100% - 100vh); animation-timing-function: linear; animation-fill-mode: both; transform: none; }
+@keyframes saturday-div-wrap-translate { 0% { translate: 0px 0px; } 100% { translate: calc(var(--strip-run, 0px) * -1) 0px; } }
+}

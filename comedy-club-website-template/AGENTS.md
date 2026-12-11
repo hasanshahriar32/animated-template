@@ -10,17 +10,11 @@ curl -LO https://raw.githubusercontent.com/8bsite/comedy-club-website-template/m
 curl -LO https://raw.githubusercontent.com/8bsite/comedy-club-website-template/main/LICENSE
 curl -LO https://raw.githubusercontent.com/8bsite/comedy-club-website-template/main/CREDITS.md
 ```
-Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previews/`.
+Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews/` or `nextjs/`. `nextjs/` is the same page as a Next.js project with Tailwind CSS v4 set up, for a React app or an AI builder such as Lovable, v0 or Bolt; it has its own README.md and AGENTS.md. Work in one of the two.
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The motion parts `motion-gate` (head: sets `data-8b-live` on `<html>` only with scroll-driven animation support and no reduced motion), `motion-kit` and `motion`, and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
-- Selectors the scripts use:
-  - `section-script:nav`: `.nav__menu` `.menu` `.menu__close`
-  - `section-script:openmic`: `.om__form` `.om__status` `data-invalid` `data-sent`
-  - `scene-script:alumni`: `.al__stage` `.al__track` `.al__line` `.al__comic` `.al__pic`
-  - `scene-script:bar`: `.br__pin` `.br__row` `.br__card` `.br__lean` `.br__pic`
-  - `scene-script:visit`: `.vs__word` `.vs__blob`
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `Snort` is 5.
 - The wordmark in the visit section is sized from style="--len:5", the number of characters in the name: update it if you rename the venue.
 - The week rows and the bar cards take any number of items: each week row runs on its own scroll timeline and the bar's sideways travel is measured from the row. The alumni line-up is a row of five portraits that the spotlight walks along, so check the layout if you change the count.
@@ -40,7 +34,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 - Directions link in the visit section: now a Google Maps search for Leeds; owner's target: a Google Maps link to your venue.
 - Instagram, TikTok and YouTube links in the footer: now the home pages of the three networks; owner's target: your profile addresses.
 - Newsletter link in the footer: now a mailto link to hello@snort.example with the subject Newsletter; owner's target: your newsletter sign-up page.
-- The form in `#openmic` (fields `name`, `email`, `line`) sends nothing; `section-script:openmic` handles its submit in the page (read it before you connect a service). Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it and the script.
+- The form in `#openmic` (fields `name`, `email`, `line`) sends nothing. Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it.
 - The name Snort (any letter case); the favicon letter and colours in `<link rel="icon">`.
 - Photos (29, Unsplash: opening 1, week 7, room 2, openmic 1, alumni 5, bar 6, hire 1, reviews 6): `src`, no `srcset`/`sizes`, `width`/`height` to the ratio, `alt`, CREDITS.md.
 - `<title>`, meta description, og tags.

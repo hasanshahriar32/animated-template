@@ -1,0 +1,19 @@
+/* scene:extras-drum: from the HTML version's <style data-8b-part="scene:extras-drum"> block */
+@layer template.scenes {
+@property --extras-spin { syntax: '<number>'; inherits: true; initial-value: -0.5; }
+@property --extras-flat { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --extras-room { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --extras-d { syntax: '<number>'; inherits: true; initial-value: 0; }
+[data-8b-live] #extras { margin-bottom: calc(var(--extras-room) * 1px); view-timeline: --extras-t1 block; view-timeline-inset: calc(var(--extras-d) * -1px) 0; animation-name: extras-pin, extras-spin, extras-flat, extras-extras-clippath; animation-timeline: --extras-t1; animation-range: exit-crossing calc(var(--extras-d) * -1px) exit-crossing 0%, exit-crossing calc(var(--extras-d) * -1px) exit-crossing calc(var(--extras-d) * -0.26px), exit-crossing calc(var(--extras-d) * -0.2px) exit-crossing 0%, cover calc(100% - 70vh) cover calc(100% - 5vh); animation-timing-function: linear, linear, linear(0, 0.0001, 0.0005, 0.0017, 0.004, 0.0078, 0.0135, 0.0214, 0.032, 0.0456, 0.0625, 0.0832, 0.108, 0.1373, 0.1715, 0.2109, 0.256, 0.3071, 0.3645, 0.4287, 0.5, 0.5713, 0.6355, 0.6929, 0.744, 0.7891, 0.8285, 0.8627, 0.892, 0.9168, 0.9375, 0.9544, 0.968, 0.9786, 0.9865, 0.9922, 0.996, 0.9983, 0.9995, 0.9999, 1), cubic-bezier(0.3333, 0, 0.6667, 0.3333); animation-fill-mode: both; }
+[data-8b-live] #extras .ex__drum { perspective: 1300px; transform-style: preserve-3d; }
+[data-8b-live] #extras .ex__item { backface-visibility: hidden; will-change: transform, opacity;
+  --extras-a: calc((var(--i) - (var(--n) - 1) / 2 - var(--extras-spin) * (var(--n) - 1)) * var(--extras-step));
+  --extras-keep: calc(1 - var(--extras-flat));
+  --extras-fade: calc(clamp(0, cos(var(--extras-a)) * 100000, 1) * (0.25 + 0.75 * cos(var(--extras-a))));
+  transform: translate3d(0px, calc((var(--extras-mid) + var(--extras-r) * sin(var(--extras-a))) * var(--extras-keep) * 1px), calc(var(--extras-r) * (cos(var(--extras-a)) - 1) * var(--extras-keep) * 1px)) rotateX(calc(var(--extras-a) * var(--extras-keep) * -1rad));
+  opacity: calc(var(--extras-fade) + (1 - var(--extras-fade)) * var(--extras-flat)); }
+@keyframes extras-pin { 0% { translate: 0px 0px; } 100% { translate: 0px calc(var(--extras-d) * 1px); } }
+@keyframes extras-spin { 0% { --extras-spin: -0.5; } 100% { --extras-spin: 0.5; } }
+@keyframes extras-flat { 0% { --extras-flat: 0; } 100% { --extras-flat: 1; } }
+@keyframes extras-extras-clippath { 0% { clip-path: inset(0%); } 100% { clip-path: inset(0% 47%); } }
+}

@@ -1,0 +1,30 @@
+/* scene:drops: from the HTML version's <style data-8b-part="scene:drops"> block */
+@layer template.scenes {
+@media (prefers-reduced-motion: no-preference) {
+  [data-8b-live] #drops { height: calc(100svh + var(--drops-run, 0px)); }
+  [data-8b-live] #drops .drops__stage { position: sticky; top: 0; height: 100svh; overflow: hidden; display: flex; align-items: center; padding: 5.5rem 0 1.5rem var(--space-1); }
+  [data-8b-live] #drops .drops__rail { display: flex; align-items: center; gap: clamp(1.5rem, 4vw, 4rem); width: max-content; max-width: none; margin: 0; }
+  [data-8b-live] #drops .drops__intro { width: min(30rem, 34vw); margin: 0; }
+  [data-8b-live] #drops .drops__track { display: flex; gap: clamp(1rem, 2vw, 1.75rem); }
+  [data-8b-live] #drops .drop { width: min(22rem, 26vw, calc((100svh - 14rem) * .72)); }
+  @media (max-width: 699.98px) {
+    [data-8b-live] #drops .drops__intro { width: 80vw; }
+    [data-8b-live] #drops .drop { width: min(74vw, calc((100svh - 15rem) * .72)); }
+  }
+}
+}
+@layer template.scenes {
+[data-8b-live] #drops { view-timeline: --drops-t1 block; view-timeline-inset: 0; }
+[data-8b-live] #drops .drops__rail, [data-8b-live] #drops .drops__stage { animation-timeline: --drops-t1; animation-timing-function: linear; }
+[data-8b-live] #drops .drops__rail { animation-name: drops-rail; animation-range: cover 100vh cover calc(100vh + var(--drops-travel, 1px)); animation-fill-mode: both; transform: none; }
+[data-8b-live] #drops .drops__stage { background-color: var(--color-1); animation-name: drops-flood-1, drops-flood-2, drops-flood-3, drops-flood-4; animation-fill-mode: forwards;
+  animation-range: cover calc(100vh + var(--drops-at-0, 99999px)) cover calc(100vh + var(--drops-at-0, 99999px) + var(--drops-flood, 1px)),
+    cover calc(100vh + var(--drops-at-1, 99999px)) cover calc(100vh + var(--drops-at-1, 99999px) + var(--drops-flood, 1px)),
+    cover calc(100vh + var(--drops-at-2, 99999px)) cover calc(100vh + var(--drops-at-2, 99999px) + var(--drops-flood, 1px)),
+    cover calc(100vh + var(--drops-at-3, 99999px)) cover calc(100vh + var(--drops-at-3, 99999px) + var(--drops-flood, 1px)); }
+@keyframes drops-rail { 0% { translate: 0px 0px; } 100% { translate: calc(-1 * var(--drops-run, 0px)) 0px; } }
+@keyframes drops-flood-1 { 0% { background-color: var(--color-1); } 100% { background-color: var(--color-3); } }
+@keyframes drops-flood-2 { 0% { background-color: var(--color-3); } 100% { background-color: var(--color-4); } }
+@keyframes drops-flood-3 { 0% { background-color: var(--color-4); } 100% { background-color: var(--color-5); } }
+@keyframes drops-flood-4 { 0% { background-color: var(--color-5); } 100% { background-color: var(--color-7); } }
+}

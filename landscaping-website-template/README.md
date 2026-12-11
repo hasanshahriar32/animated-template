@@ -27,7 +27,7 @@ Then fill in the angle brackets and give your agent this prompt:
 Read AGENTS.md, then edit index.html. Make this the site for <my landscaping firm: name, service area, services, price ranges, gardens built with sizes and weeks, aftercare visits per season, materials, hours, phone, email, company number>. Replace first the name, the three gardens, the client quotes and the numbers. Keep the section ids, the classes AGENTS.md lists, the gate script, the data-8b attributes, four bands, beds and seasons, three quotes and the wordmark len; add no animation library. Never invent prices, certifications, reviews, distances or contacts; ask me.
 ```
 
-When you point Claude Code, Cursor or Codex at this landscaping website template, give the agent what only the firm knows: founding year, service area, price ranges, garden count, sizes and build weeks of the finished gardens, visits per season, hours and company number. The demo makes up all of them, and the three client quotes. Keep lines like no peat and no plastic lawns only if they hold for you. In Replit, [Agent starts from its card](https://8b.com/templates/for-replit/) with the design prompt, or import the repository.
+When you point Claude Code, Cursor or Codex at this landscaping website template, give the agent what only the firm knows: founding year, service area, price ranges, garden count, sizes and build weeks of the finished gardens, visits per season, hours and company number. The demo makes up all of them, and the three client quotes. Keep lines like no peat and no plastic lawns only if they hold for you. In Replit, the Agent starts from its card among the [Replit website templates](https://8b.com/templates/for-replit/) with the design prompt, or import the repository.
 
 No agent? Click **[Use this template](https://github.com/new?template_name=landscaping-website-template&template_owner=8bsite)**, edit `index.html` on GitHub and turn on **Settings > Pages**.
 
@@ -62,7 +62,7 @@ No agent? Click **[Use this template](https://github.com/new?template_name=lands
 ## Questions
 
 **Can it work as a lawn care website template?**  
-Yes, with edits. The aftercare section already shows four seasons with a visit count and three tasks each, which suits mowing, feeding and hedge work. The services board has four fixed beds, so rename them to your jobs, and replace the three finished gardens with your own work.
+Yes, with edits. The aftercare section already shows four seasons with a visit count and three tasks each, which suits mowing, feeding and hedge work. The services board has four fixed beds, so rename them to your jobs, and replace the three finished gardens with your own work. React users get the page again as a [Tailwind design template](https://8b.com/templates/tailwind/) with Tailwind CSS v4 set up, in the repository's nextjs folder.
 
 **Where does the site-visit form send its messages?**  
 Nowhere yet. Visitors must fill in name, email and postcode; the script then shows a thank-you note and wipes the fields, and no enquiry is sent. AGENTS.md has the steps for wiring Formspree or Netlify Forms, or you can send the Book a site visit buttons to your calendar. Change the line that promises a call within two working days.
@@ -78,6 +78,15 @@ Among landscape website templates this one suits a firm that sells a garden as d
 
 - Replace what is marked `data-8b-placeholder` (social preview image, favicon, form, phone, email) and the invented demo facts; [AGENTS.md](AGENTS.md) lists them.
 - The form sends nothing yet: connect it to Formspree or Netlify Forms, or remove it.
+
+## Next.js version
+
+The same page as a Next.js 16 project (React 19, TypeScript, Tailwind CSS v4 set up, static export) is in [`nextjs/`](nextjs/), with its own README.md and AGENTS.md:
+
+```bash
+npx degit 8bsite/landscaping-website-template/nextjs my-site
+cd my-site && npm install && npm run dev
+```
 
 ## Tech
 

@@ -1,0 +1,56 @@
+/* scene:opening-assembly: from the HTML version's <style data-8b-part="scene:opening-assembly"> block */
+@property --opening-haze { syntax: '<number>'; inherits: true; initial-value: 1; }
+@property --opening-line { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --opening-sweep { syntax: '<number>'; inherits: true; initial-value: 100; }
+@property --opening-shine { syntax: '<length>'; inherits: true; initial-value: 0px; }
+@layer template.scenes {
+@media (prefers-reduced-motion: no-preference) {
+  [data-8b-live] #opening .opening__tiles { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(var(--opening-cols), 1fr); grid-template-rows: repeat(var(--opening-rows), 1fr); pointer-events: none; }
+  [data-8b-live] #opening .opening__tile { position: relative; overflow: hidden; will-change: transform; }
+  [data-8b-live] #opening .opening__tile img { position: absolute; max-width: none; width: calc(var(--opening-cols) * 100%); height: calc(var(--opening-rows) * 100%); left: calc(var(--opening-c) * -100%); top: calc(var(--opening-r) * -100%); object-fit: cover; }
+  [data-8b-live] #opening .opening__frame::after { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(180deg, color-mix(in srgb, var(--color-2) 30%, transparent), color-mix(in srgb, var(--color-3) 24%, transparent)); opacity: var(--opening-haze, 0); clip-path: inset(0 0 0 calc(var(--opening-sweep, 0) * 1%)); pointer-events: none; }
+  [data-8b-live] #opening .opening__frame::before { content: ""; position: absolute; top: -14px; bottom: -14px; left: -1px; z-index: 3; width: 2px; background: var(--color-2); opacity: var(--opening-line, 0); transform: translateX(calc(var(--opening-sweep, 0) * 1cqw)); pointer-events: none; }
+}
+}
+@layer template.scenes {
+[data-8b-live] { --ease-power1-inout: linear(0, 0.0003 1.25%, 0.0013 2.5%, 0.005 5%, 0.0112, 0.02, 0.0313, 0.045, 0.0612, 0.08, 0.1013, 0.125, 0.1512, 0.18, 0.2112, 0.245, 0.2813, 0.32, 0.3613, 0.405, 0.4512, 0.5, 0.5487, 0.595, 0.6388, 0.68, 0.7188, 0.755, 0.7887, 0.82, 0.8488, 0.875, 0.8988, 0.92, 0.9387, 0.955, 0.9688, 0.98, 0.9888, 0.995, 0.9988, 1); }
+[data-8b-live] #opening { timeline-scope: --opening-t1; view-timeline: --opening-t1 block; view-timeline-inset: 0; }
+[data-8b-live] #opening .m-text-5, [data-8b-live] #opening .opening__intro, [data-8b-live] #opening .opening__frame, [data-8b-live] #opening .opening__frame .opening__tiles, [data-8b-live] #opening .opening__img, [data-8b-live] #opening .m-text-4, [data-8b-live] #opening .opening__facts > li { animation-timeline: --opening-t1; animation-fill-mode: both; }
+[data-8b-live] #opening .m-text-5, [data-8b-live] #opening .opening__intro, [data-8b-live] #opening .m-text-4, [data-8b-live] #opening .opening__facts > li { transform: none; }
+[data-8b-live] #opening .m-text-5 { animation-name: opening-p-m-text-5-translate, opening-p-m-text-5-scale, opening-p-m-text-5-opacity, opening-p-m-text-5-visibility; animation-range: cover 100vh cover calc(30% + 40vh); animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0.3333), cubic-bezier(0.3333, 0, 0.6667, 0.3333), cubic-bezier(0.3333, 0, 0.6667, 0.3333), linear; }
+[data-8b-live] #opening .opening__intro { animation-name: opening-div-opening-intro-translate; animation-range: cover 100vh cover calc(42% + 16vh); animation-timing-function: linear; }
+[data-8b-live] #opening .opening__frame { animation-name: opening-figure-opening-frame---opening-haze, opening-figure-opening-frame---opening-line, opening-figure-opening-frame---opening-sweep; animation-range: cover calc(40% + 20vh) cover calc(52% - 4vh), cover calc(56% - 12vh) cover calc(95% - 90vh), cover calc(57% - 14vh) cover calc(91% - 82vh); animation-timing-function: linear, linear, var(--ease-power1-inout); }
+[data-8b-live] #opening .opening__frame .opening__tiles { animation-name: opening-figure-opening-frame-div-opening-tiles-opacity, opening-figure-opening-frame-div-opening-tiles-visibility; animation-range: cover calc(53.5% - 7vh) cover calc(54% - 8vh); animation-timing-function: linear; }
+[data-8b-live] #opening .opening__img { animation-name: opening-img-opening-img-opacity, opening-img-opening-img-visibility; animation-range: cover calc(53.5% - 7vh) cover calc(54% - 8vh); animation-timing-function: linear; }
+[data-8b-live] #opening .m-text-4, [data-8b-live] #opening .opening__facts > li { animation-name: opening-p-m-text-4-opacity, opening-p-m-text-4-visibility, opening-p-m-text-4-translate; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1), linear, cubic-bezier(0.3333, 1, 0.6667, 1); }
+[data-8b-live] #opening .m-text-4 { animation-range: cover calc(62% - 24vh) cover calc(82% - 64vh); }
+[data-8b-live] #opening .opening__facts > li { animation-range: cover calc(67% + 5% * var(--i) - 34vh - 10vh * var(--i)) cover calc(87% + 5% * var(--i) - 74vh - 10vh * var(--i)); }
+[data-8b-live] #opening .opening__shine { --opening-shine: -20cqw; animation-name: opening-shine-move; transform: translateX(var(--opening-shine)); }
+[data-8b-live] #opening .opening__shine-text { animation-name: none; transform: translateX(calc(-1 * var(--opening-shine))); }
+@keyframes opening-shine-move { 0% { --opening-shine: -20cqw; } 52%, 100% { --opening-shine: 100cqw; } }
+[data-8b-live] #opening .opening__tile { --opening-range: cover calc(100vh + var(--opening-at) * (100% - 200vh)) cover calc(100vh + (var(--opening-at) + 0.36) * (100% - 200vh)); animation-name: opening-tile-move, opening-tile-show; animation-timeline: --opening-t1; animation-range: var(--opening-range); animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1), cubic-bezier(0.3333, 0, 0.6667, 0.3333); animation-fill-mode: both; }
+@media (max-width: 899.98px) {
+  [data-8b-live] #opening .opening__tile { animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1), cubic-bezier(0.3333, 0, 0.6667, 0); }
+}
+@media (min-width: 1024px) and (hover: hover) {
+  [data-8b-live] #opening .opening__tile { animation-name: opening-tile-move, opening-tile-show, opening-tile-blur; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1), cubic-bezier(0.3333, 0, 0.6667, 0.3333), cubic-bezier(0.3333, 1, 0.6667, 1); }
+}
+@keyframes opening-tile-move { 0% { translate: var(--opening-x) var(--opening-y); scale: var(--opening-s); rotate: var(--opening-t); } 100% { translate: 0px 0px; scale: 1; rotate: 0deg; } }
+@keyframes opening-tile-show { 0% { opacity: 0; visibility: hidden; } 0.002% { visibility: visible; } 100% { opacity: 1; visibility: visible; } }
+@keyframes opening-tile-blur { 0% { filter: blur(10px); } 100% { filter: blur(0px); } }
+@keyframes opening-p-m-text-5-translate { 0% { translate: 0px 0px; } 100% { translate: 0px -38%; } }
+@keyframes opening-p-m-text-5-scale { 0% { scale: 1; } 100% { scale: 0.86; } }
+@keyframes opening-p-m-text-5-opacity { 0% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes opening-p-m-text-5-visibility { 0% { visibility: visible; animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0.3333); } 99.998% { visibility: visible; } 100% { visibility: hidden; } }
+@keyframes opening-div-opening-intro-translate { 0% { translate: 0px 0px; } 100% { translate: 0px -14vh; } }
+@keyframes opening-figure-opening-frame---opening-haze { 0% { --opening-haze: 0; } 0.002% { --opening-haze: 0.000833; } 100% { --opening-haze: 1; } }
+@keyframes opening-figure-opening-frame---opening-line { 0% { --opening-line: 0; } 0.002% { --opening-line: 0.003333; } 7.6923% { --opening-line: 0.996667; } 7.6943% { --opening-line: 1; } 89.7436% { --opening-line: 1; } 89.7456% { --opening-line: 0.9975; } 99.998% { --opening-line: 0.0025; } 100% { --opening-line: 0; } }
+@keyframes opening-figure-opening-frame---opening-sweep { 0% { --opening-sweep: 0; } 100% { --opening-sweep: 100; } }
+@keyframes opening-figure-opening-frame-div-opening-tiles-opacity { 0% { opacity: 1; } 99.98% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes opening-figure-opening-frame-div-opening-tiles-visibility { 0% { visibility: visible; } 99.98% { visibility: visible; } 100% { visibility: hidden; } }
+@keyframes opening-img-opening-img-opacity { 0% { opacity: 0; } 99.98% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes opening-img-opening-img-visibility { 0% { visibility: hidden; } 99.98% { visibility: hidden; } 100% { visibility: visible; } }
+@keyframes opening-p-m-text-4-opacity { 0% { opacity: 0.2; } 100% { opacity: 1; } }
+@keyframes opening-p-m-text-4-visibility { 0% { visibility: visible; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); } 100% { visibility: visible; } }
+@keyframes opening-p-m-text-4-translate { 0% { translate: 0px 18px; } 100% { translate: 0px 0px; } }
+}

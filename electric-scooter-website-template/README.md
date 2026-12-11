@@ -27,7 +27,7 @@ Then fill in the angle brackets and give your agent this prompt:
 Read AGENTS.md, then edit index.html. Make this the site for <my electric vehicle brand: models with range, seats and prices, paint names, charging facts, plan terms, warranty, service price, showroom address, hours and phone>. Keep the section ids, the classes AGENTS.md lists, three models and four paints, and set each --len to its word's character count. Motion is CSS scroll-driven animation plus an inline kit: keep the head's gate script and the data-8b-motion attributes; add no library. Never invent ranges, prices, terms, reviews or contacts; ask me.
 ```
 
-If you [vibe code the site](https://8b.com/templates/vibe-coding/), this electric scooter website template for Claude Code suits an agent given what only the maker knows: model names, ranges, speed, prices, paint names, plan terms, warranty, service price, showroom address and hours. None of them is real in the demo, and neither are the six rider reviews. Swap them first, then the 29 photos. The ids and the classes listed in AGENTS.md must stay. The licence and age rules in the city section are British demo content; the owner supplies local ones.
+If you vibe code the site, as with a [vibe coding website template](https://8b.com/templates/vibe-coding/), this electric scooter website template for Claude Code suits an agent given what only the maker knows: model names, ranges, speed, prices, paint names, plan terms, warranty, service price, showroom address and hours. None of them is real in the demo, and neither are the six rider reviews. Swap them first, then the 29 photos. The ids and the classes listed in AGENTS.md must stay. The licence and age rules in the city section are British demo content; the owner supplies local ones.
 
 No agent? Click **[Use this template](https://github.com/new?template_name=electric-scooter-website-template&template_owner=8bsite)**, edit `index.html` on GitHub and turn on **Settings > Pages**.
 
@@ -65,7 +65,7 @@ No agent? Click **[Use this template](https://github.com/new?template_name=elect
 ## Questions
 
 **Does the test-ride form send anything?**  
-No. Name and valid email are checked in the test-ride form, after which a thank-you line appears and the fields clear. To collect requests, wire up Formspree or Netlify Forms following AGENTS.md, or delete the form and leave a phone link. Rewrite the thank-you line as well, since it promises an email within a working day.
+No. Name and valid email are checked in the test-ride form, after which a thank-you line appears and the fields clear. To collect requests, wire up Formspree or Netlify Forms following AGENTS.md, or delete the form and leave a phone link. Rewrite the thank-you line as well, since it promises an email within a working day. Its nextjs folder holds the page as a [Next.js landing page project](https://8b.com/templates/nextjs-landing-page/) with the form as a client component.
 
 **What changes for phone visitors, for reduced motion and in Firefox?**  
 On a phone the section links, phone and Order buttons hide behind the menu button and most layouts become one column. With reduced motion, or in Firefox without CSS scroll-driven animations, the page is complete but static: nothing holds the screen, the paint fields stack and the model frame shows the first model. The bar still hides on scroll.
@@ -81,6 +81,15 @@ Pick this base when a maker sells three models and two ways to pay on one scroll
 
 - Replace what is marked `data-8b-placeholder` (social preview image, favicon, phone, email, form) and the invented demo facts; [AGENTS.md](AGENTS.md) lists them.
 - The form sends nothing yet: connect it to Formspree or Netlify Forms, or remove it.
+
+## Next.js version
+
+The same page as a Next.js 16 project (React 19, TypeScript, Tailwind CSS v4 set up, static export) is in [`nextjs/`](nextjs/), with its own README.md and AGENTS.md:
+
+```bash
+npx degit 8bsite/electric-scooter-website-template/nextjs my-site
+cd my-site && npm install && npm run dev
+```
 
 ## Tech
 

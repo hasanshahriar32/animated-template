@@ -10,18 +10,12 @@ curl -LO https://raw.githubusercontent.com/8bsite/hair-salon-website-template/ma
 curl -LO https://raw.githubusercontent.com/8bsite/hair-salon-website-template/main/LICENSE
 curl -LO https://raw.githubusercontent.com/8bsite/hair-salon-website-template/main/CREDITS.md
 ```
-Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previews/`.
+Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews/` or `nextjs/`. `nextjs/` is the same page as a Next.js project with Tailwind CSS v4 set up, for a React app or an AI builder such as Lovable, v0 or Bolt; it has its own README.md and AGENTS.md. Work in one of the two.
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The motion parts `motion-gate` (head: sets `data-8b-live` on `<html>` only with scroll-driven animation support and no reduced motion), `motion-kit` and `motion`, and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
-- Selectors the scripts use:
-  - `section-script:nav`: `.nav__toggle` `.nav__menu` `.nav__close`
-  - `section-script:contact`: `.contact__form` `.contact__status` `data-missing` `data-sent`
-  - `scene-script:shades`: `.shades__row` `.shades__strip`
-  - `scene-script:late`: `.late__mask` `.late__word`
-  - `scene-script:transform`: `.transform__spray` `.transform__photo`
-- `style="--len:N"` = characters in that display line, spaces included: `Late` is 4, `Louder` is 6, `Undertone` is 9.
+- The parts `tokens`, `base`, `system`, `layers`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
+- `style="--len:N"` = characters in that display line, spaces included: `Late` is 4, `Undertone` is 9.
 - The shades row and the aftercare rules are built for exactly six and five items (repeat(6, 1fr) and repeat(5, 1fr) grid columns; the scenes read whatever count is there). Change the copy, not the number, or change the grid columns with it.
 - The words Late, Louder and Undertone (footer) carry style="--len:N", the number of characters, which sizes the type to the width. Update it when you change the word.
 - The red, ink, cyan and white are CSS variables in :root; the torn edges on buttons, badges and paper notes are CSS clip-paths, so recolour through the variables.
@@ -38,7 +32,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 - Book with Ama, Book with Jess, Book with Theo and Book with Dez links in the chairs section: now #contact; owner's target: each stylist's own booking page.
 - Request a chair button in the contact form: now a form with action "#" that checks the two required fields and shows a thank-you line; nothing is sent; owner's target: your form service, or your booking system's widget.
 - Instagram and TikTok links in the footer: now the networks' home pages (https://www.instagram.com/ and https://www.tiktok.com/); owner's target: your own profile addresses.
-- The form in `#contact` (fields `name`, `contact`, `service`, `day`, `note`) sends nothing; `section-script:contact` handles its submit in the page (read it before you connect a service). Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it and the script.
+- The form in `#contact` (fields `name`, `contact`, `service`, `day`, `note`) sends nothing. Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it.
 - The name Undertone (any letter case); the favicon letter and colours in `<link rel="icon">`.
 - Photos (19, Unsplash: opening 1, shades 6, cut 1, consult 1, late 1, chairs 4, transform 1, prices 1, care 1, contact 1, footer 1): `src`, no `srcset`/`sizes`, `width`/`height` to the ratio, `alt`, CREDITS.md.
 - `<title>`, meta description, og tags.

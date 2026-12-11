@@ -10,15 +10,11 @@ curl -LO https://raw.githubusercontent.com/8bsite/planetarium-website-template/m
 curl -LO https://raw.githubusercontent.com/8bsite/planetarium-website-template/main/LICENSE
 curl -LO https://raw.githubusercontent.com/8bsite/planetarium-website-template/main/CREDITS.md
 ```
-Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previews/`.
+Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews/` or `nextjs/`. `nextjs/` is the same page as a Next.js project with Tailwind CSS v4 set up, for a React app or an AI builder such as Lovable, v0 or Bolt; it has its own README.md and AGENTS.md. Work in one of the two.
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The motion parts `motion-gate` (head: sets `data-8b-live` on `<html>` only with scroll-driven animation support and no reduced motion), `motion-kit` and `motion`, and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits.
-- Selectors the scripts use:
-  - `section-script:navigation`: `.nav__toggle` `.nav__overlay` `.nav__close`
-  - `section-script:contact`: `.ct__form` `.ct__status`
-  - `scene-script:journey`: `.jr__pin` `.jr__track` `.jr__line` `.jr__stop`
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits.
 - `style="--len:N"` = characters in that display line, spaces included: `Zenith` is 6.
 - The wordmark in the footer sets its size from style="--len:6", the number of characters of the name. Change it with the name.
 - The colour bands of the show rows come from classes sh__band--1 to sh__band--5, so a sixth show needs its own band rule. The time buttons sit in a group labelled for screen readers.
@@ -38,7 +34,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 - Plan a class visit button in the schools section: now #contact; owner's target: your school booking form or an email link.
 - Send to the box office button of the contact form: now action="#" with method post; a script checks the fields, clears the form and shows the thank-you line, nothing is sent; owner's target: your form endpoint (Formspree, Netlify Forms) or your own handler; drop the preventDefault in section-script:contact when you do.
 - Monthly sky notes and Private hire links in the footer: now mailto links with a subject; owner's target: your newsletter sign-up page and private hire page, or keep the mailto.
-- The form in `#contact` (fields `name`, `email`, `message`) sends nothing; `section-script:contact` handles its submit in the page (read it before you connect a service). Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it and the script.
+- The form in `#contact` (fields `name`, `email`, `message`) sends nothing. Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it.
 - The name Zenith Planetarium (any letter case); the favicon letter and colours in `<link rel="icon">`.
 - Photos (13, Unsplash: journey 5, dome 1, live 1, roof 1, schools 1, nights 4): `src`, no `srcset`/`sizes`, `width`/`height` to the ratio, `alt`, CREDITS.md.
 - `<title>`, meta description, og tags.

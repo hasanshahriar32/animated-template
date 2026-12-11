@@ -1,0 +1,29 @@
+/* scene:process: from the HTML version's <style data-8b-part="scene:process"> block */
+@layer template.scenes {
+@media (prefers-reduced-motion: no-preference) {
+  [data-8b-live] #process { padding-block: 0; height: calc(max(100svh, 620px) + var(--process-travel, 0px)); }
+  [data-8b-live] #process .pr-pin { position: sticky; top: 0; height: 100svh; min-height: 620px; padding-top: clamp(84px, 13vh, 132px); overflow: hidden; }
+  [data-8b-live] #process .pr-head { margin-bottom: clamp(28px, 5vh, 56px); }
+  [data-8b-live] #process .pr-track { display: flex; width: max-content; gap: 0; }
+  [data-8b-live] #process .pr-step { width: clamp(300px, 30vw, 430px); flex: none; }
+  [data-8b-live] #process .pr-step__photo { transform-origin: 0% 100%; }
+  [data-8b-live] #process .pr-rule { display: block; position: absolute; left: var(--space-1); right: var(--space-1); bottom: clamp(20px, 5vh, 44px); height: 1px; background: color-mix(in srgb, var(--color-2) 14%, transparent); }
+  [data-8b-live] #process .pr-rule span { display: block; height: 100%; background: var(--color-2); transform-origin: 0 50%; }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 760px) {
+  [data-8b-live] #process .pr-pin { padding-top: 76px; }
+  [data-8b-live] #process .pr-step { width: 76vw; padding-right: 24px; }
+  [data-8b-live] #process .pr-title { font-size: clamp(40px, 12vw, 56px); }
+  [data-8b-live] #process .pr-lead { font-size: 15px; }
+}
+}
+@layer template.scenes {
+[data-8b-live] #process { view-timeline: --process-room block; view-timeline-inset: 0; }
+[data-8b-live] #process .pr-track, [data-8b-live] #process .pr-rule > span { animation-timeline: --process-room; animation-range: cover 100vh cover calc(100vh + var(--process-travel, 0px)); animation-timing-function: linear; animation-fill-mode: both; }
+[data-8b-live] #process .pr-track { animation-name: process-track; }
+[data-8b-live] #process .pr-rule > span { animation-name: process-div-pr-rule-span-scale; }
+[data-8b-live] #process .pr-step__photo { animation-name: process-photo; animation-timeline: --process-room; animation-range: cover calc(100vh + var(--process-start, 0px)) cover calc(100vh + var(--process-end, 1px)); animation-timing-function: linear; animation-fill-mode: both; }
+@keyframes process-track { 0% { translate: 0px; } 100% { translate: calc(-1 * var(--process-travel, 0px)); } }
+@keyframes process-div-pr-rule-span-scale { 0% { scale: 0 1; } 100% { scale: 1; } }
+@keyframes process-photo { 0% { scale: var(--process-scale, 1); } 100% { scale: 1; } }
+}

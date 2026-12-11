@@ -62,13 +62,13 @@ No agent? Click **[Use this template](https://github.com/new?template_name=hair-
 ## Questions
 
 **Can I use it for a barber, a nail studio or another beauty salon?**  
-Yes, after a text pass. The structure of price list, named specialists and booking form suits barbers, lash or nail studios. Rewrite the shade names, the cuts, the aftercare rules and the stylist bios, and swap the hair photos, which also avoids [the stock look of AI sites](https://8b.com/templates/not-ai-generated/). A barber can drop the shades section, its style, script and links.
+Yes, after a text pass. The structure of price list, named specialists and booking form suits barbers, lash or nail studios. Rewrite the shade names, the cuts, the aftercare rules and the stylist bios, and swap the hair photos, which also avoids the stock look of a [generic vibe coded website](https://8b.com/templates/not-ai-generated/). A barber can drop the shades section, its style, script and links.
 
 **Does the booking form send requests?**  
 No. It checks the name and the phone or email field, shows a thank-you line and clears itself, but sends nothing. Connect Formspree or Netlify Forms with the steps in AGENTS.md, or point the Book buttons at your booking page. Then edit the thank-you line, which promises a call back within one working day.
 
 **Does it work on phones, in every browser and with reduced motion?**  
-Below 900 px a round button opens a full-screen menu. Without CSS scroll-driven animations (Firefox today) or with reduced motion, the page shows its finished layout: shades in a plain row, Late at rest, Louder whole, native scrolling. In Firefox the opening still rises in on load. The bar still hides on scroll and hover wipes remain.
+Below 900 px a round button opens a full-screen menu. Without CSS scroll-driven animations (Firefox today) or with reduced motion, the page shows its finished layout: shades in a plain row, Late at rest, Louder whole, native scrolling. In Firefox the opening still rises in on load. The bar still hides on scroll and hover wipes remain, and the nextjs folder keeps all of it as CSS, so [animation with Next.js](https://8b.com/templates/animated-nextjs/) needs no package.
 
 ## Is it the right base?
 
@@ -79,9 +79,18 @@ Choose this when the studio sells colour and wants a loud page; a [flower shop](
 - Replace what is marked `data-8b-placeholder` (social preview image, favicon, phone, email, form, social) and the invented demo facts; [AGENTS.md](AGENTS.md) lists them.
 - The form sends nothing yet: connect it to Formspree or Netlify Forms, or remove it.
 
+## Next.js version
+
+The same page as a Next.js 16 project (React 19, TypeScript, Tailwind CSS v4 set up, static export) is in [`nextjs/`](nextjs/), with its own README.md and AGENTS.md:
+
+```bash
+npx degit 8bsite/hair-salon-website-template/nextjs my-site
+cd my-site && npm install && npm run dev
+```
+
 ## Tech
 
-No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 118 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 113+ (it uses color-mix(), container query units, cascade layers, small/dynamic viewport units). Without scroll-driven animations (Firefox today) the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
+No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 122 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 121+ (it uses color-mix(), container query units, :has(), cascade layers, small/dynamic viewport units). Without scroll-driven animations (Firefox today) the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
 
 A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, Lenis 1.3.27 from jsDelivr, 109 KB; its scroll motion also plays in Firefox. Use one of the two files.
 

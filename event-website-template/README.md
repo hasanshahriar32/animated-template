@@ -64,7 +64,7 @@ No agent? Click **[Use this template](https://github.com/new?template_name=event
 No. There is no form and no checkout. The three Choose buttons scroll to the contact block and Tickets and Get tickets scroll to the passes, so point them at your ticket shop. Enter your crew and Request the partner deck open email drafts to demo addresses: swap in a sign-up link or a real mailbox. A form you add later needs a service such as Formspree or Netlify Forms.
 
 **Is there a live event website example I can look at first?**  
-Yes. The live demo is a complete example: a two-day K-culture festival in Rotterdam. Every date, act, price and contact in it is invented. The same file sits in the GitHub repository, where [Use this template makes you a copy](https://8b.com/templates/github/).
+Yes. The live demo is a complete example: a two-day K-culture festival in Rotterdam. Every date, act, price and contact in it is invented. The same file sits in the GitHub repository, a [free GitHub website template](https://8b.com/templates/github/), where Use this template makes you a copy.
 
 **What in the demo is invented and must be replaced?**  
 All of it. Dates, venue, address, tram lines, act names, set times, prices, entry and refund rules, visitor figures, email addresses and the phone number are made up, and AGENTS.md lists them. The photo wall is static and nothing collects tagged photos, so reword that paragraph and its caption, or connect a feed.
@@ -77,11 +77,20 @@ The right base is an event that runs a day or a weekend with several things happ
 
 - Replace what is marked `data-8b-placeholder` (social preview image, favicon, email, phone, social) and the invented demo facts; [AGENTS.md](AGENTS.md) lists them.
 
+## Next.js version
+
+The same page as a Next.js 16 project (React 19, TypeScript, Tailwind CSS v4 set up, static export) is in [`nextjs/`](nextjs/), with its own README.md and AGENTS.md:
+
+```bash
+npx degit 8bsite/event-website-template/nextjs my-site
+cd my-site && npm install && npm run dev
+```
+
 ## Tech
 
-No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 169 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 121+ (it uses color-mix(), container query units, :has(), cascade layers, small/dynamic viewport units). Without scroll-driven animations (Firefox today) the scroll motion and the smooth wheel are off and each section shows its finished layout, while any load-in or looping animation still plays; with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
+No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 174 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 121+ (it uses color-mix(), container query units, :has(), cascade layers, small/dynamic viewport units). Without scroll-driven animations (Firefox today) the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
 
-A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, Lenis 1.3.27 from jsDelivr, 154 KB; its scroll motion also plays in Firefox. Use one of the two files.
+A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, Lenis 1.3.27 from jsDelivr, 152 KB; its scroll motion also plays in Firefox. Use one of the two files.
 
 ## License
 

@@ -64,7 +64,7 @@ No agent? Click **[Use this template](https://github.com/new?template_name=footb
 Yes. Describe your club to [8B's AI website builder](https://8b.com/) in a line and what comes back is a new site, styled its own way rather than like this template. Designing and restyling stay free. Pro adds SSL hosting, HTML export and AI edits made by chatting, at $9 a month billed yearly.
 
 **Does the booking form send anything?**  
-No. The form's action is "#", so the script checks each field of the booking request, puts up a thank-you line and sends nothing anywhere. Before you publish, point its action at Formspree or Netlify Forms, or delete the booking form together with its script.
+No. The form's action is "#", so the script checks each field of the booking request, puts up a thank-you line and sends nothing anywhere. Before you publish, point its action at Formspree or Netlify Forms, or delete the booking form together with its script. Fans of React can take the Next.js version, where the club colours and fonts from DESIGN.md are [Tailwind v4 design tokens](https://8b.com/templates/tailwind-design-system/) named in the theme file.
 
 **What changes for a parent who uses a phone, Firefox or a reduced-motion setting?**  
 Under 1081 px the squad deck and join steps stop pinning. Today Firefox lacks CSS scroll-driven animations, and that, like reduced motion, gives the finished static layout: no load-in, the week and quotes as plain grids, normal scrolling. The nav bar still slides away and hover fills run. With JavaScript off, the phone menu will not open.
@@ -77,6 +77,15 @@ This is the lighter build, with identical looks and scenes but no animation libr
 
 - Replace what is marked `data-8b-placeholder` (social preview image, favicon, email, form, phone, social) and the invented demo facts; [AGENTS.md](AGENTS.md) lists them.
 - The form sends nothing yet: connect it to Formspree or Netlify Forms, or remove it.
+
+## Next.js version
+
+The same page as a Next.js 16 project (React 19, TypeScript, Tailwind CSS v4 set up, static export) is in [`nextjs/`](nextjs/), with its own README.md and AGENTS.md:
+
+```bash
+npx degit 8bsite/football-club-website-template/nextjs my-site
+cd my-site && npm install && npm run dev
+```
 
 ## Tech
 

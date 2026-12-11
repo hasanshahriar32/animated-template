@@ -1,0 +1,20 @@
+/* scene:bar: from the HTML version's <style data-8b-part="scene:bar"> block */
+@layer template.scenes {
+  [data-8b-live] #bar { view-timeline: --bar-track block; height: calc(max(100svh, 640px) + var(--bar-distance, 0px)); }
+  [data-8b-live] #bar .br__pin { position: sticky; top: 0; height: 100svh; min-height: 640px; display: flex; align-items: center; overflow: clip; padding: 96px 0 40px; }
+  [data-8b-live] #bar .br__row { display: flex; align-items: center; gap: clamp(24px, 3vw, 44px); width: max-content; padding: 0 var(--space-1); animation: bar-travel linear both; animation-timeline: --bar-track; animation-range: contain 0% contain max(1px, var(--bar-distance, 0px)); }
+  [data-8b-live] #bar .br__head { flex: none; grid-template-columns: minmax(0, 1fr); width: min(38vw, 520px); align-self: stretch; align-content: center; }
+  [data-8b-live] #bar .br__list { display: flex; gap: clamp(20px, 2.4vw, 32px); }
+  [data-8b-live] #bar .br__card { flex: none; width: clamp(240px, 23vw, 330px); }
+  [data-8b-live] #bar .br__pic img { animation: bar-settle linear both; animation-timeline: --bar-track; animation-range: contain var(--bar-img-a, 0px) contain var(--bar-img-b, 1px); }
+  @media (max-width: 900px) {
+    [data-8b-live] #bar .br__pin { padding: 84px 0 28px; }
+    [data-8b-live] #bar .br__head { width: 80vw; }
+    [data-8b-live] #bar .br__card { width: 70vw; }
+  }
+  @keyframes bar-travel { to { translate: calc(-1 * var(--bar-distance, 0px)) 0; } }
+  @keyframes bar-settle {
+    from { translate: calc(12% * var(--bar-img-from, 0)) 0; scale: calc(1 + .22 * var(--bar-img-from, 0)); }
+    to { translate: calc(12% * var(--bar-img-to, 0)) 0; scale: calc(1 + .22 * var(--bar-img-to, 0)); }
+  }
+}

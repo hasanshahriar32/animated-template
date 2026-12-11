@@ -27,7 +27,7 @@ Then fill in the angle brackets and give your agent this prompt:
 Read AGENTS.md, then edit index.html. Make this the site for <my podcast network or studio: name, shows and hosts, author count, paid tier and price, featured episode, studio, live dates, pilot submissions, contacts>. Keep the gate script in the head, the motion kit, the section ids, the data-8b-section, data-8b-motion and data-8b-items attributes, the classes AGENTS.md lists and three submission steps; add no animation library. Set the footer wordmark's --len to the new name's length. Never invent prices, payouts, dates or contacts; ask me.
 ```
 
-When you vibe code this podcast website template inside Claude Code, Cursor or Codex, start by giving the agent whatever only your network knows: the author count, the Plus price, show names and hosts, the studio address and opening hours, live dates and venues, and how pilots are submitted. The demo made all of those up, and the guest and the transcript as well. Faces have named alt texts, so change names and photos together.
+When you vibe code this podcast website template inside Claude Code, Cursor or Codex, start by giving the agent whatever only your network knows: the author count, the Plus price, show names and hosts, the studio address and opening hours, live dates and venues, and how pilots are submitted. The demo made all of those up, and the guest and the transcript as well. Faces have named alt texts, so change names and photos together. Your agent can also start from the nextjs folder, where this page is a [free Tailwind template](https://8b.com/templates/tailwind/) for Next.js 16 with Tailwind CSS v4 included.
 
 No agent? Click **[Use this template](https://github.com/new?template_name=podcast-website-template&template_owner=8bsite)**, edit `index.html` on GitHub and turn on **Settings > Pages**.
 
@@ -80,6 +80,15 @@ As a podcast site template, choose it for a network, collective or studio that w
 
 - Replace what is marked `data-8b-placeholder` (social preview image, favicon, form, email, phone, map, social) and the invented demo facts; [AGENTS.md](AGENTS.md) lists them.
 - The form sends nothing yet: connect it to Formspree or Netlify Forms, or remove it.
+
+## Next.js version
+
+The same page as a Next.js 16 project (React 19, TypeScript, Tailwind CSS v4 set up, static export) is in [`nextjs/`](nextjs/), with its own README.md and AGENTS.md:
+
+```bash
+npx degit 8bsite/podcast-website-template/nextjs my-site
+cd my-site && npm install && npm run dev
+```
 
 ## Tech
 

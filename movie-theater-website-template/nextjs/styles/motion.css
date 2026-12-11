@@ -1,0 +1,23 @@
+/* motion: from the HTML version's <style data-8b-part="motion"> block */
+@layer template.scenes {
+[data-8b-live] [data-8b-motion~="advance"] { view-timeline: --motion-advance block; view-timeline-inset: 0; }
+[data-8b-live] [data-8b-motion~="advance"] .m-perf__track { animation-timeline: --motion-advance; animation-range: cover 0% cover 50%; animation-timing-function: linear; animation-fill-mode: both; transform: none; }
+[data-8b-live] [data-8b-motion~="keystone"] { view-timeline: --motion-keystone block; view-timeline-inset: 0; }
+[data-8b-live] [data-8b-motion~="keystone"] .m-window__pane { --motion-keystone-from: clamp(-58deg, (var(--m-window-turn) + .001deg) * 100000, 58deg); animation-name: motion-keystone; animation-timeline: --motion-keystone; animation-range: cover 5vh cover calc(50% - 5vh); animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; }
+[data-8b-live] [data-8b-motion~="lift"][data-8b-items=":scope > .m-pillrow__item"] > .m-pillrow__item { animation-name: motion-lift; animation-duration: 0.9s; animation-delay: calc(0s + 0.09s * var(--i)); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); animation-fill-mode: both; animation-play-state: paused; transform-origin: 50% 100%; }
+[data-8b-live] [data-8b-motion~="lift"][data-8b-items=":scope > .m-pillrow__item"].is-in > .m-pillrow__item { animation-play-state: running; }
+[data-8b-live] [data-8b-motion~="lift"][data-8b-items=":scope > li"] > li { animation-name: motion-lift; animation-duration: 0.9s; animation-delay: calc(0s + 0.09s * var(--i)); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); animation-fill-mode: both; animation-play-state: paused; transform-origin: 50% 100%; }
+[data-8b-live] [data-8b-motion~="lift"][data-8b-items=":scope > li"].is-in > li { animation-play-state: running; }
+[data-8b-live] [data-8b-motion~="lift"][data-8b-items=":scope > details"] > details { animation-name: motion-lift; animation-duration: 0.9s; animation-delay: calc(0s + 0.09s * var(--i)); animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); animation-fill-mode: both; animation-play-state: paused; transform-origin: 50% 100%; }
+[data-8b-live] [data-8b-motion~="lift"][data-8b-items=":scope > details"].is-in > details { animation-play-state: running; }
+@keyframes motion-keystone { 0% { transform: rotateY(var(--motion-keystone-from)) scale(.9); } 100% { transform: rotateY(var(--m-window-turn)) scale(1); } }
+@keyframes motion-advance-m-perf-track-translate-d { 0% { translate: 464px 0px; } 100% { translate: 0px 0px; } }
+@keyframes motion-advance-m-perf-track-translate-m { 0% { translate: 256px 0px; } 100% { translate: 0px 0px; } }
+@keyframes motion-lift { 0% { transform: perspective(900px) translateY(70px) rotateX(-14deg); } 100% { transform: perspective(900px) translateY(0px) rotateX(0deg); } }
+@media (min-width: 761px) {
+  [data-8b-live] [data-8b-motion~="advance"] .m-perf__track { animation-name: motion-advance-m-perf-track-translate-d; }
+}
+@media (max-width: 760px) {
+  [data-8b-live] [data-8b-motion~="advance"] .m-perf__track { animation-name: motion-advance-m-perf-track-translate-m; }
+}
+}

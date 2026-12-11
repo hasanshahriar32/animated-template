@@ -1,0 +1,30 @@
+/* layout: from the HTML version's <style data-8b-part="layout"> block */
+@layer template.layout {
+  .u-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+  .u-wrap { width: min(100% - 2 * var(--space-3), 1320px); margin-inline: auto; }
+  /* A card whose top-right corner is cut away as a notch; a tab sits in the notch. The card's ground is one shape:
+     every corner of its outline, outer, the step and the concave fillet, has the card radius (--nr). The notch is at
+     least two radii and the gap deep (--nx), and the tab's corner in the fillet is concentric with it, so the gap is even. */
+  .u-notch { position: relative; isolation: isolate; --nw: 40%; --nh: 64px; --ng: 8px; --nr: var(--radius-1); --nbg: var(--color-3);
+    --nx: max(var(--nh), calc(2 * var(--nr) + var(--ng))); }
+  .u-notch::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--nbg);
+    clip-path: shape(from 0 var(--nr),
+      arc to var(--nr) 0 of var(--nr) cw,
+      hline to calc(100% - var(--nw) - var(--nr)),
+      arc to calc(100% - var(--nw)) var(--nr) of var(--nr) cw,
+      vline to calc(var(--nx) - var(--nr)),
+      arc to calc(100% - var(--nw) + var(--nr)) var(--nx) of var(--nr) ccw,
+      hline to calc(100% - var(--nr)),
+      arc to 100% calc(var(--nx) + var(--nr)) of var(--nr) cw,
+      vline to calc(100% - var(--nr)),
+      arc to calc(100% - var(--nr)) 100% of var(--nr) cw,
+      hline to var(--nr),
+      arc to 0 calc(100% - var(--nr)) of var(--nr) cw,
+      close); }
+  .u-notch__tab { position: absolute; top: 0; right: 0; width: calc(var(--nw) - var(--ng)); height: calc(var(--nx) - var(--ng)); display: grid; place-items: center; border-radius: var(--nr) var(--nr) var(--nr) calc(var(--nr) - var(--ng)); }
+  /* Without shape(): a whole rounded card with the tab set inside its corner. */
+  @supports not (clip-path: shape(from 0 0, line to 0 0)) {
+    .u-notch::before { clip-path: none; border-radius: var(--nr); }
+    .u-notch__tab { top: var(--ng); right: var(--ng); border-radius: calc(var(--nr) - var(--ng)); }
+  }
+}

@@ -27,7 +27,7 @@ Then fill in the angle brackets and give your agent this prompt:
 Read AGENTS.md, then edit index.html. Make this the site for <my glamping or cabin business: site names, kinds of stay with nightly prices, supper or extras, hosts, how guests arrive, cancellation policy, phone, email, address, how bookings are taken>. Replace first the name, ridges, stays, prices, hosts and guest notes. Motion is CSS scroll-driven animation plus the inline kit: keep the gate script, section ids, data-8b attributes and listed classes, set the wordmark's --len, add no library. Never invent prices, reviews or contacts.
 ```
 
-As a glamping website template for Claude Code or Cursor, the [vibe coding routine](https://8b.com/templates/vibe-coding/) starts with the owner's facts: site names, altitudes, drive times, nightly prices, the supper price, policies, hosts and contacts. Replace those first, then the 23 photos and six invented guest notes. Leave the gate script, the ids, the listed classes and every data-8b attribute untouched, and give the footer wordmark a --len that matches how long your new name is. A new hero photo needs its own cut-out outline in the opening script.
+As a glamping website template for Claude Code or Cursor, the routine for a [vibe coding landing page](https://8b.com/templates/vibe-coding/) starts with the owner's facts: site names, altitudes, drive times, nightly prices, the supper price, policies, hosts and contacts. Replace those first, then the 23 photos and six invented guest notes. Leave the gate script, the ids, the listed classes and every data-8b attribute untouched, and give the footer wordmark a --len that matches how long your new name is. A new hero photo needs its own cut-out outline in the opening script.
 
 No agent? Click **[Use this template](https://github.com/new?template_name=glamping-website-template&template_owner=8bsite)**, edit `index.html` on GitHub and turn on **Settings > Pages**.
 
@@ -64,7 +64,7 @@ No agent? Click **[Use this template](https://github.com/new?template_name=glamp
 ## Questions
 
 **Is it a free camping website template I can reuse for a campsite?**  
-Yes, as a base. The file is MIT and free for client work. Swap the four ridges for your sites and the four stays for tents, pitches or pods; the demo names are invented. As a campsite website template it has no map or pitch picker.
+Yes, as a base. The file is MIT and free for client work. Swap the four ridges for your sites and the four stays for tents, pitches or pods; the demo names are invented. As a campsite website template it has no map or pitch picker. Working in Next.js instead, take the nextjs folder: a [Tailwind CSS template](https://8b.com/templates/tailwind/) version of the page with v4 set up and its own AGENTS.md.
 
 **Can it work as vacation rental web design for a few cabins?**  
 Yes, for a handful of units. Four stay types with nightly prices, a supper add-on, hosts and a request form cover a small owner. It has no availability calendar, payment or channel manager, so a larger portfolio needs a booking system that the buttons link to.
@@ -80,6 +80,15 @@ It suits a calm, nocturnal business with a few special places, including a vacat
 
 - Replace what is marked `data-8b-placeholder` (social preview image, favicon, phone, form, email) and the invented demo facts; [AGENTS.md](AGENTS.md) lists them.
 - The form sends nothing yet: connect it to Formspree or Netlify Forms, or remove it.
+
+## Next.js version
+
+The same page as a Next.js 16 project (React 19, TypeScript, Tailwind CSS v4 set up, static export) is in [`nextjs/`](nextjs/), with its own README.md and AGENTS.md:
+
+```bash
+npx degit 8bsite/glamping-website-template/nextjs my-site
+cd my-site && npm install && npm run dev
+```
 
 ## Tech
 

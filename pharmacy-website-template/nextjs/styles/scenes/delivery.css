@@ -1,0 +1,20 @@
+/* scene:delivery: from the HTML version's <style data-8b-part="scene:delivery"> block */
+@layer template.scenes {
+@media (prefers-reduced-motion: no-preference) {
+  [data-8b-live] #delivery .delivery__stage { position: sticky; top: var(--l-nav-h); grid-template-rows: auto auto 1fr; align-content: start; height: calc(100svh - var(--l-nav-h) - var(--space-2)); min-height: 520px; }
+  [data-8b-live] #delivery .delivery__track { display: flex; align-items: flex-start; width: max-content; }
+  [data-8b-live] #delivery .delivery__stop { width: clamp(270px, 27vw, 380px); }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 860px) {
+  [data-8b-live] #delivery .delivery__stop { width: 76vw; }
+  [data-8b-live] #delivery .delivery__stop .m-photo { aspect-ratio: 4 / 4.2; }
+}
+}
+@layer template.scenes {
+[data-8b-live] #delivery .delivery__runway { --delivery-stage: max(520px, 100svh - var(--l-nav-h) - var(--space-2)); height: calc(var(--delivery-stage) + var(--delivery-travel, 0px)); view-timeline: --delivery-t1 block; view-timeline-inset: 0; }
+[data-8b-live] #delivery .delivery__track, [data-8b-live] #delivery .delivery__fill { animation-timeline: --delivery-t1; animation-range: cover calc(100vh - var(--l-nav-h)) cover calc(100% - var(--l-nav-h) - var(--delivery-stage)); animation-timing-function: linear; animation-fill-mode: both; transform: none; }
+[data-8b-live] #delivery .delivery__track { animation-name: delivery-track; }
+[data-8b-live] #delivery .delivery__fill { animation-name: delivery-fill; }
+@keyframes delivery-track { 0% { translate: 0px 0px; } 100% { translate: calc(var(--delivery-travel, 0px) * -1) 0px; } }
+@keyframes delivery-fill { 0% { scale: 0 1; } 100% { scale: 1; } }
+}

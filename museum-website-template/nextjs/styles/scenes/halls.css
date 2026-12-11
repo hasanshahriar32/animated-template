@@ -1,0 +1,20 @@
+/* scene:halls: from the HTML version's <style data-8b-part="scene:halls"> block */
+@layer template.scenes {
+[data-8b-live] #halls { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: calc(100vh + var(--halls-distance, 0px)) auto; padding: 0; view-timeline: --halls-walk block; view-timeline-inset: 0; }
+[data-8b-live] #halls .hl-stage { position: sticky; top: 0; align-self: start; height: 100vh; overflow: clip; }
+[data-8b-live] #halls .hl-track { display: flex; flex-wrap: nowrap; width: max-content; height: 100%; margin: 0; padding-right: 9vw; border-left: 0; animation: halls-walk linear both; animation-timeline: --halls-walk; animation-range: contain 0px contain var(--halls-distance, 1px); }
+[data-8b-live] #halls .hl-intro { flex: none; width: 40vw; max-width: none; padding: 20vh 3vw 8vh 10.4vw; border-right: 1px solid var(--hl-line); }
+[data-8b-live] #halls .hl-hall { flex: none; width: 42vw; height: 100%; padding: 15vh 2.6vw 7vh; border-top: 0; grid-template-rows: auto minmax(0, 1fr) auto auto; }
+[data-8b-live] #halls .hl-plate { aspect-ratio: auto; min-height: 0; animation: halls-plate linear both; animation-timeline: --halls-walk; animation-range: contain var(--halls-from, 0px) contain var(--halls-to, 1px); }
+[data-8b-live] #halls .hl-plate img { object-fit: contain; }
+[data-8b-live] #halls .hl-name { animation: halls-name linear both; animation-timeline: --halls-walk; animation-range: contain var(--halls-from, 0px) contain var(--halls-to, 1px); }
+[data-8b-live] #halls .hl-name .m-stroke { animation: halls-stroke linear both; animation-timeline: --halls-walk; animation-range: contain var(--halls-stroke-from, 0px) contain var(--halls-to, 1px); }
+@media (max-width: 899px) {
+  [data-8b-live] #halls .hl-intro { width: 86vw; padding: 18vh 6vw 6vh var(--space-1); }
+  [data-8b-live] #halls .hl-hall { width: 84vw; padding: 13vh 5vw 6vh; }
+}
+@keyframes halls-walk { from { translate: 0 0; } to { translate: calc(var(--halls-distance, 0px) * -1) 0; } }
+@keyframes halls-plate { from { translate: calc(24% * var(--halls-share, 1)) 0; } to { translate: 0 0; } }
+@keyframes halls-name { from { translate: calc(-26% * var(--halls-share, 1)) 0; } to { translate: 0 0; } }
+@keyframes halls-stroke { from { scale: calc(1 - var(--halls-stroke-share, 1)) 1; } to { scale: 1 1; } }
+}

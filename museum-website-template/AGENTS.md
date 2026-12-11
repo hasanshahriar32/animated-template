@@ -10,15 +10,11 @@ curl -LO https://raw.githubusercontent.com/8bsite/museum-website-template/main/A
 curl -LO https://raw.githubusercontent.com/8bsite/museum-website-template/main/LICENSE
 curl -LO https://raw.githubusercontent.com/8bsite/museum-website-template/main/CREDITS.md
 ```
-Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previews/`.
+Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews/` or `nextjs/`. `nextjs/` is the same page as a Next.js project with Tailwind CSS v4 set up, for a React app or an AI builder such as Lovable, v0 or Bolt; it has its own README.md and AGENTS.md. Work in one of the two.
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The motion parts `motion-gate` (head: sets `data-8b-live` on `<html>` only with scroll-driven animation support and no reduced motion), `motion-kit` and `motion`, and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits.
-- Selectors the scripts use:
-  - `section-script:navigation`: `.nav__bar` `.nav__overlay` `.nav__menu-btn` `.nav__close`
-  - `section-script:contact`: `.ct-status` `data-sent` `data-missing`
-  - `scene-script:halls`: `.hl-stage` `.hl-track` `.hl-hall` `.hl-plate`
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits.
 - `style="--len:N"` = characters in that display line, spaces included: `Flight` is 6, `Insects` is 7, `Deep time` is 9, `Tide line` is 9, `Plants` is 6, `Mammals` is 7, `The Colour` is 10, `of Flight` is 9, `Learn` is 5, `Lates` is 5, `Wrenfield` is 9.
 - The big hall names, the two exhibition title lines, the Learn heading, the Lates word and the footer wordmark use style="--len:N" (the number of characters) to size the type. Update it when you rename a hall, the exhibition or the museum: each has its own.
 - The opening shows one plate twice, as the ink layer and again inside the amber colour layer that covers it; both use the same photo address. If you change the plate, change both, and keep the alt text only on the first.
@@ -37,8 +33,8 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 - Open the map button in the visit section: now the OpenStreetMap home page; owner's target: the map link of your building.
 - Send and Subscribe buttons in the contact forms: now nothing is sent: both forms have action="#contact" and a script shows the status line; owner's target: your form endpoint (Formspree, Netlify Forms) and your newsletter service.
 - The Volunteer link in the footer: now #contact; owner's target: your volunteering page or email.
-- The form in `#contact` (fields `name`, `email`, `message`) sends nothing; `section-script:contact` handles its submit in the page (read it before you connect a service). Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it and the script.
-- The form in `#contact` (fields `newsletter`) sends nothing; `section-script:contact` handles its submit in the page (read it before you connect a service). Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it and the script.
+- The form in `#contact` (fields `name`, `email`, `message`) sends nothing. Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it.
+- The form in `#contact` (fields `newsletter`) sends nothing. Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it.
 - The name Wrenfield Museum of Natural History (any letter case); the favicon letter and colours in `<link rel="icon">`.
 - Photos (20, Unsplash: opening 1, halls 6, exhibition 1, drawers 4, field 1, learn 4, lates 1, support 1, visit 1): `src`, no `srcset`/`sizes`, `width`/`height` to the ratio, `alt`, CREDITS.md.
 - `<title>`, meta description, og tags.

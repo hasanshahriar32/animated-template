@@ -61,7 +61,7 @@ No agent? Click **[Use this template](https://github.com/new?template_name=car-w
 ## Questions
 
 **Can it work as a car detailing website for paint correction and ceramic coating?**  
-Yes. The protection section lists four coats with from prices: decontamination, machine polish, sealant and ceramic coat, each with a sentence. Rename them to your own packages. The sealant and ceramic durations are demo claims, so replace them with what your products really do.
+Yes. The protection section lists four coats with from prices: decontamination, machine polish, sealant and ceramic coat, each with a sentence. Rename them to your own packages. The sealant and ceramic durations are demo claims, so replace them with what your products really do. A React developer can take the repository's nextjs folder instead, a [free React JS template](https://8b.com/templates/free-react/) under MIT with TypeScript and Tailwind CSS v4 set up.
 
 **How do customers book, and does the form send anything?**  
 The booking form asks for name, mobile, vehicle size, service, day and a note, and requires name and mobile. As shipped it sends nothing: it shows a thank-you line and clears the fields. Connect Formspree or Netlify Forms, or link the buttons to your booking system.
@@ -78,9 +78,18 @@ As a car detailing website template it suits a single bay with bookings and a cl
 - Replace what is marked `data-8b-placeholder` (social preview image, favicon, phone, email, form, social) and the invented demo facts; [AGENTS.md](AGENTS.md) lists them.
 - The form sends nothing yet: connect it to Formspree or Netlify Forms, or remove it.
 
+## Next.js version
+
+The same page as a Next.js 16 project (React 19, TypeScript, Tailwind CSS v4 set up, static export) is in [`nextjs/`](nextjs/), with its own README.md and AGENTS.md:
+
+```bash
+npx degit 8bsite/car-wash-website-template/nextjs my-site
+cd my-site && npm install && npm run dev
+```
+
 ## Tech
 
-No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 96 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 121+ (it uses color-mix(), :has(), cascade layers, small/dynamic viewport units). Without scroll-driven animations (Firefox today) the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
+No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 102 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 121+ (it uses color-mix(), container query units, :has(), cascade layers, small/dynamic viewport units). Without scroll-driven animations (Firefox today) the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
 
 A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, Lenis 1.3.11 from jsDelivr, 90 KB; its scroll motion also plays in Firefox. Use one of the two files.
 

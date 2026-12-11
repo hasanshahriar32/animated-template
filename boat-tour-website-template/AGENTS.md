@@ -10,16 +10,11 @@ curl -LO https://raw.githubusercontent.com/8bsite/boat-tour-website-template/mai
 curl -LO https://raw.githubusercontent.com/8bsite/boat-tour-website-template/main/LICENSE
 curl -LO https://raw.githubusercontent.com/8bsite/boat-tour-website-template/main/CREDITS.md
 ```
-Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previews/`.
+Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews/` or `nextjs/`. `nextjs/` is the same page as a Next.js project with Tailwind CSS v4 set up, for a React app or an AI builder such as Lovable, v0 or Bolt; it has its own README.md and AGENTS.md. Work in one of the two.
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The motion parts `motion-gate` (head: sets `data-8b-live` on `<html>` only with scroll-driven animation support and no reduced motion), `motion-kit` and `motion`, and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
-- Selectors the scripts use:
-  - `section-script:navigation`: `.nav__toggle` `.nav__toggle-label` `.nav__menu` `data-close`
-  - `scene-script:route`: `.route__track` `.place__lift`
-  - `scene-script:onboard`: `.onboard__stage` `.onboard__window` `.onboard__line`
-  - `scene-script:reviews`: `.reviews__hold` `.quote`
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `Pierhead` is 8.
 - The wordmark in the footer sets its size from style="--len:8", the number of characters of the name. Change the number when the name changes length.
 - The route section becomes a sideways strip only while scroll motion runs: CSS lays the cards out in a flex row and holds the section for 1.15 times the row's overflow, and a short script measures the overflow into --route-distance and the wave from each .place__lift. Keep each card inside its .place__lift wrapper.

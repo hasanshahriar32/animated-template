@@ -27,7 +27,7 @@ Then fill in the angle brackets and give your agent this prompt:
 Read AGENTS.md, then edit index.html. Make this the site for <my workroom: name, city, garments and prices, fittings and weeks, deposit, cloth mills, cutters, trunk show dates, hours, address, legal name>. Replace first the brand name, prices, cities, dates, people and the footer line. Keep the section ids, the gate script in the head, the data-8b attributes and the classes AGENTS.md lists, set each --len to the new character count, and add no animation library. Never invent prices, dates, hours or contacts; ask me.
 ```
 
-Whichever of Claude Code, Cursor or Codex you vibe code in, the agent needs the workroom's own facts first: prices with weeks and fittings, the deposit, cloth mills and weights, cutters and roles, trunk show dates, hours and legal name. The agent then swaps the brand name everywhere, including the text ring on the gold stamp, and sets --len on the four trait words, the Come in headline and the footer wordmark. The finished file can go live [on a free github.io address](https://8b.com/templates/github/).
+Whichever of Claude Code, Cursor or Codex you vibe code in, the agent needs the workroom's own facts first: prices with weeks and fittings, the deposit, cloth mills and weights, cutters and roles, trunk show dates, hours and legal name. The agent then swaps the brand name everywhere, including the text ring on the gold stamp, and sets --len on the four trait words, the Come in headline and the footer wordmark. The finished file can go live on a free github.io address, as a [GitHub website](https://8b.com/templates/github/).
 
 No agent? Click **[Use this template](https://github.com/new?template_name=tailor-website-template&template_owner=8bsite)**, edit `index.html` on GitHub and turn on **Settings > Pages**.
 
@@ -61,7 +61,7 @@ No agent? Click **[Use this template](https://github.com/new?template_name=tailo
 ## Questions
 
 **Can it work for a ladies' tailor, a shirtmaker or a shoemaker?**  
-Yes, after a text pass. The five commission rows, the four fitting steps, the four trait words and the cloth swatches are plain text and photos, so rewrite them for women's suits, shirts or shoes. The demo FAQ already has a question about making for women; keep it or replace it.
+Yes, after a text pass. The five commission rows, the four fitting steps, the four trait words and the cloth swatches are plain text and photos, so rewrite them for women's suits, shirts or shoes. The demo FAQ already has a question about making for women; keep it or replace it. A Next.js 16 copy of the page sits in the repo as a [React template on GitHub](https://8b.com/templates/free-react/), free under MIT, so it can be used on client sites.
 
 **Where does the fitting request form send its messages?**  
 Nowhere yet. The form requires a name and an email, then thanks the visitor and wipes the fields, but no fitting request leaves the page. To receive them, follow AGENTS.md to connect either Formspree or Netlify Forms; otherwise remove the form entirely and leave just the email link. The line promising a reply within one working day needs editing.
@@ -77,6 +77,15 @@ Pick this for a craft sold by appointment, with a long process, set prices and t
 
 - Replace what is marked `data-8b-placeholder` (social preview image, favicon, phone, email, form, social) and the invented demo facts; [AGENTS.md](AGENTS.md) lists them.
 - The form sends nothing yet: connect it to Formspree or Netlify Forms, or remove it.
+
+## Next.js version
+
+The same page as a Next.js 16 project (React 19, TypeScript, Tailwind CSS v4 set up, static export) is in [`nextjs/`](nextjs/), with its own README.md and AGENTS.md:
+
+```bash
+npx degit 8bsite/tailor-website-template/nextjs my-site
+cd my-site && npm install && npm run dev
+```
 
 ## Tech
 
