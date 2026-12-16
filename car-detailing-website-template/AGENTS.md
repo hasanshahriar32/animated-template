@@ -14,7 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference) and (scripting: enabled)` and `@supports (animation-timeline: view()) and (order: sibling-index())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `Vernis` is 6, `Paint correction` is 16, `Ceramic coating` is 15, `Interior care` is 13.
 - The wordmark and the three treatment names are sized by style="--len:N", the number of characters with spaces included (6 for Vernis in the opening and the footer, 16, 15 and 13 for the treatment names). Change N when you change a name.
 - The sheen on the opening wordmark is a copy of the word that section-script:opening fills from the wordmark's text, so change the wordmark in one place only.
@@ -53,10 +53,10 @@ All demo text, never to be invented:
 ## Known limits
 - Without JavaScript the Menu button on phones does nothing and the nav links are hidden below 900px width; the footer repeats Treatments, Process and Book only.
 - The form does not send anything yet: the action is # and the thank-you line comes from a script.
-- Without scroll-driven animation support (Firefox today) the scroll scenes, the caption and photo effects and the smooth wheel are off and each section shows its finished layout: the opening photo whole, every bar at its value, the week as five columns, the reviews as an even row that scrolls sideways with snap; the opening load-in and the wordmark sheen still play. With reduced motion those stop too.
+- Without scroll-driven animation support (older browsers) the scroll scenes, the caption and photo effects and the smooth wheel are off and each section shows its finished layout: the opening photo whole, every bar at its value, the week as five columns, the reviews as an even row that scrolls sideways with snap; the opening load-in and the wordmark sheen still play. With reduced motion those stop too.
 - The reviews and process stages are held with CSS sticky inside tall tracks (320vh and 250vh), so on short landscape windows the cards and columns can be tight.
 - The readings scene is timed for twelve rows with the flagged panel eighth (data-8b-fixed="12"): with more or fewer rows, or the flag moved, the bars and the flag ground no longer meet the scan line. The five cars (data-8b-fixed="5") carry their drift offsets inline on each card, and the zoom inside the frame is set on the third card by :nth-of-type; an added car without them settles down from above like the first.
 - Nav hide-on-scroll, the sheen loop and hover transitions are separate from the scenes: the hide-on-scroll and hover effects keep running with reduced motion.
 
 ## Check
-375 and 1440 px, reduced motion on, a browser without scroll-driven animations (Firefox: the finished static layout), console clean; `data-8b-placeholder` and Vernis left only in class names.
+375 and 1440 px, reduced motion on, a browser older than Chrome 138, Safari 26.2 or Firefox 159 (the finished static layout), console clean; `data-8b-placeholder` and Vernis left only in class names.

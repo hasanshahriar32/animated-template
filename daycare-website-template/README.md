@@ -10,7 +10,7 @@ Daycare website template: one free HTML file for a day nursery, preschool or chi
 
 <p align="center"><a href="https://8bsite.github.io/daycare-website-template/"><img src="previews/scroll.gif" alt="Daycare website template: scrolling through the first sections" width="40%"></a><br><sub>Scroll animation</sub></p>
 
-## Use it with Claude Code, Cursor or Codex
+## Use it with Claude Code, Codex, GitHub Copilot or Cursor (Grok Build)
 
 Download the four files into your project folder (`curl.exe` in Windows PowerShell):
 
@@ -70,8 +70,8 @@ No. As shipped, it checks the fields, shows a thank-you line and clears itself, 
 **Can I get a daycare site like this without editing code?**  
 Yes, with a different tool: [8B's AI website builder](https://8b.com/) designs a new site from a sentence, not this template. Designing and restyling are free. Publishing with hosting and SSL, full HTML export and AI edits in chat are on Pro at $9 a month billed yearly. It also runs inside Claude and ChatGPT through the 8B connector.
 
-**What happens in Firefox, with reduced motion or without JavaScript?**  
-In Firefox, which lacks scroll-driven animations today, and with reduced motion, the scroll and arrival animations and the smooth wheel are off and every section shows its finished layout; the first screen's load-in still plays in Firefox, and the nav bar still hides on scroll. Without JavaScript the menu cannot open and the form sends nothing.
+**What happens in older browsers, with reduced motion or without JavaScript?**  
+In older browsers, which lack scroll-driven animations, and with reduced motion, the scroll and arrival animations and the smooth wheel are off and every section shows its finished layout; the first screen's load-in still plays in older browsers, and the nav bar still hides on scroll. Without JavaScript the menu cannot open and the form sends nothing.
 
 ## Is it the right base?
 
@@ -93,9 +93,9 @@ cd my-site && npm install && npm run dev
 
 ## Tech
 
-No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 103 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 121+ (it uses color-mix(), :has(), cascade layers). Without scroll-driven animations (Firefox today) the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
+No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 103 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 121+ (it uses color-mix(), :has(), cascade layers). The scroll motion plays in Chrome and Edge 138+, Safari 26.2+ and Firefox 159+; in older browsers the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
 
-A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, Lenis 1.3.27 from jsDelivr, 89 KB; its scroll motion also plays in Firefox. Use one of the two files.
+A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, Lenis 1.3.27 from jsDelivr, 89 KB; its scroll motion also plays in older browsers. Use one of the two files.
 
 ## License
 

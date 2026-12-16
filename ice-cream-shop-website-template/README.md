@@ -10,7 +10,7 @@ Ice cream shop website template, one free HTML file meant for a parlour, gelater
 
 <p align="center"><a href="https://8bsite.github.io/ice-cream-shop-website-template/"><img src="previews/scroll.gif" alt="Ice cream shop website template: scrolling through the first sections" width="40%"></a><br><sub>Scroll animation</sub></p>
 
-## Use it with Claude Code, Cursor or Codex
+## Use it with Claude Code, Codex, GitHub Copilot or Cursor (Grok Build)
 
 Download the four files into your project folder (`curl.exe` in Windows PowerShell):
 
@@ -34,7 +34,7 @@ No agent? Click **[Use this template](https://github.com/new?template_name=ice-c
 ## Sections and motion
 
 - **Navigation**: fixed melty. logo pill at the top; fixed bottom bar with opening hours line, five links and Order a pint button (Menu button on phones); bottom bar hides on scroll down; phone overlay. Scrolling down sends the bottom bar out of view and scrolling up brings it back; the logo shrinks slightly once you pass 60 pixels.
-- **Plums are becoming sorbet the coldest way to eat October.**: lemon screen: a small question, a big headline with a photo chip, a paragraph and two buttons. On load the lead line, headline, paragraph and buttons settle into place one after another, and the photo chip in the headline pops; there is no scroll animation here, and this load-in also plays in Firefox.
+- **Plums are becoming sorbet the coldest way to eat October.**: lemon screen: a small question, a big headline with a photo chip, a paragraph and two buttons. On load the lead line, headline, paragraph and buttons settle into place one after another, and the photo chip in the headline pops; there is no scroll animation here, and this load-in also plays in older browsers.
 - **This week in the freezer**: "This week in the freezer": five flavour cards dealt onto one pile, each with photo, description and tags. The five flavour cards hold in one pile for about three screens of scrolling, with the heading beside them on wide screens, and each next card slides up from below with a tilt.
 - **At six we buy what the market has, cook it into a base, churn it cold and scoop it by noon.**: "Before you’re up, we’re at it.": one big sentence with three photo chips, then four numbered sticker steps. The three photo chips in the big sentence pop in and the four numbered steps stick on, once, as they reach the screen.
 - **Will it survive the walk home?**: three big questions from the counter, each with a highlighted phrase that grows into a colour card holding the answer and a photo. As you scroll, each highlighted phrase grows into the full coloured card and the answer rises into view.
@@ -91,9 +91,9 @@ cd my-site && npm install && npm run dev
 
 ## Tech
 
-No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 111 KB, no build step. Chrome and Edge 108+, Safari 16+, Firefox 121+ (it uses container query units, :has(), cascade layers, small/dynamic viewport units). Without scroll-driven animations (Firefox today) the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
+No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 111 KB, no build step. Chrome and Edge 108+, Safari 16+, Firefox 121+ (it uses container query units, :has(), cascade layers, small/dynamic viewport units). The scroll motion plays in Chrome and Edge 138+, Safari 26.2+ and Firefox 159+; in older browsers the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
 
-A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, SplitText, Lenis 1.3.4 from jsDelivr, 97 KB; its scroll motion also plays in Firefox. Use one of the two files.
+A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, SplitText, Lenis 1.3.4 from jsDelivr, 97 KB; its scroll motion also plays in older browsers. Use one of the two files.
 
 ## License
 

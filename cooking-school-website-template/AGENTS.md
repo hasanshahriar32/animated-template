@@ -14,7 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference) and (scripting: enabled)` and `@supports (animation-timeline: view()) and (order: sibling-index())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `The Catalogue` is 13, `Who Teaches` is 11, `Autumn Term` is 11, `Find Us` is 7, `Grist` is 5.
 - The four display headings (The Catalogue, Who Teaches, Autumn Term, Find Us) are justified lines whose style carries --len, the number of characters including spaces; the spread effect splits them into words at run time. Update --len to the length of your heading.
 - The footer wordmark "Grist" and the year are laid out with --len:5 and four digit spans placed at fixed fractions of the width: keep four digits, and set --len to the length of your name.
@@ -58,10 +58,10 @@ All demo text, never to be invented:
 
 ## Known limits
 - Without JavaScript the small-screen Menu button cannot open the link overlay and the timetable form shows no thank-you line; the FAQ opens natively and the footer links stay reachable.
-- Without CSS scroll-driven animation support (Firefox today) and with reduced motion, nothing animates and smooth wheel scrolling is off: the opening shows at once, headings sit justified, rules are drawn, the catalogue frame shows its last photo for every row, the teacher windows are open and the notebook is a strip you scroll sideways. The header bar still hides on scroll down.
+- Without CSS scroll-driven animation support (older browsers) and with reduced motion, nothing animates and smooth wheel scrolling is off: the opening shows at once, headings sit justified, rules are drawn, the catalogue frame shows its last photo for every row, the teacher windows are open and the notebook is a strip you scroll sideways. The header bar still hides on scroll down.
 - The notebook holds the screen while its track slides, about 1,150 px of extra scroll on a 375 px phone, and its Read the note links only jump back to the notebook until you set them.
 - The timetable is a six-column table that restacks each row into a small block below 760 px; check both widths if you add a column.
 - The Book links, the footer form and the policy links point to the page itself until you set them.
 
 ## Check
-375 and 1440 px, reduced motion on, a browser without scroll-driven animations (Firefox: the finished static layout), console clean; `data-8b-placeholder` and Grist left only in class names.
+375 and 1440 px, reduced motion on, a browser older than Chrome 138, Safari 26.2 or Firefox 159 (the finished static layout), console clean; `data-8b-placeholder` and Grist left only in class names.

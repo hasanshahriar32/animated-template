@@ -10,7 +10,7 @@ This nail salon website template is free HTML on one page for a gel studio or be
 
 <p align="center"><a href="https://8bsite.github.io/nail-salon-website-template/"><img src="previews/scroll.gif" alt="Nail salon website template: scrolling through the first sections" width="40%"></a><br><sub>Scroll animation</sub></p>
 
-## Use it with Claude Code, Cursor or Codex
+## Use it with Claude Code, Codex, GitHub Copilot or Cursor (Grok Build)
 
 Download the four files into your project folder (`curl.exe` in Windows PowerShell):
 
@@ -67,8 +67,8 @@ Yes, after a text pass. The finishes, price sheet, artist strips and club card s
 **Where does the booking form send requests?**  
 Nowhere yet. The form only verifies the name and phone fields, displays its thank-you line and empties itself; nothing is sent. Formspree or Netlify Forms can take it over (AGENTS.md has the steps), or send the Book a chair and Join at your visit buttons to your own booking page. There is no calendar and no live availability.
 
-**What changes in Firefox, or for visitors who prefer reduced motion?**  
-With no CSS scroll-driven animation support (Firefox today), or reduced motion switched on, the six finishes sit in a grid, the two club cards stand side by side, the studio photo stays whole, orbs and headings rest in place, and the wheel keeps its native scroll. Firefox still plays the opening: pane and photo rise in, rings turn.
+**What changes in older browsers, or for visitors who prefer reduced motion?**  
+With no CSS scroll-driven animation support (older browsers), or reduced motion switched on, the six finishes sit in a grid, the two club cards stand side by side, the studio photo stays whole, orbs and headings rest in place, and the wheel keeps its native scroll. Older browsers still play the opening: pane and photo rise in, rings turn.
 
 ## Is it the right base?
 
@@ -90,9 +90,9 @@ cd my-site && npm install && npm run dev
 
 ## Tech
 
-No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 107 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 121+ (it uses color-mix(), container query units, :has(), cascade layers, small/dynamic viewport units). Without scroll-driven animations (Firefox today) the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
+No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 107 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 121+ (it uses color-mix(), container query units, :has(), cascade layers, small/dynamic viewport units). The scroll motion plays in Chrome and Edge 138+, Safari 26.2+ and Firefox 159+; in older browsers the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
 
-A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, SplitText, Lenis 1.3.27 from jsDelivr, 93 KB; its scroll motion also plays in Firefox. Use one of the two files.
+A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, SplitText, Lenis 1.3.27 from jsDelivr, 93 KB; its scroll motion also plays in older browsers. Use one of the two files.
 
 ## License
 

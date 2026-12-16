@@ -14,7 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference) and (scripting: enabled)` and `@supports (animation-timeline: view()) and (order: sibling-index())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `squiggle` is 8.
 - The 3 by 3 puzzle is nine .op-tile elements, each showing one ninth of the same photo through its --c and --r custom properties; the ninth tile (class op-tile--last) is the one that drops in last. The CSS gives tiles one to six and the ninth their own sliding paths by :nth-of-type, so keep nine tiles in a 3 by 3 grid in this order. To change the photo, change the src on all nine images.
 - The wordmark "squiggle" in the footer is sized by style="--len:8", the number of characters of the word; update it when you rename the shop.
@@ -55,7 +55,7 @@ All demo text, never to be invented:
 
 ## Known limits
 - Without JavaScript the Menu button on phones cannot open the overlay (wide screens show the links); the tinker ribbon does not appear because its path is drawn by a script, and the orange ball sits alone below the last card; the form still needs an endpoint.
-- Without scroll-driven animation support (Firefox today) and with reduced motion on, the page shows its finished layout with ordinary scrolling: the puzzle is solved, the shelves sit in a grid, the testers are dealt, the shutters are open and nothing is held. The nav bar still hides on scroll and hover effects run, and in Firefox the opening still rises in on load.
+- Without scroll-driven animation support (older browsers) and with reduced motion on, the page shows its finished layout with ordinary scrolling: the puzzle is solved, the shelves sit in a grid, the testers are dealt, the shutters are open and nothing is held. The nav bar still hides on scroll and hover effects run, and in older browsers the opening still rises in on load.
 - Counts fixed in CSS by :nth-of-type rules: nine puzzle tiles, three swap notes (the second and third fade in) and four shutters over the shopfront.
 - The contact form has no handler: it posts to "#" and shows no thank-you line, so connect Formspree or Netlify Forms, or remove it.
 - The workshop dates carry no year and their weekdays fit 2024, not 2026; update them before publishing.
@@ -63,4 +63,4 @@ All demo text, never to be invented:
 - The swap section shows one 1390 px photo twice (page and lens, one download).
 
 ## Check
-375 and 1440 px, reduced motion on, a browser without scroll-driven animations (Firefox: the finished static layout), console clean; `data-8b-placeholder` and Squiggle left only in class names.
+375 and 1440 px, reduced motion on, a browser older than Chrome 138, Safari 26.2 or Firefox 159 (the finished static layout), console clean; `data-8b-placeholder` and Squiggle left only in class names.

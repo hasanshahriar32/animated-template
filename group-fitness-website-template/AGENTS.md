@@ -14,7 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The parts `tokens`, `base`, `system`, `layers`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
+- The parts `tokens`, `base`, `system`, `layers`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference) and (scripting: enabled)` and `@supports (animation-timeline: view()) and (order: sibling-index())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `Rewind` is 6, `Highkick` is 8.
 - The wordmark in the footer and the word "Rewind" are sized from an inline --len on the element (8 and 6, the number of characters); set it to the length of your own word so it keeps filling the width.
 - The stickers, the striped suns, the curve and the sun in the arc section are inline SVG and CSS shapes, not images: recolour them through the colour variables. The arc curve is one SVG path that the sun follows, so a new curve must be a single path.
@@ -53,7 +53,7 @@ All demo text, never to be invented:
 - Footer: "© 2026 Highkick Studio Ltd" and "Made loud in Leeds", put in your legal name and city.
 
 ## Known limits
-- Without CSS scroll-driven animation support (Firefox today) or with reduced motion on, the page shows its finished layout with the browser's own scrolling: the arc curve fully drawn with the dot at its start and all four phases lit, the coaches in a grid, the room photos in their pile and no lime band on the class rows. Firefox still plays the opening load-in and the stickers' bob.
+- Without CSS scroll-driven animation support (older browsers) or with reduced motion on, the page shows its finished layout with the browser's own scrolling: the arc curve fully drawn with the dot at its start and all four phases lit, the coaches in a grid, the room photos in their pile and no lime band on the class rows. Older browsers still play the opening load-in and the stickers' bob.
 - Without JavaScript the menu button cannot open its overlay (an attribute hides it), so at 960 px and below there is no navigation, and the form posts to #contact instead of showing its thank-you line; the content stays visible and the nav links stay reachable on wide screens.
 - The free-class form sends nothing: the button only shows the thank-you line, so connect a form service or your booking system before publishing.
 - The room scene moves exactly five photos through its rm__shot--1 to rm__shot--5 classes; a sixth would stay still unless the scene styles get a sixth entry.
@@ -61,4 +61,4 @@ All demo text, never to be invented:
 - The timetable line says twenty-four classes while the columns hold 22, and the Rewind date is fixed text; both need your own numbers.
 
 ## Check
-375 and 1440 px, reduced motion on, a browser without scroll-driven animations (Firefox: the finished static layout), console clean; `data-8b-placeholder` and Highkick left only in class names.
+375 and 1440 px, reduced motion on, a browser older than Chrome 138, Safari 26.2 or Firefox 159 (the finished static layout), console clean; `data-8b-placeholder` and Highkick left only in class names.

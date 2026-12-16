@@ -14,7 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference) and (scripting: enabled)` and `@supports (animation-timeline: view()) and (order: sibling-index())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `Lido` is 4, `Harbour` is 7, `Mustard` is 7, `Postbox` is 7, `Hush.` is 5.
 - The wordmarks and the giant colour names are sized from style="--len:N" (the number of characters): the footer word has --len:5 and each paint name its own length, so update them when you rename.
 - The counts the CSS motion fixes are marked with data-8b-fixed: three model cards and three frame photos, four paint fields, three service steps, six details tiles, two plan cards and six reviews. The model notch steps by card height and the paint track slides by quarters, so another count needs those scenes rewritten.
@@ -55,7 +55,7 @@ All demo text, never to be invented:
 - The test-ride form only checks name and email and shows a message; it sends nothing until you connect a form service or remove it.
 - The model, paint and service sections hold the screen for two, three and about 1.6 screens of scrolling, phones included; on short screens this can feel long.
 - The notched panels use the CSS shape() function in clip-path, which older browsers do not support: the black field behind the opening then shows as a plain rectangle.
-- Without CSS scroll-driven animation support (Firefox today), with reduced motion on or without JavaScript, nothing moves on scroll or on load and the wheel scrolls natively: nothing holds the screen, the paint fields stack and the model frame shows only the first model's photo, so the other two models appear only as card thumbnails. The top bar still hides on scroll and buttons still fill on hover.
+- Without CSS scroll-driven animation support (older browsers), with reduced motion on or without JavaScript, nothing moves on scroll or on load and the wheel scrolls natively: nothing holds the screen, the paint fields stack and the model frame shows only the first model's photo, so the other two models appear only as card thumbnails. The top bar still hides on scroll and buttons still fill on hover.
 
 ## Check
-375 and 1440 px, reduced motion on, a browser without scroll-driven animations (Firefox: the finished static layout), console clean; `data-8b-placeholder` and Hush left only in class names.
+375 and 1440 px, reduced motion on, a browser older than Chrome 138, Safari 26.2 or Firefox 159 (the finished static layout), console clean; `data-8b-placeholder` and Hush left only in class names.

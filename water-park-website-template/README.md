@@ -10,7 +10,7 @@ This water park website template is a free single page for a water park or leisu
 
 <p align="center"><a href="https://8bsite.github.io/water-park-website-template/"><img src="previews/scroll.gif" alt="Water park website template: scrolling through the first sections" width="40%"></a><br><sub>Scroll animation</sub></p>
 
-## Use it with Claude Code, Cursor or Codex
+## Use it with Claude Code, Codex, GitHub Copilot or Cursor (Grok Build)
 
 Download the four files into your project folder (`curl.exe` in Windows PowerShell):
 
@@ -69,8 +69,8 @@ Not as shipped. Tickets, Buy online and Book a trial only scroll to the prices o
 **Is there a way to get a park site like this without touching code?**  
 Yes, by another route: tell [8B's AI website builder](https://8b.com/) about your park in a sentence and it returns a fresh site, never this template. Designing and restyling cost nothing. Chat edits, full HTML export and publishing on hosting with SSL belong to Pro, billed yearly at $9 a month. It runs inside Claude and ChatGPT too.
 
-**Do the ride sheets rely on GSAP, and how does the page behave in Firefox, under reduced motion or with JavaScript blocked?**  
-No libraries: a short inline script and CSS scroll-driven animations drive every animation. Firefox today still plays the opening load-in, yet nothing follows the scroll: rides still stack and the strap wraps into panels. Reduced motion turns the load-in off as well. If JavaScript is blocked, the Season band tab stays hidden and the menu button is dead.
+**Do the ride sheets rely on GSAP, and how does the page behave in older browsers, under reduced motion or with JavaScript blocked?**  
+No libraries: a short inline script and CSS scroll-driven animations drive every animation. An older browser still plays the opening load-in, yet nothing follows the scroll: rides still stack and the strap wraps into panels. Reduced motion turns the load-in off as well. If JavaScript is blocked, the Season band tab stays hidden and the menu button is dead.
 
 ## Is it the right base?
 
@@ -92,9 +92,9 @@ cd my-site && npm install && npm run dev
 
 ## Tech
 
-No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 114 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 121+ (it uses color-mix(), container query units, :has(), cascade layers, small/dynamic viewport units). Without scroll-driven animations (Firefox today) the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
+No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 114 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 121+ (it uses color-mix(), container query units, :has(), cascade layers, small/dynamic viewport units). The scroll motion plays in Chrome and Edge 138+, Safari 26.2+ and Firefox 159+; in older browsers the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
 
-A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, Lenis 1.3.27 from jsDelivr, 100 KB; its scroll motion also plays in Firefox. Use one of the two files.
+A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, Lenis 1.3.27 from jsDelivr, 100 KB; its scroll motion also plays in older browsers. Use one of the two files.
 
 ## License
 

@@ -10,7 +10,7 @@ Pharmacy website template for the independent chemist, free in a lone HTML file:
 
 <p align="center"><a href="https://8bsite.github.io/pharmacy-website-template/"><img src="previews/scroll.gif" alt="Pharmacy website template: scrolling through the first sections" width="40%"></a><br><sub>Scroll animation</sub></p>
 
-## Use it with Claude Code, Cursor or Codex
+## Use it with Claude Code, Codex, GitHub Copilot or Cursor (Grok Build)
 
 Download the four files into your project folder (`curl.exe` in Windows PowerShell):
 
@@ -63,8 +63,8 @@ No agent? Click **[Use this template](https://github.com/new?template_name=pharm
 **Does the repeat form send anything?**  
 No. A small script validates the fields, then shows a thank-you message and wipes the entries; nothing leaves the page. Connect Formspree, Netlify Forms or your own secure endpoint and add a privacy notice, because the form asks for name, date of birth, phone and medicines, which is health data.
 
-**Is GSAP needed for the CSS version, and how do Firefox and reduced motion treat the folders?**  
-No. Each folder moves through scroll-driven CSS and one short inline script: 24 KB gzipped, where the GSAP build costs 70 KB and three more requests. Firefox at present, and visitors who ask for reduced motion, get every folder finished: the clinic shows its first photo and the delivery stops sit together. The opening animation still runs in Firefox.
+**Is GSAP needed for the CSS version, and how do older browsers and reduced motion treat the folders?**  
+No. Each folder moves through scroll-driven CSS and one short inline script: 24 KB gzipped, where the GSAP build costs 70 KB and three more requests. Older browsers, and visitors who ask for reduced motion, get every folder finished: the clinic shows its first photo and the delivery stops sit together. The opening animation still runs in older browsers.
 
 **How to create a pharmacy website like this without editing code?**  
 Open [8B's AI website builder](https://8b.com/) and write one sentence about your counter: it designs a brand new site instead of using this template. Restyling and designing cost nothing. The Pro plan, $9 a month billed yearly, holds publishing on hosting with SSL, exporting the full HTML, and AI edits made through chat. It runs inside Claude and ChatGPT.
@@ -89,9 +89,9 @@ cd my-site && npm install && npm run dev
 
 ## Tech
 
-No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 102 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 121+ (it uses color-mix(), :has(), cascade layers, small/dynamic viewport units). Without scroll-driven animations (Firefox today) the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
+No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 102 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 121+ (it uses color-mix(), :has(), cascade layers, small/dynamic viewport units). The scroll motion plays in Chrome and Edge 138+, Safari 26.2+ and Firefox 159+; in older browsers the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
 
-A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, Lenis 1.3.27 from jsDelivr, 84 KB; its scroll motion also plays in Firefox. Use one of the two files.
+A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, Lenis 1.3.27 from jsDelivr, 84 KB; its scroll motion also plays in older browsers. Use one of the two files.
 
 ## License
 

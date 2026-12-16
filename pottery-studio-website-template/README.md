@@ -10,7 +10,7 @@ This pottery studio website template gives a workshop that throws tableware to o
 
 <p align="center"><a href="https://8bsite.github.io/pottery-studio-website-template/"><img src="previews/scroll.gif" alt="Pottery studio website template: scrolling through the first sections" width="40%"></a><br><sub>Scroll animation</sub></p>
 
-## Use it with Claude Code, Cursor or Codex
+## Use it with Claude Code, Codex, GitHub Copilot or Cursor (Grok Build)
 
 Download the four files into your project folder (`curl.exe` in Windows PowerShell):
 
@@ -67,8 +67,8 @@ Nowhere yet. The form checks for a name, a valid email and a message, then displ
 **Can I have a studio site like this without touching code?**  
 Not this file, but a site of your own, yes.[8B's AI website builder](https://8b.com/) takes a sentence about your pottery and returns a new site, styled its own way. Designing and restyling cost nothing. Pro is $9 a month billed yearly and holds hosted publishing, HTML export, plus AI edits made in chat. 8B runs inside Claude and ChatGPT too.
 
-**How do the glaze rows and process steps look on mobile, in Firefox, or when motion is reduced?**  
-On a phone the process row still slides sideways. Where CSS scroll-driven animations are unsupported (Firefox today) or reduced motion is chosen, the six steps stack in a grid, glaze rows stay colour bands and the wheel scrolls natively, though in Firefox the opening photo still loads in and drifts. No JavaScript, no menu.
+**How do the glaze rows and process steps look on mobile, in older browsers, or when motion is reduced?**  
+On a phone the process row still slides sideways. Where CSS scroll-driven animations are unsupported (an older browser) or reduced motion is chosen, the six steps stack in a grid, glaze rows stay colour bands and the wheel scrolls natively, though in an older browser the opening photo still loads in and drifts. No JavaScript, no menu.
 
 ## Is it the right base?
 
@@ -90,9 +90,9 @@ cd my-site && npm install && npm run dev
 
 ## Tech
 
-No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 108 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 113+ (it uses color-mix(), cascade layers, small/dynamic viewport units). Without scroll-driven animations (Firefox today) the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
+No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 108 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 113+ (it uses color-mix(), cascade layers, small/dynamic viewport units). The scroll motion plays in Chrome and Edge 138+, Safari 26.2+ and Firefox 159+; in older browsers the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
 
-A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, SplitText, Lenis 1.3.27 from jsDelivr, 94 KB; its scroll motion also plays in Firefox. Use one of the two files.
+A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, SplitText, Lenis 1.3.27 from jsDelivr, 94 KB; its scroll motion also plays in older browsers. Use one of the two files.
 
 ## License
 

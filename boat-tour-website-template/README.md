@@ -10,7 +10,7 @@ Boat tour website template: one free HTML page for a harbour operator who sells 
 
 <p align="center"><a href="https://8bsite.github.io/boat-tour-website-template/"><img src="previews/scroll.gif" alt="Boat tour website template: scrolling through the first sections" width="40%"></a><br><sub>Scroll animation</sub></p>
 
-## Use it with Claude Code, Cursor or Codex
+## Use it with Claude Code, Codex, GitHub Copilot or Cursor (Grok Build)
 
 Download the four files into your project folder (`curl.exe` in Windows PowerShell):
 
@@ -64,8 +64,8 @@ No agent? Click **[Use this template](https://github.com/new?template_name=boat-
 **Can passengers book and pay on this site?**  
 No. The Book links and the Book a seat button jump to the trips or contact sections, and the email sign-up form posts to # and sends nothing. Point the links at your ticket shop, and connect the form to Mailchimp, Formspree or Netlify Forms or delete it. React builders can take the nextjs folder, which carries this page and a client-component form as a [Next.js website template on GitHub](https://8b.com/templates/free-react/), free under MIT.
 
-**Does this version need GSAP, and what do Firefox and reduced motion show?**  
-No: CSS scroll-driven animations and a short inline script do the motion. In Firefox today and with reduced motion the scroll motion and smooth wheel are off: route and reviews become grids, onboard shows its full picture and charter its last photo. Firefox still plays the opening load-in; hover fills and the nav hiding run in both.
+**Does this version need GSAP, and what do older browsers and reduced motion show?**  
+No: CSS scroll-driven animations and a short inline script do the motion. In older browsers and with reduced motion the scroll motion and smooth wheel are off: route and reviews become grids, onboard shows its full picture and charter its last photo. The opening load-in still plays in an older browser; hover fills and the nav hiding run in both.
 
 **Can I get a site like this without editing code?**  
 Yes, in another way. [8B's AI website builder](https://8b.com/) designs a new site from a sentence, in its own design rather than this template. Designing and restyling are free; publishing with hosting and SSL, full HTML export and AI edits in chat are on Pro at $9 a month billed yearly. It also runs inside Claude and ChatGPT.
@@ -90,9 +90,9 @@ cd my-site && npm install && npm run dev
 
 ## Tech
 
-No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 104 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 121+ (it uses color-mix(), container query units, :has(), cascade layers, small/dynamic viewport units). Without scroll-driven animations (Firefox today) the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
+No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 104 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 121+ (it uses color-mix(), container query units, :has(), cascade layers, small/dynamic viewport units). The scroll motion plays in Chrome and Edge 138+, Safari 26.2+ and Firefox 159+; in older browsers the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
 
-A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, SplitText, Lenis 1.3.27 from jsDelivr, 92 KB; its scroll motion also plays in Firefox. Use one of the two files.
+A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, SplitText, Lenis 1.3.27 from jsDelivr, 92 KB; its scroll motion also plays in older browsers. Use one of the two files.
 
 ## License
 

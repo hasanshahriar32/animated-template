@@ -14,7 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference) and (scripting: enabled)` and `@supports (animation-timeline: view()) and (order: sibling-index())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `Overtone` is 8.
 - The footer wordmark size comes from style="--len:8", the number of characters in "Overtone". After a rename set --len to the new length. The name also appears in the nav logo, the phone overlay, the footer brand block and the copyright.
 - The three-square logo, the cascade of squares, the disc's orange backdrop and centre hole, the barcode, the diamonds and the bridges are CSS and SVG, not images: recolour them through the colour variables in :root (--color-4 is the orange accent, --color-5 the pale yellow).
@@ -58,8 +58,8 @@ All demo text, never to be invented:
 - Without JavaScript the Menu button on phones cannot open the overlay. The footer repeats the section links, so every section stays reachable.
 - Fixed counts: the CSS scenes animate items by :nth-of-type, so keep five program cards, four path steps, three plans with two bridge drawings between them, six covers rows with six disc layers in the same order, and six squares in the contact cascade. A different number needs matching rules in the scene CSS.
 - The contact form posts to #contact and sends nothing; the thank-you line appears only through the small script. Connect a form service before publishing.
-- Without scroll-driven animation support (Firefox today) or with reduced motion on, the page shows its finished layout: the dark opening panel appears without its load-in, the programs and masterclass sections are not held, no covers row turns black and the disc shows the last cover. The nav bar still hides on scroll down and the hover effects stay.
+- Without scroll-driven animation support (older browsers) or with reduced motion on, the page shows its finished layout: the dark opening panel appears without its load-in, the programs and masterclass sections are not held, no covers row turns black and the disc shows the last cover. The nav bar still hides on scroll down and the hover effects stay.
 - The reviews quote begins in a pale grey while it inks in; with the scene running the words are pale until they pass the middle of the screen.
 
 ## Check
-375 and 1440 px, reduced motion on, a browser without scroll-driven animations (Firefox: the finished static layout), console clean; `data-8b-placeholder` and Overtone left only in class names.
+375 and 1440 px, reduced motion on, a browser older than Chrome 138, Safari 26.2 or Firefox 159 (the finished static layout), console clean; `data-8b-placeholder` and Overtone left only in class names.

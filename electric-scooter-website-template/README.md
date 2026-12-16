@@ -10,7 +10,7 @@ Electric scooter website template: one HTML file at no cost, made for a moped or
 
 <p align="center"><a href="https://8bsite.github.io/electric-scooter-website-template/"><img src="previews/scroll.gif" alt="Electric scooter website template: scrolling through the first sections" width="40%"></a><br><sub>Scroll animation</sub></p>
 
-## Use it with Claude Code, Cursor or Codex
+## Use it with Claude Code, Codex, GitHub Copilot or Cursor (Grok Build)
 
 Download the four files into your project folder (`curl.exe` in Windows PowerShell):
 
@@ -67,8 +67,8 @@ No agent? Click **[Use this template](https://github.com/new?template_name=elect
 **Does the test-ride form send anything?**  
 No. Name and valid email are checked in the test-ride form, after which a thank-you line appears and the fields clear. To collect requests, wire up Formspree or Netlify Forms following AGENTS.md, or delete the form and leave a phone link. Rewrite the thank-you line as well, since it promises an email within a working day. Its nextjs folder holds the page as a [Next.js landing page project](https://8b.com/templates/nextjs-landing-page/) with the form as a client component.
 
-**What changes for phone visitors, for reduced motion and in Firefox?**  
-On a phone the section links, phone and Order buttons hide behind the menu button and most layouts become one column. With reduced motion, or in Firefox without CSS scroll-driven animations, the page is complete but static: nothing holds the screen, the paint fields stack and the model frame shows the first model. The bar still hides on scroll.
+**What changes for phone visitors, for reduced motion and in older browsers?**  
+On a phone the section links, phone and Order buttons hide behind the menu button and layouts become one column. With reduced motion, or in an older browser without CSS scroll-driven animations, the page is complete but static: nothing holds the screen, the paint fields stack and the model frame shows the first model. The bar still hides on scroll.
 
 **Is there a way to get a scooter site like this without editing code?**  
 Not with this file alone: it takes a developer or an AI coding agent. Write one line about your scooter brand and [8B's AI website builder](https://8b.com/) gives you a new site in its own design. It works inside Claude and ChatGPT too. Designing and restyling are free; going live needs hosting on Pro, $9 a month billed yearly.
@@ -93,9 +93,9 @@ cd my-site && npm install && npm run dev
 
 ## Tech
 
-No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 121 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 121+ (it uses color-mix(), :has(), cascade layers, small/dynamic viewport units). Without scroll-driven animations (Firefox today) the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
+No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 121 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 121+ (it uses color-mix(), :has(), cascade layers, small/dynamic viewport units). The scroll motion plays in Chrome and Edge 138+, Safari 26.2+ and Firefox 159+; in older browsers the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
 
-A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, SplitText, Lenis 1.3.27 from jsDelivr, 108 KB; its scroll motion also plays in Firefox. Use one of the two files.
+A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, SplitText, Lenis 1.3.27 from jsDelivr, 108 KB; its scroll motion also plays in older browsers. Use one of the two files.
 
 ## License
 

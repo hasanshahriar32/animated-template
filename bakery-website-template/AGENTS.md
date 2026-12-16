@@ -14,7 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference) and (scripting: enabled)` and `@supports (animation-timeline: view()) and (order: sibling-index())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `Okapi` is 5.
 - The footer wordmark "Okapi" is sized from style="--len:5", the number of characters: update it when the name changes length.
 - The reviews script clones each row once and aria-hides the clone: edit quotes in the original rows only, and keep three per row so the loop fills the ribbon.
@@ -59,9 +59,9 @@ All demo text, never to be invented:
 ## Known limits
 - Without JavaScript the phone Menu button cannot open the overlay. The footer repeats the main links, so every section stays reachable.
 - Fixed counts: CSS rules address the four step cards by :nth-of-type, and the reviews section has two ribbons (rv__band--a and rv__band--b). The oven list carries data-8b-fixed, but its dial measures every line, so lines can be added or removed; the six reason stickers take their order from --i, so any number works.
-- Without scroll-driven animation support (Firefox today) each section shows its finished layout: the step cards rest in their fan, the oven list stands at full weight, the morning shift stays on its dark night ground and the review ribbons stand still with their quotes wrapped; only the opening text still rises on load. With reduced motion on, nothing moves on load either. The text of the morning shift sits on white cards and chips, so it stays readable on the night ground.
+- Without scroll-driven animation support (older browsers) each section shows its finished layout: the step cards rest in their fan, the oven list stands at full weight, the morning shift stays on its dark night ground and the review ribbons stand still with their quotes wrapped; only the opening text still rises on load. With reduced motion on, nothing moves on load either. The text of the morning shift sits on white cards and chips, so it stays readable on the night ground.
 - Both forms only simulate sending. They need a form service or an endpoint before the site can take orders.
 - The Privacy and Terms links point to the order form, and the social icons point to the home pages of the networks, until you set real addresses.
 
 ## Check
-375 and 1440 px, reduced motion on, a browser without scroll-driven animations (Firefox: the finished static layout), console clean; `data-8b-placeholder` and Okapi Bakehouse left only in class names.
+375 and 1440 px, reduced motion on, a browser older than Chrome 138, Safari 26.2 or Firefox 159 (the finished static layout), console clean; `data-8b-placeholder` and Okapi Bakehouse left only in class names.

@@ -14,7 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference) and (scripting: enabled)` and `@supports (animation-timeline: view()) and (order: sibling-index())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - The scalloped stickers, the check strip in the footer and the check reveal are CSS shapes, gradients and masks, not images: recolour them through the colour variables.
 - The menu board is a two-column CSS grid of six cells with alternate rows reversed by :nth-child rules. Each cell carries its slide-in start in an inline style (-50% and 11% in rows that slide from the left, 50% and -11% in rows from the right), so add or remove burgers in pairs and copy the style of the row they join.
 - The griddle photo is set to 400% height inside a clipped frame and squeezed by CSS with a factor the inline motion kit measures, so keep the photo's wrapper and the image structure when you swap the picture.
@@ -58,8 +58,8 @@ All demo text, never to be invented:
 - The booking form sends nothing: the button only shows the thank-you line, so connect a form service or your booking system before publishing.
 - On screens under 900 px wide or 640 px tall the griddle scene, and under 900 px wide the room scene, switch to lighter versions without the held stage.
 - The stylesheet still carries rules for a lime hero with a band and a sticker that no markup uses; they can be deleted.
-- Without CSS scroll-driven animation support (Firefox today) or with reduced motion, the scroll motion and the smooth wheel are off and each section shows its finished layout: the griddle is not held, the room shows each photo beside its story, the house rules are a plain list without the black band, and the opening photo does not drift. The opening's load-in still plays in Firefox, not with reduced motion.
+- Without CSS scroll-driven animation support (older browsers) or with reduced motion, the scroll motion and the smooth wheel are off and each section shows its finished layout: the griddle is not held, the room shows each photo beside its story, the house rules are a plain list without the black band, and the opening photo does not drift. The opening's load-in still plays in older browsers, not with reduced motion.
 - The nav hide-on-scroll and the hover transitions keep running with reduced motion.
 
 ## Check
-375 and 1440 px, reduced motion on, a browser without scroll-driven animations (Firefox: the finished static layout), console clean; `data-8b-placeholder` and Dilly's left only in class names.
+375 and 1440 px, reduced motion on, a browser older than Chrome 138, Safari 26.2 or Firefox 159 (the finished static layout), console clean; `data-8b-placeholder` and Dilly's left only in class names.

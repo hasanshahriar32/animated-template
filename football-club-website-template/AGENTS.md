@@ -14,7 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The parts `tokens`, `base`, `system`, `layers`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
+- The parts `tokens`, `base`, `system`, `layers`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference) and (scripting: enabled)` and `@supports (animation-timeline: view()) and (order: sibling-index())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - Selectors the scripts use:
   - `scene:contact`: `.offsetLeft`
 - `style="--len:N"` = characters in that display line, spaces included: `Everybody plays.` is 16, `No trials under 13.` is 19, `First kit is free.` is 18, `Coaches who stay.` is 17, `Come and play.` is 14, `First session free.` is 19, `See you Saturday.` is 17, `Kilnfield` is 9.
@@ -57,11 +57,11 @@ All demo text, never to be invented:
 
 ## Known limits
 - Without JavaScript the menu button cannot open the overlay on narrow screens, the quote row does not loop and the form sends nothing; the FAQ still opens.
-- Without scroll-driven animation support (Firefox today) and with reduced motion on, the page shows its finished static layout: no opening load-in, no pins, the week and the quotes as plain grids, ordinary scrolling. The nav bar still slides away on scroll and hover transitions still run.
+- Without scroll-driven animation support (older browsers) and with reduced motion on, the page shows its finished static layout: no opening load-in, no pins, the week and the quotes as plain grids, ordinary scrolling. The nav bar still slides away on scroll and hover transitions still run.
 - The booking form has action="#" and nothing is sent; connect a form service before publishing.
 - The week track pins the section and the deck and the join steps pin from 1081 px; each pin adds scroll length, so the page is long on desktop.
 - The four promise lines each have their own scroll timeline in CSS :nth-of-type rules; a fifth line would not sweep unless those rules get a fifth entry. The week days and coach rows are also marked data-8b-fixed, but their motion is measured per item, so days or coaches can be added.
 - The huge day names in the week track are decorative and hidden from assistive technology; the day label in each card carries the information.
 
 ## Check
-375 and 1440 px, reduced motion on, a browser without scroll-driven animations (Firefox: the finished static layout), console clean; `data-8b-placeholder` and Kilnfield Colts FC left only in class names.
+375 and 1440 px, reduced motion on, a browser older than Chrome 138, Safari 26.2 or Firefox 159 (the finished static layout), console clean; `data-8b-placeholder` and Kilnfield Colts FC left only in class names.

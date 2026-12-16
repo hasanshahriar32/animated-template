@@ -14,7 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference) and (scripting: enabled)` and `@supports (animation-timeline: view()) and (order: sibling-index())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `HALE` is 4.
 - Each section carries data-tab with the position of its header tab (1 to 5; tab 0, Hale, is the fallback before any section reaches the header); a new part needs its tab in the strip and that number.
 - The clinic photos are stacked in reverse order: the last figure (data-step 0) belongs to the first condition and is the one shown without motion, the first figure (data-step 3) to the last. Keep the data-step numbers and that order when you swap photos. Each shop button opens the panel named in its aria-controls.
@@ -55,7 +55,7 @@ All demo text, never to be invented:
 ## Known limits
 - Without JavaScript the shop buttons do nothing and three of the four shelves stay hidden (only Sleep & Calm shows), so the Skin & Sun, Baby & Bath and Travel Kit texts cannot be read. The tab raised in the header does not follow the scroll. The page has no menu to open, so navigation still works.
 - The repeat form asks for a name, a date of birth, a phone number and medicines, but sends nothing: the script only checks it and shows the thank-you line. Connect it to a secure endpoint and add a privacy notice before launch, because the data is health related.
-- Without scroll-driven animation support (Firefox today) and with reduced motion, the scroll and entrance motion and the smooth wheel are off: each folder shows its finished layout, the clinic shows only its first photo, and the delivery stops sit in a grid (one column at 860 px and below) under a full route bar. The weekly packs load-in still plays in Firefox and stops with reduced motion; the header tabs still follow the scroll in both.
+- Without scroll-driven animation support (older browsers) and with reduced motion, the scroll and entrance motion and the smooth wheel are off: each folder shows its finished layout, the clinic shows only its first photo, and the delivery stops sit in a grid (one column at 860 px and below) under a full route bar. The weekly packs load-in still plays in older browsers and stops with reduced motion; the header tabs still follow the scroll in both.
 - The CSS animates fixed counts: four clinic conditions with four photos (the marker and the photo wipes are written for four), four shelf rows (:nth-of-type rules for rows 2 to 4) and three portraits with three cards. A fifth condition or shelf, or a fourth person, needs matching rules in the scene CSS or it will not move in step.
 - Section links jump to the very top of a folder, and nothing offsets them for the fixed header (92 px, 78 px on phones), so the top of the folder lands under it.
 - On phones (760 px and below) the header tab labels shrink to 10.5 px to fit six tabs in one row, and the Find us link is hidden.
@@ -63,4 +63,4 @@ All demo text, never to be invented:
 - Photos load from Unsplash and all but the first-screen photo are lazy-loaded; self-host them before launch.
 
 ## Check
-375 and 1440 px, reduced motion on, a browser without scroll-driven animations (Firefox: the finished static layout), console clean; `data-8b-placeholder` and Hale left only in class names.
+375 and 1440 px, reduced motion on, a browser older than Chrome 138, Safari 26.2 or Firefox 159 (the finished static layout), console clean; `data-8b-placeholder` and Hale left only in class names.

@@ -14,7 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits.
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference) and (scripting: enabled)` and `@supports (animation-timeline: view()) and (order: sibling-index())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits.
 - `style="--len:N"` = characters in that display line, spaces included: `Flight` is 6, `Insects` is 7, `Deep time` is 9, `Tide line` is 9, `Plants` is 6, `Mammals` is 7, `The Colour` is 10, `of Flight` is 9, `Learn` is 5, `Lates` is 5, `Wrenfield` is 9.
 - The big hall names, the two exhibition title lines, the Learn heading, the Lates word and the footer wordmark use style="--len:N" (the number of characters) to size the type. Update it when you rename a hall, the exhibition or the museum: each has its own.
 - The opening shows one plate twice, as the ink layer and again inside the amber colour layer that covers it; both use the same photo address. If you change the plate, change both, and keep the alt text only on the first.
@@ -57,9 +57,9 @@ All demo text, never to be invented:
 
 ## Known limits
 - Without JavaScript the phone menu button cannot open the overlay (the footer still links Halls, Exhibition, Collections and Learn, and the ticket icon goes to Visit), and both forms reload the page with the fields in the address instead of showing the status line; the five links stay in the top bar on desktop and the FAQ opens natively.
-- Without scroll-driven animation support (Firefox today) and with reduced motion, the scroll scenes and the smooth wheel are off and every section shows its finished layout, the halls as a grid of two columns (one on phones). The opening load-in still plays in Firefox and stops with reduced motion; the bar still hides on scroll down in both.
+- Without scroll-driven animation support (older browsers) and with reduced motion, the scroll scenes and the smooth wheel are off and every section shows its finished layout, the halls as a grid of two columns (one on phones). The opening load-in still plays in older browsers and stops with reduced motion; the bar still hides on scroll down in both.
 - On phones the hall panels keep a contained plate size, which leaves empty space between each plate and its text.
 - Both forms only validate and show a status line; they need a real endpoint before launch.
 
 ## Check
-375 and 1440 px, reduced motion on, a browser without scroll-driven animations (Firefox: the finished static layout), console clean; `data-8b-placeholder` and Wrenfield Museum of Natural History left only in class names.
+375 and 1440 px, reduced motion on, a browser older than Chrome 138, Safari 26.2 or Firefox 159 (the finished static layout), console clean; `data-8b-placeholder` and Wrenfield Museum of Natural History left only in class names.

@@ -14,7 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference) and (scripting: enabled)` and `@supports (animation-timeline: view()) and (order: sibling-index())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `Spring` is 6, `Summer` is 6, `Autumn` is 6, `Winter` is 6, `Aubade` is 6.
 - The logo in the top bar is a round chip (.nav__logo, black at the top of the page, orange once scrolled) holding a small inline SVG plus mark, not the name; the name appears as text only in the menu and the footer. Replace the chip with your own logo or a text link.
 - The season words and the footer wordmark use style="--len:N" (the number of characters) to size the type. Update it when you rename them.
@@ -53,10 +53,10 @@ All demo text, never to be invented:
 
 ## Known limits
 - Without JavaScript the menu button cannot open the overlay and the enquiry form shows no thank-you line; the FAQ opens natively.
-- Without scroll-driven animation support (Firefox today) and with reduced motion, the scroll scenes and the smooth wheel are off, the seasons stack one screen each and every section shows its finished layout. The opening load-in and the menu wipe still play in Firefox and stop with reduced motion; the bar still hides on scroll down and the menu dots move on hover in both.
+- Without scroll-driven animation support (older browsers) and with reduced motion, the scroll scenes and the smooth wheel are off, the seasons stack one screen each and every section shows its finished layout. The opening load-in and the menu wipe still play in older browsers and stop with reduced motion; the bar still hides on scroll down and the menu dots move on hover in both.
 - The CSS animates fixed counts: eight hours with eight photos in the day (:nth-of-type rules), four wedding pairs (classes wedding--a to wedding--d) and four quote cards (one colour class each). A ninth hour, a fifth pair or a fifth card stays still unless the scene CSS gets a matching rule.
 - The journal links point to pages that do not exist in this file.
 - The opening has no scroll motion, only the load-in, so the first screen is quieter than the sections below it; its four .opening__flood spans are the same orange as the ground and show nothing.
 
 ## Check
-375 and 1440 px, reduced motion on, a browser without scroll-driven animations (Firefox: the finished static layout), console clean; `data-8b-placeholder` and Aubade left only in class names.
+375 and 1440 px, reduced motion on, a browser older than Chrome 138, Safari 26.2 or Firefox 159 (the finished static layout), console clean; `data-8b-placeholder` and Aubade left only in class names.

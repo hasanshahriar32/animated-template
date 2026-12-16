@@ -14,7 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference) and (scripting: enabled)` and `@supports (animation-timeline: view()) and (order: sibling-index())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `SpottedMGMT` is 11.
 - The board pairs the nth name with the nth portrait: the scene reads both lists, so keep them in the same order and length when you add or remove a face.
 - The method CSS places exactly four steps along the line (four grid rows and an offset per nth-child) and the develop sheet is a three by three grid of nine frames; the frame 07 mark is an SVG inside the seventh frame (the CSS lifts that frame above the rest) and the note names it, so move both together. The contact flag wave has one timing rule per square in the contact scene CSS, written for its 45 squares in fifteen columns.
@@ -55,10 +55,10 @@ All demo text, never to be invented:
 ## Known limits
 - Without JavaScript the Menu button on phones does nothing, so the phone nav links are not reachable there; the footer repeats About, Our faces, Shows, Questions, Apply, the contacts and the social pills.
 - The application form has no backend and does not send anything until you connect one.
-- Without CSS scroll-driven animation support (Firefox today) every section shows its finished layout with ordinary scrolling: the board and the show cards stand as grids, the test shoots sit in their sheet and the photos keep their colour; the opening's load-in still plays, without the glow's breathing loop. With reduced motion on, the load-in stops too; the nav still hides on scroll down.
+- Without CSS scroll-driven animation support (older browsers) every section shows its finished layout with ordinary scrolling: the board and the show cards stand as grids, the test shoots sit in their sheet and the photos keep their colour; the opening's load-in still plays, without the glow's breathing loop. With reduced motion on, the load-in stops too; the nav still hides on scroll down.
 - Counts are fixed in CSS: four method steps, nine test frames, five show cards (the third and fifth are wider) and 45 flag squares; an extra item sits outside the motion or the layout unless its rules are added.
 - The board and test-shoot stages stick to the screen and the shows track holds while it runs sideways: on short screens the sticky frames leave little room, check them at 375 px and on a laptop.
 - Fonts load from Google Fonts and photos from Unsplash, so a first visit needs a network connection.
 
 ## Check
-375 and 1440 px, reduced motion on, a browser without scroll-driven animations (Firefox: the finished static layout), console clean; `data-8b-placeholder` and Spotted left only in class names.
+375 and 1440 px, reduced motion on, a browser older than Chrome 138, Safari 26.2 or Firefox 159 (the finished static layout), console clean; `data-8b-placeholder` and Spotted left only in class names.

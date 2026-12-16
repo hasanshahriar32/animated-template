@@ -14,7 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The parts `tokens`, `base`, `system`, `layers`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
+- The parts `tokens`, `base`, `system`, `layers`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference) and (scripting: enabled)` and `@supports (animation-timeline: view()) and (order: sibling-index())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `Late` is 4, `Undertone` is 9.
 - The shades row and the aftercare rules are built for exactly six and five items (repeat(6, 1fr) and repeat(5, 1fr) grid columns; the scenes read whatever count is there). Change the copy, not the number, or change the grid columns with it.
 - The words Late, Louder and Undertone (footer) carry style="--len:N", the number of characters, which sizes the type to the width. Update it when you change the word.
@@ -57,7 +57,7 @@ All demo text, never to be invented:
 - The form does not send anything yet: it only checks the name and the phone or email and shows a message. Connect a form service or a booking widget before publishing.
 - The Instagram and TikTok links point at the networks' home pages until you replace them.
 - The Late section holds its screen in place for about one and a third screens of scrolling, on phones too; the word is sized by CSS from its --len, and the photo inside the letters is dark, so check it after swapping the photo.
-- Without scroll-driven animation support (Firefox today) or with reduced motion on, the scroll effects do not run: the shades sit in a plain row in colour, the word Late stays at its normal size in one screen, Louder stays one word, photos show without the torn reveal and the wheel scrolls natively. The opening load-in still plays in Firefox, not with reduced motion; the bar still hides on scroll.
+- Without scroll-driven animation support (older browsers) or with reduced motion on, the scroll effects do not run: the shades sit in a plain row in colour, the word Late stays at its normal size in one screen, Louder stays one word, photos show without the torn reveal and the wheel scrolls natively. The opening load-in still plays in older browsers, not with reduced motion; the bar still hides on scroll.
 
 ## Check
-375 and 1440 px, reduced motion on, a browser without scroll-driven animations (Firefox: the finished static layout), console clean; `data-8b-placeholder` and Undertone left only in class names.
+375 and 1440 px, reduced motion on, a browser older than Chrome 138, Safari 26.2 or Firefox 159 (the finished static layout), console clean; `data-8b-placeholder` and Undertone left only in class names.

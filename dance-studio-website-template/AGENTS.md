@@ -14,7 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference) and (scripting: enabled)` and `@supports (animation-timeline: view()) and (order: sibling-index())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `Twirl` is 5.
 - The opening ring is built for exactly eight portraits: each figure carries its own --i (0 to 7) and sits 45 degrees apart. The styles line-up and the six styles list are matched one to one by position (the CSS times each photo from its --i), and the four first-class steps are placed along a drawn path by their --x and --y values.
 - The footer wordmark is sized from style="--len:5" (the number of characters in the name): update --len when you rename. The top-bar wordmark has a fixed size.
@@ -56,8 +56,8 @@ All demo text, never to be invented:
 - The booking form only checks the name and the email and shows a message; it sends nothing until you connect a form service or remove it. Without JavaScript it posts to the page itself (action="#contact"), which a static host such as GitHub Pages rejects.
 - With scroll motion on, the showcase holds the screen while its row slides sideways, which can feel long on short laptop screens.
 - The scenes are written for fixed counts: eight ring portraits, six styles and photos, four first-class steps, five teachers (one rule per card) and four passes (data-8b-fixed on each group).
-- Without CSS scroll-driven animations (Firefox today) or with reduced motion, the smooth wheel, the opening load-in and every scroll scene are off: each section shows its finished layout, the first-class path is drawn with every number filled and the showcase photos wrap into a grid. Hover fills, the hiding header and the FAQ icon turn still run.
+- Without CSS scroll-driven animations (older browsers) or with reduced motion, the smooth wheel, the opening load-in and every scroll scene are off: each section shows its finished layout, the first-class path is drawn with every number filled and the showcase photos wrap into a grid. Hover fills, the hiding header and the FAQ icon turn still run.
 - On phones the first-class path is replaced by a straight line and the styles line-up shrinks into a sticky strip above the list, so check the layout at 375 px after you change the copy.
 
 ## Check
-375 and 1440 px, reduced motion on, a browser without scroll-driven animations (Firefox: the finished static layout), console clean; `data-8b-placeholder` and Twirl left only in class names.
+375 and 1440 px, reduced motion on, a browser older than Chrome 138, Safari 26.2 or Firefox 159 (the finished static layout), console clean; `data-8b-placeholder` and Twirl left only in class names.

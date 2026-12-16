@@ -14,7 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The parts `tokens`, `base`, `system`, `layers`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
+- The parts `tokens`, `base`, `system`, `layers`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference) and (scripting: enabled)` and `@supports (animation-timeline: view()) and (order: sibling-index())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `Motivation` is 10, `Fine` is 4, `Together` is 8, `SENTI` is 5.
 - The giant words carry style="--len:N" (Motivation 10, Fine 4, Together 8, wordmark 5) that sizes them to the width. When you change a word, set --len to its number of characters.
 - The words wall is built for 24 cells (6 by 4 on desktop, 2 columns on phones) and the scene adds a "fine" face to each cell; keep the count or check the wall again. The calendar, the ledger and the quote band read their rows from the HTML; the ledger arm measures each row, so weeks can be added or removed.
@@ -58,10 +58,10 @@ All demo text, never to be invented:
 ## Known limits
 - Without JavaScript the menu button on phones cannot open the overlay and the desktop links are hidden under 900 px. The footer repeats Course, Live, Teams and Journal, but Studio and Contact have no other link there.
 - The form posts to # and the Add to cart button changes a count only: both need your own form service and shop. Without JavaScript neither shows any message.
-- Without scroll-driven animation support (Firefox today) or with reduced motion on, the page shows its finished layout: no section holds, the 24 cells show their feeling words without the flip, no ledger row lights, and the quote band is a wrapped list instead of a running line. In Firefox the opening heading line and buttons still play their load-in; with reduced motion they do not.
+- Without scroll-driven animation support (older browsers) or with reduced motion on, the page shows its finished layout: no section holds, the 24 cells show their feeling words without the flip, no ledger row lights, and the quote band is a wrapped list instead of a running line. In Firefox the opening heading line and buttons still play their load-in; with reduced motion they do not.
 - The journal scene addresses its three photos by CSS :nth-of-type rules; a fourth photo would stay still unless those rules get a fourth entry.
 - Two sections hold while they play (the words wall and the teams photo). At 375 px the teams section is about 1,330 px tall, so the formats and the button sit below the screen until the hold ends, and their rise plays out of sight.
 - At 375 px the 24-word wall becomes 12 rows of 2 columns, about 820 px with the heading, while its hold is shorter than on desktop (1.1 screens against 1.5), so the wave runs faster, and on a screen under about 820 px tall part of it plays below the edge.
 
 ## Check
-375 and 1440 px, reduced motion on, a browser without scroll-driven animations (Firefox: the finished static layout), console clean; `data-8b-placeholder` and SENTI left only in class names.
+375 and 1440 px, reduced motion on, a browser older than Chrome 138, Safari 26.2 or Firefox 159 (the finished static layout), console clean; `data-8b-placeholder` and SENTI left only in class names.

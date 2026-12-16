@@ -14,7 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits.
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference) and (scripting: enabled)` and `@supports (animation-timeline: view()) and (order: sibling-index())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits.
 - `style="--len:N"` = characters in that display line, spaces included: `Soft shoulder` is 13, `High armhole` is 12, `Long roll` is 9, `Clean back` is 10, `Come in` is 7, `Haldane` is 7.
 - The text ring on the gold stamp is an SVG textPath with a fixed textLength="268" and the brand name in its text; when you rename, keep the ring about the same length or change textLength to fit.
 - Each trait word in the house cut and the headline "Come in" carry an inline style="--len:N" that sizes them; set N to the number of characters of your new text. The footer wordmark carries --len:7 the same way.
@@ -54,11 +54,11 @@ All demo text, never to be invented:
 - Without JavaScript the Menu button cannot open the overlay, and under 860 px the top links are hidden, so only the footer links stay reachable.
 - The Privacy and Terms links in the footer point at anchors that do not exist yet.
 - The request form sends nothing: it shows the thank-you line after a check, so connect it to Formspree, Netlify Forms or your own endpoint.
-- The top bar hides while you scroll down and returns on scroll up, also with reduced motion on and in Firefox.
+- The top bar hides while you scroll down and returns on scroll up, also with reduced motion on and in older browsers.
 - The cloth and fittings sections hold the screen while you scroll (CSS sticky): about 1.1 screens for the cloth and about 3.3 to 4.2 screens for the sideways fittings track (measured at 390 to 1920 px wide), which feels long on laptop screens.
 - A seventh swatch gets no scattered start of its own: without its own --cloth-div-cl-sticker-* values it starts from the first swatch's offset, tilt and size.
 - Section links jump straight to the section with no offset for the 72 px header, so after a jump upward the bar can cover the top of the section.
-- Without CSS scroll-driven animation support (Firefox today) or with reduced motion on, the entrance and scroll animations and the smooth wheel are off: nothing is held, the swatches sit in one row as pills, the steps stack with their photos, the stamp rests at the foot of the trunk show list with every row gold, and the headline photo pills show open from the start.
+- Without CSS scroll-driven animation support (older browsers) or with reduced motion on, the entrance and scroll animations and the smooth wheel are off: nothing is held, the swatches sit in one row as pills, the steps stack with their photos, the stamp rests at the foot of the trunk show list with every row gold, and the headline photo pills show open from the start.
 
 ## Check
-375 and 1440 px, reduced motion on, a browser without scroll-driven animations (Firefox: the finished static layout), console clean; `data-8b-placeholder` and Haldane left only in class names.
+375 and 1440 px, reduced motion on, a browser older than Chrome 138, Safari 26.2 or Firefox 159 (the finished static layout), console clean; `data-8b-placeholder` and Haldane left only in class names.

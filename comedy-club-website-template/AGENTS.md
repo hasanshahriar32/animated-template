@@ -14,7 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference) and (scripting: enabled)` and `@supports (animation-timeline: view()) and (order: sibling-index())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `Snort` is 5.
 - The wordmark in the visit section is sized from style="--len:5", the number of characters in the name: update it if you rename the venue.
 - The week rows and the bar cards take any number of items: each week row runs on its own scroll timeline and the bar's sideways travel is measured from the row. The alumni line-up is a row of five portraits that the spotlight walks along, so check the layout if you change the count.
@@ -58,7 +58,7 @@ All demo text, never to be invented:
 - Without JavaScript the Menu button cannot open the overlay. On phones the five bar links are hidden, so the footer links (five sections) are the only fallback navigation.
 - The open-mic form only checks the fields and shows a message; it sends nothing until you connect a form service or remove it.
 - With scroll motion on, the bar holds the screen for its sideways track at every width, and the alumni section holds for about 1.8 screens on screens wider than 900 px, which can feel long on short laptop screens.
-- Without CSS scroll-driven animation support (Firefox today) or with reduced motion on, nothing animates on load or scroll and the smooth wheel is off: the page shows its finished layout, with the old rules struck through, portraits in colour and the bar cards in a grid. The nav bar still hides on scroll down and hover effects stay.
+- Without CSS scroll-driven animation support (older browsers) or with reduced motion on, nothing animates on load or scroll and the smooth wheel is off: the page shows its finished layout, with the old rules struck through, portraits in colour and the bar cards in a grid. The nav bar still hides on scroll down and hover effects stay.
 
 ## Check
-375 and 1440 px, reduced motion on, a browser without scroll-driven animations (Firefox: the finished static layout), console clean; `data-8b-placeholder` and Snort left only in class names.
+375 and 1440 px, reduced motion on, a browser older than Chrome 138, Safari 26.2 or Firefox 159 (the finished static layout), console clean; `data-8b-placeholder` and Snort left only in class names.

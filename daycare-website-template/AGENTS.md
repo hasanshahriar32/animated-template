@@ -14,7 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference) and (scripting: enabled)` and `@supports (animation-timeline: view()) and (order: sibling-index())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `Mallow House` is 12.
 - The rooms rise in height through four nth-child rules in the section CSS (76%, 84%, 92%, 100%) and each room has its own ground class (m-surface-6, -4, -3, -5); a fifth room also needs a fifth column in the four-column grid (.rm-list), a fifth height and width rule and a fifth --rm-i delay rule in the rooms section CSS.
 - The settling scene is written for four steps and three portraits: the parent and key person positions are keyframes in the scene CSS, the lilac step fill is timed for four steps, and the stage lines are SVG elements with their own coordinates. Edit the scene CSS if you change the step count.
@@ -51,10 +51,10 @@ All demo text, never to be invented:
 
 ## Known limits
 - Without JavaScript the menu button cannot open the overlay and the visit form shows no thank-you line; the FAQ opens natively.
-- Without scroll-driven animation support (Firefox today) and with reduced motion, the scroll scenes, the press and swell arrivals and the smooth wheel are off and every section shows its finished layout. The first screen load-in and the icon-button squash still play in Firefox and stop with reduced motion; the bar still hides on scroll down in both.
+- Without scroll-driven animation support (older browsers) and with reduced motion, the scroll scenes, the press and swell arrivals and the smooth wheel are off and every section shows its finished layout. The first screen load-in and the icon-button squash still play in older browsers and stop with reduced motion; the bar still hides on scroll down in both.
 - The CSS animates fixed counts, each group marked data-8b-fixed: four rooms, four settling steps, five lunch days and three fee cards. A different count needs the matching scene CSS changed, or the extra item moves out of step.
 - The open-morning dates, the menu week and the funded-hours rules are for one place and one year and will read as out of date if left.
 - The squash and roll scenes move many rounded photos at once, which can feel heavy on weak phones.
 
 ## Check
-375 and 1440 px, reduced motion on, a browser without scroll-driven animations (Firefox: the finished static layout), console clean; `data-8b-placeholder` and Mallow House left only in class names.
+375 and 1440 px, reduced motion on, a browser older than Chrome 138, Safari 26.2 or Firefox 159 (the finished static layout), console clean; `data-8b-placeholder` and Mallow House left only in class names.

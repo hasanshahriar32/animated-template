@@ -10,7 +10,7 @@ Cooking school website template for a cookery school that sells places on dated 
 
 <p align="center"><a href="https://8bsite.github.io/cooking-school-website-template/"><img src="previews/scroll.gif" alt="Cooking school website template: scrolling through the first sections" width="40%"></a><br><sub>Scroll animation</sub></p>
 
-## Use it with Claude Code, Cursor or Codex
+## Use it with Claude Code, Codex, GitHub Copilot or Cursor (Grok Build)
 
 Download the four files into your project folder (`curl.exe` in Windows PowerShell):
 
@@ -64,8 +64,8 @@ Yes. It is one index.html that holds the whole school, an [HTML one page templat
 **Does it take bookings or payments?**  
 No. The Book links, the Ask for a place button and the Waiting list link jump to the timetable or the contact section; point them at your booking system or at Eventbrite or Stripe links. Places left are plain text in an eight-row table. The timetable email form sends nothing either: connect Mailchimp, Buttondown or Formspree.
 
-**What shows in Firefox, with reduced motion or with JavaScript off?**  
-The whole page, standing still. Without support for CSS scroll-driven animations (Firefox today), or reduced motion, nothing moves: headings sit justified, the catalogue frame shows its last photo, teacher windows are open and the notebook becomes a strip you scroll sideways. With JavaScript off, the phone Menu button cannot open and the email form reloads the page.
+**What shows in older browsers, with reduced motion or with JavaScript off?**  
+The whole page, standing still. Without support for CSS scroll-driven animations (older browsers), or reduced motion, nothing moves: headings sit justified, the catalogue frame shows its last photo, teacher windows are open and the notebook becomes a strip you scroll sideways. With JavaScript off, the phone Menu button cannot open and the email form reloads the page.
 
 ## Is it the right base?
 
@@ -87,9 +87,9 @@ cd my-site && npm install && npm run dev
 
 ## Tech
 
-No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 93 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 121+ (it uses color-mix(), container query units, :has(), cascade layers, small/dynamic viewport units). Without scroll-driven animations (Firefox today) the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
+No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 93 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 121+ (it uses color-mix(), container query units, :has(), cascade layers, small/dynamic viewport units). The scroll motion plays in Chrome and Edge 138+, Safari 26.2+ and Firefox 159+; in older browsers the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
 
-A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, Lenis 1.3.4 from jsDelivr, 81 KB; its scroll motion also plays in Firefox. Use one of the two files.
+A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, Lenis 1.3.4 from jsDelivr, 81 KB; its scroll motion also plays in older browsers. Use one of the two files.
 
 ## License
 

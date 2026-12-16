@@ -14,7 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference) and (scripting: enabled)` and `@supports (animation-timeline: view()) and (order: sibling-index())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - The footer wordmark is two spans, "Banker" and "mark", and its size comes from style="--len:10", the number of characters in the name: change both halves and the number together.
 - The seven mason marks and the footer mark carry data-8b-motion="cut" and their path length in style="--cut-length"; the mark on the process photo (.bk-sign) is drawn by scene:banker with its length fixed in the CSS. Keep these marks as stroked paths inside their svg, and give a new mark its own --cut-length (the path's getTotalLength).
 - The inscription in the lettering section is three .lt-line spans: the scene script adds two guide lines to each, the CSS times exactly three lines one after another (a fourth would stay still) and the runway is 210vh tall in CSS.
@@ -55,7 +55,7 @@ All demo text, never to be invented:
 - In the work section the cards sit on a held stage (CSS sticky) for as much scroll as the track is wider than the window: about one screen at 1440 px, about 1.4 screens on a 375 by 667 phone.
 - Photos are 500 to 1600 px wide stock images loaded lazily; the wall behind the reviews has no alt text on purpose.
 - The three trade panels are fixed (data-8b-fixed="3"): the CSS times the first two panels' shrink and the second and third photos' settle by :nth-of-type, so a fourth panel would stick without its motion.
-- Without CSS scroll-driven animation support (Firefox today) or with reduced motion on, the scroll animations, the opening load-in and the smooth wheel are off: the trade panels follow one another, the inscription and the marks appear finished, the process steps show at full opacity and recent work is a row that scrolls sideways. The bar still hides on scroll.
+- Without CSS scroll-driven animation support (older browsers) or with reduced motion on, the scroll animations, the opening load-in and the smooth wheel are off: the trade panels follow one another, the inscription and the marks appear finished, the process steps show at full opacity and recent work is a row that scrolls sideways. The bar still hides on scroll.
 
 ## Check
-375 and 1440 px, reduced motion on, a browser without scroll-driven animations (Firefox: the finished static layout), console clean; `data-8b-placeholder` and Bankermark left only in class names.
+375 and 1440 px, reduced motion on, a browser older than Chrome 138, Safari 26.2 or Firefox 159 (the finished static layout), console clean; `data-8b-placeholder` and Bankermark left only in class names.

@@ -14,7 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The parts `tokens`, `base`, `system`, `layers`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
+- The parts `tokens`, `base`, `system`, `layers`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference) and (scripting: enabled)` and `@supports (animation-timeline: view()) and (order: sibling-index())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `Pizza for the` is 13, `Whole block` is 11, `One more slice` is 14, `Monella` is 7.
 - The opening heading lines, the house rule line and the footer wordmark are sized from an inline style="--len:N" (the number of characters): "Pizza for the" 13, "Whole block" 11, "One more slice" 14, "Monella" 7. Set N to the length of each new text.
 - The street number 14 in Find me is a big drawn element circled by an SVG ellipse that shrinks onto it as you scroll; change the number inside the same wrapper, and keep the ellipse proportions in mind for long numbers. The ellipse keeps pathLength="1": its stroke draws through a CSS stroke-dashoffset animation measured in that length.
@@ -56,9 +56,9 @@ All demo text, never to be invented:
 
 ## Known limits
 - Without JavaScript the menu button cannot open the menu, the request form has no sending code, and the logo and Instagram button stay cream over the cream bands; the pies and footer links stay reachable.
-- The dough and the house rule sections are held for a long scroll, which feels slow on a short screen. In browsers without CSS scroll-driven animations (Firefox today), with reduced motion or without JavaScript, nothing is held, the scroll motion and the smooth wheel are off, and the dough frame shows only the last of its five photos beside the five steps; Firefox still plays the opening load-in and its loops.
+- The dough and the house rule sections are held for a long scroll, which feels slow on a short screen. In browsers older than Chrome 138, Safari 26.2 or Firefox 159, with reduced motion or without JavaScript, nothing is held, the scroll motion and the smooth wheel are off, and the dough frame shows only the last of its five photos beside the five steps; Firefox still plays the opening load-in and its loops.
 - The rule line is set very large; long replacement text needs a matching --len or it will overflow on phones.
 - The photo in the house rule section and the many decorative rings carry no information; the rings have no alt text and are hidden from screen readers.
 
 ## Check
-375 and 1440 px, reduced motion on, a browser without scroll-driven animations (Firefox: the finished static layout), console clean; `data-8b-placeholder` and Monella left only in class names.
+375 and 1440 px, reduced motion on, a browser older than Chrome 138, Safari 26.2 or Firefox 159 (the finished static layout), console clean; `data-8b-placeholder` and Monella left only in class names.

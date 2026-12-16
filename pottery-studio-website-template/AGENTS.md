@@ -14,7 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference) and (scripting: enabled)` and `@supports (animation-timeline: view()) and (order: sibling-index())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - Selectors the scripts use:
   - `scene:commissions`: `.js`
   - `scene:contact`: `.js`
@@ -58,10 +58,10 @@ All demo text, never to be invented:
 ## Known limits
 - Without JavaScript the menu button cannot open the menu; the nav links stay reachable in the bar on wide screens. The contact form has no sending code.
 - The process section is held on screen (CSS sticky) and moves sideways by the width of the six-step track minus one screen, about 1,200 px of scrolling at 1440 px and about 1,350 px on a 375 px phone (each step is 76vw there), which some visitors find tiring.
-- The shop's pale bisque overlay and the glaze colour blend need CSS scroll-driven animations; without them (Firefox today, reduced motion or no JavaScript) the shop photos show in colour from the start and each glaze row keeps its own colour band.
+- The shop's pale bisque overlay and the glaze colour blend need CSS scroll-driven animations; without them (an older browser, reduced motion or no JavaScript) the shop photos show in colour from the start and each glaze row keeps its own colour band.
 - The Make and Learn links in the about screen and the glaze names are set very large; keep them short. The glaze names and the footer wordmark shrink to fit by --len, Make and Learn do not.
 - The commission cards, glaze rows and shop pieces are fixed at three, four and six (data-8b-fixed): the CSS gives the second and third rooms, each glaze row and each shop photo its own timeline by :nth-of-type, so an extra item would stay still.
-- Without CSS scroll-driven animation support (Firefox today) or with reduced motion on, the scroll animations and the smooth wheel are off: the opening and about screens sit in normal flow, the process steps form a grid, the makers stand in their columns and the contact heading is one line. In Firefox the opening still loads in and its photo drifts.
+- Without CSS scroll-driven animation support (older browsers) or with reduced motion on, the scroll animations and the smooth wheel are off: the opening and about screens sit in normal flow, the process steps form a grid, the makers stand in their columns and the contact heading is one line. In older browsers the opening still loads in and its photo drifts.
 
 ## Check
-375 and 1440 px, reduced motion on, a browser without scroll-driven animations (Firefox: the finished static layout), console clean; `data-8b-placeholder` and Fettle left only in class names.
+375 and 1440 px, reduced motion on, a browser older than Chrome 138, Safari 26.2 or Firefox 159 (the finished static layout), console clean; `data-8b-placeholder` and Fettle left only in class names.

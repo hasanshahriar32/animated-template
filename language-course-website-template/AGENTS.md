@@ -14,7 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits.
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference) and (scripting: enabled)` and `@supports (animation-timeline: view()) and (order: sibling-index())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits.
 - `style="--len:N"` = characters in that display line, spaces included: `Small Talk` is 10.
 - The wordmark in the first screen is sized from style="--len:10", the number of characters of "Small Talk"; update it when you rename the brand, or the wordmark overflows or leaves a gap.
 - The torn edges are SVG paths in the hidden defs block (tear-1 to tear-4, lid, base, note) used as rims and clip paths; recolour the page through the variables in :root and keep the ids, since stickers and the quote notes reference them.
@@ -56,9 +56,9 @@ All demo text, never to be invented:
 - Without JavaScript the menu button cannot open the overlay and the level finder does nothing. The footer links cover Syllabus, Languages, Teachers, Trips, Fees and the form, but After class has no other link, and the student quotes are in neither the menu nor the footer.
 - The form does not send anything: it posts to the same page, and without JavaScript submitting reloads at #contact. Connect a form service before publishing.
 - The voices and trips sections hold the screen (CSS sticky) while they play; on a short screen the stage is tight and the notes or the postcards sit close to the heading.
-- Without scroll-driven animation support (Firefox today) the page shows its finished layout: voices and trips stand as plain grids and the bubbles, photos and notes sit in place; only the opening load-in, the cap's jiggle and the bubble's bob still play. With reduced motion on, nothing moves on its own; the bar still hides on scroll down.
+- Without scroll-driven animation support (older browsers) the page shows its finished layout: voices and trips stand as plain grids and the bubbles, photos and notes sit in place; only the opening load-in, the cap's jiggle and the bubble's bob still play. With reduced motion on, nothing moves on its own; the bar still hides on scroll down.
 - The big wordmark and the torn top depend on the first screen being tall; on very wide, short windows the portrait and the intro sit close together.
 - The syllabus promises twelve weeks (six cards plus six situations in its closing line) while the languages lead and the group fee say ten-week courses: reconcile them with your real course.
 
 ## Check
-375 and 1440 px, reduced motion on, a browser without scroll-driven animations (Firefox: the finished static layout), console clean; `data-8b-placeholder` and Small Talk left only in class names.
+375 and 1440 px, reduced motion on, a browser older than Chrome 138, Safari 26.2 or Firefox 159 (the finished static layout), console clean; `data-8b-placeholder` and Small Talk left only in class names.

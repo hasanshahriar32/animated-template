@@ -10,7 +10,7 @@ Graphic design studio website template for a studio with its own risograph print
 
 <p align="center"><a href="https://8bsite.github.io/graphic-design-studio-website-template/"><img src="previews/scroll.gif" alt="Graphic design studio website template: scrolling through the first sections" width="40%"></a><br><sub>Scroll animation</sub></p>
 
-## Use it with Claude Code, Cursor or Codex
+## Use it with Claude Code, Codex, GitHub Copilot or Cursor (Grok Build)
 
 Download the four files into your project folder (`curl.exe` in Windows PowerShell):
 
@@ -63,8 +63,8 @@ Yes, through [8B's AI website builder](https://8b.com/): give it one sentence ab
 **Does the contact form send anything?**  
 No. It validates the three mandatory enquiry fields, prints a thank-you line and clears, yet nothing leaves the page until Formspree or Netlify Forms is connected, and AGENTS.md carries a recipe for each. Using neither service means deleting the form together with its script, leaving the email link, and changing the sentence promising a reply within two working days.
 
-**How does the studio page look in Firefox, under reduced motion, or without JavaScript?**  
-In Firefox today, which lacks scroll-driven animation, or with reduced motion on, the page reverts to its static layout: the opening becomes two plain screens with no photo, the work row is a sideways strip and scrolling is the browser's own. Firefox still plays the headline load-in. With JavaScript blocked, the phone menu stays closed; the form sends nothing.
+**How does the studio page look in an older browser, under reduced motion, or without JavaScript?**  
+In older browsers, which lacks scroll-driven animation, or with reduced motion on, the page reverts to its static layout: the opening becomes two plain screens with no photo, the work row is a sideways strip and scrolling is the browser's own. Older browsers still play the headline load-in. With JavaScript blocked, the phone menu stays closed; the form sends nothing.
 
 ## Is it the right base?
 
@@ -86,9 +86,9 @@ cd my-site && npm install && npm run dev
 
 ## Tech
 
-No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 91 KB, no build step. Chrome and Edge 108+, Safari 16+, Firefox 110+ (it uses container queries, container query units, cascade layers, small/dynamic viewport units). Without scroll-driven animations (Firefox today) the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
+No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 91 KB, no build step. Chrome and Edge 108+, Safari 16+, Firefox 110+ (it uses container queries, container query units, cascade layers, small/dynamic viewport units). The scroll motion plays in Chrome and Edge 138+, Safari 26.2+ and Firefox 159+; in older browsers the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
 
-A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, Lenis 1.3.27 from jsDelivr, 80 KB; its scroll motion also plays in Firefox. Use one of the two files.
+A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, Lenis 1.3.27 from jsDelivr, 80 KB; its scroll motion also plays in older browsers. Use one of the two files.
 
 ## License
 

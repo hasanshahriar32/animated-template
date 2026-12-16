@@ -14,7 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits.
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference) and (scripting: enabled)` and `@supports (animation-timeline: view()) and (order: sibling-index())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits.
 - `style="--len:N"` = characters in that display line, spaces included: `Zenith` is 6.
 - The wordmark in the footer sets its size from style="--len:6", the number of characters of the name. Change it with the name.
 - The colour bands of the show rows come from classes sh__band--1 to sh__band--5, so a sixth show needs its own band rule. The time buttons sit in a group labelled for screen readers.
@@ -59,8 +59,8 @@ All demo text, never to be invented:
 - Without JavaScript the Menu button cannot open the overlay on phones; the footer links stay reachable. The questions are native details and open without it.
 - The contact form is a demo: with JavaScript it only clears itself and shows the thank-you line; without it the form posts to #.
 - The journey section is held for the width the five stops overflow, which is long on wide screens, and the dome holds for about 1.3 screens.
-- In browsers without CSS scroll-driven animations (Firefox today), with reduced motion or without JavaScript, the scroll motion, the ring's circling dot and the smooth wheel are off: the journey is a grid of five stops, the dome one screen with the full sky, and nothing is held. Firefox still plays the opening load-in.
+- In browsers without CSS scroll-driven animations (older browsers), with reduced motion or without JavaScript, the scroll motion, the ring's circling dot and the smooth wheel are off: the journey is a grid of five stops, the dome one screen with the full sky, and nothing is held. Older browsers still play the opening load-in.
 - Small pale pink text (stop distances, school prices, event dates and meta lines, contact labels) sits on night and violet grounds; check its contrast after changing colours.
 
 ## Check
-375 and 1440 px, reduced motion on, a browser without scroll-driven animations (Firefox: the finished static layout), console clean; `data-8b-placeholder` and Zenith Planetarium left only in class names.
+375 and 1440 px, reduced motion on, a browser older than Chrome 138, Safari 26.2 or Firefox 159 (the finished static layout), console clean; `data-8b-placeholder` and Zenith Planetarium left only in class names.

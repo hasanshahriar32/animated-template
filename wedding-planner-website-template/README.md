@@ -10,7 +10,7 @@ Wedding planner website template: a single free HTML page made for a studio that
 
 <p align="center"><a href="https://8bsite.github.io/wedding-planner-website-template/"><img src="previews/scroll.gif" alt="Wedding planner website template: scrolling through the first sections" width="40%"></a><br><sub>Scroll animation</sub></p>
 
-## Use it with Claude Code, Cursor or Codex
+## Use it with Claude Code, Codex, GitHub Copilot or Cursor (Grok Build)
 
 Download the four files into your project folder (`curl.exe` in Windows PowerShell):
 
@@ -61,8 +61,8 @@ No agent? Click **[Use this template](https://github.com/new?template_name=weddi
 
 ## Questions
 
-**Is GSAP needed here, and how do the seasons and the packages look in Firefox or with reduced motion?**  
-No. Movement comes from CSS scroll-driven animations and one small inline script, about 30 KB gzipped, where the GSAP version is 77 KB plus four extra requests. Firefox today, like any visitor on reduced motion, gets every section shown finished and the four seasons stack; the opening still plays on load in Firefox, and the header hides on scroll.
+**Is GSAP needed here, and how do the seasons and the packages look in older browsers or with reduced motion?**  
+No. Movement comes from CSS scroll-driven animations and one small inline script, about 30 KB gzipped, where the GSAP version is 77 KB plus four extra requests. Older browsers, like any visitor on reduced motion, gets every section shown finished and the four seasons stack; the opening still plays on load in older browsers, and the header hides on scroll.
 
 **Does the enquiry form send anything?**  
 No. A script validates the required fields, empties the enquiry form and displays a thank-you line, but no couple's details ever leave the page. Hook it up to Netlify Forms or Formspree, or write a handler yourself. The Check your date and Tell us your date buttons only jump to the form.
@@ -90,9 +90,9 @@ cd my-site && npm install && npm run dev
 
 ## Tech
 
-No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 135 KB, no build step. Chrome and Edge 108+, Safari 15.4+, Firefox 121+ (it uses :has(), cascade layers, small/dynamic viewport units). Without scroll-driven animations (Firefox today) the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
+No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 135 KB, no build step. Chrome and Edge 108+, Safari 15.4+, Firefox 121+ (it uses :has(), cascade layers, small/dynamic viewport units). The scroll motion plays in Chrome and Edge 138+, Safari 26.2+ and Firefox 159+; in older browsers the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
 
-A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, SplitText, Lenis 1.3.27 from jsDelivr, 108 KB; its scroll motion also plays in Firefox. Use one of the two files.
+A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, SplitText, Lenis 1.3.27 from jsDelivr, 108 KB; its scroll motion also plays in older browsers. Use one of the two files.
 
 ## License
 

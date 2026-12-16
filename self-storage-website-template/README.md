@@ -10,7 +10,7 @@ A free HTML file for a facility renting lockers, rooms and garages by the week, 
 
 <p align="center"><a href="https://8bsite.github.io/self-storage-website-template/"><img src="previews/scroll.gif" alt="Self storage website template: scrolling through the first sections" width="40%"></a><br><sub>Scroll animation</sub></p>
 
-## Use it with Claude Code, Cursor or Codex
+## Use it with Claude Code, Codex, GitHub Copilot or Cursor (Grok Build)
 
 Download the four files into your project folder (`curl.exe` in Windows PowerShell):
 
@@ -66,8 +66,8 @@ No. The form checks that a name and a phone or email are filled in, then a thank
 **What do I change first for my own facility?**  
 Start with the four unit names, areas and weekly prices, the number 612 and the opening and desk hours. Then the address, phone, email, company number, insurance and notice terms. The demo invents them all, so ask the owner and never guess. Operators with their own vans can see [a same-day delivery firm's site](https://8b.com/templates/byfour/).
 
-**Is GSAP involved, and how do Firefox and reduced motion change what shows?**  
-No library is used. Effects are CSS animations, mostly scroll-driven, plus a small inline script; the code is 28 KB gzipped against 73 KB for the GSAP build. Firefox still plays the opening's load-in, yet the posters, tracks, block and drum stay plain layouts and the nav captions stay put. Reduced motion switches off the load-in as well.
+**Is GSAP involved, and how do older browsers and reduced motion change what shows?**  
+No library is used. Effects are CSS animations, mostly scroll-driven, plus a small inline script; the code is 28 KB gzipped against 73 KB for the GSAP build. An older browser still plays the opening's load-in, yet the posters, tracks, block and drum stay plain layouts and the nav captions stay put. Reduced motion switches off the load-in as well.
 
 ## Is it the right base?
 
@@ -89,9 +89,9 @@ cd my-site && npm install && npm run dev
 
 ## Tech
 
-No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 115 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 121+ (it uses color-mix(), container queries, container query units, :has(), cascade layers, small/dynamic viewport units). Without scroll-driven animations (Firefox today) the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
+No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 115 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 121+ (it uses color-mix(), container queries, container query units, :has(), cascade layers, small/dynamic viewport units). The scroll motion plays in Chrome and Edge 138+, Safari 26.2+ and Firefox 159+; in older browsers the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
 
-A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, Lenis 1.3.4 from jsDelivr, 98 KB; its scroll motion also plays in Firefox. Use one of the two files.
+A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, Lenis 1.3.4 from jsDelivr, 98 KB; its scroll motion also plays in older browsers. Use one of the two files.
 
 ## License
 

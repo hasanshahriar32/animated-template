@@ -14,7 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The parts `tokens`, `base`, `system`, `layers`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
+- The parts `tokens`, `base`, `system`, `layers`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference) and (scripting: enabled)` and `@supports (animation-timeline: view()) and (order: sibling-index())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - The five build cards get their colours from nth-child rules in the CSS and their stacking offset from an inline --layer-i number (0 to 4); a sixth card needs its own colour rule and offset.
 - The four drop cards take their date colour from their own --drop-fill rules, and the drops scene turns the stage background through four colour steps, one per card; a fifth card needs a --drop-fill rule and a fifth step in that scene's CSS.
 - The scalloped edges of the rules band and the bumps in the visit photo are CSS shapes. The pearls scene measures each chip's distance from the frame, so keep the chips as badges inside the list items of the chips list, and keep the bumps as five empty spans: CSS moves the first five.
@@ -57,9 +57,9 @@ All demo text, never to be invented:
 - The page has no full-screen hero: it opens on a heading, two buttons and the signature menu, so the first view is dense on short phones.
 - The group order form sends nothing: its handler is a script that checks the required fields, shows the thank-you line and clears the form. Without JavaScript the browser posts it back to the page and nothing is sent, so connect a form service.
 - The build cards are sticky under the navigation bar, and with scroll motion on the drops section is held for as much scroll as its rail (intro and four cards) is wider than the screen; both ask for long scrolling and are worth checking on short laptop screens.
-- Without CSS scroll-driven animation support (Firefox today) or with reduced motion on, the scroll scenes and the smooth wheel are off: the cups, chips, bubbles and bumps show at rest, the drops section is a normal block with its cards in a grid, and the build cards still stick and stack without scaling. Firefox still plays the opening load-in; the nav bar tucks away on scroll in both cases.
+- Without CSS scroll-driven animation support (older browsers) or with reduced motion on, the scroll scenes and the smooth wheel are off: the cups, chips, bubbles and bumps show at rest, the drops section is a normal block with its cards in a grid, and the build cards still stick and stack without scaling. Older browsers still play the opening load-in; the nav bar tucks away on scroll in both cases.
 - The pearls scene times its eight chips one by one through CSS :nth-of-type rules; a ninth chip needs a rule of its own or it flies out on a different timing.
 - The Instagram and TikTok links point to the sites' home pages until you change them.
 
 ## Check
-375 and 1440 px, reduced motion on, a browser without scroll-driven animations (Firefox: the finished static layout), console clean; `data-8b-placeholder` and Chewsday left only in class names.
+375 and 1440 px, reduced motion on, a browser older than Chrome 138, Safari 26.2 or Firefox 159 (the finished static layout), console clean; `data-8b-placeholder` and Chewsday left only in class names.

@@ -10,7 +10,7 @@ Streetwear brand website template: one free HTML file for a clothing label that 
 
 <p align="center"><a href="https://8bsite.github.io/streetwear-brand-website-template/"><img src="previews/scroll.gif" alt="Streetwear brand website template: scrolling through the first sections" width="40%"></a><br><sub>Scroll animation</sub></p>
 
-## Use it with Claude Code, Cursor or Codex
+## Use it with Claude Code, Codex, GitHub Copilot or Cursor (Grok Build)
 
 Download the four files into your project folder (`curl.exe` in Windows PowerShell):
 
@@ -61,8 +61,8 @@ No agent? Click **[Use this template](https://github.com/new?template_name=stree
 **Can I build a clothing website with a shop and checkout from it?**  
 Not as shipped. The Bag (0) in the nav is fixed text, the search icon only jumps to the hoodie section, and the contact section has no form: doodles go to an email address. Point them at your store, cart and submission form. It is a [free one page website template](https://8b.com/templates/one-page/), a brand site with no product pages, no size picker, no payment.
 
-**Does it work on phones, in Firefox and with reduced motion?**  
-Yes. Below 900 px the links fold into a full-screen menu. Without CSS scroll-driven animations, Firefox today, or with reduced motion on, the page shows its finished layout: the steps as a grid, the hoodie whole with its four rings drawn, the next drop in yellow. Hover effects and the hiding nav bar remain; Firefox still plays the opening load-in.
+**Does it work on phones, in older browsers and with reduced motion?**  
+Yes. Below 900 px the links fold into a full-screen menu. With no scroll-driven animation in the browser, or reduced motion on, the page shows its finished layout: the steps as a grid, the hoodie whole with its four rings drawn, the next drop in yellow. Hover effects and the hiding nav bar remain; older browsers play the opening load-in.
 
 **Does this version need GSAP, Lenis or any other library?**  
 No. The scroll motion is CSS scroll-driven animation, and a short inline kit measures the page, smooths the wheel and moves the drop highlighter. Nothing changes for the visitor: about 25 KB gzipped against 71 KB. The Next.js version holds the drop colours as a [Tailwind CSS design system](https://8b.com/templates/tailwind-design-system/) of tokens.. Keep the gate script, the data-8b attributes, four steps and four hoodie details with their data-x and data-y, and the contact heading's len.
@@ -86,9 +86,9 @@ cd my-site && npm install && npm run dev
 
 ## Tech
 
-No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 94 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 121+ (it uses color-mix(), :has(), cascade layers, small/dynamic viewport units). Without scroll-driven animations (Firefox today) the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
+No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 94 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 121+ (it uses color-mix(), :has(), cascade layers, small/dynamic viewport units). The scroll motion plays in Chrome and Edge 138+, Safari 26.2+ and Firefox 159+; in older browsers the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
 
-A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, Lenis 1.3.27 from jsDelivr, 83 KB; its scroll motion also plays in Firefox. Use one of the two files.
+A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, Lenis 1.3.27 from jsDelivr, 83 KB; its scroll motion also plays in older browsers. Use one of the two files.
 
 ## License
 

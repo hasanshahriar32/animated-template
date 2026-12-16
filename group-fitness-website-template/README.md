@@ -10,7 +10,7 @@ Group fitness website template as a free HTML file for a class and pass studio: 
 
 <p align="center"><a href="https://8bsite.github.io/group-fitness-website-template/"><img src="previews/scroll.gif" alt="Group fitness website template: scrolling through the first sections" width="40%"></a><br><sub>Scroll animation</sub></p>
 
-## Use it with Claude Code, Cursor or Codex
+## Use it with Claude Code, Codex, GitHub Copilot or Cursor (Grok Build)
 
 Download the four files into your project folder (`curl.exe` in Windows PowerShell):
 
@@ -65,8 +65,8 @@ No agent? Click **[Use this template](https://github.com/new?template_name=group
 **Does the class timetable take bookings?**  
 No. The 22 timetable slots sit in seven day columns, and every Book button scrolls to the free-class form, which only displays a thank-you line and sends nothing. To take sign-ups, attach the free-class form to Netlify Forms or Formspree, or aim the Book buttons at your own system, such as Mindbody, Glofox or Momence.
 
-**What does the page do on a phone, under Firefox or when motion is reduced?**  
-Under 960px the nav links collapse into a round menu button. Browsers that cannot run CSS scroll-driven animations (Firefox for now), and visitors on reduced motion, get everything in its final layout with ordinary scrolling: the arc fully drawn, the coaches as a grid, no lime class band. In Firefox the opening load-in and bobbing stickers still play.
+**What does the page do on a phone, in an older browser or when motion is reduced?**  
+Under 960px the nav links collapse into a round menu button. Browsers that cannot run CSS scroll-driven animations (older browsers), and visitors on reduced motion, get everything in its final layout with ordinary scrolling: the arc fully drawn, the coaches as a grid, no lime class band. In older browsers the opening load-in and bobbing stickers still play.
 
 **Is there a way to get a studio site like this without editing code?**  
 Yes. Tell [8B's AI website builder](https://8b.com/) about the studio in a sentence and it designs a fresh site of its own, not this one. Designing and restyling stay free, and the Pro plan, $9 a month on yearly billing, brings AI edits in chat, hosting with SSL for publishing and a full HTML export. It runs in Claude and ChatGPT.
@@ -91,9 +91,9 @@ cd my-site && npm install && npm run dev
 
 ## Tech
 
-No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 126 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 121+ (it uses color-mix(), :has(), cascade layers, small/dynamic viewport units). Without scroll-driven animations (Firefox today) the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
+No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 126 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 121+ (it uses color-mix(), :has(), cascade layers, small/dynamic viewport units). The scroll motion plays in Chrome and Edge 138+, Safari 26.2+ and Firefox 159+; in older browsers the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
 
-A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, MotionPathPlugin, Lenis 1.3.27 from jsDelivr, 100 KB; its scroll motion also plays in Firefox. Use one of the two files.
+A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, MotionPathPlugin, Lenis 1.3.27 from jsDelivr, 100 KB; its scroll motion also plays in older browsers. Use one of the two files.
 
 ## License
 

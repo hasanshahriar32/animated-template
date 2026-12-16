@@ -10,7 +10,7 @@ Cheese shop website template, free and built as one HTML page for a cheesemonger
 
 <p align="center"><a href="https://8bsite.github.io/cheese-shop-website-template/"><img src="previews/scroll.gif" alt="Cheese shop website template: scrolling through the first sections" width="40%"></a><br><sub>Scroll animation</sub></p>
 
-## Use it with Claude Code, Cursor or Codex
+## Use it with Claude Code, Codex, GitHub Copilot or Cursor (Grok Build)
 
 Download the four files into your project folder (`curl.exe` in Windows PowerShell):
 
@@ -66,8 +66,8 @@ Yes, if the shop sells by weight from a counter and buys from named makers. Swap
 **Does the visit form send messages?**  
 No. A visitor's name and a valid email are checked, then a thank-you line appears and the boxes empty, but no message leaves the page. To receive them, wire up Formspree or Netlify Forms by following AGENTS.md, or drop the form and leave the email link. Tasting and club buttons open a mail program rather than a checkout.
 
-**What appears for a cheese buyer in Firefox, or when reduced motion is on?**  
-With Firefox, which has no CSS scroll-driven animation, and with reduced motion, the scenes stay still: the opening keeps its small black block, the cellar frame stays square on its first photo, the farms sit in a grid, the parcels in a row, and the browser does the scrolling. Firefox lifts the headline on load and drifts the ghost word.
+**What appears for a cheese buyer in older browsers, or when reduced motion is on?**  
+With an older browser lacking CSS scroll-driven animation, or reduced motion, the scenes stay still: the opening keeps its small black block, the cellar frame stays square on its first photo, the farms sit in a grid, the parcels in a row, and the browser does the scrolling. Older browsers lift the headline on load and drifts the ghost word.
 
 ## Is it the right base?
 
@@ -89,9 +89,9 @@ cd my-site && npm install && npm run dev
 
 ## Tech
 
-No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 125 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 121+ (it uses color-mix(), container query units, :has(), cascade layers, small/dynamic viewport units). Without scroll-driven animations (Firefox today) the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
+No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 125 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 121+ (it uses color-mix(), container query units, :has(), cascade layers, small/dynamic viewport units). The scroll motion plays in Chrome and Edge 138+, Safari 26.2+ and Firefox 159+; in older browsers the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
 
-A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, SplitText, Lenis 1.3.27 from jsDelivr, 95 KB; its scroll motion also plays in Firefox. Use one of the two files.
+A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, SplitText, Lenis 1.3.27 from jsDelivr, 95 KB; its scroll motion also plays in older browsers. Use one of the two files.
 
 ## License
 

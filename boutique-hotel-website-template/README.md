@@ -10,7 +10,7 @@ Boutique hotel website template: one free HTML page for a small hotel or guestho
 
 <p align="center"><a href="https://8bsite.github.io/boutique-hotel-website-template/"><img src="previews/scroll.gif" alt="Boutique hotel website template: scrolling through the first sections" width="40%"></a><br><sub>Scroll animation</sub></p>
 
-## Use it with Claude Code, Cursor or Codex
+## Use it with Claude Code, Codex, GitHub Copilot or Cursor (Grok Build)
 
 Download the four files into your project folder (`curl.exe` in Windows PowerShell):
 
@@ -61,8 +61,8 @@ No agent? Click **[Use this template](https://github.com/new?template_name=bouti
 **Can guests book a room or check availability on it?**  
 No. The Book a room buttons and room links jump to the stay request form, which asks for dates, guests, a room kind, name and email. As shipped it shows a thank-you line and sends nothing. Connect Formspree or Netlify Forms, or point the buttons at your booking engine.
 
-**What happens on a phone, in Firefox or with reduced motion?**  
-On a phone the harbour grid has three columns instead of five. Without CSS scroll-driven animations (Firefox today) or with reduced motion, the page shows its finished layout: the window stays small, the three rooms follow one another, the plates stack without shrinking, ordinary scrolling. Firefox still plays the opening load-in; the bar hides on scroll in both.
+**What happens on a phone, in older browsers or with reduced motion?**  
+On a phone the harbour grid has three columns instead of five. Without CSS scroll-driven animations (older browsers) or with reduced motion, the page shows its finished layout: the window stays small, the three rooms follow one another, the plates stack without shrinking, ordinary scrolling. Older browsers still play the opening load-in; the bar hides on scroll in both.
 
 **Can I get a site like this without editing code?**  
 Not this file; it needs an AI coding agent or a developer. [8B's AI website builder](https://8b.com/) designs a new site from a one-sentence description, in its own design. Designing and restyling are free; publishing with hosting, HTML export and AI edits in chat are Pro, $9 a month billed yearly. It also runs inside Claude and ChatGPT.
@@ -87,9 +87,9 @@ cd my-site && npm install && npm run dev
 
 ## Tech
 
-No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 104 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 121+ (it uses color-mix(), :has(), cascade layers, small/dynamic viewport units). Without scroll-driven animations (Firefox today) the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
+No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 104 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 121+ (it uses color-mix(), :has(), cascade layers, small/dynamic viewport units). The scroll motion plays in Chrome and Edge 138+, Safari 26.2+ and Firefox 159+; in older browsers the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
 
-A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, SplitText, Lenis 1.3.27 from jsDelivr, 94 KB; its scroll motion also plays in Firefox. Use one of the two files.
+A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, SplitText, Lenis 1.3.27 from jsDelivr, 94 KB; its scroll motion also plays in older browsers. Use one of the two files.
 
 ## License
 

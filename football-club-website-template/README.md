@@ -10,7 +10,7 @@ Football club website template for a volunteer-run youth club, free as a single 
 
 <p align="center"><a href="https://8bsite.github.io/football-club-website-template/"><img src="previews/scroll.gif" alt="Football club website template: scrolling through the first sections" width="40%"></a><br><sub>Scroll animation</sub></p>
 
-## Use it with Claude Code, Cursor or Codex
+## Use it with Claude Code, Codex, GitHub Copilot or Cursor (Grok Build)
 
 Download the four files into your project folder (`curl.exe` in Windows PowerShell):
 
@@ -66,8 +66,8 @@ Yes. Describe your club to [8B's AI website builder](https://8b.com/) in a line 
 **Does the booking form send anything?**  
 No. The form's action is "#", so the script checks each field of the booking request, puts up a thank-you line and sends nothing anywhere. Before you publish, point its action at Formspree or Netlify Forms, or delete the booking form together with its script. Fans of React can take the Next.js version, where the club colours and fonts from DESIGN.md are [Tailwind v4 design tokens](https://8b.com/templates/tailwind-design-system/) named in the theme file.
 
-**What changes for a parent who uses a phone, Firefox or a reduced-motion setting?**  
-Under 1081 px the squad deck and join steps stop pinning. Today Firefox lacks CSS scroll-driven animations, and that, like reduced motion, gives the finished static layout: no load-in, the week and quotes as plain grids, normal scrolling. The nav bar still slides away and hover fills run. With JavaScript off, the phone menu will not open.
+**What changes for a parent who uses a phone, an older browser or a reduced-motion setting?**  
+Under 1081 px the squad deck and join steps stop pinning. An older browser lacks CSS scroll-driven animations, and that, like reduced motion, gives the finished static layout: no load-in, the week and quotes as plain grids, normal scrolling. The nav bar still slides away and hover fills run. With JavaScript off, the phone menu will not open.
 
 ## Is it the right base?
 
@@ -89,9 +89,9 @@ cd my-site && npm install && npm run dev
 
 ## Tech
 
-No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 111 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 121+ (it uses color-mix(), container query units, :has(), cascade layers, small/dynamic viewport units). Without scroll-driven animations (Firefox today) the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
+No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 111 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 121+ (it uses color-mix(), container query units, :has(), cascade layers, small/dynamic viewport units). The scroll motion plays in Chrome and Edge 138+, Safari 26.2+ and Firefox 159+; in older browsers the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
 
-A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, Lenis 1.3.4 from jsDelivr, 101 KB; its scroll motion also plays in Firefox. Use one of the two files.
+A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, Lenis 1.3.4 from jsDelivr, 101 KB; its scroll motion also plays in older browsers. Use one of the two files.
 
 ## License
 

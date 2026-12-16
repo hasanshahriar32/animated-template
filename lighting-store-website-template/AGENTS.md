@@ -14,7 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The parts `tokens`, `base`, `system`, `layers`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
+- The parts `tokens`, `base`, `system`, `layers`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference) and (scripting: enabled)` and `@supports (animation-timeline: view()) and (order: sibling-index())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `Glim.` is 5.
 - The wordmark in the footer takes its size from style="--len:5", the number of characters in "Glim." (the full stop counts); change it with the name. The wordmark in the nav bar is plain text.
 - The yellow glows, strips, rings, squiggles and rules are CSS and SVG, not images: recolour them through --color-4 and the other colour variables in :root. The first screen's rules and the glow are drawn by CSS only.
@@ -58,10 +58,10 @@ All demo text, never to be invented:
 ## Known limits
 - Without JavaScript the menu button cannot open the overlay, and below 900 px the five bar links are hidden. The footer repeats The lamps, Light by room, Lighting plans, Borrow a lamp and Repairs, and the page's buttons lead to the contact section, but Late Thursdays is linked only from the overlay and no link leads to the questions, so on a phone those two are reached only by scrolling. The contact form also shows no thank-you line.
 - The rooms track is held for about 2100 px of scrolling on a 1440 px screen and about 1900 px on a 375 px phone, and each room column is the screen height while held, so long texts can run under the photo on short windows.
-- Without scroll-driven animation support (Firefox today) the page shows its finished layout: the rooms wrap into a grid of columns, each lamp row keeps its own photo, the repair photo is in colour with all steps lit, the bar stays in place and the wheel scrolls natively; only the first screen's load-in plays. With reduced motion on, nothing moves except hover effects.
+- Without scroll-driven animation support (older browsers) the page shows its finished layout: the rooms wrap into a grid of columns, each lamp row keeps its own photo, the repair photo is in colour with all steps lit, the bar stays in place and the wheel scrolls natively; only the first screen's load-in plays. With reduced motion on, nothing moves except hover effects.
 - The photos below the first screen are lazy-loaded (the first-screen photo loads with high priority), and they come from Unsplash at the sizes in the URLs; self-host them before launch.
 - Several small texts (13 px) carry the prices and notes; the prices in the lamp list are in the small size.
 - There is no online shop or basket: every button goes to an anchor on the page, so a real shop needs its own links.
 
 ## Check
-375 and 1440 px, reduced motion on, a browser without scroll-driven animations (Firefox: the finished static layout), console clean; `data-8b-placeholder` and Glim left only in class names.
+375 and 1440 px, reduced motion on, a browser older than Chrome 138, Safari 26.2 or Firefox 159 (the finished static layout), console clean; `data-8b-placeholder` and Glim left only in class names.

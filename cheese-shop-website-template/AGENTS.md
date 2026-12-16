@@ -14,7 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The parts `tokens`, `base`, `system`, `layers`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
+- The parts `tokens`, `base`, `system`, `layers`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference) and (scripting: enabled)` and `@supports (animation-timeline: view()) and (order: sibling-index())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `Cow` is 3, `Ewe` is 3, `Goat` is 4, `Affina.` is 7.
 - The wordmark in the footer is sized by style="--len:7", the number of characters including the full stop, and the three giant milk words by --len:3, --len:3 and --len:4. Change N when you change a word.
 - The counter panels get their height from inline --h (the stepped skyline on wide screens) and their width on phones from inline --w; give a new cheese a pair of its own.
@@ -57,8 +57,8 @@ All demo text, never to be invented:
 - Without JavaScript the menu button does nothing: on phones the bar shows only the wordmark and the button, and Three milks and Our farms are linked only from the menu; the footer links to Cheeses, Cellar, Cellar club, Visit, Tastings and Questions.
 - The visit form sends nothing yet: the action is # and the thank-you line comes from a script.
 - The tasting and club buttons open a mail program, not a checkout, until you replace the links.
-- Without CSS scroll-driven animation support (Firefox today) or with reduced motion on, the scroll scenes do not run and the wheel scrolls natively: the first screen keeps its small black block, the cellar frame stays square on the first of its five photos, the farms are a plain grid and the club parcels sit in their row. The opening load-in and the two slow loops still play in Firefox, not with reduced motion.
+- Without CSS scroll-driven animation support (older browsers) or with reduced motion on, the scroll scenes do not run and the wheel scrolls natively: the first screen keeps its small black block, the cellar frame stays square on the first of its five photos, the farms are a plain grid and the club parcels sit in their row. The opening load-in and the two slow loops still play in older browsers, not with reduced motion.
 - The nav hide-on-scroll and hover transitions keep running with reduced motion.
 
 ## Check
-375 and 1440 px, reduced motion on, a browser without scroll-driven animations (Firefox: the finished static layout), console clean; `data-8b-placeholder` and Affina left only in class names.
+375 and 1440 px, reduced motion on, a browser older than Chrome 138, Safari 26.2 or Firefox 159 (the finished static layout), console clean; `data-8b-placeholder` and Affina left only in class names.

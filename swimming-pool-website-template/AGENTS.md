@@ -14,7 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference) and (scripting: enabled)` and `@supports (animation-timeline: view()) and (order: sibling-index())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `Lounge` is 6.
 - The sessions, club and kiosk motion measures the lanes, steps and chain photos from their lists, so it works with other counts, but the CSS is set for these: the club steps have nth-child heights and a 4-column grid for four, the kiosk chain items are 27% wide, sized for four photos, and the five lane paces repeat after five.
 - The big LOUNGE word and the footer wordmark take their size from style="--len:6", the number of characters: update it when you change those words. The O of the footer wordmark is a CSS disc, not a letter.
@@ -59,8 +59,8 @@ All demo text, never to be invented:
 - Without JavaScript the phone menu button cannot open the overlay, and the message form posts to the page itself (action="#"); with or without JavaScript it sends nothing.
 - The six questions are native details elements and open without JavaScript.
 - The sessions hold only runs on large screens (1000 px wide and 680 px tall or more); smaller screens run each lane as it scrolls by.
-- Without CSS scroll-driven animation support (Firefox today), without JavaScript or with reduced motion, the scroll scenes, the entrances and the smooth wheel are off and every section shows its final state (lanes filled, steps up, kiosk chain in place, events on night ink, visit board assembled). Firefox still plays the first-screen pop on load; the nav hide-on-scroll and hover effects keep running in every case.
+- Without CSS scroll-driven animation support (older browsers), without JavaScript or with reduced motion, the scroll scenes, the entrances and the smooth wheel are off and every section shows its final state (lanes filled, steps up, kiosk chain in place, events on night ink, visit board assembled). Older browsers still play the first-screen pop on load; the nav hide-on-scroll and hover effects keep running in every case.
 - The five lane photos are decorative circles with no alt text, and small stickers sit over photos, so check contrast and text size when you replace them.
 
 ## Check
-375 and 1440 px, reduced motion on, a browser without scroll-driven animations (Firefox: the finished static layout), console clean; `data-8b-placeholder` and Splosh left only in class names.
+375 and 1440 px, reduced motion on, a browser older than Chrome 138, Safari 26.2 or Firefox 159 (the finished static layout), console clean; `data-8b-placeholder` and Splosh left only in class names.

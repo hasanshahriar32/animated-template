@@ -10,7 +10,7 @@ Landscaping website template in one free HTML file for a firm that designs, buil
 
 <p align="center"><a href="https://8bsite.github.io/landscaping-website-template/"><img src="previews/scroll.gif" alt="Landscaping website template: scrolling through the first sections" width="40%"></a><br><sub>Scroll animation</sub></p>
 
-## Use it with Claude Code, Cursor or Codex
+## Use it with Claude Code, Codex, GitHub Copilot or Cursor (Grok Build)
 
 Download the four files into your project folder (`curl.exe` in Windows PowerShell):
 
@@ -67,8 +67,8 @@ Yes, with edits. The aftercare section already shows four seasons with a visit c
 **Where does the site-visit form send its messages?**  
 Nowhere yet. Visitors must fill in name, email and postcode; the script then shows a thank-you note and wipes the fields, and no enquiry is sent. AGENTS.md has the steps for wiring Formspree or Netlify Forms, or you can send the Book a site visit buttons to your calendar. Change the line that promises a call within two working days.
 
-**What does it show in Firefox or with reduced motion?**  
-The services board rests as an even two by two plot, the seasons stack as four coloured panels, the gardens and quotes sit in place, every word is full and scrolling is native, when motion is reduced or the browser lacks scroll-driven CSS animations (Firefox today). Firefox lifts the opening in on load; the photo and sprout stay still.
+**What does it show in older browsers or with reduced motion?**  
+The services board rests as an even two by two plot, the seasons stack as four coloured panels, the gardens and quotes sit in place, every word is full, scrolling is native, when motion is reduced or the browser lacks scroll-driven CSS animations. Older browsers lift the opening in on load; the photo and sprout stay still.
 
 ## Is it the right base?
 
@@ -90,9 +90,9 @@ cd my-site && npm install && npm run dev
 
 ## Tech
 
-No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 126 KB, no build step. Chrome and Edge 108+, Safari 16+, Firefox 121+ (it uses container query units, :has(), cascade layers, small/dynamic viewport units). Without scroll-driven animations (Firefox today) the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
+No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 126 KB, no build step. Chrome and Edge 108+, Safari 16+, Firefox 121+ (it uses container query units, :has(), cascade layers, small/dynamic viewport units). The scroll motion plays in Chrome and Edge 138+, Safari 26.2+ and Firefox 159+; in older browsers the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
 
-A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, SplitText, Lenis 1.3.27 from jsDelivr, 94 KB; its scroll motion also plays in Firefox. Use one of the two files.
+A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, SplitText, Lenis 1.3.27 from jsDelivr, 94 KB; its scroll motion also plays in older browsers. Use one of the two files.
 
 ## License
 

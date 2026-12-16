@@ -14,7 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference) and (scripting: enabled)` and `@supports (animation-timeline: view()) and (order: sibling-index())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `Spare Hour` is 10.
 - The footer wordmark gets its size from style="--len:10", the number of characters in Spare Hour including the space: update it when the name changes.
 - The drawer is built for six folders: each folder has its own scroll keyframes, picked by its cause class (folder--food, --reading, --river, --repairs, --company, --gardens), and the scroll run is set for five steps (--drawer-steps: 5, about 64% of a screen each). To add, remove or reorder folders, write matching keyframes and update --drawer-steps. The streets-fill script reads the neighbourhood names, so their number is free; the causes row has six cards in a stepped profile that CSS sets by position.
@@ -58,8 +58,8 @@ All demo text, never to be invented:
 - The six questions are native details elements and open without JavaScript.
 - The drawer section holds the page for about three screens of scrolling (about 64% of a screen per folder after the first), which can feel long on short phone screens.
 - The handwriting face for signatures is a third font family used only there, and the small colour pills over the neighbourhood names need a contrast check if you change the colours.
-- Without CSS scroll-driven animation support (Firefox today), without JavaScript or with reduced motion, the opening load-in, the scroll scenes, the entrances and the smooth wheel are off: the folders and the Saturday frames show as grids, every neighbourhood name shows its pill and the gift and portrait cards stand in place. The nav behaviour and hover effects keep running.
+- Without CSS scroll-driven animation support (older browsers), without JavaScript or with reduced motion, the opening load-in, the scroll scenes, the entrances and the smooth wheel are off: the folders and the Saturday frames show as grids, every neighbourhood name shows its pill and the gift and portrait cards stand in place. The nav behaviour and hover effects keep running.
 - The motion CSS fixes four counts (marked data-8b-fixed): three step cards in the opening, six folders in the drawer, three gift cards and five sign-up photo cards, each placed or timed by its position. Other counts need the matching CSS rules.
 
 ## Check
-375 and 1440 px, reduced motion on, a browser without scroll-driven animations (Firefox: the finished static layout), console clean; `data-8b-placeholder` and Spare Hour left only in class names.
+375 and 1440 px, reduced motion on, a browser older than Chrome 138, Safari 26.2 or Firefox 159 (the finished static layout), console clean; `data-8b-placeholder` and Spare Hour left only in class names.

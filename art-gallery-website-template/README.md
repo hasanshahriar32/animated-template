@@ -10,7 +10,7 @@ This art gallery website template is a free HTML file for a gallery, kunsthalle 
 
 <p align="center"><a href="https://8bsite.github.io/art-gallery-website-template/"><img src="previews/scroll.gif" alt="Art gallery website template: scrolling through the first sections" width="40%"></a><br><sub>Scroll animation</sub></p>
 
-## Use it with Claude Code, Cursor or Codex
+## Use it with Claude Code, Codex, GitHub Copilot or Cursor (Grok Build)
 
 Download the four files into your project folder (`curl.exe` in Windows PowerShell):
 
@@ -66,7 +66,7 @@ Yes, after a text pass. A museum website design can keep the rooms, programme an
 Nowhere yet. The form needs a name, an email and a question, then shows a thank-you line and clears itself without sending anything. Connect Formspree or Netlify Forms with the steps in AGENTS.md, or replace the form with a link, and rewrite the thank-you line.
 
 **Does the motion work in every browser and with reduced motion?**  
-The gate script in the head turns the scroll motion on only where scroll-driven animations exist and reduced motion is off. Elsewhere, Firefox today, the page shows its finished layout with plain scrolling: no pinned sections, all rooms lit, the still in its middle cell. In Firefox the opening glow and stars still move; with reduced motion they stay still.
+The gate script in the head turns the scroll motion on only where scroll-driven animations exist and reduced motion is off. Elsewhere the page shows its finished layout with plain scrolling: no pinned sections, all rooms lit, the still in its middle cell. In older browsers the opening glow and stars still move; with reduced motion they stay still.
 
 ## Is it the right base?
 
@@ -88,9 +88,9 @@ cd my-site && npm install && npm run dev
 
 ## Tech
 
-No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 122 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 121+ (it uses color-mix(), container query units, :has(), cascade layers, small/dynamic viewport units). Without scroll-driven animations (Firefox today) the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
+No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 122 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 121+ (it uses color-mix(), container query units, :has(), cascade layers, small/dynamic viewport units). The scroll motion plays in Chrome and Edge 138+, Safari 26.2+ and Firefox 159+; in older browsers the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
 
-A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, Lenis 1.3.27 from jsDelivr, 105 KB; its scroll motion also plays in Firefox. Use one of the two files.
+A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, Lenis 1.3.27 from jsDelivr, 105 KB; its scroll motion also plays in older browsers. Use one of the two files.
 
 ## License
 

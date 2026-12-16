@@ -14,7 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference) and (scripting: enabled)` and `@supports (animation-timeline: view()) and (order: sibling-index())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `Pierhead` is 8.
 - The wordmark in the footer sets its size from style="--len:8", the number of characters of the name. Change the number when the name changes length.
 - The route section becomes a sideways strip only while scroll motion runs: CSS lays the cards out in a flex row and holds the section for 1.15 times the row's overflow, and a short script measures the overflow into --route-distance and the wave from each .place__lift. Keep each card inside its .place__lift wrapper.
@@ -59,7 +59,7 @@ All demo text, never to be invented:
 - Without JavaScript the Menu button cannot open the overlay at 900px and narrower; the desktop bar links and the footer anchors stay reachable. The questions are native details and open without it.
 - The sailing news form does not send anything: it posts to # until you connect it to a service.
 - The route and reviews sections are held while you scroll: the route for about 1.15 times its overflow width and the reviews for roughly 1.65 screen heights, which feels long on short laptop screens.
-- In browsers without CSS scroll-driven animations (Firefox today), with reduced motion or without JavaScript, the scroll motion and the smooth wheel are off: the route is a grid of five cards, the reviews a two-column grid, onboard shows its full picture and the charter frame its last photo. Firefox still plays the opening load-in.
+- In browsers without CSS scroll-driven animations (older browsers), with reduced motion or without JavaScript, the scroll motion and the smooth wheel are off: the route is a grid of five cards, the reviews a two-column grid, onboard shows its full picture and the charter frame its last photo. Older browsers still play the opening load-in.
 
 ## Check
-375 and 1440 px, reduced motion on, a browser without scroll-driven animations (Firefox: the finished static layout), console clean; `data-8b-placeholder` and Pierhead left only in class names.
+375 and 1440 px, reduced motion on, a browser older than Chrome 138, Safari 26.2 or Firefox 159 (the finished static layout), console clean; `data-8b-placeholder` and Pierhead left only in class names.

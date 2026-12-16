@@ -14,7 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The parts `tokens`, `base`, `system`, `layers`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
+- The parts `tokens`, `base`, `system`, `layers`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference) and (scripting: enabled)` and `@supports (animation-timeline: view()) and (order: sibling-index())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `Halide` is 6.
 - The programme scene pairs the six day tiles with the six stills by position; add or remove a day and a still together.
 - The booth gate is written for four frames (data-8b-fixed="4"): the keyframes of scene:booth step the strip, the sprocket columns and the shutter in three moves. A fifth frame needs new keyframes.
@@ -56,8 +56,8 @@ All demo text, never to be invented:
 - Without JavaScript the phone menu button cannot open the overlay (the Book tickets button and the six footer links still work), and the message form submits to the page itself; with or without JavaScript it sends nothing until a form service is connected.
 - The six questions are native details elements and open without JavaScript.
 - The booth gate holds the page for about two screens of scroll and the seasons track for about two and a half at 1440 by 900 (a little over one on a phone).
-- Without scroll-driven animation support (Firefox today) and with reduced motion, the scroll motion and the smooth wheel are off: the programme screen keeps its first still with no day lit, the gate shows its four captioned frames in a column, the notes sit in their grid, the ticket rests torn, the seasons form a grid of panels (one column below 1100 px) and the visit section is white. The opening load-in still plays in Firefox and stops with reduced motion; the nav hide-on-scroll and the hover effects keep running.
+- Without scroll-driven animation support (older browsers) and with reduced motion, the scroll motion and the smooth wheel are off: the programme screen keeps its first still with no day lit, the gate shows its four captioned frames in a column, the notes sit in their grid, the ticket rests torn, the seasons form a grid of panels (one column below 1100 px) and the visit section is white. The opening load-in still plays in older browsers and stops with reduced motion; the nav hide-on-scroll and the hover effects keep running.
 - The CSS turns every photo greyscale (filter: grayscale(1)), so colour photos also show in black and white; remove the filter to show colour. The booth captions sit on white plates, so they stay readable over any photo.
 
 ## Check
-375 and 1440 px, reduced motion on, a browser without scroll-driven animations (Firefox: the finished static layout), console clean; `data-8b-placeholder` and Halide left only in class names.
+375 and 1440 px, reduced motion on, a browser older than Chrome 138, Safari 26.2 or Firefox 159 (the finished static layout), console clean; `data-8b-placeholder` and Halide left only in class names.

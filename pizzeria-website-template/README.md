@@ -10,7 +10,7 @@ Pizzeria website template: one free HTML file for a neighbourhood pizzeria with 
 
 <p align="center"><a href="https://8bsite.github.io/pizzeria-website-template/"><img src="previews/scroll.gif" alt="Pizzeria website template: scrolling through the first sections" width="40%"></a><br><sub>Scroll animation</sub></p>
 
-## Use it with Claude Code, Cursor or Codex
+## Use it with Claude Code, Codex, GitHub Copilot or Cursor (Grok Build)
 
 Download the four files into your project folder (`curl.exe` in Windows PowerShell):
 
@@ -66,8 +66,8 @@ No. The form checks for a name and a phone or email, shows a thank-you line and 
 **Can it work as a restaurant website template with online ordering?**  
 Not as shipped. There is no cart, payment or menu data: the pies are plain text with prices. The Call to order button is a phone link, which you can point at your own ordering or delivery page, and an ordering widget would be a developer's or agent's addition.
 
-**What has to stay the same, and what does Firefox show?**  
-Keep every id, the gate script in the head, the data-8b-section, data-8b-motion and data-8b-items attributes, five dough steps and photos, and each --len. In Firefox today and with reduced motion the scroll motion and smooth wheel are off: the dough lists all five steps with its last photo. Firefox still plays the opening load-in and loops.
+**What has to stay the same, and what do older browsers show?**  
+Keep every id, the gate script in the head, the data-8b-section, data-8b-motion and data-8b-items attributes, five dough steps and photos, and each --len. In older browsers and with reduced motion the scroll motion and smooth wheel are off: the dough lists all five steps with only its last photo. The load-in at the opening and the loops still run there.
 
 ## Is it the right base?
 
@@ -89,9 +89,9 @@ cd my-site && npm install && npm run dev
 
 ## Tech
 
-No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 126 KB, no build step. Chrome and Edge 108+, Safari 15.4+, Firefox 121+ (it uses :has(), cascade layers, small/dynamic viewport units). Without scroll-driven animations (Firefox today) the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
+No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 126 KB, no build step. Chrome and Edge 108+, Safari 15.4+, Firefox 121+ (it uses :has(), cascade layers, small/dynamic viewport units). The scroll motion plays in Chrome and Edge 138+, Safari 26.2+ and Firefox 159+; in older browsers the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
 
-A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, Lenis 1.3.27 from jsDelivr, 97 KB; its scroll motion also plays in Firefox. Use one of the two files.
+A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, Lenis 1.3.27 from jsDelivr, 97 KB; its scroll motion also plays in older browsers. Use one of the two files.
 
 ## License
 

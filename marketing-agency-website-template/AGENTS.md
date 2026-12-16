@@ -14,7 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference) and (scripting: enabled)` and `@supports (animation-timeline: view()) and (order: sibling-index())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `Halyard` is 7.
 - The wordmark in the footer is sized from style="--len:7", the number of characters in the name: change it when you rename.
 - There are exactly six signals. The big arrow's six bearings are written into the signals keyframes in the motion CSS and the six dial ticks into scene-script:signals, both by position; each item's style="--signals-bearing:N" only turns its small glyph arrow. A new bearing, or a seventh signal, needs the keyframes, the tick list and the tracked items edited to match.
@@ -59,7 +59,7 @@ All demo text, never to be invented:
 - Both forms only check the fields and print a thank-you line: nothing is sent or stored until you connect a form service.
 - Session dates are written as 2026 dates and the nav says "Live · 21 Oct": they need updating by hand, including the time tags, once the dates pass.
 - The Voices section holds the screen while the track runs sideways; on a short or very wide window the held stage is tight.
-- Without scroll-driven animation support (Firefox today) or with reduced motion on, the scroll motion and the smooth wheel are off and the page shows its finished layout: the big arrow level with no dial ticks, the field photos already parted, the portraits as a grid, the report cover assembled. In Firefox the paper pieces still flow along the first-screen arrow; with reduced motion they stop.
+- Without scroll-driven animation support (older browsers) or with reduced motion on, the scroll motion and the smooth wheel are off and the page shows its finished layout: the big arrow level with no dial ticks, the field photos already parted, the portraits as a grid, the report cover assembled. In older browsers the paper pieces still flow along the first-screen arrow; with reduced motion they stop.
 
 ## Check
-375 and 1440 px, reduced motion on, a browser without scroll-driven animations (Firefox: the finished static layout), console clean; `data-8b-placeholder` and Halyard left only in class names.
+375 and 1440 px, reduced motion on, a browser older than Chrome 138, Safari 26.2 or Firefox 159 (the finished static layout), console clean; `data-8b-placeholder` and Halyard left only in class names.

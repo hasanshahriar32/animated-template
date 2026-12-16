@@ -10,7 +10,7 @@ This bubble tea shop website template ships as just one HTML file, free, made fo
 
 <p align="center"><a href="https://8bsite.github.io/bubble-tea-shop-website-template/"><img src="previews/scroll.gif" alt="Bubble tea shop website template: scrolling through the first sections" width="40%"></a><br><sub>Scroll animation</sub></p>
 
-## Use it with Claude Code, Cursor or Codex
+## Use it with Claude Code, Codex, GitHub Copilot or Cursor (Grok Build)
 
 Download the four files into your project folder (`curl.exe` in Windows PowerShell):
 
@@ -63,8 +63,8 @@ No agent? Click **[Use this template](https://github.com/new?template_name=bubbl
 **Does the group order form send anything?**  
 No. A script validates the required name and email and the cup count (10 to 200), then shows a line of thanks and wipes the form. With JavaScript off the browser posts it back to the page and nothing is sent. Wire up Formspree, Netlify Forms or your ordering tool first, whether from a [github.io website template](https://8b.com/templates/github/) copy or another host.
 
-**How do the cups and drops behave in Firefox or with reduced motion?**  
-If the browser has no CSS scroll-driven animations (Firefox today) or the visitor picks reduced motion, the scroll-linked [website animation](https://8b.com/templates/animated/) for a bubble tea bar and the smooth wheel switch off; cups, chips, bubbles and bumps stay put and drops turns into an ordinary block. Build cards still stick and stack, the nav bar still hides, button fills still run; Firefox also plays the opening load-in.
+**How do the cups and drops behave in older browsers or with reduced motion?**  
+If the browser has no CSS scroll-driven animations (older browsers) or the visitor picks reduced motion, the scroll-linked [website animation](https://8b.com/templates/animated/) for a bubble tea bar and the smooth wheel switch off; cups, chips, bubbles and bumps stay put and drops turns into an ordinary block. Build cards still stick and stack, the nav bar still hides, button fills still run; older browsers also play the opening load-in.
 
 **Can my tea bar get a site like this with no code to edit?**  
 Yes, using [8B's AI website builder](https://8b.com/). Say what the shop does in a sentence and the engine builds a fresh site in its own style, never this template. Restyling and designing are free. Pro ($9 a month billed yearly) adds hosting with SSL for publishing, plus HTML export and AI edits in chat. Claude and ChatGPT run it too.
@@ -89,9 +89,9 @@ cd my-site && npm install && npm run dev
 
 ## Tech
 
-No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 109 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 121+ (it uses color-mix(), container query units, :has(), cascade layers, small/dynamic viewport units). Without scroll-driven animations (Firefox today) the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
+No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 109 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 121+ (it uses color-mix(), container query units, :has(), cascade layers, small/dynamic viewport units). The scroll motion plays in Chrome and Edge 138+, Safari 26.2+ and Firefox 159+; in older browsers the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
 
-A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, Lenis 1.3.27 from jsDelivr, 88 KB; its scroll motion also plays in Firefox. Use one of the two files.
+A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, Lenis 1.3.27 from jsDelivr, 88 KB; its scroll motion also plays in older browsers. Use one of the two files.
 
 ## License
 

@@ -14,7 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference) and (scripting: enabled)` and `@supports (animation-timeline: view()) and (order: sibling-index())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `Farlight` is 8.
 - The heading in the first screen sets behind a cut-out copy of the cabin photo: the polygon points in scene-script:opening (the shape array, fractions of the photo) outline the cabin and the snowfield, and both image copies share the same src and width and height attributes. A new hero photo needs its own points and both copies updated, or the heading sinks behind the wrong silhouette.
 - The footer wordmark is sized from style="--len:8", the number of characters of the name; set it to the length of the new name.
@@ -57,12 +57,12 @@ All demo text, never to be invented:
 
 ## Known limits
 - Without JavaScript the menu button cannot open the panel; the links stay reachable in the footer and the rail. The booking form does nothing useful: it has no sending code, and the stay finder only jumps to the form without carrying the choices.
-- The cut-out copy of the cabin photo shows only while scroll motion is on, so in Firefox, with reduced motion or without JavaScript the heading sits plainly over the photo.
+- The cut-out copy of the cabin photo shows only while scroll motion is on, so in older browsers, with reduced motion or without JavaScript the heading sits plainly over the photo.
 - On phones the white "Find Your Own Ridge" card is hidden under 720 px, the section rail only appears from 1024 px, and on phones shorter than 700 px the first-screen paragraph is hidden too.
 - The ridges scene is written for four windows (data-8b-fixed="4" on the list): the sticky stage is held for a fixed 285vh of scroll, so a fifth ridge needs a longer hold in scene:ridges.
-- Without CSS scroll-driven animations (Firefox today) or with reduced motion, the smooth wheel, the entrances and the scroll scenes are off: the ridges stand as four windows in a column, each night moment keeps its own ground, the pledge lines rest in periwinkle, the guest cards sit still over the photo and the contact ground is dawn rose. Firefox still plays the opening load-in, the photo drift and the glow loop.
+- Without CSS scroll-driven animations (older browsers) or with reduced motion, the smooth wheel, the entrances and the scroll scenes are off: the ridges stand as four windows in a column, each night moment keeps its own ground, the pledge lines rest in periwinkle, the guest cards sit still over the photo and the contact ground is dawn rose. Older browsers still play the opening load-in, the photo drift and the glow loop.
 - The three 46 px round thumbnails in the first screen carry a srcset of 1020 and 1290 px images, and three stay photos repeat their src attribute: trim both when you swap photos.
 - The opening stage is sticky for one screen in every browser, so the night screen slides over the first photo; on short or landscape screens of under 560 px the first screen packs its windows tightly.
 
 ## Check
-375 and 1440 px, reduced motion on, a browser without scroll-driven animations (Firefox: the finished static layout), console clean; `data-8b-placeholder` and Farlight left only in class names.
+375 and 1440 px, reduced motion on, a browser older than Chrome 138, Safari 26.2 or Firefox 159 (the finished static layout), console clean; `data-8b-placeholder` and Farlight left only in class names.

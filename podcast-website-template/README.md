@@ -10,7 +10,7 @@ Podcast website template, free, as one plain HTML file for a podcast network: a 
 
 <p align="center"><a href="https://8bsite.github.io/podcast-website-template/"><img src="previews/scroll.gif" alt="Podcast website template: scrolling through the first sections" width="40%"></a><br><sub>Scroll animation</sub></p>
 
-## Use it with Claude Code, Cursor or Codex
+## Use it with Claude Code, Codex, GitHub Copilot or Cursor (Grok Build)
 
 Download the four files into your project folder (`curl.exe` in Windows PowerShell):
 
@@ -66,8 +66,8 @@ No agent? Click **[Use this template](https://github.com/new?template_name=podca
 **Does it have an audio player or an RSS feed?**  
 No. The waveform and the timestamps are decoration, and Listen to episode 41 only jumps to the shows section. Link that button to your episode page or embed your host's player, and make the apps answer in the questions describe your real feed. The page neither reads nor builds a feed.
 
-**Does it work in Firefox, on phones and with reduced motion?**  
-Yes, with less motion. Reduced motion switches CSS scroll-driven animations off, and Firefox has no support for them today, so this podcast template appears laid out and scrolls normally: shows in a four by two grid, the full chat thread, transcript in full ink, every step filled. Hover effects stay, and the navigation bar still hides on scroll down.
+**Does it work in older browsers, on phones and with reduced motion?**  
+Yes, with less motion. Reduced motion switches CSS scroll-driven animations off, and older browsers have no support for them, so this podcast template appears laid out and scrolls normally: shows in a four by two grid, the full chat thread, transcript in full ink, every step filled. Hover effects stay, and the navigation bar still hides on scroll down.
 
 **What do I have to connect before launch?**  
 The search fields send people to /search, which does not exist, so build that page or delete the fields. The pilot button opens a mailto link, and the tickets, Plus, voice note, Log in and listen buttons point to placeholder paths or anchors. There is no contact form. Without JavaScript the menu overlay cannot open.
@@ -92,9 +92,9 @@ cd my-site && npm install && npm run dev
 
 ## Tech
 
-No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 126 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 113+ (it uses color-mix(), container query units, cascade layers, small/dynamic viewport units). Without scroll-driven animations (Firefox today) the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
+No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 126 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 113+ (it uses color-mix(), container query units, cascade layers, small/dynamic viewport units). The scroll motion plays in Chrome and Edge 138+, Safari 26.2+ and Firefox 159+; in older browsers the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
 
-A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, SplitText, Lenis 1.3.27 from jsDelivr, 110 KB; its scroll motion also plays in Firefox. Use one of the two files.
+A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, SplitText, Lenis 1.3.27 from jsDelivr, 110 KB; its scroll motion also plays in older browsers. Use one of the two files.
 
 ## License
 

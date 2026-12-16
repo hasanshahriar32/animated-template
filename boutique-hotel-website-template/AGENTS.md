@@ -14,7 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference) and (scripting: enabled)` and `@supports (animation-timeline: view()) and (order: sibling-index())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `Ostro` is 5.
 - The rooms scene moves exactly three panels, with one name in the heading line per panel in the same order: CSS :nth-of-type rules, --rooms-n: 3 and the lit-name steps in scene-script:rooms are set for three.
 - The wordmark in the footer is sized by style="--len:5", the number of letters. Change N when you rename the house.
@@ -57,10 +57,10 @@ All demo text, never to be invented:
 ## Known limits
 - Without JavaScript the Menu button does nothing and the page has no other navigation bar: the footer repeats Rooms, A day here, The table, The harbour and Questions, but The house and From the mole have no link.
 - Both forms send nothing yet; the action is # and the thank-you lines come from scripts.
-- Without CSS scroll-driven animation support (Firefox today) or with reduced motion on, the page shows its finished layout with the browser's own scrolling: the opening window stays small above the dark statement screen, the three rooms follow one another as full-screen panels, each hour row keeps its own colours and the outing plates stick without shrinking. Firefox still plays the opening load-in and photo drift.
+- Without CSS scroll-driven animation support (older browsers) or with reduced motion on, the page shows its finished layout with the browser's own scrolling: the opening window stays small above the dark statement screen, the three rooms follow one another as full-screen panels, each hour row keeps its own colours and the outing plates stick without shrinking. Older browsers still play the opening load-in and photo drift.
 - The CSS moves exactly three room panels, six hour rows and four outing plates (the first three shrink); more need new rules in their scene styles.
 - The rooms stage is held at the screen height for two screens of scroll with the three kinds, and the room names sit as one line at its bottom over a dark gradient, so a long name or a short window can crowd the text panel.
 - The nav hide-on-scroll runs even with reduced motion (without its slide); the scenes do not.
 
 ## Check
-375 and 1440 px, reduced motion on, a browser without scroll-driven animations (Firefox: the finished static layout), console clean; `data-8b-placeholder` and Hotel Ostro left only in class names.
+375 and 1440 px, reduced motion on, a browser older than Chrome 138, Safari 26.2 or Firefox 159 (the finished static layout), console clean; `data-8b-placeholder` and Hotel Ostro left only in class names.

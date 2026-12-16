@@ -14,7 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference) and (scripting: enabled)` and `@supports (animation-timeline: view()) and (order: sibling-index())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `¡Hola!` is 6, `Bonjour!` is 8, `Ciao!` is 5, `Hallo!` is 6, `Olá!` is 4, `Konnichiwa!` is 11, `Annyeong!` is 9, `Marhaba!` is 8.
 - Each greeting in the language panels has style="--len:N", the number of characters (for example 6 for "¡Hola!"): update it when a greeting changes.
 - Each level bar has style="--lv-step:N" from 1 to 5, which sets how much of the bar is filled (a larger step fills more) and how far its code rides; the CSS animates every .lv-fill in the meter, timed for five bars.
@@ -51,10 +51,10 @@ All demo text, never to be invented:
 
 ## Known limits
 - Without JavaScript the menu button does nothing on phones, so the section links are not reachable there except through the footer, which repeats the same four.
-- Without scroll-driven animation support (Firefox today), with reduced motion on and without JavaScript, the page shows its finished layout with ordinary scrolling: the language panels sit in a grid (four, two or one across), the level bars are full, the shapes rest in the pile and the chat thread is a plain list. The nav bar's hide on scroll and the hover fills still run.
+- Without scroll-driven animation support (older browsers), with reduced motion on and without JavaScript, the page shows its finished layout with ordinary scrolling: the language panels sit in a grid (four, two or one across), the level bars are full, the shapes rest in the pile and the chat thread is a plain list. The nav bar's hide on scroll and the hover fills still run.
 - The chat thread pops in exactly five lines through CSS :nth-of-type rules; a sixth line would stand still unless those rules get a sixth entry.
 - The held language track and the held chat thread are long on a phone: the track is the full width of eight panels and the thread holds for 2.5 screens.
 - The five student portraits are stock photos of real people with first names as alt texts: replace them with your own students' photos, with their consent.
 
 ## Check
-375 and 1440 px, reduced motion on, a browser without scroll-driven animations (Firefox: the finished static layout), console clean; `data-8b-placeholder` and Saylo left only in class names.
+375 and 1440 px, reduced motion on, a browser older than Chrome 138, Safari 26.2 or Firefox 159 (the finished static layout), console clean; `data-8b-placeholder` and Saylo left only in class names.

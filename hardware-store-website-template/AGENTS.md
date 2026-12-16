@@ -14,7 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits.
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference) and (scripting: enabled)` and `@supports (animation-timeline: view()) and (order: sibling-index())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits.
 - `style="--len:N"` = characters in that display line, spaces included: `Sixpenny` is 8.
 - The opening's 26 tiles are positioned by inline custom properties on each tile (--x, --y, --w, --h, --delay, --phase) and fly along a CSS keyframe; to add or remove tiles, copy a tile and give it its own position and a different delay.
 - The footer wordmark is sized from style="--len:8", the number of characters of the name; set it to the length of the new name.
@@ -57,9 +57,9 @@ All demo text, never to be invented:
 ## Known limits
 - Without JavaScript the menu button cannot open the menu, and the newsletter form posts to the page itself and sends nothing (a static host may answer with an error); the section links in the header stay reachable on wide screens.
 - The departments section holds the screen for about four screens of scrolling (one per panel after the first), which is long on a short screen.
-- Without scroll-driven animation support (Firefox today) and with reduced motion, the scroll motion and the smooth wheel are off: every section shows its finished layout, the departments stack as five screens and the hire tags show the weekend price. The tile loop and the opening load-in still play in Firefox and stop with reduced motion; the bar still hides on scroll down in both.
+- Without scroll-driven animation support (older browsers) and with reduced motion, the scroll motion and the smooth wheel are off: every section shows its finished layout, the departments stack as five screens and the hire tags show the weekend price. The tile loop and the opening load-in still play in older browsers and stop with reduced motion; the bar still hides on scroll down in both.
 - The opening's tiles are small photos on a pale ground; they are decorative, so their alt text is empty.
 - The class dates (18 October onwards) are written into the text and go stale; update them with the year before using the template.
 
 ## Check
-375 and 1440 px, reduced motion on, a browser without scroll-driven animations (Firefox: the finished static layout), console clean; `data-8b-placeholder` and Sixpenny Hardware left only in class names.
+375 and 1440 px, reduced motion on, a browser older than Chrome 138, Safari 26.2 or Firefox 159 (the finished static layout), console clean; `data-8b-placeholder` and Sixpenny Hardware left only in class names.

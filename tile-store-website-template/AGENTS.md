@@ -14,7 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits.
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference) and (scripting: enabled)` and `@supports (animation-timeline: view()) and (order: sibling-index())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits.
 - The blue, yellow and red fields, the ruled cells and the bond wall are CSS, not images: recolour them through the colour variables in :root (yellow is --color-3, blue --color-4, red --color-5).
 - The bond wall has four rows of seven cells, and each row's slide to half bond and third bond is written in the bonds scene CSS as a share of the wall's width for seven equal cells; keep seven cells of equal size in every row (five show at once on a wide screen, 3.5 on phones), or a shifted row opens a gap at the right and the joints miss.
 - The four room photos are stacked layers, and the rooms scene CSS gives each of .rm__room--1 to .rm__room--4 its own clip-path keyframes: keep exactly four photos, one per caption, in the same order as the list.
@@ -57,10 +57,10 @@ All demo text, never to be invented:
 - The sample form is a demo and sends nothing; connect it to Formspree, Netlify Forms or your own endpoint.
 - The basket icon is decoration: it goes to the top of the page and its count is never updated.
 - The opening hours line says Monday to Saturday 9 to 5:30 while the contact section lists Saturday until 16:00; make them agree.
-- The top bar hides while you scroll down and returns on scroll up, also with reduced motion on and in Firefox.
+- The top bar hides while you scroll down and returns on scroll up, also with reduced motion on and in older browsers.
 - The bonds (two screens of scrolling), rooms (three screens) and glazes (about one screen on a laptop) sections hold the screen (CSS sticky) for long stretches of scrolling, which feels long on a phone.
 - Section links jump straight to the section with no offset for the sticky top bar, so after a jump upward the bar can cover the top of the section.
-- Without CSS scroll-driven animation support (Firefox today) or with reduced motion on, the scroll animations and the smooth wheel are off and no section is held: the bond wall stays in stack bond with no bond name marked, the rooms keep their first cell layout, the glaze bays wrap into a grid and the service marker rests on the first step. In Firefox the opening still loads in.
+- Without CSS scroll-driven animation support (older browsers) or with reduced motion on, the scroll animations and the smooth wheel are off and no section is held: the bond wall stays in stack bond with no bond name marked, the rooms keep their first cell layout, the glaze bays wrap into a grid and the service marker rests on the first step. In older browsers the opening still loads in.
 
 ## Check
-375 and 1440 px, reduced motion on, a browser without scroll-driven animations (Firefox: the finished static layout), console clean; `data-8b-placeholder` and TEGEL left only in class names.
+375 and 1440 px, reduced motion on, a browser older than Chrome 138, Safari 26.2 or Firefox 159 (the finished static layout), console clean; `data-8b-placeholder` and TEGEL left only in class names.

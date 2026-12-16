@@ -14,7 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits.
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference) and (scripting: enabled)` and `@supports (animation-timeline: view()) and (order: sibling-index())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits.
 - The fleet scene builds its tab strip from the h3 of each bike, so keep each bike's h3 short because it becomes a tab. The scene CSS fixes four bikes (data-8b-fixed="4", --fleet-n: 4 and :nth-of-type rules for each photo wipe, text swap and tab): a fifth bike would sit on top of the held stage without its own wipe, so change the scene CSS too if the number of bikes changes.
 - The letters A to E on the stands photo and on the night photo at the end are plain static spans; if you change the number of stands, edit those letters by hand as well as the five stand rows and the collect-from options. The eight marks on the night photo (a dash, a bar, the letters and a dot) are animated by :nth-of-type rules: a ninth mark stays still.
 - The routes row is as wide as its panels: the kit reads the row's overflow, so add or remove panels freely, but keep them in one row inside .routes__row.
@@ -52,9 +52,9 @@ All demo text, never to be invented:
 
 ## Known limits
 - Without JavaScript the menu button cannot open the overlay; the eight header links stay on wide screens, but on phones they are hidden and only the footer links remain. Without the script the booking form posts to the page itself (action "#"); with it, it sends nothing.
-- Without scroll-driven animation support (Firefox today) and with reduced motion, the opening load-in, the entrances, the scroll scenes and the smooth wheel are off and each section shows its finished layout: bikes and routes sit in plain grids, with the bike specs shown. The header still hides when you scroll down, and the hover transitions and the question sign's turn still run.
+- Without scroll-driven animation support (older browsers) and with reduced motion, the opening load-in, the entrances, the scroll scenes and the smooth wheel are off and each section shows its finished layout: bikes and routes sit in plain grids, with the bike specs shown. The header still hides when you scroll down, and the hover transitions and the question sign's turn still run.
 - The fleet stage holds the page for about 2.3 screens of scrolling (234svh with four bikes) and the routes stage for the row's whole overflow, so the page feels long on a short phone screen.
 - The footer link "Newsletter" points at the booking form, since the page has no newsletter form.
 
 ## Check
-375 and 1440 px, reduced motion on, a browser without scroll-driven animations (Firefox: the finished static layout), console clean; `data-8b-placeholder` and Kickstand left only in class names.
+375 and 1440 px, reduced motion on, a browser older than Chrome 138, Safari 26.2 or Firefox 159 (the finished static layout), console clean; `data-8b-placeholder` and Kickstand left only in class names.

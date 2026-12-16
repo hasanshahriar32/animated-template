@@ -14,7 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The parts `tokens`, `base`, `system`, `layers`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
+- The parts `tokens`, `base`, `system`, `layers`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference) and (scripting: enabled)` and `@supports (animation-timeline: view()) and (order: sibling-index())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `Pinfall` is 7.
 - The footer wordmark is split into one span per letter by the footer scene, which reads the text of .ft-word at run time, so change the word in the HTML and the letters follow; its style="--len:7" is the character count and sizes it to fill the width.
 - The leaderboard's sort is fixed in CSS keyframes for six rows of the current height (scene:fame, by :nth-of-type): each row's starting offset is written in pixels, and this file does not read the rows' data-day values (index.gsap.html does). Changing names and scores is safe; a seventh row or a different starting order needs new keyframes.
@@ -56,11 +56,11 @@ All demo text, never to be invented:
 
 ## Known limits
 - Without JavaScript the burger button cannot open the overlay, the footer wordmark stays whole, and the contact form still requires a name and email but then reloads the page with no thank-you line.
-- Without CSS scroll-driven animation support (Firefox today) and with reduced motion, nothing animates and smooth wheel scrolling is off: headings and tile words show at rest, the glow section stays dark, the leaderboard shows rank order and the party panels sit in a grid. The top bar still hides on scroll down, and hover fills still run.
+- Without CSS scroll-driven animation support (older browsers) and with reduced motion, nothing animates and smooth wheel scrolling is off: headings and tile words show at rest, the glow section stays dark, the leaderboard shows rank order and the party panels sit in a grid. The top bar still hides on scroll down, and hover fills still run.
 - The four dish photos are stacked in one disc, so whenever the motion is off only the cocktail shows and the burger, fries and shake are never seen.
 - The contact form is a demo and sends nothing; connect it to Formspree, Netlify Forms or your own endpoint.
 - The parties section holds the screen for as far as its row of panels overflows the screen width, which feels long on a phone.
 - The opening hours in the tiles and in the contact section do not agree (kitchen until 11pm every day against Sunday closing at 10pm); make them match your times.
 
 ## Check
-375 and 1440 px, reduced motion on, a browser without scroll-driven animations (Firefox: the finished static layout), console clean; `data-8b-placeholder` and Pinfall Lanes left only in class names.
+375 and 1440 px, reduced motion on, a browser older than Chrome 138, Safari 26.2 or Firefox 159 (the finished static layout), console clean; `data-8b-placeholder` and Pinfall Lanes left only in class names.

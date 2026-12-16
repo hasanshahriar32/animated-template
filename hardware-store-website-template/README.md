@@ -10,7 +10,7 @@ Hardware store website template: a free one-page HTML site for an independent sh
 
 <p align="center"><a href="https://8bsite.github.io/hardware-store-website-template/"><img src="previews/scroll.gif" alt="Hardware store website template: scrolling through the first sections" width="40%"></a><br><sub>Scroll animation</sub></p>
 
-## Use it with Claude Code, Cursor or Codex
+## Use it with Claude Code, Codex, GitHub Copilot or Cursor (Grok Build)
 
 Download the four files into your project folder (`curl.exe` in Windows PowerShell):
 
@@ -70,8 +70,8 @@ No. There is no cart, checkout or product pages. The buttons jump to sections or
 **Does the newsletter form send anything?**  
 No. The form checks that the email address is valid, then swaps itself for a thank-you line and sends nothing. AGENTS.md gives the steps for Formspree or Netlify Forms; a newsletter service such as Mailchimp or Buttondown needs its own form code. Or delete the form and its script. Also edit the line that promises a monthly email.
 
-**Does this version need GSAP, and what do Firefox and reduced motion show?**  
-No. The motion is CSS scroll-driven animation and a small inline script: 28 KB gzipped against 75 KB and four more requests for the GSAP build. In Firefox today and with reduced motion, sections show their finished layout, the departments stack as five screens and hire tags show the weekend price. Firefox still plays the tile loop and opening load-in.
+**Does this version need GSAP, and what do older browsers and reduced motion show?**  
+No. The motion is CSS scroll-driven animation and a small inline script: 28 KB gzipped against 75 KB and four more requests for the GSAP build. In older browsers and with reduced motion, sections show their finished layout, the departments stack as five screens and hire tags show the weekend price. Older browsers still play the tile loop and load-in.
 
 ## Is it the right base?
 
@@ -93,9 +93,9 @@ cd my-site && npm install && npm run dev
 
 ## Tech
 
-No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 126 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 121+ (it uses color-mix(), :has(), cascade layers, small/dynamic viewport units). Without scroll-driven animations (Firefox today) the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
+No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 126 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 121+ (it uses color-mix(), :has(), cascade layers, small/dynamic viewport units). The scroll motion plays in Chrome and Edge 138+, Safari 26.2+ and Firefox 159+; in older browsers the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
 
-A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, SplitText, Lenis 1.3.4 from jsDelivr, 106 KB; its scroll motion also plays in Firefox. Use one of the two files.
+A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, SplitText, Lenis 1.3.4 from jsDelivr, 106 KB; its scroll motion also plays in older browsers. Use one of the two files.
 
 ## License
 

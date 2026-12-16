@@ -14,7 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The parts `tokens`, `base`, `system`, `layers`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
+- The parts `tokens`, `base`, `system`, `layers`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference) and (scripting: enabled)` and `@supports (animation-timeline: view()) and (order: sibling-index())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `Noses` is 5.
 - The origins grid has six tiles placed by their classes (or-tile--a to or-tile--f, with one layout for desktop and one for phone), and the CSS scene targets each class: or-tile--c (the rose, in the middle column) starts full screen and the other five fly in at their own times. Add or remove tiles only together with their grid placement and their scene rules.
 - The cabinet deals four cards: each card carries its starting tilt inline (--cabinet-li-cb-card-rotate-from), and the CSS spaces the deal for four over a scroll track 330vh tall; a fifth card needs its own tilt, a new spacing and a longer track.
@@ -58,7 +58,7 @@ All demo text, never to be invented:
 - The origins and cabinet sections sit in tall scroll tracks with held stages, so on short screens the photos and cards are cramped.
 - The two small notes beside the heading are 13 px cream text over the brown gradient and photos; check their contrast again when you change the photos or colours.
 - The scenes move large parts (the ink dome, the origins stage, the dealt deck), which can feel heavy on slow phones.
-- Without CSS scroll-driven animation support (Firefox today) or with reduced motion on, the scroll scenes do not run and the wheel scrolls natively: the origins and cabinet sit as plain grids, the thread lines show fully drawn and the dark second screen simply slides over the sticky first one. The opening's load-in and its two slow loops (floating cards, panning arch photo) still play in Firefox, not with reduced motion.
+- Without CSS scroll-driven animation support (older browsers) or with reduced motion on, the scroll scenes do not run and the wheel scrolls natively: the origins and cabinet sit as plain grids, the thread lines show fully drawn and the dark second screen simply slides over the sticky first one. The opening's load-in and its two slow loops (floating cards, panning arch photo) still play in older browsers, not with reduced motion.
 
 ## Check
-375 and 1440 px, reduced motion on, a browser without scroll-driven animations (Firefox: the finished static layout), console clean; `data-8b-placeholder` and The Resin Cabinet left only in class names.
+375 and 1440 px, reduced motion on, a browser older than Chrome 138, Safari 26.2 or Firefox 159 (the finished static layout), console clean; `data-8b-placeholder` and The Resin Cabinet left only in class names.

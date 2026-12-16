@@ -14,7 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference) and (scripting: enabled)` and `@supports (animation-timeline: view()) and (order: sibling-index())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `inertia` is 7.
 - The brand name appears as a wordmark in the footer: "inertia" in .ft-word with style="--len:7", the number of characters, which sizes the word to the full width. Set --len to the length of your name.
 - Headings, quote cards, the quote's picture pill and the photos carry data-8b-motion values (brake, streak, drift); the motion CSS and the kit find elements by these attributes, and the scene CSS and scripts by classes such as .pr-card, .wk-row, .wk-title, .wk-shot, .mt-step, .en-plan and .en-runner. Keep them when you add or remove items.
@@ -57,11 +57,11 @@ All demo text, never to be invented:
 ## Known limits
 - Without JavaScript the Menu button on phones cannot open the overlay and the header links are hidden up to 860 px wide; the section links in the footer stay reachable.
 - The contact form is a placeholder: with JavaScript it validates and shows a thank-you line but sends nothing until you connect a service; without JavaScript a submit posts to action="#", the same page.
-- Without CSS scroll-driven animation support (Firefox today) every section shows its finished layout with ordinary scrolling: the opening statement, pills and starburst stand still, the method steps form a two-column grid without the playhead, and the runners of the plans rest at the end of their lines; only the opening buttons' rise and the tempo loops still play. With reduced motion on, those stop too; the bar still hides on scroll.
+- Without CSS scroll-driven animation support (older browsers) every section shows its finished layout with ordinary scrolling: the opening statement, pills and starburst stand still, the method steps form a two-column grid without the playhead, and the runners of the plans rest at the end of their lines; only the opening buttons' rise and the tempo loops still play. With reduced motion on, those stop too; the bar still hides on scroll.
 - Counts are fixed in the scene CSS: four practice cards and their dots, five work rows, four team portraits and the four crew columns (nth-of-type rules); an extra item stays still unless its rules are added.
 - The method section is a sticky full-screen stage; on very short screens the photos and text of a step can be cropped by the stage.
 - Fonts load from Google Fonts and all photos are hotlinked from Unsplash; swap in your own images for production.
 - The quiet half of the opening statement and of the main quote use #7b7b80 (about 3.8:1 on the page ground), fine for large display text only; do not reuse it for small text.
 
 ## Check
-375 and 1440 px, reduced motion on, a browser without scroll-driven animations (Firefox: the finished static layout), console clean; `data-8b-placeholder` and Inertia left only in class names.
+375 and 1440 px, reduced motion on, a browser older than Chrome 138, Safari 26.2 or Firefox 159 (the finished static layout), console clean; `data-8b-placeholder` and Inertia left only in class names.

@@ -14,7 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The parts `tokens`, `base`, `system`, `layers`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
+- The parts `tokens`, `base`, `system`, `layers`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference) and (scripting: enabled)` and `@supports (animation-timeline: view()) and (order: sibling-index())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `FURROW` is 6.
 - The postcode check is a script that takes the first one or two letters of what is typed and looks for a row in the area list with the same data-prefix; the day shown comes from its data-day. Add or change areas by editing those rows; a prefix is one or two letters, such as SE or BN.
 - The box builder reads data-price, data-fit and data-label on its inputs, so a new size or extra needs those attributes and a matching price in the visible label.
@@ -56,11 +56,11 @@ All demo text, never to be invented:
 ## Known limits
 - Without JavaScript the menu button cannot open the overlay, the box builder total stays at the starting £23.00, and the postcode Check button reloads the page without an answer.
 - The postcode check and the box builder are demo scripts and send nothing; connect them to your own checkout and delivery data.
-- The top bar hides while you scroll down and returns on scroll up, also with reduced motion on and in Firefox.
+- The top bar hides while you scroll down and returns on scroll up, also with reduced motion on and in older browsers.
 - The day section holds the screen (CSS sticky) for as far as the track overflows the screen width, which feels long on a phone.
 - The CSS has rules for four grower cards and six promises only: under a fifth card the fourth would not shrink and darken, and a seventh promise would have no arm and stay dimmed while read.
 - Section links jump straight to the section with no offset for the fixed top bar, so after a jump upward the bar can cover the top of the section.
-- Without CSS scroll-driven animation support (Firefox today) or with reduced motion on, the scroll animations and the smooth wheel are off: the day steps sit in a grid, grower cards stack plainly, the asterisk shows all six arms with every promise at full strength, and the recipe cards sit in their grid. In Firefox the opening still loads in.
+- Without CSS scroll-driven animation support (older browsers) or with reduced motion on, the scroll animations and the smooth wheel are off: the day steps sit in a grid, grower cards stack plainly, the asterisk shows all six arms with every promise at full strength, and the recipe cards sit in their grid. In older browsers the opening still loads in.
 
 ## Check
-375 and 1440 px, reduced motion on, a browser without scroll-driven animations (Firefox: the finished static layout), console clean; `data-8b-placeholder` and Furrow left only in class names.
+375 and 1440 px, reduced motion on, a browser older than Chrome 138, Safari 26.2 or Firefox 159 (the finished static layout), console clean; `data-8b-placeholder` and Furrow left only in class names.
