@@ -21,7 +21,7 @@ extension manifest. The server itself runs at 8B; nothing runs on your computer.
 | VS Code with GitHub Copilot | Command Palette → **Chat: Install Plugin From Source** → `https://github.com/8bsite/8b-agent-plugin`, or **Install in VS Code** on https://8b.com/mcp/vscode.html |
 | OpenAI Codex | `codex mcp add 8b --url https://mcp.8b.com/mcp` (details: https://8b.com/mcp/codex.html) |
 | Gemini CLI | `gemini extensions install https://github.com/8bsite/8b-agent-plugin` |
-| Kiro | Add `{"mcpServers": {"8b": {"url": "https://mcp.8b.com/mcp"}}}` to `.kiro/settings/mcp.json` (details: https://8b.com/mcp/other-clients.html#kiro) |
+| Kiro | [![Add to Kiro](https://kiro.dev/images/add-to-kiro.svg)](https://kiro.dev/launch/mcp/add?name=8b&config=%7B%22url%22%3A%22https%3A%2F%2Fmcp.8b.com%2Fmcp%22%7D), or add `{"mcpServers": {"8b": {"url": "https://mcp.8b.com/mcp"}}}` to `.kiro/settings/mcp.json` (details: https://8b.com/mcp/other-clients.html#kiro) |
 | Cline | Ask Cline to install the MCP server from this repository (it follows `llms-install.md`) |
 | Claude and Claude Code | Use the Claude plugin: https://github.com/8bsite/8b-ai-website-builder, or see https://8b.com/mcp/claude.html |
 | Any other MCP client | Add a remote server with the URL `https://mcp.8b.com/mcp`, no authentication: https://8b.com/mcp/other-clients.html |
