@@ -22,7 +22,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews
 - The repairs photo is used twice (a grey copy and a colour copy), so change both.
 - Colours and fonts are variables in `:root` (`data-8b-part="tokens"`): `--color-1` #ececec (page background and the text colour of links on their hover fill), `--color-2` #121212 (text, hairline rules, outlines, the dark first screen, the late-opening section, the footer and the menu overlay), `--color-3` #ffffff (top bar, makers section background and text on the dark sections), `--color-4` #ffd000 (the light: glows, photo strips, lit lamp-list lines, makers row rules, repair line and step bars, loan day bars, button hover fill, footer wordmark), `--color-5` #555555 (notes, price lines, the product line under each workshop's city, unlit repair steps and photo placeholders), `--color-6` #a3a3a3 (body text on the dark sections, the first screen rules, the late-opening rings and the footer's resting wordmark); body text needs 4.5:1 contrast.
 - With reduced motion the page must read in full.
-- Keep the header comment and `<meta name="generator">`. Keep the "Design: 8B" footer link unless the site owner asks to remove it.
+- Keep the header comment (its copyright notice is the one condition of the MIT license) and `<meta name="generator">`. Keep the "Design: 8B" footer link unless the site owner asks to remove it.
 
 ## Replace
 - `data-8b-placeholder` (og-image, favicon, phone, email, form): real value in, attribute out; no value, remove the row (no image: drop `og:image`, set `twitter:card` to `summary`).

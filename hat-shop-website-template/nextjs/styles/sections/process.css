@@ -1,0 +1,89 @@
+/* section:process: from the HTML version's <style data-8b-part="section:process"> block */
+@layer template.sections {
+  #process { padding: var(--space-2) 0; }
+  #process .pr-head { margin-bottom: clamp(40px, 5vw, 72px); }
+  #process .pr-title { font-size: clamp(44px, 6vw, 92px); }
+  #process .pr-stack { display: grid; }
+  #process .pr-step {
+    --pr-tab-h: 56px;
+    --pr-r: 14px;
+    --pr-tab-w: calc((100% - 2 * var(--radius-1) - 2 * var(--pr-r) - 40px) / 6);
+    --pr-a: calc(var(--radius-1) + var(--pr-r) + var(--pr-i) * (var(--pr-tab-w) + 8px));
+    --pr-fill: var(--color-3);
+    position: sticky;
+    top: 92px;
+    min-height: min(76svh, 660px);
+    margin-bottom: 26svh;
+    color: var(--color-2);
+  }
+  #process .pr-step:nth-child(even) { --pr-fill: var(--color-2); color: var(--color-1); }
+  #process .pr-step:last-child { margin-bottom: 0; }
+  #process .pr-step__tab {
+    position: absolute;
+    top: 0;
+    left: var(--pr-a);
+    width: var(--pr-tab-w);
+    height: var(--pr-tab-h);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 16px;
+    border-radius: 16px 16px 0 0;
+    background: var(--pr-fill);
+    font-family: var(--font-2);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  #process .pr-step__num { font-family: var(--font-1); font-weight: 800; letter-spacing: -.02em; }
+  #process .pr-step__body {
+    min-height: calc(min(76svh, 660px) - var(--pr-tab-h));
+    margin-top: var(--pr-tab-h);
+    padding: clamp(20px, 3.4vw, 48px);
+    border-radius: var(--radius-1);
+    background: var(--pr-fill);
+    display: grid;
+  }
+  #process .pr-step__inner { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(24px, 4vw, 64px); align-items: stretch; transform-origin: 50% 0; }
+  #process .pr-step__photo { position: relative; min-height: 240px; overflow: hidden; border-radius: 16px; background: var(--color-3); }
+  #process .pr-step__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  #process .pr-step__copy { display: grid; align-content: end; justify-items: start; gap: 18px; padding-bottom: 6px; }
+  #process .pr-step__copy .m-title { font-size: clamp(30px, 3.6vw, 52px); max-width: 9em; }
+  #process .pr-step__copy .m-text { max-width: 26em; }
+  @supports (clip-path: shape(from 0 0, line to 1px 1px, close)) {
+    #process .pr-step {
+      --pr-b: calc(var(--pr-a) + var(--pr-tab-w));
+      background: var(--pr-fill);
+      clip-path: shape(from 0 calc(var(--pr-tab-h) + var(--radius-1)),
+        arc to var(--radius-1) var(--pr-tab-h) of var(--radius-1) cw,
+        hline to calc(var(--pr-a) - var(--pr-r)),
+        arc to var(--pr-a) calc(var(--pr-tab-h) - var(--pr-r)) of var(--pr-r) ccw,
+        vline to var(--pr-r),
+        arc to calc(var(--pr-a) + var(--pr-r)) 0 of var(--pr-r) cw,
+        hline to calc(var(--pr-b) - var(--pr-r)),
+        arc to var(--pr-b) var(--pr-r) of var(--pr-r) cw,
+        vline to calc(var(--pr-tab-h) - var(--pr-r)),
+        arc to calc(var(--pr-b) + var(--pr-r)) var(--pr-tab-h) of var(--pr-r) ccw,
+        hline to calc(100% - var(--radius-1)),
+        arc to 100% calc(var(--pr-tab-h) + var(--radius-1)) of var(--radius-1) cw,
+        vline to calc(100% - var(--radius-1)),
+        arc to calc(100% - var(--radius-1)) 100% of var(--radius-1) cw,
+        hline to var(--radius-1),
+        arc to 0 calc(100% - var(--radius-1)) of var(--radius-1) cw,
+        close);
+    }
+    #process .pr-step__tab, #process .pr-step__body { background: transparent; }
+  }
+  @media (max-width: 859px) {
+    #process .pr-step { --pr-tab-h: 46px; --pr-r: 10px; top: 76px; min-height: min(80svh, 680px); }
+    #process .pr-step__tab { justify-content: center; padding: 0; font-size: 14px; }
+    #process .pr-step__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    #process .pr-step__body { min-height: calc(min(80svh, 680px) - var(--pr-tab-h)); }
+    #process .pr-step__inner { grid-template-columns: 1fr; grid-template-rows: minmax(160px, 1fr) auto; gap: 20px; }
+    #process .pr-step__photo { min-height: 160px; }
+    #process .pr-step__copy { gap: 12px; }
+    #process .pr-step__copy .m-text { font-size: 16px; }
+  }
+}

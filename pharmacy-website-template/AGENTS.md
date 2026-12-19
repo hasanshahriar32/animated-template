@@ -23,7 +23,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews
 - The delivery script measures how far the row of stops overflows the stage and sets the held scroll length from it, so the number of stops can change.
 - Colours and fonts are variables in `:root` (`data-8b-part="tokens"`): `--color-1` #c9c9c7 (grey page ground and header bar, empty photo frames, the Visit tab of the questions), `--color-2` #ffffff (white sheets, the first header tab, question cards, text on the dark folders), `--color-3` #131313 (text, black bars and rules, table lines, the seal bar and the route fill), `--color-4` #d4e3f3 (pale blue: weekly packs folder, bedtime row, form fields, default button fill, Repeats tab), `--color-5` #f6d4dc (pink: clinic and vaccination folders, midday row, Clinic tab), `--color-6` #d1e8d9 (green: shop and delivery folders, evening row, the thank-you line, Shop tab), `--color-7` #fbefc4 (yellow: people and story folders, morning row, the form button, People tab), `--color-8` #575757 (dark grey: questions and contact folders, the Visit tab in the header); body text needs 4.5:1 contrast.
 - With reduced motion the page must read in full.
-- Keep the header comment and `<meta name="generator">`. Keep the "Design: 8B" footer link unless the site owner asks to remove it.
+- Keep the header comment (its copyright notice is the one condition of the MIT license) and `<meta name="generator">`. Keep the "Design: 8B" footer link unless the site owner asks to remove it.
 
 ## Replace
 - `data-8b-placeholder` (og-image, favicon, phone, email, form): real value in, attribute out; no value, remove the row (no image: drop `og:image`, set `twitter:card` to `summary`).

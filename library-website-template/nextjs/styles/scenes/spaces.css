@@ -1,0 +1,20 @@
+/* scene:spaces: from the HTML version's <style data-8b-part="scene:spaces"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@property --spaces-p { syntax: '<number>'; inherits: false; initial-value: 1; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.scenes {
+@keyframes spaces-room-p { 0% { --spaces-p: 0; } 100% { --spaces-p: 1; } }
+@keyframes spaces-room-rotate { 0% { rotate: var(--spaces-li-sp-room-figure-rotate-from, -7deg); } 100% { rotate: 0deg; } }
+@keyframes spaces-room-scale-d { 0% { scale: 0.66; } 100% { scale: 1; } }
+@keyframes spaces-room-scale-m { 0% { scale: 0.82; } 100% { scale: 1; } }
+#spaces .sp-collage { --spaces-pull: 0.85; }
+#spaces .sp-collage > li { view-timeline: --spaces-item block; view-timeline-inset: 0; }
+#spaces .sp-collage > li > figure { --spaces-dx: calc((var(--spaces-collage-x, 0px) + var(--spaces-collage-w, 0px) / 2 - var(--spaces-room-x, 0px) - var(--spaces-room-w, 0px) / 2) * var(--spaces-pull)); animation-name: spaces-room-p, spaces-room-rotate, spaces-room-scale-d; animation-timeline: --spaces-item; animation-range: cover 0% cover calc(50% - 8vh); animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; transform: none; translate: var(--8b-keep, calc(var(--spaces-dx) * (1 - var(--spaces-p))) calc(-30vh * var(--spaces-pull) * (1 - var(--spaces-p)))); }
+@media (max-width: 760px) {
+  #spaces .sp-collage { --spaces-pull: 0.6; }
+  #spaces .sp-collage > li > figure { animation-name: spaces-room-p, spaces-room-rotate, spaces-room-scale-m; }
+}
+}
+}
+}

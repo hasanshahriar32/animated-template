@@ -21,7 +21,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews
 - Each cover appears twice, as a small image in its row and as a layer of the big disc; replace both with the same photo.
 - Colours and fonts are variables in `:root` (`data-8b-part="tokens"`): `--color-1` #ffffff (page background, nav pill, the odd program cards, the outer plan cards, the outer review cards and text on the dark lesson panel), `--color-2` #131313 (text, all outlines, primary buttons, the dark lesson panel, the mobile menu overlay, the active covers row), `--color-3` #e5dcd2 (beige cards: the two small tickets, middle plan, contact card, even program cards, the middle review card, alternate FAQ rows and the path band), `--color-4` #ff5714 (the accent: diamonds, the disc backdrop in the covers shop and the favicon tile), `--color-5` #f4f0a1 (pale yellow fill of the small buttons, discount badges and round icon buttons, plus the colour of a program card or small ticket while its button is hovered), `--color-6` #57524c (struck-through old prices and the mentors' one-line bios); body text needs 4.5:1 contrast.
 - With reduced motion the page must read in full.
-- Keep the header comment and `<meta name="generator">`. Keep the "Design: 8B" footer link unless the site owner asks to remove it.
+- Keep the header comment (its copyright notice is the one condition of the MIT license) and `<meta name="generator">`. Keep the "Design: 8B" footer link unless the site owner asks to remove it.
 
 ## Replace
 - `data-8b-placeholder` (og-image, favicon, form, email, phone): real value in, attribute out; no value, remove the row (no image: drop `og:image`, set `twitter:card` to `summary`).

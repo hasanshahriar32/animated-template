@@ -1,0 +1,50 @@
+/* motion: from the HTML version's <style data-8b-part="motion"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@property --motion-fill { syntax: '<percentage>'; inherits: false; initial-value: 100%; }
+@property --motion-strip-0 { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --motion-strip-1 { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --motion-strip-2 { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --motion-strip-3 { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --motion-strip-4 { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --motion-strip-5 { syntax: '<number>'; inherits: false; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.scenes {
+/* ink: outline with the band at -8% → band crossing → solid at rest (the 100% keyframe is the element's own style).
+   Scenes run the same keyframes on their own timelines; reversed, it drains from solid to outline. */
+@keyframes motion-ink {
+  0% { --motion-fill: -8%; color: transparent; -webkit-text-stroke: 1px var(--ink-color, var(--color-2)); background-image: linear-gradient(90deg, var(--ink-color, var(--color-2)) 0 calc(var(--motion-fill) - 7%), var(--ink-lead, var(--color-3)) calc(var(--motion-fill) - 7%) var(--motion-fill), transparent var(--motion-fill)); -webkit-background-clip: text; background-clip: text; }
+  99.99% { --motion-fill: 107.99%; color: transparent; -webkit-text-stroke: 1px var(--ink-color, var(--color-2)); background-image: linear-gradient(90deg, var(--ink-color, var(--color-2)) 0 calc(var(--motion-fill) - 7%), var(--ink-lead, var(--color-3)) calc(var(--motion-fill) - 7%) var(--motion-fill), transparent var(--motion-fill)); -webkit-background-clip: text; background-clip: text; }
+}
+/* from its top at 92% of the screen to 58% */
+[data-8b-motion~="ink"] { animation: motion-ink linear both; animation-timeline: view(); animation-range: cover 8vh cover 42vh; }
+
+/* rise: masked and lowered by 18% of its height until 8b.js marks it at 88%, then 0.9 s, power3.out; nothing left at rest */
+@keyframes motion-rise { from { translate: 0 18%; clip-path: inset(0% 0% 100% 0%); } to { translate: 0 0; clip-path: inset(0% 0% 0% 0%); } }
+[data-8b-motion~="rise"]:not(.is-in) { translate: 0 18%; clip-path: inset(0% 0% 100% 0%); }
+[data-8b-motion~="rise"].is-in { animation: motion-rise .9s linear(0, 0.1335 3.52%, 0.2491 6.91%, 0.3494 10.19%, 0.4565 14.14%, 0.546 17.91%, 0.6379 22.43%, 0.7112 26.69%, 0.7828 31.73%, 0.8366 36.42%, 0.8859 41.88%, 0.9276 48.12%, 0.9593 55.09%, 0.9805 62.62%, 0.9942 72.42%, 0.9999 90.07%, 1) backwards; }
+
+/* strip: six bands uncovered from the left, each 0.6 s power2.inOut, 0.12 s apart (1.2 s in all); the clip goes at the end */
+@keyframes motion-strip-0 { from { --motion-strip-0: 0; } to { --motion-strip-0: 1; } }
+@keyframes motion-strip-1 { from { --motion-strip-1: 0; } to { --motion-strip-1: 1; } }
+@keyframes motion-strip-2 { from { --motion-strip-2: 0; } to { --motion-strip-2: 1; } }
+@keyframes motion-strip-3 { from { --motion-strip-3: 0; } to { --motion-strip-3: 1; } }
+@keyframes motion-strip-4 { from { --motion-strip-4: 0; } to { --motion-strip-4: 1; } }
+@keyframes motion-strip-5 { from { --motion-strip-5: 0; } to { --motion-strip-5: 1; } }
+@keyframes motion-strip-done { from, to { clip-path: none; } }
+[data-8b-motion~="strip"] {
+  clip-path: polygon(0% 0%, calc(var(--motion-strip-0) * 100%) 0%, calc(var(--motion-strip-0) * 100%) 16.6667%, calc(var(--motion-strip-1) * 100%) 16.6667%, calc(var(--motion-strip-1) * 100%) 33.3333%, calc(var(--motion-strip-2) * 100%) 33.3333%, calc(var(--motion-strip-2) * 100%) 50%, calc(var(--motion-strip-3) * 100%) 50%, calc(var(--motion-strip-3) * 100%) 66.6667%, calc(var(--motion-strip-4) * 100%) 66.6667%, calc(var(--motion-strip-4) * 100%) 83.3333%, calc(var(--motion-strip-5) * 100%) 83.3333%, calc(var(--motion-strip-5) * 100%) 100%, 0% 100%);
+}
+[data-8b-motion~="strip"].is-in {
+  animation-name: motion-strip-0, motion-strip-1, motion-strip-2, motion-strip-3, motion-strip-4, motion-strip-5, motion-strip-done;
+  animation-duration: .6s, .6s, .6s, .6s, .6s, .6s, .01s;
+  animation-delay: 0s, .12s, .24s, .36s, .48s, .6s, 1.2s;
+  animation-timing-function: linear(0, 0.005 10.74%, 0.0192 16.87%, 0.0461 22.58%, 0.0773 26.84%, 0.1176 30.86%, 0.1666 34.66%, 0.2239 38.25%, 0.289 41.65%, 0.361 44.86%, 0.4393 47.89%, 0.5676 52.37%, 0.6508 55.64%, 0.7333 59.45%, 0.7963 62.93%, 0.8551 66.91%, 0.906 71.35%, 0.9458 76.16%, 0.9732 81.16%, 0.9919 87.33%, 0.9996 95.44%, 1);
+  animation-fill-mode: both, both, both, both, both, both, forwards;
+}
+
+/* mark: a zero-size point 8b.js watches */
+[data-8b-motion~="mark"] { display: block; position: absolute; inset-inline-start: 0; width: 0; height: 0; pointer-events: none; }
+}
+}
+}

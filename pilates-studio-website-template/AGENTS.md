@@ -21,7 +21,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews
 - The class glyphs (spokes, four rings, a ring with a disc, four blades) are inline SVG in currentColor, reused on the teacher cards and the fifty track; the frame, sheet and filled cards are CSS. Recolour through --color-1 to --color-4, and keep filled timetable chips (.m-surface-2) matching the line "Filled slots are Reformer classes".
 - Colours and fonts are variables in `:root` (`data-8b-part="tokens"`): `--color-1` #f6f4e9 (cream sheet under the page, the fixed bar and the phone menu; text on deep coral; the cream buttons in the opening and on the middle price card), `--color-2` #ef573b (bright coral frame round the sheet; section headings, class, plan, teacher and day names, prices; card outlines, glyphs, hairlines and form underlines), `--color-3` #c3331c (deep coral opening and footer panels, the carriage and every filled card or chip, buttons, links, rule lead-ins, meta lines, form labels, the minute rail's dot and fill), `--color-4` #6b665e (warm grey body text, the six rules paragraph, the address and hours in contact, and typed form text); body text needs 4.5:1 contrast.
 - With reduced motion the page must read in full.
-- Keep the header comment and `<meta name="generator">`. Keep the "Design: 8B" footer link unless the site owner asks to remove it.
+- Keep the header comment (its copyright notice is the one condition of the MIT license) and `<meta name="generator">`. Keep the "Design: 8B" footer link unless the site owner asks to remove it.
 
 ## Replace
 - `data-8b-placeholder` (og-image, favicon, phone, email, form, social): real value in, attribute out; no value, remove the row (no image: drop `og:image`, set `twitter:card` to `summary`).

@@ -1,0 +1,42 @@
+/* scene:materials: from the HTML version's <style data-8b-part="scene:materials"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@property --materials-p { syntax: '<number>'; inherits: false; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.scenes {
+#materials .materials__book { view-timeline: --materials-t block; view-timeline-inset: 0; }
+#materials .materials__book > li {
+  --materials-spread: 12deg;
+  --materials-turn: calc(var(--i) - (var(--n) - 1) / 2);
+  --materials-stack: calc(var(--materials-book-ch) / 2);
+  --materials-dx: calc(var(--materials-book-x) + var(--materials-book-cw) / 2 - var(--materials-card-x) - var(--materials-card-w) / 2);
+  --materials-dy: calc(var(--materials-book-y) + var(--materials-stack) - var(--materials-card-y) - var(--materials-card-h) / 2);
+  animation-name: materials-p, materials-turn;
+  animation-timeline: --materials-t;
+  animation-range: cover 15vh cover calc(50% + 5vh);
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+  transform-origin: 50% 170%;
+  translate: calc(var(--materials-dx) * var(--materials-p)) calc(var(--materials-dy) * var(--materials-p));
+}
+@media (max-width: 767.98px) {
+  #materials .materials__book > li {
+    --materials-spread: 9deg;
+    --materials-stack: min(var(--materials-book-ch) / 2, var(--materials-lead-h) * .8);
+    animation-range: cover 15vh cover 88vh;
+  }
+}
+@keyframes materials-p {
+  0% { --materials-p: 1; }
+  52% { --materials-p: 1; animation-timing-function: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); }
+  100% { --materials-p: 0; }
+}
+@keyframes materials-turn {
+  0% { rotate: calc(var(--materials-turn) * 1.2deg); animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); }
+  42% { rotate: calc(var(--materials-turn) * var(--materials-spread)); }
+  52% { rotate: calc(var(--materials-turn) * var(--materials-spread)); animation-timing-function: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); }
+  100% { rotate: 0deg; }
+}
+}
+}
+}

@@ -22,7 +22,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews
 - The yellow glow behind the open-call photo, the checker flag, the spots and the diagonal line are CSS and SVG, not images: recolour them through the colour variables in :root.
 - Colours and fonts are variables in `:root` (`data-8b-part="tokens"`): `--color-1` #ebebeb (page ground, and the board, found-places, shows, questions and contact sections), `--color-2` #121212 (text, buttons, and the black open-call screen, contact-sheet section, cities section, phone menu and footer), `--color-3` #f6cc48 (the accent: dots, halo, yellow buttons, city tags, checker flag and the whole promise panel), `--color-4` #ffffff (nav panel, method section ground, the contact sheet itself, form panel and button text), `--color-5` #575757 (paragraphs beside headings, meta lines, board names not yet reached, form status line), `--color-6` #fae49c (the paler squares of the checker flag), `--color-7` #a6a6a6 (muted text and hairlines on black: open-call labels, contact-sheet section text, footer headings), `--color-8` #d6d6d6 (fill of the photo cards and frames behind the images); body text needs 4.5:1 contrast.
 - With reduced motion the page must read in full.
-- Keep the header comment and `<meta name="generator">`. Keep the "Design: 8B" footer link unless the site owner asks to remove it.
+- Keep the header comment (its copyright notice is the one condition of the MIT license) and `<meta name="generator">`. Keep the "Design: 8B" footer link unless the site owner asks to remove it.
 
 ## Replace
 - `data-8b-placeholder` (og-image, favicon, social, phone, email, form): real value in, attribute out; no value, remove the row (no image: drop `og:image`, set `twitter:card` to `summary`).

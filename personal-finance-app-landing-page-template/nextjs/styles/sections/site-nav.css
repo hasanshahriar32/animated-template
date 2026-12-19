@@ -1,0 +1,33 @@
+/* section:site-nav: from the HTML version's <style data-8b-part="section:site-nav"> block */
+@layer template.sections {
+#site-nav { position: fixed; inset: 0 0 auto 0; z-index: 40; display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none; transition: transform .5s cubic-bezier(.2, .7, .1, 1); }
+:root #site-nav:where(#site-nav[data-8b-hidden]) { transform: translateY(-110%); }
+#site-nav .nav-tab { pointer-events: auto; display: flex; align-items: center; min-height: 64px; border: 1px solid color-mix(in srgb, var(--color-2) 16%, transparent); border-top: 0; background: color-mix(in srgb, var(--color-1) 72%, transparent); color: var(--color-2); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+#site-nav .nav-tab--logo { gap: 10px; padding: 0 24px 0 var(--space-1); border-left: 0; border-bottom-right-radius: var(--radius-1); text-decoration: none; font-family: var(--font-1); font-size: 22px; font-weight: 500; letter-spacing: -0.03em; }
+#site-nav .nav-tab--logo svg { width: 26px; height: 26px; }
+#site-nav .nav-mark__accent { stroke: var(--color-5); }
+#site-nav .nav-list { display: flex; gap: inherit; }
+#site-nav .nav-tab--links { gap: clamp(18px, 2.4vw, 36px); padding: 0 34px; border-radius: 0 0 var(--radius-1) var(--radius-1); }
+#site-nav .nav-tab--action { gap: 12px; padding: 0 var(--space-1) 0 26px; border-right: 0; border-bottom-left-radius: var(--radius-1); }
+#site-nav .nav-tab--action .m-link-2 { display: inline-flex; align-items: center; gap: 10px; }
+#site-nav .nav-tab--action svg { width: 16px; height: 16px; }
+#site-nav .nav-menu-btn { display: none; }
+#site-nav .nav-tab--links a:focus-visible, #site-nav .nav-tab--action a:focus-visible, #site-nav .nav-tab--logo:focus-visible { outline-color: var(--color-2); }
+#site-nav .nav-overlay { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; justify-content: space-between; padding: 96px var(--space-1) 40px; background: var(--color-1); color: var(--color-2); pointer-events: auto; overflow-y: auto; }
+#site-nav .nav-overlay[hidden] { display: none; }
+#site-nav .nav-overlay__close { position: absolute; top: 8px; right: var(--space-1); }
+#site-nav .nav-overlay ul { display: grid; gap: 6px; }
+#site-nav .nav-overlay ul a { font-family: var(--font-1); font-size: 40px; font-weight: 500; letter-spacing: -0.03em; line-height: 1.15; text-decoration: none; }
+#site-nav .nav-overlay ul a:focus-visible { outline-color: var(--color-2); }
+@media (max-width: 900px) {
+  #site-nav .nav-tab--links { display: none; }
+  #site-nav .nav-tab--action .m-link-2 { display: none; }
+  #site-nav .nav-tab--action { padding: 0 var(--space-1) 0 12px; min-height: 60px; }
+  #site-nav .nav-tab--logo { min-height: 60px; }
+  #site-nav .nav-menu-btn { display: inline-grid; width: 44px; height: 44px; border-color: color-mix(in srgb, var(--color-2) 30%, transparent); }
+}
+}
+@layer template.sections {
+#site-nav #nav-overlay[popover]:not(:popover-open) { display: none; }
+}
+@layer template.base { #site-nav :where(#nav-overlay[popover]) { position: static; inset: auto; margin: 0; border: 0; padding: 0; width: auto; height: auto; max-width: none; max-height: none; overflow: visible; color: inherit; background-color: transparent; } }

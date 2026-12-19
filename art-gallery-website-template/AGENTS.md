@@ -21,7 +21,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews
 - The arch shapes, stars, discs, the glow and the dot are CSS and SVG, not images: recolour them through the colour variables in :root. The two-weight headings use a variable font (weight 200 to 900); the artists motion animates the weight itself.
 - Colours and fonts are variables in `:root` (`data-8b-part="tokens"`): `--color-1` #ffffff (page ground of the light sections, text on the dark screens and footer, the Buy a ticket card), `--color-2` #101014 (text and hairlines on light sections, the dark night screens, the footer and filled buttons), `--color-3` #c6ddf7 (the light-blue journal section, the dawn disc behind the contact form, the round Get a pass button and the Patron card), `--color-4` #f0654a (coral accent: the glow, the dot, the room lamp, the relay line, button hover fills and the Night Pass card), `--color-5` #5a5b64 (secondary body text and captions on light sections), `--color-6` #a9abb6 (small secondary text on the dark screens, the menu overlay and the footer: room captions, the screening synopsis, the footer columns); body text needs 4.5:1 contrast.
 - With reduced motion the page must read in full.
-- Keep the header comment and `<meta name="generator">`. Keep the "Design: 8B" footer link unless the site owner asks to remove it.
+- Keep the header comment (its copyright notice is the one condition of the MIT license) and `<meta name="generator">`. Keep the "Design: 8B" footer link unless the site owner asks to remove it.
 
 ## Replace
 - `data-8b-placeholder` (og-image, favicon, email, phone, form, social): real value in, attribute out; no value, remove the row (no image: drop `og:image`, set `twitter:card` to `summary`).

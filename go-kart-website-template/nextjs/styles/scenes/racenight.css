@@ -1,0 +1,37 @@
+/* scene:racenight: from the HTML version's <style data-8b-part="scene:racenight"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@property --racenight-lap { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --racenight-turn-1 { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --racenight-turn-2 { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --racenight-turn-3 { syntax: '<number>'; inherits: true; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.scenes {
+  #racenight { timeline-scope: --racenight-run; }
+  #racenight .rn__track { height: 440svh; padding-bottom: 0; view-timeline: --racenight-run block; }
+  #racenight .rn__stage { position: sticky; top: 0; height: 100svh; display: grid; place-items: center; }
+  #racenight .rn__ring { --rn-h: min(72svh, 620px); width: min(100%, 1200px); height: var(--rn-h); padding: 0; display: grid; place-items: center; perspective: 1600px; container-type: size; }
+  #racenight .rn__cube { --rn-d: min(340px, 42svh); display: block; position: relative; width: min(560px, 48vw); height: var(--rn-d); transform-style: preserve-3d; animation-name: racenight-turn-1, racenight-turn-2, racenight-turn-3; animation-timeline: --racenight-run; animation-range: contain 18.5% contain 31.5%, contain 43.5% contain 56.5%, contain 68.5% contain 81.5%; animation-timing-function: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); animation-fill-mode: both; }
+  #racenight .rn__face { position: absolute; inset: 0; align-content: center; justify-items: center; text-align: center; padding: 32px; backface-visibility: hidden; transform-origin: 50% 50% calc(var(--rn-d) / -2); transform: rotateX(calc((var(--racenight-turn-1) + var(--racenight-turn-2) + var(--racenight-turn-3) - var(--i)) * 90deg)); }
+  #racenight .rn__title { font-size: clamp(30px, 4.2vw, 60px); }
+  #racenight .rn__face .m-text { max-width: 34ch; font-size: 17px; }
+  #racenight .rn__marker { --rn-w: calc(100cqw + var(--rn-b)); --rn-hh: calc(100cqh + var(--rn-b)); --rn-r: calc(min(var(--rn-w), var(--rn-hh)) / 2); --rn-sx: calc(var(--rn-w) - 2 * var(--rn-r)); --rn-sy: calc(var(--rn-hh) - 2 * var(--rn-r)); --rn-arc: calc(pi * var(--rn-r) / 2); --rn-at: calc(var(--rn-sx) / 2 + var(--racenight-lap) * (2 * var(--rn-sx) + 2 * var(--rn-sy) + 4 * var(--rn-arc)));
+    --rn-q0: clamp(0, (var(--rn-at) - 0px) / max(var(--rn-sx), 0.001px), 1); --rn-q1: clamp(0, (var(--rn-at) - var(--rn-sx)) / max(var(--rn-arc), 0.001px), 1); --rn-q2: clamp(0, (var(--rn-at) - (var(--rn-sx) + var(--rn-arc))) / max(var(--rn-sy), 0.001px), 1); --rn-q3: clamp(0, (var(--rn-at) - (var(--rn-sx) + var(--rn-arc) + var(--rn-sy))) / max(var(--rn-arc), 0.001px), 1); --rn-q4: clamp(0, (var(--rn-at) - (var(--rn-sx) + 2 * var(--rn-arc) + var(--rn-sy))) / max(var(--rn-sx), 0.001px), 1); --rn-q5: clamp(0, (var(--rn-at) - (2 * var(--rn-sx) + 2 * var(--rn-arc) + var(--rn-sy))) / max(var(--rn-arc), 0.001px), 1); --rn-q6: clamp(0, (var(--rn-at) - (2 * var(--rn-sx) + 3 * var(--rn-arc) + var(--rn-sy))) / max(var(--rn-sy), 0.001px), 1); --rn-q7: clamp(0, (var(--rn-at) - (2 * var(--rn-sx) + 3 * var(--rn-arc) + 2 * var(--rn-sy))) / max(var(--rn-arc), 0.001px), 1); --rn-q8: clamp(0, (var(--rn-at) - (2 * var(--rn-sx) + 4 * var(--rn-arc) + 2 * var(--rn-sy))) / max(var(--rn-sx), 0.001px), 1);
+    display: block; position: absolute; left: 0; top: 0; width: 22px; height: 22px; margin: -11px 0 0 -11px; background: var(--color-1); z-index: 2;
+    translate: calc(var(--rn-r) + var(--rn-sx) * var(--rn-q0) + var(--rn-r) * sin(90deg * var(--rn-q1)) + var(--rn-r) * (cos(90deg * var(--rn-q3)) - 1) - var(--rn-sx) * var(--rn-q4) - var(--rn-r) * sin(90deg * var(--rn-q5)) + var(--rn-r) * (1 - cos(90deg * var(--rn-q7))) + var(--rn-sx) * var(--rn-q8) - var(--rn-b) / 2) calc(var(--rn-r) * (1 - cos(90deg * var(--rn-q1))) + var(--rn-sy) * var(--rn-q2) + var(--rn-r) * sin(90deg * var(--rn-q3)) + var(--rn-r) * (cos(90deg * var(--rn-q5)) - 1) - var(--rn-sy) * var(--rn-q6) - var(--rn-r) * sin(90deg * var(--rn-q7)) - var(--rn-b) / 2);
+    rotate: calc(90deg * (var(--rn-q1) + var(--rn-q3) + var(--rn-q5) + var(--rn-q7)));
+    animation-name: racenight-lap; animation-timeline: --racenight-run; animation-range: contain 0% contain 100%; animation-timing-function: linear; animation-fill-mode: both; }
+  @media (max-width: 760px) {
+    #racenight .rn__ring { --rn-h: min(76svh, 640px); }
+    #racenight .rn__cube { --rn-d: min(320px, 44svh); width: min(240px, 60vw); }
+    #racenight .rn__face { padding: 20px 16px; }
+    #racenight .rn__title { font-size: 26px; }
+    #racenight .rn__marker { width: 16px; height: 16px; margin: -8px 0 0 -8px; }
+  }
+  @keyframes racenight-lap { 0% { --racenight-lap: 0; } 100% { --racenight-lap: 1; } }
+  @keyframes racenight-turn-1 { 0% { --racenight-turn-1: 0; } 100% { --racenight-turn-1: 1; } }
+  @keyframes racenight-turn-2 { 0% { --racenight-turn-2: 0; } 100% { --racenight-turn-2: 1; } }
+  @keyframes racenight-turn-3 { 0% { --racenight-turn-3: 0; } 100% { --racenight-turn-3: 1; } }
+}
+}
+}

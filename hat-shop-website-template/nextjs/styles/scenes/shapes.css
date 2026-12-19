@@ -1,0 +1,32 @@
+/* scene:shapes: from the HTML version's <style data-8b-part="scene:shapes"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@property --shapes-p { syntax: '<number>'; inherits: false; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.scenes {
+    #shapes .sh-stage { display: flex; align-items: center; height: 100svh; padding: 64px 0 24px; overflow: hidden; }
+    #shapes .sh-rail { position: relative; display: flex; align-items: center; gap: clamp(16px, 2vw, 28px); width: max-content; margin: 0; padding: 0 var(--space-1); }
+    #shapes .sh-head { flex: none; width: min(34vw, 500px); margin-right: clamp(24px, 5vw, 96px); }
+    #shapes .sh-track { display: flex; gap: clamp(16px, 2vw, 28px); padding-top: 120px; }
+    #shapes .sh-item { flex: none; width: min(25vw, 38svh, 340px); }
+    @media (max-width: 859px) {
+      #shapes .sh-head { width: calc(100vw - 2 * var(--space-1)); margin-right: 6vw; }
+      #shapes .sh-item { width: min(70vw, 42svh); }
+      #shapes .sh-track { padding-top: 90px; }
+    }
+}
+@layer template.scenes {
+#shapes .sh-stage-room { display: block; view-timeline: --shapes-t1 block; view-timeline-inset: 0; }
+#shapes .sh-stage { position: sticky; top: 0%; }
+#shapes .sh-stage-room > .sh-stage-room-space { display: block; height: max(1px, var(--shapes-m1-sw, 0px) - var(--shapes-m2-cw, 0px)); }
+#shapes .sh-rail, #shapes .sh-track > .sh-item > .sh-lift { animation-name: shapes-progress; animation-timeline: --shapes-t1; animation-range: contain 0% contain 100%; animation-timing-function: linear; animation-fill-mode: both; transform: none; }
+#shapes .sh-rail { translate: calc(var(--shapes-p) * (var(--shapes-m2-cw) - var(--shapes-m1-sw))) 0px; }
+#shapes .sh-track > .sh-item > .sh-lift {
+  --shapes-half: calc(100vw / 2px);
+  --shapes-d: calc((var(--shapes-card-x-n) + var(--shapes-card-w-n) / 2 - var(--shapes-m1-x-n) - var(--shapes-p) * (var(--shapes-m1-sw-n) - var(--shapes-m2-cw-n)) - var(--shapes-half)) / var(--shapes-half));
+  translate: 0px calc(-1px * min(150, 100vh / 1px * 0.17) * sin(var(--shapes-p) * pi) * min(1, pow(max(var(--shapes-d), -1 * var(--shapes-d)), 1.4)));
+}
+@keyframes shapes-progress { 0% { --shapes-p: 0; } 100% { --shapes-p: 1; } }
+}
+}
+}

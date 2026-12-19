@@ -22,7 +22,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews
 - Each guest-book line must hold two words or more, because the inline kit splits it into words (data-8b-split) and the scene slides the halves together.
 - Colours and fonts are variables in `:root` (`data-8b-part="tokens"`): `--color-1` #f3efea (page ground, full-screen menu, footer and the 07:00 day row), `--color-2` #191615 (text and low-opacity rules, the fill of dark buttons and of light buttons on hover, the opening's dark block, the 21:00 day row and the shade under the room names), `--color-3` #a3401a (room-kind labels, outing times, the form message, the hover fill of dark buttons and the 15:00 day row; blended into the 12:00 and 18:30 rows), `--color-4` #67625d (captions, field and fact labels, the menu head and small footer lines), `--color-5` #fbfaf7 (light buttons, the logo pill, room fact cards, outing plates, the 09:30 day row and text on dark grounds); body text needs 4.5:1 contrast.
 - With reduced motion the page must read in full.
-- Keep the header comment and `<meta name="generator">`. Keep the "Design: 8B" footer link unless the site owner asks to remove it.
+- Keep the header comment (its copyright notice is the one condition of the MIT license) and `<meta name="generator">`. Keep the "Design: 8B" footer link unless the site owner asks to remove it.
 
 ## Replace
 - `data-8b-placeholder` (og-image, favicon, phone, email, form, social): real value in, attribute out; no value, remove the row (no image: drop `og:image`, set `twitter:card` to `summary`).

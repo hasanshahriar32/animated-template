@@ -24,7 +24,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews
 - Each fixture's time element has a datetime attribute; update it together with the visible text.
 - Colours and fonts are variables in `:root` (`data-8b-part="tokens"`): `--color-1` #141414 (text on the light pages and on orange, the black sections (opening, week, coaches, fees, contact, footer), the dark squad and quote cards, the button marks), `--color-2` #ff4d1f (signal orange: the nav mark, the main button, the promises and join sections, one squad card, two quote cards, the first fee column, the first contact row, week day labels, the form status line), `--color-3` #ece6d8 (cream: text on the black sections, the questions section, the third squad card, the third fee column, button hover text), `--color-4` #f6f3ec (page background, the nav bar, and the fill that sweeps across the dark button on hover), `--color-5` #5c5a55 (intro paragraphs and table heads on light grounds, and the tone behind photos before they load), `--color-6` #a7a194 (quieter text on the black sections (club line, intros, roles, labels) and the underline of form fields); body text needs 4.5:1 contrast.
 - With reduced motion the page must read in full.
-- Keep the header comment and `<meta name="generator">`. Keep the "Design: 8B" footer link unless the site owner asks to remove it.
+- Keep the header comment (its copyright notice is the one condition of the MIT license) and `<meta name="generator">`. Keep the "Design: 8B" footer link unless the site owner asks to remove it.
 
 ## Replace
 - `data-8b-placeholder` (og-image, favicon, email, form, phone, social): real value in, attribute out; no value, remove the row (no image: drop `og:image`, set `twitter:card` to `summary`).

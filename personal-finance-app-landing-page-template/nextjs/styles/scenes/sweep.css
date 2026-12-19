@@ -1,0 +1,32 @@
+/* scene:sweep: from the HTML version's <style data-8b-part="scene:sweep"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.scenes {
+html { --ease-back-out-2: linear(0, 0.0972 2%, 0.189 4%, 0.2754 6%, 0.3567 8%, 0.433 10%, 0.5044 12%, 0.571 14%, 0.6331 16%, 0.6907 18%, 0.744 20%, 0.7931 22%, 0.8383 24%, 0.8795 26%, 0.9171 28%, 0.951 30%, 0.9815 32%, 1.0087 34%, 1.0328 36%, 1.0538 38%, 1.072 40%, 1.0875 42%, 1.1004 44%, 1.1108 46%, 1.119 48%, 1.125 50%, 1.129 52%, 1.1312 54%, 1.1316 56%, 1.1305 58%, 1.128 60%, 1.1242 62%, 1.1192 64%, 1.1133 66%, 1.1065 68%, 1.099 70%, 1.0909 72%, 1.0825 74%, 1.0737 76%, 1.0649 78%, 1.056 80%, 1.0473 82%, 1.0389 84%, 1.031 86%, 1.0236 88%, 1.017 90%, 1.0113 92%, 1.0066 94%, 1.003 96%, 1.0008 98%, 1); }
+#sweep { timeline-scope: --sweep-t1; }
+#sweep .sweep__scan, #sweep .charge--idle > .charge__strike, #sweep .charge--idle > .charge__row, #sweep .charge--idle .charge__flag, #sweep .sweep__before-strike, #sweep .sweep__sum > ins { animation-timeline: --sweep-t1; animation-fill-mode: both; }
+#sweep .charge--idle { --sweep-at: calc((var(--sweep-row-y-n) + var(--sweep-row-h-n) / 2 - var(--sweep-list-y-n)) / var(--sweep-list-h-n) * 0.84); }
+#sweep .sweep__scan { animation-name: sweep-scan; animation-timing-function: linear; animation-range: cover var(--sweep-a) cover calc(var(--sweep-a) + var(--sweep-l) * 0.885); }
+#sweep .charge--idle > .charge__strike { transform: none; animation-name: sweep-strike; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-range: cover calc(var(--sweep-a) + var(--sweep-l) * var(--sweep-at)) cover calc(var(--sweep-a) + var(--sweep-l) * (var(--sweep-at) + 0.07)); }
+#sweep .charge--idle > .charge__row { transform: none; animation-name: sweep-row-push; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-range: cover calc(var(--sweep-a) + var(--sweep-l) * (var(--sweep-at) + 0.02)) cover calc(var(--sweep-a) + var(--sweep-l) * (var(--sweep-at) + 0.12)); }
+#sweep .charge--idle .charge__flag { animation-name: sweep-flag; animation-timing-function: var(--ease-back-out-2); animation-range: cover calc(var(--sweep-a) + var(--sweep-l) * (var(--sweep-at) + 0.03)) cover calc(var(--sweep-a) + var(--sweep-l) * (var(--sweep-at) + 0.09)); }
+#sweep .sweep__before-strike { animation-name: sweep-strike; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-range: cover calc(var(--sweep-a) + var(--sweep-l) * 0.88) cover calc(var(--sweep-a) + var(--sweep-l) * 0.94); }
+#sweep .sweep__sum > ins { animation-name: sweep-total-in; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-range: cover calc(var(--sweep-a) + var(--sweep-l) * 0.92) cover calc(var(--sweep-a) + var(--sweep-l)); }
+@keyframes sweep-scan { 0% { top: 0%; opacity: 0; } 3.3898% { opacity: 1; } 94.9153% { top: 100%; opacity: 1; } 99.435% { opacity: 0; } 99.99% { top: 100%; } 100% { top: 0%; opacity: 0; } }
+@keyframes sweep-strike { 0% { scale: 0 1; } 100% { scale: 1 1; } }
+@keyframes sweep-row-push { 0% { translate: 0 0; } 100% { translate: clamp(12px, 1.8vw, 26px) 0; } }
+@keyframes sweep-flag { 0% { opacity: 0; scale: 0.6; } 100% { opacity: 1; scale: 1; } }
+@keyframes sweep-total-in { 0% { opacity: 0; translate: 0 14px; } 100% { opacity: 1; translate: 0 0; } }
+@media (min-width: 901px) and (min-height: 700px) {
+  #sweep { view-timeline: --sweep-t1 block; view-timeline-inset: 0; --sweep-a: calc(100vh - 96px + var(--sweep-pad)); --sweep-l: 110vh; }
+  #sweep::after { content: ""; display: block; height: 110vh; }
+  #sweep .sweep__stage { position: sticky; top: 96px; }
+}
+@media not ((min-width: 901px) and (min-height: 700px)) {
+  #sweep { --sweep-a: 28vh; --sweep-l: calc(100% - 68vh); }
+  #sweep .sweep__list { view-timeline: --sweep-t1 block; view-timeline-inset: 0; }
+}
+}
+}
+}

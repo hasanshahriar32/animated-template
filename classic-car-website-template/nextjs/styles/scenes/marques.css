@@ -1,0 +1,23 @@
+/* scene:marques: from the HTML version's <style data-8b-part="scene:marques"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@property --marques-x { syntax: '<number>'; inherits: false; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.scenes {
+#marques .mq__rows { view-timeline: --marques-rows block; }
+#marques .mq__row { --marques-len: calc(1 + (var(--n) - 1) * .08); }
+@keyframes marques-x { from { --marques-x: 1; } to { --marques-x: 0; } }
+#marques .mq__names {
+  animation-name: marques-x, motion-ink;
+  animation-timing-function: cubic-bezier(.3333, 1, .6667, 1), linear;
+  animation-fill-mode: both;
+  animation-timeline: --marques-rows;
+  animation-range:
+    cover calc(4vh + (100% - 66vh) * var(--i) * .08 / var(--marques-len)) cover calc(4vh + (100% - 66vh) * (var(--i) * .08 + 1) / var(--marques-len)),
+    cover calc(4vh + (100% - 66vh) * (var(--i) * .08 + .35) / var(--marques-len)) cover calc(4vh + (100% - 66vh) * (var(--i) * .08 + .9) / var(--marques-len));
+  translate: calc(var(--mq-shift, 0) * 1vw * var(--marques-x)) 0;
+}
+@media (max-width: 820px) { #marques .mq__names { translate: calc(var(--mq-shift, 0) * .5vw * var(--marques-x)) 0; } }
+}
+}
+}

@@ -1,0 +1,18 @@
+/* scene:faq: from the HTML version's <style data-8b-part="scene:faq"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@property --faq-near { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --faq-on { syntax: '<number>'; inherits: true; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.scenes {
+@keyframes faq-near { 0% { --faq-near: 0; animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); } 50% { --faq-near: 1; animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0.3333); } 100% { --faq-near: 0; } }
+@keyframes faq-on { 0%, 100% { --faq-on: 1; } }
+#faq .fq-list { view-timeline: --faq-list block; }
+#faq .fq-item { timeline-scope: --faq-q; animation-name: faq-near, faq-on; animation-timeline: --faq-q, --faq-list; animation-range: cover calc(50% - 30vh) cover calc(50% + 30vh), cover 15vh cover calc(100% - 15vh); animation-timing-function: linear; animation-fill-mode: both, none; opacity: calc(1 - var(--faq-on) * 0.7 * (1 - var(--faq-near))); }
+#faq .fq-item > summary { view-timeline: --faq-q block; }
+#faq .fq-item .fq-rule { transform: scaleY(calc(var(--faq-on) * max(0, (var(--faq-near) - 0.55) / 0.45))); }
+#faq .fq-item:focus-within { opacity: 1; }
+#faq .fq-item:focus-within .fq-rule { transform: scaleY(var(--faq-on)); }
+}
+}
+}

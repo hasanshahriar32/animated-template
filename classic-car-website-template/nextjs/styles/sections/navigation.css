@@ -1,0 +1,29 @@
+/* section:navigation: from the HTML version's <style data-8b-part="section:navigation"> block */
+@layer template.sections {
+#navigation { position: fixed; inset: 0 0 auto; z-index: 50; display: flex; align-items: center; gap: 32px; padding: 14px var(--space-1); color: var(--color-2); transition: transform .5s cubic-bezier(.2,.7,.2,1), background-color .3s; }
+:root #navigation:where(#navigation:has(> .navigation-mark-1):has(> .navigation-mark-1.is-in)) { background-color: var(--color-1); }
+:root #navigation:where(#navigation[data-8b-hidden]):not(:focus-within):not(:where(:root:has(#site-menu:popover-open) #navigation)) { transform: translateY(-101%); }
+#navigation .nav__logo { font-family: var(--font-1); font-size: 26px; font-weight: 400; line-height: 1; letter-spacing: .01em; text-transform: uppercase; font-stretch: 56%; font-variation-settings: "opsz" 144; text-decoration: none; padding: 6px 0; }
+#navigation .nav__links { flex: 1; display: flex; justify-content: space-between; align-items: center; padding-left: 8vw; }
+#navigation .nav__link { padding: 8px 0; }
+#navigation .nav__menu { display: none; margin-left: auto; }
+@media (max-width: 820px) {
+  #navigation .nav__menu { display: inline-flex; }
+  #navigation .nav__links { display: none; }
+  :root #navigation:where(:root:has(#site-menu:popover-open) #navigation) { background-color: var(--color-2); color: var(--color-1); }
+  :root #navigation:where(:root:has(#site-menu:popover-open) #navigation) .nav__links { position: fixed; inset: 68px 0 0; display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 6px; padding: 24px var(--space-1) 40px; background-color: var(--color-2); overflow-y: auto; }
+  :root #navigation:where(:root:has(#site-menu:popover-open) #navigation) .nav__link { font-family: var(--font-1); font-size: 44px; font-weight: 300; line-height: 1.05; letter-spacing: 0; text-transform: uppercase; font-stretch: 56%; font-variation-settings: "opsz" 144; background-image: none; }
+}
+}
+@layer template.sections {
+@media (max-width: 820px) { #navigation #site-menu[popover]:not(:popover-open) { display: none; } }
+}
+@layer template.base { #navigation :where(#site-menu[popover]) { position: static; inset: auto; margin: 0; border: 0; padding: 0; width: auto; height: auto; max-width: none; max-height: none; overflow: visible; color: inherit; background-color: transparent; } }
+@layer template.base { @media (min-width: 821px) { #navigation :where(#site-menu[popover]) { display: flex; } } }
+@layer template.sections {
+/* the toggle reads Close while the menu is open (the original swapped its text to data-close); the label's own text stays its accessible name */
+@media (max-width: 820px) {
+  :root #navigation:where(:root:has(#site-menu:popover-open) #navigation) .nav__menu-label { font-size: 0; }
+  :root #navigation:where(:root:has(#site-menu:popover-open) #navigation) .nav__menu-label::after { content: attr(data-close) / ""; font-size: 12px; }
+}
+}

@@ -1,0 +1,24 @@
+/* scene:board: from the HTML version's <style data-8b-part="scene:board"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@property --board-p { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --board-on { syntax: '<number>'; inherits: true; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.scenes {
+#board .b-track { view-timeline: --board-track block; view-timeline-inset: 0; }
+#board .b-wrap { timeline-scope: --board-track; animation-name: board-p; animation-timeline: --board-track; animation-range: cover 45vh cover calc(100% - 55vh); animation-timing-function: linear; animation-fill-mode: both;
+  --b-y: calc(var(--b-track-y) + var(--board-p) * var(--b-track-h));
+  --b-ly: calc(var(--b-y) - var(--b-wrap-y));
+  --b-lx: calc(sin(var(--board-p) * 1080deg) * 28px);
+  --b-ls: clamp(0.3, min(var(--board-p), 1 - var(--board-p)) / 0.06, 1);
+  --b-reach: calc(var(--b-lh) * var(--b-ls) * 0.4); }
+#board .b-lens { display: block; }
+#board .b-name { --b-ry: calc(var(--b-name-y) - var(--b-wrap-y)); -webkit-text-fill-color: transparent;
+  background: var(--b-shape) calc(var(--b-lx) + var(--b-lw) * (1 - var(--b-ls)) / 2) calc(var(--b-ly) - var(--b-ry, 0px) - var(--b-lh) * var(--b-ls) / 2) / calc(var(--b-lw) * var(--b-ls)) calc(var(--b-lh) * var(--b-ls)) no-repeat, linear-gradient(var(--color-4), var(--color-4));
+  -webkit-background-clip: text; background-clip: text; }
+#board .b-row { --board-on: calc(clamp(0, (var(--b-row-y) + var(--b-row-h) - var(--b-y) + var(--b-reach)) / 1px, 1) * clamp(0, (var(--b-y) + var(--b-reach) - var(--b-row-y)) / 1px, 1)); }
+#board .b-row > .b-no, #board .b-row > .b-what { color: color-mix(in srgb, var(--color-2) calc(var(--board-on) * 100%), var(--color-5)); }
+@keyframes board-p { 0% { --board-p: 0; } 100% { --board-p: 1; } }
+}
+}
+}

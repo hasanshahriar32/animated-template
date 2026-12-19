@@ -1,0 +1,43 @@
+/* scene:opening: from the HTML version's <style data-8b-part="scene:opening"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@property --opening-fold { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.sections {
+    #opening .opening__head { animation: opening-rise .9s cubic-bezier(.2,.7,.2,1) backwards; }
+    #opening .opening__where, #opening .opening__intro { animation: opening-rise .8s cubic-bezier(.2,.7,.2,1) .08s backwards; }
+    #opening .opening__photo { animation: opening-lift 1s cubic-bezier(.2,.7,.2,1) backwards; }
+    #opening .opening__frame img { animation: opening-drift 6s ease-in-out infinite alternate; }
+}
+@layer template.scenes {
+  #opening { view-timeline: --opening-t block; view-timeline-inset: 0; }
+  #opening .opening__second { height: 170vh; }
+  #opening .opening__stage { height: 100vh; }
+  #opening .opening__stage, #opening .opening__grid, #opening .opening__frame, #opening .opening__piece { animation-timeline: --opening-t; animation-fill-mode: both; animation-timing-function: linear; }
+  #opening .opening__stage { transform-origin: 50% 0%; animation-name: opening-stage; animation-range: contain 0% contain 58.8235%; }
+  #opening .opening__grid { transform-origin: 50% 100%; animation-name: opening-sheet; animation-range: contain 0% contain 52.9412%; }
+  #opening .opening__frame { transform-origin: 100% 50%; animation-name: opening-frame; animation-range: contain 0% contain 24.7059%; }
+  #opening .opening__piece {
+    --opening-odd: mod(var(--i), 2);
+    --opening-edge: calc(var(--i) + var(--opening-odd));
+    animation-name: opening-fold; animation-range: contain 58.8235% contain 100%;
+    animation-timing-function: linear(0, 0.0019 3.1%, 0.0077 6.2%, 0.0173 9.3%, 0.0313 12.5%, 0.0487 15.6%, 0.0699 18.7%, 0.095 21.8%, 0.125 25%, 0.1602 28.3%, 0.201 31.7%, 0.2464 35.1%, 0.2964 38.5%, 0.3478 41.7%, 0.4032 44.9%, 0.4551 47.7%, 0.5713 53.7%, 0.6163 56.2%, 0.6589 58.7%, 0.7066 61.7%, 0.7508 64.7%, 0.7913 67.7%, 0.8295 70.8%, 0.8689 74.4%, 0.9041 78.1%, 0.933 81.7%, 0.9574 85.4%, 0.9758 89%, 0.9893 92.7%, 0.9973 96.3%, 1);
+    transform-origin: calc(100% * var(--opening-odd)) 50%;
+    translate: calc(round(100%, 1px) * (1 - cos(var(--opening-fold))) * (var(--n) - var(--opening-edge))) 0;
+    rotate: y calc(var(--opening-fold) * (1 - 2 * var(--opening-odd)));
+  }
+  #opening .opening__shade { opacity: calc(sin(var(--opening-fold)) * (.16 + .44 * var(--opening-odd))); }
+  @media (max-width: 767.98px) {
+    #opening .opening__piece {
+      transform-origin: 50% calc(100% * var(--opening-odd));
+      translate: 0 calc(-1 * var(--opening-edge) * (round(100%, 1px) + var(--opening-gap, 8px)) * (1 - cos(var(--opening-fold))));
+      rotate: x calc(var(--opening-fold) * (2 * var(--opening-odd) - 1));
+    }
+  }
+  @keyframes opening-stage { 0% { rotate: x -80deg; } 100% { rotate: x 0deg; } }
+  @keyframes opening-sheet { 0% { rotate: x 0deg; } 100% { rotate: x 22deg; } }
+  @keyframes opening-frame { 0% { rotate: y 0deg; } 100% { rotate: y -74deg; } }
+  @keyframes opening-fold { 0% { --opening-fold: 80deg; } 100% { --opening-fold: 0deg; } }
+}
+}
+}

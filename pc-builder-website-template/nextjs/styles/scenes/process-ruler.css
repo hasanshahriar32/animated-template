@@ -1,0 +1,45 @@
+/* scene:process-ruler: from the HTML version's <style data-8b-part="scene:process-ruler"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.sections {
+  :root #process .pr-track { height: 420svh; margin-top: clamp(30px, 4vw, 60px); }
+  :root #process .pr-stage { position: sticky; top: 0; height: 100svh; overflow: clip; }
+  :root #process .pr-steps { position: absolute; inset: 0 0 150px; margin: 0; display: block; }
+  :root #process .pr-step { position: absolute; inset: 0; grid-template-columns: 1fr; grid-template-areas: "num" "title" "photo" "copy"; justify-items: center; align-content: center; text-align: center; gap: 16px; border: 0; padding: 70px var(--space-2) 0; }
+  :root #process .pr-title { overflow: clip; padding-bottom: .06em; font-size: clamp(54px, 10.5vw, 168px); }
+  :root #process .pr-title span { display: block; }
+  :root #process .pr-photo { width: min(400px, 74vw); aspect-ratio: 16 / 10; }
+  :root #process .pr-ruler { display: block; position: absolute; left: 0; right: 0; bottom: 34px; height: 104px; }
+}
+@layer template.scenes {
+#process .m-head { --tick: 1; }
+html { --ease-power2-in: linear(0, 0, 0.0001, 0.0004, 0.001, 0.0019, 0.0034, 0.0054, 0.008, 0.0114, 0.0156, 0.0208, 0.027, 0.0343, 0.0429, 0.0527, 0.064, 0.0768, 0.0911, 0.1072, 0.125, 0.1447, 0.1664, 0.1901, 0.216, 0.2441, 0.2746, 0.3075, 0.343, 0.3811, 0.4219, 0.4655, 0.512, 0.5615, 0.6141, 0.6699, 0.729, 0.7914, 0.8574, 0.9269, 1); }
+#process .pr-track { view-timeline: --process-t1 block; view-timeline-inset: 0; }
+#process .pr-ticks { animation-timeline: --process-t1; animation-range: cover 100vh cover calc(100% - 100vh); animation-timing-function: linear; animation-fill-mode: both; transform: none; }
+#process .pr-steps > li > .pr-title > span { animation-name: process-h3-pr-title-span-translate-2; animation-timeline: --process-t1; animation-range: cover calc(-12.5% + 25% * var(--i) + 125vh - 50vh * var(--i)) cover calc(12.5% + 25% * var(--i) + 75vh - 50vh * var(--i)); animation-timing-function: linear; animation-fill-mode: both; transform: none; }
+#process .pr-steps > li:first-of-type > .pr-title > span { animation-name: process-h3-pr-title-span-translate; animation-range: cover calc(7.5% + 85vh) cover calc(12.5% + 75vh); animation-timing-function: var(--ease-power2-in); }
+#process .pr-steps > li:last-of-type > .pr-title > span { animation-name: process-h3-pr-title-span-translate-5; animation-range: cover calc(87.5% - 75vh) cover calc(94.5% - 89vh); animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); }
+#process .pr-steps > li { animation-name: process-li-pr-step-opacity-2, process-li-pr-step-visibility-2; animation-timeline: --process-t1; animation-range: cover calc(-12.5% + 25% * var(--i) + 125vh - 50vh * var(--i)) cover calc(12.5% + 25% * var(--i) + 75vh - 50vh * var(--i)); animation-timing-function: linear; animation-fill-mode: both; }
+#process .pr-steps > li:first-of-type { animation-name: process-li-pr-step-opacity, process-li-pr-step-visibility; animation-range: cover calc(8.5% + 83vh) cover calc(12.5% + 75vh); }
+#process .pr-steps > li:last-of-type { animation-name: process-li-pr-step-opacity-5, process-li-pr-step-visibility-5; animation-range: cover calc(87.5% - 75vh) cover calc(91.5% - 83vh); }
+@keyframes process-div-pr-ticks-translate-d { 0% { translate: 0px 0px; } 100% { translate: -55.758% 0px; } }
+@keyframes process-div-pr-ticks-translate-m { 0% { translate: 0px 0px; } 100% { translate: -62.222% 0px; } }
+@keyframes process-h3-pr-title-span-translate { 0% { translate: 0px 0px; } 99.998% { translate: 0px -104.843%; } 100% { translate: 0px -105%; } }
+@keyframes process-li-pr-step-opacity { 0% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes process-li-pr-step-visibility { 0% { visibility: visible; } 99.998% { visibility: visible; } 100% { visibility: hidden; } }
+@keyframes process-li-pr-step-opacity-2 { 0% { opacity: 0; } 16% { opacity: 1; } 84% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes process-li-pr-step-visibility-2 { 0% { visibility: hidden; } 0.002% { visibility: visible; } 16% { visibility: visible; } 84% { visibility: visible; } 99.998% { visibility: visible; } 100% { visibility: hidden; } }
+@keyframes process-h3-pr-title-span-translate-2 { 0% { translate: 0px 105%; } 0.002% { translate: 0px 104.888%; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); } 28% { translate: 0px 0px; } 80% { translate: 0px 0px; animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0); } 99.998% { translate: 0px -104.843%; } 100% { translate: 0px -105%; } }
+@keyframes process-li-pr-step-opacity-5 { 0% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes process-li-pr-step-visibility-5 { 0% { visibility: hidden; } 0.002% { visibility: visible; } 100% { visibility: visible; } }
+@keyframes process-h3-pr-title-span-translate-5 { 0% { translate: 0px 105%; } 0.002% { translate: 0px 104.888%; } 100% { translate: 0px 0px; } }
+@media (min-width: 761px) {
+  #process .pr-ticks { animation-name: process-div-pr-ticks-translate-d; }
+}
+@media (max-width: 760px) {
+  #process .pr-ticks { animation-name: process-div-pr-ticks-translate-m; }
+}
+}
+}
+}

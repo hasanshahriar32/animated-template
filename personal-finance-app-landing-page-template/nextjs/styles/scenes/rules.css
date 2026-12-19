@@ -1,0 +1,22 @@
+/* scene:rules: from the HTML version's <style data-8b-part="scene:rules"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@property --rules-ink { syntax: '<number>'; inherits: true; initial-value: 1; }
+@property --rules-step { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --rules-t { syntax: '<number>'; inherits: true; initial-value: 1; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.scenes {
+html { --ease-power3-out: linear(0, 0.0776 2%, 0.1542 4.1%, 0.2259 6.2%, 0.2929 8.3%, 0.3555 10.4%, 0.4165 12.6%, 0.4731 14.8%, 0.5277 17.1%, 0.578 19.4%, 0.626 21.8%, 0.6699 24.2%, 0.7097 26.6%, 0.7473 29.1%, 0.7824 31.7%, 0.8137 34.3%, 0.8425 37%, 0.8669 39.6%, 0.8884 42.2%, 0.9085 45%, 0.9258 47.8%, 0.9409 50.7%, 0.9544 53.8%, 0.9658 57%, 0.9752 60.3%, 0.9883 67.1%, 0.9961 75%, 0.9994 84.3%, 1); }
+#rules .rules__list > li { view-timeline: --rules-item block; view-timeline-inset: 0; }
+#rules .rule__text { --rules-t: 1; --ink: var(--rules-ink); animation-name: rules-ink; animation-timeline: --rules-item; animation-range: cover 12vh cover calc(12vh + 42vh / var(--rules-t)); animation-timing-function: linear; animation-fill-mode: both; }
+#rules .rule__text:has(> .rule__slot:nth-of-type(3)) { --rules-t: 1.03; }
+#rules .rule__text:has(> .rule__slot:nth-of-type(4)) { --rules-t: 1.15; }
+#rules .rule__text:has(> .rule__slot:nth-of-type(5)) { --rules-t: 1.27; }
+#rules .rule__text:has(> .rule__slot:nth-of-type(6)) { --rules-t: 1.39; }
+#rules .rule__slot { --rules-step: calc(sibling-index() - 1); --rules-t: max(1, 0.79 + (sibling-count() - 1) * 0.12); }
+#rules .rule__slot > * { translate: var(--8b-keep, calc(100vw + 24px) 0); rotate: var(--8b-keep, calc((mod(var(--rules-step), 2) * 9 - 4) * 1deg)); transform: none; animation-name: rules-chip-in; animation-timeline: --rules-item; animation-range: cover calc(12vh + 42vh * (0.04 + 0.12 * var(--rules-step)) / var(--rules-t)) cover calc(12vh + 42vh * (0.79 + 0.12 * var(--rules-step)) / var(--rules-t)); animation-timing-function: var(--ease-power3-out); animation-fill-mode: both; }
+@keyframes rules-ink { 0% { --rules-ink: 0.22; } 100% { --rules-ink: 1; } }
+@keyframes rules-chip-in { 100% { translate: 0 0; rotate: 0deg; } }
+}
+}
+}

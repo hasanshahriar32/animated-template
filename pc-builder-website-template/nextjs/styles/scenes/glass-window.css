@@ -1,0 +1,31 @@
+/* scene:glass-window: from the HTML version's <style data-8b-part="scene:glass-window"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@property --glass-o { syntax: '<number>'; inherits: true; initial-value: 1; }
+@property --glass-w { syntax: '<number>'; inherits: false; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.sections {
+  :root #glass .gl-track { height: 250svh; }
+  :root #glass .gl-stage { position: sticky; top: 0; height: 100svh; }
+}
+@layer template.scenes {
+#glass .m-head { --tick: 1; }
+html { --ease-power2-inout: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); }
+#glass .gl-track { view-timeline: --glass-t1 block; view-timeline-inset: 0; }
+#glass .gl-title > .gl-word { animation-name: glass-span-gl-word-w; animation-timeline: --glass-t1; animation-range: cover calc(12% + 76vh) cover calc(82% - 64vh); animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0); animation-fill-mode: both; transform: none; }
+#glass .gl-window { animation-name: glass-figure-gl-window---o; animation-timeline: --glass-t1; animation-range: cover calc(12% + 76vh) cover calc(84% - 68vh); animation-timing-function: var(--ease-power2-inout); animation-fill-mode: both; --o: var(--glass-o); }
+#glass .gl-window > img { animation-name: glass-figure-gl-window-img-scale; animation-timeline: --glass-t1; animation-range: cover calc(12% + 76vh) cover calc(84% - 68vh); animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); animation-fill-mode: both; transform: none; }
+@keyframes glass-span-gl-word-w { 0% { --glass-w: 0; } 100% { --glass-w: 1; } }
+@keyframes glass-figure-gl-window---o { 0% { --glass-o: 0; } 100% { --glass-o: 1; } }
+@keyframes glass-figure-gl-window-img-scale { 0% { scale: 1.22; } 100% { scale: 1; } }
+#glass .gl-title > .gl-word:first-of-type { translate: calc(var(--glass-dx1) * var(--glass-w)) calc(var(--glass-dy1) * var(--glass-w)); }
+#glass .gl-title > .gl-word:last-of-type { translate: calc(var(--glass-dx2) * var(--glass-w)) calc(var(--glass-dy2) * var(--glass-w)); }
+@media (min-width: 761px) {
+  #glass { --glass-dx1: calc(var(--glass-stage-x, 0px) - var(--glass-w1-x, 0px) - var(--glass-w1-w, 0px) - 20px); --glass-dx2: calc(var(--glass-stage-x, 0px) + var(--glass-stage-w, 0px) - var(--glass-w2-x, 0px) + 20px); --glass-dy1: 0px; --glass-dy2: 0px; }
+}
+@media (max-width: 760px) {
+  #glass { --glass-dy1: calc(var(--glass-stage-y, 0px) - var(--glass-w1-y, 0px) - var(--glass-w1-h, 0px) - 20px); --glass-dy2: calc(var(--glass-stage-y, 0px) + var(--glass-stage-h, 0px) - var(--glass-w2-y, 0px) + 20px); --glass-dx1: 0px; --glass-dx2: 0px; }
+}
+}
+}
+}

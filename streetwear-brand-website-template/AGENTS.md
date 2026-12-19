@@ -21,7 +21,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews
 - Stickers, tape, the marker underlines, the hoodie rings and the highlighter are CSS and SVG, not images: recolour them through the colour variables in :root.
 - Colours and fonts are variables in `:root` (`data-8b-part="tokens"`): `--color-1` #e6e6e2 (paper page ground and the translucent nav bar once scrolled), `--color-2` #121212 (text, buttons, outlines, rules and the grid lines), `--color-3` #2b48e0 (cobalt: phone menu sheet, the questions splash, step four number, focus outlines), `--color-4` #f8cc2e (yellow: button hover fill, the next drop row and its highlighter, the active hoodie item, step two number, hover blob behind nav icons), `--color-5` #f25c1f (orange: marker underlines, hoodie pins and rings, fund splash, step three number), `--color-6` #ffffff (taped strips, text on near-black buttons and on cobalt, the question cards), `--color-7` #d2d2cc (hoodie photo frame ground and the paper note in the fund section), `--color-8` #4a4a46 (secondary text: drop details, answers, contact labels, copyright line); body text needs 4.5:1 contrast.
 - With reduced motion the page must read in full.
-- Keep the header comment and `<meta name="generator">`. Keep the "Design: 8B" footer link unless the site owner asks to remove it.
+- Keep the header comment (its copyright notice is the one condition of the MIT license) and `<meta name="generator">`. Keep the "Design: 8B" footer link unless the site owner asks to remove it.
 
 ## Replace
 - `data-8b-placeholder` (og-image, favicon, email, phone, social): real value in, attribute out; no value, remove the row (no image: drop `og:image`, set `twitter:card` to `summary`).

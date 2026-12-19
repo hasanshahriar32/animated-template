@@ -23,7 +23,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews
 - The asterisk, the dot grids and the star on buttons are inline SVG and CSS, not images: recolour them through the colour variables in :root (lime is --color-1, near-black --color-2).
 - Colours and fonts are variables in `:root` (`data-8b-part="tokens"`): `--color-1` #c9e36b (nav bar and menu overlay, growers and promises grounds, the lime cards (opening, box builder, contact), the footer button and wordmark, the star on near-black buttons), `--color-2` #131512 (text, rules, the near-black buttons, grower and returns panels, recipes and footer grounds, selected choices, the last colour of the day section), `--color-3` #ffffff (box, boxes and questions grounds, the day and recipe cards, the promises asterisk, text on near-black), `--color-4` #c4c7be (secondary text and rules on dark grounds, footer headings and small print, the returns and footer dot grids), `--color-5` #5c6257 (secondary text on white: leads, farm lines in the box rows, notes, times, recipe meta, answers, the field placeholder); body text needs 4.5:1 contrast.
 - With reduced motion the page must read in full.
-- Keep the header comment and `<meta name="generator">`. Keep the "Design: 8B" footer link unless the site owner asks to remove it.
+- Keep the header comment (its copyright notice is the one condition of the MIT license) and `<meta name="generator">`. Keep the "Design: 8B" footer link unless the site owner asks to remove it.
 
 ## Replace
 - `data-8b-placeholder` (og-image, favicon, form, email, phone): real value in, attribute out; no value, remove the row (no image: drop `og:image`, set `twitter:card` to `summary`).

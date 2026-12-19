@@ -1,0 +1,19 @@
+/* motion: from the HTML version's <style data-8b-part="motion"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@property --motion-ink { syntax: '<number>'; inherits: true; initial-value: 100; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.scenes {
+html { --ease-power3-out: linear(0, 0.0776 2%, 0.1542 4.1%, 0.2259 6.2%, 0.2929 8.3%, 0.3555 10.4%, 0.4165 12.6%, 0.4731 14.8%, 0.5277 17.1%, 0.578 19.4%, 0.626 21.8%, 0.6699 24.2%, 0.7097 26.6%, 0.7473 29.1%, 0.7824 31.7%, 0.8137 34.3%, 0.8425 37%, 0.8669 39.6%, 0.8884 42.2%, 0.9085 45%, 0.9258 47.8%, 0.9409 50.7%, 0.9544 53.8%, 0.9658 57%, 0.9752 60.3%, 0.9883 67.1%, 0.9961 75%, 0.9994 84.3%, 1); }
+[data-8b-motion~="drip"] { view-timeline: --motion-drip block; view-timeline-inset: 0; animation-name: motion-drip-translate; animation-timeline: --motion-drip; animation-range: cover 0% cover 38vh; animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0); animation-fill-mode: both; transform: none; }
+[data-8b-motion~="ink"] { animation-name: motion-ink---ink; --ink: var(--motion-ink); animation-duration: 1s; animation-delay: 0s; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; animation-play-state: paused; }
+[data-8b-motion~="ink"].is-in { animation-play-state: running; }
+[data-8b-motion~="rule"] { animation-name: motion-rule-scale; animation-duration: 0.9s; animation-delay: 0s; animation-timing-function: var(--ease-power3-out); animation-fill-mode: both; animation-play-state: paused; transform: none; }
+[data-8b-motion~="rule"].is-in { animation-play-state: running; }
+@keyframes motion-drip-translate { 0% { translate: 0px -160px; } 100% { translate: 0px 0px; } }
+@keyframes motion-ink---ink { 0% { --motion-ink: 0; } 0.002% { --motion-ink: 0.029997; } 100% { --motion-ink: 100; } }
+@keyframes motion-rule-scale { 0% { scale: 0 1; } 100% { scale: 1; } }
+[data-8b-motion~="mark"] { display: block; position: absolute; inset-inline-start: 0; width: 0; height: 0; pointer-events: none; }
+}
+}
+}

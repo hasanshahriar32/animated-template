@@ -1,0 +1,53 @@
+/* scene:opening: from the HTML version's <style data-8b-part="scene:opening"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@property --opening-p { syntax: '<number>'; inherits: false; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.scenes {
+#opening { view-timeline: --opening-scroll block; }
+/* the intro on load and the hero loops */
+#opening .op__frame { animation: op-open 1.05s cubic-bezier(.6,0,.15,1) backwards; }
+#opening .op__lede { animation: op-lift .9s .15s cubic-bezier(.2,.7,.1,1) backwards; }
+#opening .op__paint img { animation: op-drift 6.5s ease-in-out infinite alternate; }
+#opening .op__paint::after { animation: op-glint 5.2s 1.4s cubic-bezier(.5,0,.3,1) infinite; }
+/* the wordmark rises on load, then drains to outline over the first half of the scroll, the second line 0.35 behind */
+#opening .op__title-line {
+  animation: op-rise .95s cubic-bezier(.2,.7,.1,1) backwards, motion-ink linear reverse both; animation-duration: .95s, auto;
+  animation-timeline: auto, --opening-scroll;
+  animation-range: normal, contain 1px contain 32.5%;
+}
+#opening .op__name { animation-range: normal, contain 17.5% contain 50%; }
+/* the statement fills over the last 42% */
+#opening .op__ink { animation: motion-ink linear both; animation-timeline: --opening-scroll; animation-range: contain 58% contain calc(100% - 1px); }
+/* the rust settles from 1.16 over 90% */
+@keyframes opening-rust { from { scale: 1.16; } to { scale: 1; } }
+#opening .op__rust { animation: opening-rust linear both; animation-timeline: --opening-scroll; animation-range: contain 0% contain 90%; }
+/* the paint strip: one progress from 8% to 86%; band k of seven starts k/12 later and runs half of it, power2.inOut;
+   each band's right edge is 100% · (1 − ease), the primer's 7% later and 4% wider */
+@keyframes opening-p { from { --opening-p: 0; } to { --opening-p: 1; } }
+@keyframes opening-whole { from, to { clip-path: none; } }
+#opening .op__paint, #opening .op__primer {
+  animation: opening-p linear both, opening-whole linear backwards; animation-duration: auto, auto;
+  animation-timeline: --opening-scroll, --opening-scroll;
+  animation-range: contain 8% contain 86%, contain 0% contain 8%;
+  --opening-lag: 0; --opening-pad: 0%;
+  --opening-l0: clamp(0, (var(--opening-p) - var(--opening-lag)) * 2, 1);
+  --opening-l1: clamp(0, (var(--opening-p) - var(--opening-lag) - 1 / 12) * 2, 1);
+  --opening-l2: clamp(0, (var(--opening-p) - var(--opening-lag) - 2 / 12) * 2, 1);
+  --opening-l3: clamp(0, (var(--opening-p) - var(--opening-lag) - 3 / 12) * 2, 1);
+  --opening-l4: clamp(0, (var(--opening-p) - var(--opening-lag) - 4 / 12) * 2, 1);
+  --opening-l5: clamp(0, (var(--opening-p) - var(--opening-lag) - 5 / 12) * 2, 1);
+  --opening-l6: clamp(0, (var(--opening-p) - var(--opening-lag) - 6 / 12) * 2, 1);
+  --opening-e0: min(100%, (1 - (4 * pow(min(var(--opening-l0), .5), 3) - 4 * pow(1 - max(var(--opening-l0), .5), 3) + .5)) * 100% + var(--opening-pad));
+  --opening-e1: min(100%, (1 - (4 * pow(min(var(--opening-l1), .5), 3) - 4 * pow(1 - max(var(--opening-l1), .5), 3) + .5)) * 100% + var(--opening-pad));
+  --opening-e2: min(100%, (1 - (4 * pow(min(var(--opening-l2), .5), 3) - 4 * pow(1 - max(var(--opening-l2), .5), 3) + .5)) * 100% + var(--opening-pad));
+  --opening-e3: min(100%, (1 - (4 * pow(min(var(--opening-l3), .5), 3) - 4 * pow(1 - max(var(--opening-l3), .5), 3) + .5)) * 100% + var(--opening-pad));
+  --opening-e4: min(100%, (1 - (4 * pow(min(var(--opening-l4), .5), 3) - 4 * pow(1 - max(var(--opening-l4), .5), 3) + .5)) * 100% + var(--opening-pad));
+  --opening-e5: min(100%, (1 - (4 * pow(min(var(--opening-l5), .5), 3) - 4 * pow(1 - max(var(--opening-l5), .5), 3) + .5)) * 100% + var(--opening-pad));
+  --opening-e6: min(100%, (1 - (4 * pow(min(var(--opening-l6), .5), 3) - 4 * pow(1 - max(var(--opening-l6), .5), 3) + .5)) * 100% + var(--opening-pad));
+  clip-path: polygon(0% 0%, var(--opening-e0) 0%, var(--opening-e0) 14.2857%, var(--opening-e1) 14.2857%, var(--opening-e1) 28.5714%, var(--opening-e2) 28.5714%, var(--opening-e2) 42.8571%, var(--opening-e3) 42.8571%, var(--opening-e3) 57.1429%, var(--opening-e4) 57.1429%, var(--opening-e4) 71.4286%, var(--opening-e5) 71.4286%, var(--opening-e5) 85.7143%, var(--opening-e6) 85.7143%, var(--opening-e6) 100%, 0% 100%);
+}
+#opening .op__primer { --opening-lag: .07; --opening-pad: 4%; }
+}
+}
+}

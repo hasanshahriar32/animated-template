@@ -1,0 +1,17 @@
+/* scene:rules: from the HTML version's <style data-8b-part="scene:rules"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@property --rules-q { syntax: '<number>'; inherits: false; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.scenes {
+#rules { view-timeline: --rules-view block; padding-top: 0; --rules-travel: max(0px, var(--rules-track-w, 0px) - var(--rules-pin-cw, 0px)); }
+#rules .rl-pin { position: sticky; top: 0; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; height: 100svh; padding-top: 72px; }
+#rules .rl-track { width: max-content; overflow: visible; padding-bottom: 0; }
+#rules::after { content: ""; display: block; height: var(--rules-travel); }
+#rules .rl-track, #rules .rl-track > .rl-plate { animation-name: rules-q; animation-duration: auto; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --rules-view; animation-range: cover 0% cover 100%; --rules-x: clamp(0px, var(--rules-q) * (100svh + var(--rules-travel) + 100vh) - 100vh, var(--rules-travel)); }
+#rules .rl-track { translate: calc(-1 * var(--rules-x)) 0px; }
+#rules .rl-track > .rl-plate { --rules-t: clamp(0, (var(--rules-x) - var(--rules-plate-x, 0px) + 100vw) / 28vw, 1); translate: 0px calc(var(--rules-depth) * (1 - var(--rules-t)) * (1 - var(--rules-t)) * (1 - var(--rules-t))); }
+@keyframes rules-q { 0% { --rules-q: 0; } 100% { --rules-q: 1; } }
+}
+}
+}

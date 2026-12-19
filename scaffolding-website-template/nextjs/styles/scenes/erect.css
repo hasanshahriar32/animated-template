@@ -1,0 +1,33 @@
+/* scene:erect: from the HTML version's <style data-8b-part="scene:erect"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@property --process-p { syntax: '<number>'; inherits: false; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.sections {
+  :root #process { min-height: 290vh; }
+  :root #process .pr-head,:root #process .pr-stage { position: sticky; top: calc(var(--space-1) + var(--space-2)); }
+  :root #process .pr-stage { height: calc(100svh - 2 * var(--space-1) - 2 * var(--space-2)); }
+@media (max-width: 900px) and (prefers-reduced-motion: no-preference) {
+  :root #process { min-height: 250vh; }
+  :root #process .pr-head { position: static; }
+  :root #process .pr-stage { top: var(--space-1); height: calc(100svh - 2 * var(--space-1) - var(--space-2)); }
+}
+}
+@layer template.scenes {
+html { --ease-power3-out: linear(0, 0.0776 2%, 0.1542 4.1%, 0.2259 6.2%, 0.2929 8.3%, 0.3555 10.4%, 0.4165 12.6%, 0.4731 14.8%, 0.5277 17.1%, 0.578 19.4%, 0.626 21.8%, 0.6699 24.2%, 0.7097 26.6%, 0.7473 29.1%, 0.7824 31.7%, 0.8137 34.3%, 0.8425 37%, 0.8669 39.6%, 0.8884 42.2%, 0.9085 45%, 0.9258 47.8%, 0.9409 50.7%, 0.9544 53.8%, 0.9658 57%, 0.9752 60.3%, 0.9883 67.1%, 0.9961 75%, 0.9994 84.3%, 1); }
+#process { view-timeline: --process-t1 block; view-timeline-inset: 0; }
+#process .pr-tower > li { animation-name: process-lift-p; animation-timeline: --process-t1; animation-timing-function: var(--ease-power3-out); animation-fill-mode: both; transform: none; translate: var(--8b-keep, 0px calc((max(var(--pr-stage-h, 0px) - var(--pr-lift-y, 0px) + var(--pr-stage-y, 0px), 0px) + 8vh) * (1 - var(--process-p)))); }
+#process .pr-tower > li > .pr-fill { animation-name: process-span-pr-fill-opacity; animation-timeline: --process-t1; animation-timing-function: linear; animation-fill-mode: both; }
+@keyframes process-lift-p { 0% { --process-p: 0; } 100% { --process-p: 1; } }
+@keyframes process-span-pr-fill-opacity { 0% { opacity: 0; } 18.5185% { opacity: 1; } 74.0741% { opacity: 1; } 100% { opacity: 0; } }
+@media (min-width: 901px) {
+  #process .pr-tower > li { animation-range: cover calc(100vh - 31.8841vh * var(--i) + 15.942% * var(--i)) cover calc(14.4928% + 15.942% * var(--i) + 71.0145vh - 31.8841vh * var(--i)); }
+  #process .pr-tower > li > .pr-fill { animation-range: cover calc(10.8696% + 15.942% * var(--i) + 78.2609vh - 31.8841vh * var(--i)) cover calc(30.4348% + 15.942% * var(--i) + 39.1304vh - 31.884vh * var(--i)); }
+}
+@media (max-width: 900px) {
+  #process .pr-tower > li { --process-lead: max(0px, var(--pr-head-y, 0px) + var(--pr-head-h, 0px) + 32px - var(--space-1)); animation-range: cover calc(100vh - 31.8841vh * var(--i) + var(--process-lead) * (1 - 0.15942 * var(--i)) + 15.942% * var(--i)) cover calc(14.4928% + 15.942% * var(--i) + 71.0145vh - 31.8841vh * var(--i) + var(--process-lead) * (0.855072 - 0.15942 * var(--i))); }
+  #process .pr-tower > li > .pr-fill { animation-range: cover calc(10.8696% + 15.942% * var(--i) + 78.2609vh - 31.8841vh * var(--i) + var(--process-lead) * (0.891304 - 0.15942 * var(--i))) cover calc(30.4348% + 15.942% * var(--i) + 39.1304vh - 31.884vh * var(--i) + var(--process-lead) * (0.695652 - 0.15942 * var(--i))); }
+}
+}
+}
+}

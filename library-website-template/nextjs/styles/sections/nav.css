@@ -1,0 +1,42 @@
+/* section:nav: from the HTML version's <style data-8b-part="section:nav"> block */
+@layer template.sections {
+#nav .nav__bar { position: fixed; z-index: 50; top: 0; left: 0; right: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 20px; align-items: center; padding: 20px var(--space-1) 0; pointer-events: none; transition: transform .55s cubic-bezier(.7, 0, .2, 1); }
+:root #nav .nav__bar:where(#nav .nav__bar[data-8b-hidden]) { transform: translateY(-130%); }
+#nav .nav__bar > * { pointer-events: auto; }
+#nav .nav__logo { grid-column: 1 / 4; justify-self: start; display: inline-flex; align-items: baseline; gap: 2px; padding: 8px 12px 8px 0; border-radius: var(--radius-1); font-size: 23px; font-weight: 500; letter-spacing: -0.04em; line-height: 1; text-decoration: none; transition: background-color .4s, padding .4s; }
+#nav .nav__dot { width: 7px; height: 7px; border-radius: 50%; background: var(--color-4); }
+#nav .nav__logo .nav__dot { width: 6px; height: 6px; }
+#nav .nav__status { grid-column: 4 / 8; display: flex; align-items: center; gap: 10px; font-size: 15px; }
+#nav .nav__links { grid-column: 8 / 11; display: flex; align-items: center; gap: 18px; font-size: 15px; }
+#nav .nav__links a + a::before { content: ""; display: inline-block; width: 4px; height: 4px; margin-right: 18px; border-radius: 50%; background: var(--color-4); vertical-align: middle; }
+#nav .nav__status, #nav .nav__links { transition: transform .5s cubic-bezier(.7, 0, .2, 1), opacity .35s; }
+:root #nav .nav__bar:where(#nav .nav__bar:has(> .nav-mark-1):has(> .nav-mark-1.is-in)) .nav__status,:root  #nav .nav__bar:where(#nav .nav__bar:has(> .nav-mark-1):has(> .nav-mark-1.is-in)) .nav__links { transform: translateY(-60px); opacity: 0; pointer-events: none; }
+:root #nav .nav__bar:where(#nav .nav__bar:has(> .nav-mark-1):has(> .nav-mark-1.is-in)) .nav__logo,:root  #nav .nav__bar:where(#nav .nav__bar:has(> .nav-mark-1):has(> .nav-mark-1.is-in)) .nav__toggle { background-color: var(--color-3); padding-inline: 12px; }
+#nav .nav__toggle { grid-column: 11 / 13; justify-self: end; padding: 8px 12px; border-radius: var(--radius-1); font-size: 15px; transition: background-color .4s, background-size .5s cubic-bezier(.7, 0, .2, 1); }
+#nav .nav__menu { position: fixed; z-index: 60; inset: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto 1fr auto; column-gap: 20px; padding: 20px var(--space-1) 28px; background: var(--color-2); color: var(--color-3); overflow-y: auto; }
+#nav .nav__menu[hidden] { display: none; }
+#nav .nav__menu-head { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; }
+#nav .nav__menu-head .nav__logo { padding-left: 0; }
+#nav .nav__close { padding: 8px 0; font-size: 15px; }
+#nav .nav__menu-list { grid-column: 5 / 13; align-self: center; display: grid; gap: 2px; padding-block: 40px; }
+#nav .nav__menu-list a { font-size: clamp(34px, 4.4vw, 60px); line-height: 1.08; letter-spacing: -0.035em; }
+#nav .nav__menu-note { grid-column: 1 / 5; align-self: end; color: var(--color-6); max-width: 30ch; }
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes nav-menu-in { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+}
+@media (max-width: 1100px) { #nav .nav__status { display: none; } #nav .nav__links { grid-column: 6 / 11; } }
+@media (max-width: 760px) {
+  #nav .nav__bar { grid-template-columns: 1fr auto; padding-top: 14px; }
+  #nav .nav__logo { grid-column: 1; font-size: 21px; }
+  #nav .nav__links { display: none; }
+  #nav .nav__toggle { grid-column: 2; }
+  #nav .nav__menu { grid-template-columns: 1fr; padding-top: 14px; }
+  #nav .nav__menu-list, #nav .nav__menu-note { grid-column: 1; }
+}
+}
+@layer template.sections {
+#nav:popover-open { position: absolute; inset: 0px 0 auto 0; }
+:root:not(:has(#nav:popover-open)) #nav #site-menu { display: none; }
+}
+@layer template.base { #nav:where([popover]) { position: static; inset: auto; margin: 0; border: 0; padding: 0; width: auto; height: auto; max-width: none; max-height: none; overflow: visible; color: inherit; background-color: transparent; } }
+@layer template.base { #nav:where([popover]) { display: block; } }

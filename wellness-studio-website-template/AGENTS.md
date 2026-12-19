@@ -22,7 +22,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews
 - The asterisk after a giant word points to a footnote line in the same section, and hovered links get a small asterisk. Keep the footnote text in step with the word.
 - Colours and fonts are variables in `:root` (`data-8b-part="tokens"`): `--color-1` #ece9e4 (page ground, nav bar, button and card fills, text on black columns), `--color-2` #1c1a18 (text, hairlines, borders, black numbered columns, filled buttons), `--color-3` #57534d (secondary text: captions, footnotes, labels, form labels, FAQ answers), `--color-4` #dcd8d1 (photo frame ground behind images and the hover fill of small boxed links); body text needs 4.5:1 contrast.
 - With reduced motion the page must read in full.
-- Keep the header comment and `<meta name="generator">`. Keep the "Design: 8B" footer link unless the site owner asks to remove it.
+- Keep the header comment (its copyright notice is the one condition of the MIT license) and `<meta name="generator">`. Keep the "Design: 8B" footer link unless the site owner asks to remove it.
 
 ## Replace
 - `data-8b-placeholder` (og-image, favicon, email, phone, social, form): real value in, attribute out; no value, remove the row (no image: drop `og:image`, set `twitter:card` to `summary`).

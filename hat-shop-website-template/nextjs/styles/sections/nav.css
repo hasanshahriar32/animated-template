@@ -1,0 +1,33 @@
+/* section:nav: from the HTML version's <style data-8b-part="section:nav"> block */
+@layer template.sections {
+  #nav { position: fixed; inset: 0 0 auto; z-index: 40; background: var(--color-1); transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+  :root #nav:where(#nav[data-8b-hidden]) { transform: translateY(-104%); }
+  #nav .nav__bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 20px; min-height: 76px; }
+  #nav .nav__links { display: flex; gap: clamp(18px, 2.4vw, 36px); }
+  #nav .nav__links .m-link { font-size: 15px; font-weight: 500; background-size: 0 1.5px; }
+  #nav .nav__logo { font-family: var(--font-1); font-size: 31px; font-weight: 800; line-height: 1; letter-spacing: -.055em; text-transform: lowercase; }
+  #nav .nav__end { display: flex; justify-content: flex-end; align-items: center; gap: 10px; }
+  #nav .nav__menu { display: none; }
+  @media (hover: hover) { #nav .nav__links .m-link:hover { background-size: 100% 1.5px; } }
+  @media (max-width: 859px) {
+    #nav .nav__bar { grid-template-columns: auto 1fr auto; min-height: 64px; }
+    #nav .nav__logo { grid-column: 1; grid-row: 1; font-size: 27px; }
+    #nav .nav__end { grid-column: 3; grid-row: 1; }
+    #nav .nav__end .m-btn { min-height: 42px; padding: 0 16px; font-size: 14px; }
+    #nav .nav__menu { display: inline-grid; width: 42px; height: 42px; }
+    #nav .nav__drawer {
+      position: fixed; inset: 64px 0 0; z-index: 41;
+      padding: 28px var(--space-1) 40px;
+      background: var(--color-1);
+      visibility: hidden; opacity: 0;
+      transition: opacity .3s ease, visibility 0s linear .3s;
+    }
+    :root #nav .nav__drawer:where(:root:has(#menu:popover-open) #menu) { visibility: visible; opacity: 1; transition: opacity .3s ease; }
+    #nav .nav__links { flex-direction: column; gap: 14px; }
+    #nav .nav__links .m-link { font-family: var(--font-1); font-size: 44px; font-weight: 800; letter-spacing: -.045em; text-transform: lowercase; line-height: 1.05; }
+  }
+  @media (prefers-reduced-motion: reduce) { #nav { transition: none; } }
+}
+@layer template.base { #nav :where(#menu[popover]) { position: static; inset: auto; margin: 0; border: 0; padding: 0; width: auto; height: auto; max-width: none; max-height: none; overflow: visible; color: inherit; background-color: transparent; } }
+@layer template.base { @media (min-width: 860px) { #nav :where(#menu[popover]) { display: block; } } }
+@layer template.base { @media (max-width: 859px) { #nav :where(#menu[popover]) { display: block; } } }

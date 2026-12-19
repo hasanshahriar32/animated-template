@@ -1,0 +1,25 @@
+/* scene:prices: from the HTML version's <style data-8b-part="scene:prices"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@property --prices-on { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --prices-off { syntax: '<number>'; inherits: false; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.scenes {
+html { --ease-power3-out: linear(0, 0.0776 2%, 0.1542 4.1%, 0.2259 6.2%, 0.2929 8.3%, 0.3555 10.4%, 0.4165 12.6%, 0.4731 14.8%, 0.5277 17.1%, 0.578 19.4%, 0.626 21.8%, 0.6699 24.2%, 0.7097 26.6%, 0.7473 29.1%, 0.7824 31.7%, 0.8137 34.3%, 0.8425 37%, 0.8669 39.6%, 0.8884 42.2%, 0.9085 45%, 0.9258 47.8%, 0.9409 50.7%, 0.9544 53.8%, 0.9658 57%, 0.9752 60.3%, 0.9883 67.1%, 0.9961 75%, 0.9994 84.3%, 1); }
+#prices { timeline-scope: --prices-t1; }
+#prices .pr__cards { view-timeline: --prices-t1 block; view-timeline-inset: 0; }
+#prices .pr__lights > span, #prices .pr__cards > li { animation-timeline: --prices-t1; animation-fill-mode: both; }
+#prices .pr__lights > span { --prices-lit: calc(var(--prices-on) * (1 - var(--prices-off))); background-color: rgb(from var(--color-3) calc(255 - (255 - r) * var(--prices-lit)) calc(255 - (255 - g) * var(--prices-lit)) calc(255 - (255 - b) * var(--prices-lit)) / var(--prices-lit)); animation-name: prices-light-on, prices-light-off; animation-range: cover calc(4vh + 66vh * 0.12 * var(--i) / 1.04) cover calc(4vh + 66vh * (0.12 * var(--i) + 0.08) / 1.04), cover calc(4vh + 66vh * 0.68 / 1.04) cover calc(4vh + 66vh * 0.71 / 1.04); animation-timing-function: linear; }
+@keyframes prices-light-on { 0% { --prices-on: 0; } 100% { --prices-on: 1; } }
+@keyframes prices-light-off { 0% { --prices-off: 0; } 100% { --prices-off: 1; } }
+#prices .pr__cards > li { animation-range: cover calc(48.4231vh + 2.5384vh * var(--i)) cover calc(64.9231vh + 2.5384vh * var(--i)); animation-timing-function: var(--ease-power3-out); transform: none; }
+#prices .pr__cards > li:nth-of-type(1) { animation-name: prices-li-pr-card-translate, prices-li-pr-card-opacity; }
+#prices .pr__cards > li:nth-of-type(2) { animation-name: prices-li-pr-card-translate-2, prices-li-pr-card-opacity; }
+#prices .pr__cards > li:nth-of-type(3) { animation-name: prices-li-pr-card-translate-3, prices-li-pr-card-opacity; }
+@keyframes prices-li-pr-card-translate { 0% { translate: 0px 90px; } 100% { translate: 0px 0px; } }
+@keyframes prices-li-pr-card-opacity { 0% { opacity: 0.35; } 100% { opacity: 1; } }
+@keyframes prices-li-pr-card-translate-2 { 0% { translate: 0px 140px; } 0.002% { translate: 0px 139.78px; } 100% { translate: 0px 0px; } }
+@keyframes prices-li-pr-card-translate-3 { 0% { translate: 0px 190px; } 0.002% { translate: 0px 189.71px; } 100% { translate: 0px 0px; } }
+}
+}
+}

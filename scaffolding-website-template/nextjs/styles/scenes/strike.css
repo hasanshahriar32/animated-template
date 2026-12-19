@@ -1,0 +1,33 @@
+/* scene:strike: from the HTML version's <style data-8b-part="scene:strike"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.scenes {
+#projects .pj-frame { view-timeline: --projects-strike block; view-timeline-inset: 0; }
+#projects .pj-wrap { --projects-cols: 6; --projects-rows: 6; display: grid; grid-template-columns: repeat(6, 1fr); grid-template-rows: repeat(6, 1fr); }
+@media (max-width: 900px) {
+  #projects .pj-wrap { --projects-rows: 7; grid-template-rows: repeat(7, 1fr); }
+}
+#projects .pj-wrap > i:nth-child(n+37) { display: none; }
+@media (max-width: 900px) {
+  #projects .pj-wrap > i:nth-child(n+37) { display: block; }
+}
+@container (width < 520px) {
+  #projects .pj-wrap { --projects-cols: 4; --projects-rows: 4; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(4, 1fr); }
+  #projects .pj-wrap > i:nth-child(n+17) { display: none; }
+}
+#projects .pj-wrap > i {
+  --projects-k: calc(sibling-index() - 1);
+  --projects-col: mod(var(--projects-k), var(--projects-cols));
+  --projects-at: calc(round(down, var(--projects-k) / var(--projects-cols)) * 0.32 + mod(var(--projects-col), 2) * 0.08 + var(--projects-col) * 0.03);
+  --projects-total: calc((var(--projects-rows) - 1) * 0.32 + 0.08 + (var(--projects-cols) - 1) * 0.03 + 0.5);
+  --projects-a: calc(var(--projects-at) / var(--projects-total));
+  --projects-b: calc((var(--projects-at) + 0.5) / var(--projects-total));
+  animation-name: projects-strike; animation-timeline: --projects-strike;
+  animation-range: cover calc(var(--projects-a) * 100% + (28 - 86 * var(--projects-a)) * 1vh) cover calc(var(--projects-b) * 100% + (28 - 86 * var(--projects-b)) * 1vh);
+  animation-timing-function: linear(0 0%, 0 3.13%, 0.0002 6.25%, 0.0008 9.38%, 0.002 12.5%, 0.0038 15.63%, 0.0066 18.75%, 0.0105 21.88%, 0.0156 25%, 0.0222 28.13%, 0.0305 31.25%, 0.0406 34.38%, 0.0527 37.5%, 0.067 40.63%, 0.0837 43.75%, 0.103 46.88%, 0.125 50%, 0.1499 53.13%, 0.178 56.25%, 0.2093 59.38%, 0.2441 62.5%, 0.2826 65.63%, 0.325 68.75%, 0.3713 71.88%, 0.4219 75%, 0.4768 78.13%, 0.5364 81.25%, 0.6007 84.38%, 0.6699 87.5%, 0.7443 90.63%, 0.824 93.75%, 0.9091 96.88%, 1 100%); animation-fill-mode: both; transform: none;
+}
+@keyframes projects-strike { 0% { scale: 1 1; } 100% { scale: 1 0; } }
+}
+}
+}

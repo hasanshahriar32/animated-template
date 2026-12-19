@@ -22,7 +22,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews
 - Teacher portraits sit inside the sentence as small windows; each name needs its own span with a photo, because each name runs on its own scroll timeline.
 - Colours and fonts are variables in `:root` (`data-8b-part="tokens"`): `--color-1` #ffffff (page ground, header bar, text and outlined buttons on the cobalt and brown grounds), `--color-2` #472600 (text, solid buttons, footer ground, the phone menu overlay and the hover fill of outlined buttons), `--color-3` #d4d1c8 (header bar's bottom line, empty photo frames, footer text and its top rule), `--color-4` #858276 (hairlines between catalogue rows, timetable rows, questions and contact rows; teacher names before they are read), `--color-5` #36619c (first screen ground, button hover fill, the lit course code, the block behind the house photo and the favicon); body text needs 4.5:1 contrast.
 - With reduced motion the page must read in full.
-- Keep the header comment and `<meta name="generator">`. Keep the "Design: 8B" footer link unless the site owner asks to remove it.
+- Keep the header comment (its copyright notice is the one condition of the MIT license) and `<meta name="generator">`. Keep the "Design: 8B" footer link unless the site owner asks to remove it.
 
 ## Replace
 - `data-8b-placeholder` (og-image, favicon, phone, email, form, social): real value in, attribute out; no value, remove the row (no image: drop `og:image`, set `twitter:card` to `summary`).

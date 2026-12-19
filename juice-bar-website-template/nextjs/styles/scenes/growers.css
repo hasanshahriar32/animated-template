@@ -1,0 +1,22 @@
+/* scene:growers: from the HTML version's <style data-8b-part="scene:growers"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.scenes {
+#growers .g-row { view-timeline: --growers-row block; view-timeline-inset: 0; --growers-side: -1; }
+#growers .g-row--flip { --growers-side: 1; }
+#growers .g-photo:has(> .is-copy) > img:not(.is-copy) { visibility: hidden; }
+#growers .g-photo > .is-copy { clip-path: inset(0 max(0%, 100% - var(--copy) * 100% / var(--copies) - 0.6%) 0 max(0%, (var(--copy) - 1) * 100% / var(--copies) - 0.6%)); }
+#growers .g-photo > .is-copy:nth-child(2) { --growers-off: -30; }
+#growers .g-photo > .is-copy:nth-child(3) { --growers-off: 24; }
+#growers .g-photo > .is-copy:nth-child(4) { --growers-off: -14; }
+#growers .g-photo > .is-copy:nth-child(5) { --growers-off: 34; }
+#growers .g-photo > .is-copy:nth-child(6) { --growers-off: -22; }
+#growers .g-photo > .is-copy, #growers .g-name { animation-timeline: --growers-row; animation-range: cover 0% cover calc(50% - 5vh); animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; }
+#growers .g-photo > .is-copy { animation-name: growers-strip; }
+#growers .g-name { animation-name: growers-name; }
+@keyframes growers-strip { 0% { translate: 0 calc(var(--growers-off, 0) * 1%); } 100% { translate: 0 0; } }
+@keyframes growers-name { 0% { translate: calc(var(--growers-side) * 12%) 0; } 100% { translate: 0 0; } }
+}
+}
+}

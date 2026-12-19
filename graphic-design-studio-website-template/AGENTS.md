@@ -24,7 +24,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews
 - Motion needs the inline motion script and the data-8b-part="motion" style block; keep them together. The page's own wheel smoothing pauses while the phone menu is open.
 - Colours and fonts are variables in `:root` (`data-8b-part="tokens"`): `--color-1` #f2d27c (the paper: page ground, nav pills, the secondary button, the sheet over the opening, text on the pine menu overlay), `--color-2` #17423a (the first ink: all text, the 2px rules, outlines, primary buttons, the menu overlay and the dark second screen when scroll motion is off), `--color-3` #5b9a7e (the second ink: the giant word faces, plates behind photos, heading shadows, one ink disc, the hard shadow of primary buttons and the open question sign), `--color-4` #ebc568 (deeper paper: alternate rate rows, the process sheet, portrait proofs and the contact form fill); body text needs 4.5:1 contrast.
 - With reduced motion the page must read in full.
-- Keep the header comment and `<meta name="generator">`. Keep the "Design: 8B" footer link unless the site owner asks to remove it.
+- Keep the header comment (its copyright notice is the one condition of the MIT license) and `<meta name="generator">`. Keep the "Design: 8B" footer link unless the site owner asks to remove it.
 
 ## Replace
 - `data-8b-placeholder` (og-image, favicon, email, phone, form): real value in, attribute out; no value, remove the row (no image: drop `og:image`, set `twitter:card` to `summary`).

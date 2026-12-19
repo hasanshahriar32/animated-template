@@ -22,7 +22,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews
 - The room holds exactly three stories (data-8b-fixed="3"): on wide screens the held photo column is a CSS grid of three rows, so another count needs that rule changed.
 - Colours and fonts are variables in `:root` (`data-8b-part="tokens"`): `--color-1` #d7f36b (navigation bar, the lime menu cells, the pickles, rules and booking grounds, headings on dark bands, two of the six quote cards, footer check strip), `--color-2` #131510 (text, the thin rules between rows, the griddle and nights bands, the footer, the black band that crosses the house rules), `--color-3` #12801f (filled buttons, round icon buttons and the plus icons on the questions), `--color-4` #0b3a17 (the opening's text panel, every second menu cell, the quotes band and the hard shadows under buttons, cards and stickers), `--color-5` #ffffff (menu, room and questions grounds, sticker faces, four of the quote cards and the booking form, text on the dark bands), `--color-6` #e2382a (only the small diamond above the text on each sticker); body text needs 4.5:1 contrast.
 - With reduced motion the page must read in full.
-- Keep the header comment and `<meta name="generator">`. Keep the "Design: 8B" footer link unless the site owner asks to remove it.
+- Keep the header comment (its copyright notice is the one condition of the MIT license) and `<meta name="generator">`. Keep the "Design: 8B" footer link unless the site owner asks to remove it.
 
 ## Replace
 - `data-8b-placeholder` (og-image, favicon, phone, map, email, form, social): real value in, attribute out; no value, remove the row (no image: drop `og:image`, set `twitter:card` to `summary`).

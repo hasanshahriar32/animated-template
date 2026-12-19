@@ -1,0 +1,19 @@
+/* motion: from the HTML version's <style data-8b-part="motion"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@property --motion-lane-p { syntax: '<number>'; inherits: false; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.scenes {
+@keyframes motion-lane-in { 0% { --motion-lane-p: 1; } 100% { --motion-lane-p: 0; } }
+@keyframes motion-fill-words { 0% { opacity: 0.16; } 100% { opacity: 1; } }
+html { --ease-expo-out: linear(0, 0.086 1.3%, 0.1291 2%, 0.1702 2.7%, 0.2463 4.1%, 0.3201 5.6%, 0.3864 7.1%, 0.4501 8.7%, 0.5071 10.3%, 0.5612 12%, 0.6122 13.8%, 0.6574 15.6%, 0.7016 17.6%, 0.7404 19.6%, 0.776 21.7%, 0.8084 23.9%, 0.8376 26.2%, 0.8648 28.7%, 0.8861 31%, 0.9058 33.5%, 0.9231 36.1%, 0.9385 38.9%, 0.9516 41.8%, 0.9629 44.9%, 0.9723 48.2%, 0.98 51.7%, 0.9903 59%, 0.9964 68%, 0.9991 79.6%, 1); }
+[data-8b-motion~="streak"] { animation-name: motion-streak-scale; animation-duration: 1.2s; animation-delay: 0s; animation-timing-function: var(--ease-expo-out); animation-fill-mode: both; animation-play-state: paused; transform: none; transform-origin: 0% 50%; }
+[data-8b-motion~="streak"].is-in { animation-play-state: running; }
+@keyframes motion-streak-scale { 0% { scale: 0 1; } 100% { scale: 1; } }
+[data-8b-motion~="laneIn"] { --lane-dir: calc(mod(var(--i) + var(--lane-shift, 0), 2) * 2 - 1); translate: calc(var(--lane-dir) * min(7vw, 90px) * var(--motion-lane-p)) 0; clip-path: inset(0 calc((50% - 50% * var(--lane-dir)) * var(--motion-lane-p)) 0 calc((50% + 50% * var(--lane-dir)) * var(--motion-lane-p))); animation-name: motion-lane-in; animation-duration: 1.1s; animation-delay: 0s; animation-timing-function: var(--ease-expo-out); animation-fill-mode: both; animation-play-state: paused; }
+[data-8b-motion~="laneIn"].is-in { animation-play-state: running; }
+[data-8b-motion~="fillWords"] { view-timeline: --motion-fill-words block; view-timeline-inset: 0; }
+[data-8b-motion~="fillWords"] .w { animation-name: motion-fill-words; animation-timeline: --motion-fill-words; animation-range: cover calc(15vh + (100% - 65vh) * var(--i) / (var(--n) + 3)) cover calc(15vh + (100% - 65vh) * (var(--i) + 4) / (var(--n) + 3)); animation-timing-function: linear; animation-fill-mode: both; }
+}
+}
+}

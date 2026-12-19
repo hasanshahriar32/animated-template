@@ -1,0 +1,27 @@
+/* scene:samples: from the HTML version's <style data-8b-part="scene:samples"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@property --samples-p { syntax: '<number>'; inherits: false; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.scenes {
+#samples { timeline-scope: --samples-t1; }
+#samples .samples__tiles { view-timeline: --samples-t1 block; view-timeline-inset: 0; }
+#samples .samples__tiles > li, #samples .samples__outline { animation-timeline: --samples-t1; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; transform: none; }
+#samples .samples__tiles > li { animation-range: cover calc(15vh - 0.45vh * var(--i) + 1.5% * var(--i)) cover calc(40% + 1.5% * var(--i) + 3vh - 0.45vh * var(--i)); }
+#samples .samples__outline { animation-name: samples-span-samples-outline-scale, samples-span-samples-outline-opacity; animation-range: cover calc(30% + 6vh) cover 50%; }
+@keyframes samples-li-samples-tile-rotate { 0% { rotate: var(--samples-li-samples-tile-rotate-from, -8deg); } 100% { rotate: 0deg; } }
+@keyframes samples-span-samples-outline-scale { 0% { scale: 1.12; } 100% { scale: 1; } }
+@keyframes samples-span-samples-outline-opacity { 0% { opacity: 0; } 100% { opacity: 1; } }
+#samples .samples__tiles > li {
+  --samples-k: .32;
+  --samples-col: mod(var(--i), var(--samples-cols));
+  --samples-x: calc((var(--samples-pad) + (var(--samples-col) - (var(--samples-cols) - 1) / 2) * (100% + var(--samples-gap))) * var(--samples-k));
+  --samples-y: calc((var(--samples-pad) + var(--samples-tile-y) + var(--samples-tile-h) / 2 - var(--samples-kit-y) - var(--samples-kit-ch) / 2) * var(--samples-k));
+  animation-name: samples-tile-p, samples-li-samples-tile-rotate;
+  translate: calc(var(--samples-x) * var(--samples-p)) calc(var(--samples-y) * var(--samples-p));
+}
+@media (max-width: 767.98px) { #samples .samples__tiles > li { --samples-k: .14; } }
+@keyframes samples-tile-p { 0% { --samples-p: 1; } 100% { --samples-p: 0; } }
+}
+}
+}

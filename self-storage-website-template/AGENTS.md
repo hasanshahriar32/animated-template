@@ -21,7 +21,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews
 - The posters, the light bars, the ovals and the halftone dots are CSS and SVG, not images: recolour them through the colour variables in :root (--color-6 is the signal yellow). Scenes sit in separate style blocks named scene:<id> and their scripts only measure the page and set CSS variables.
 - Colours and fonts are variables in `:root` (`data-8b-part="tokens"`): `--color-1` #ebebeb (page ground, a cool light grey), `--color-2` #121212 (text, button and form outlines, the dashed nav pill, the dark extras panel and the dots of the Come by lettering), `--color-3` #f8f8f7 (poster and sheet paper, the nav pill, form fields and text on the dark panel), `--color-4` #565656 (secondary text: the hours note, promise numbers and the line under the unit sizes), `--color-5` #848484 (the giant pale words behind the three promises), `--color-6` #ffd21a (the only saturated colour: the main button, price highlights, the manifesto's last word, the specification heading band, the location dot and link hovers), `--color-7` #c6c6c6 (hairlines between the services on the dark extras panel); body text needs 4.5:1 contrast.
 - With reduced motion the page must read in full.
-- Keep the header comment and `<meta name="generator">`. Keep the "Design: 8B" footer link unless the site owner asks to remove it.
+- Keep the header comment (its copyright notice is the one condition of the MIT license) and `<meta name="generator">`. Keep the "Design: 8B" footer link unless the site owner asks to remove it.
 
 ## Replace
 - `data-8b-placeholder` (og-image, favicon, phone, email, form): real value in, attribute out; no value, remove the row (no image: drop `og:image`, set `twitter:card` to `summary`).

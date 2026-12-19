@@ -1,0 +1,78 @@
+/* scene:stages: from the HTML version's <style data-8b-part="scene:stages"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@property --stages-u { syntax: '<number>'; inherits: false; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.scenes {
+#stages .st__track { view-timeline: --stages-track block; }
+#stages .st__step {
+  --st-u: calc(100svh * (var(--n) - 1) / (var(--n) - .78));
+  position: sticky; top: 0; z-index: calc(var(--i) + 1); height: 100vh; height: 100svh; min-height: 0; border-top: 0; overflow: clip;
+  translate: 0 calc(-100svh * max(0, var(--i) - var(--stages-u) * (var(--n) - 1)));
+  animation-name: stages-u, stages-hidden, stages-hidden;
+  animation-timing-function: linear;
+  animation-timeline: --stages-track;
+  animation-fill-mode: both, backwards, forwards;
+  animation-range: contain 0% contain 100%, cover 0% contain calc((var(--i) - .85) * var(--st-u)), contain calc((var(--i) + .77) * var(--st-u)) cover 100%;
+}
+@keyframes stages-u { from { --stages-u: 0; } to { --stages-u: 1; } }
+@keyframes stages-hidden { from, to { opacity: 0; visibility: hidden; } }
+/* the heading shows 0.31 into its change and hides 0.31 into the next */
+#stages .st__name {
+  animation-name: stages-hidden, stages-hidden;
+  animation-timing-function: linear;
+  animation-timeline: --stages-track;
+  animation-fill-mode: backwards, forwards;
+  animation-range: cover 0% contain calc((var(--i) - .54) * var(--st-u)), contain calc((var(--i) + .46) * var(--st-u)) cover 100%;
+}
+/* the name fills (0.4) as the heading shows, and drains (0.3) as the next change starts */
+#stages .st__ink {
+  animation-name: motion-ink, motion-ink;
+  animation-direction: normal, reverse;
+  animation-timing-function: linear;
+  animation-timeline: --stages-track;
+  animation-fill-mode: both, forwards;
+  animation-range: contain calc((var(--i) - .54) * var(--st-u)) contain calc((var(--i) - .14) * var(--st-u)), contain calc((var(--i) + .15) * var(--st-u)) contain calc((var(--i) + .45) * var(--st-u));
+}
+/* the photograph comes up through its frame (0.6, power2.inOut) and is pushed up by the next one (−24%) */
+@keyframes stages-photo-in { from { translate: 0 101%; } to { translate: 0 0; } }
+@keyframes stages-photo-out { from { translate: 0 0; } to { translate: 0 -24%; } }
+#stages .st__photo img {
+  animation-name: stages-photo-in, stages-photo-out;
+  animation-timing-function: linear(0, 0.005 10.74%, 0.0192 16.87%, 0.0461 22.58%, 0.0773 26.84%, 0.1176 30.86%, 0.1666 34.66%, 0.2239 38.25%, 0.289 41.65%, 0.361 44.86%, 0.4393 47.89%, 0.5676 52.37%, 0.6508 55.64%, 0.7333 59.45%, 0.7963 62.93%, 0.8551 66.91%, 0.906 71.35%, 0.9458 76.16%, 0.9732 81.16%, 0.9919 87.33%, 0.9996 95.44%, 1);
+  animation-timeline: --stages-track;
+  animation-fill-mode: both, forwards;
+  animation-range: contain calc((var(--i) - .85) * var(--st-u)) contain calc((var(--i) - .25) * var(--st-u)), contain calc((var(--i) + .15) * var(--st-u)) contain calc((var(--i) + .75) * var(--st-u));
+}
+/* the number rises from 40% (0.3 at 0.31, power2.out), the text from 18% (0.35 at 0.42); both leave up 28% (0.3, power2.in) */
+@keyframes stages-num-in { from { translate: 0 40%; opacity: 0; visibility: hidden; } to { translate: 0 0; opacity: 1; } }
+@keyframes stages-body-in { from { translate: 0 18%; opacity: 0; visibility: hidden; } to { translate: 0 0; opacity: 1; } }
+@keyframes stages-out { from { translate: 0 0; opacity: 1; } to { translate: 0 -28%; opacity: 0; visibility: hidden; } }
+#stages .st__num, #stages .st__body {
+  animation-name: stages-num-in, stages-out;
+  animation-timing-function: cubic-bezier(.3333, 1, .6667, 1), cubic-bezier(.3333, 0, .6667, 0);
+  animation-timeline: --stages-track;
+  animation-fill-mode: both, forwards;
+  animation-range: contain calc((var(--i) - .54) * var(--st-u)) contain calc((var(--i) - .24) * var(--st-u)), contain calc((var(--i) + .15) * var(--st-u)) contain calc((var(--i) + .45) * var(--st-u));
+}
+#stages .st__body {
+  animation-name: stages-body-in, stages-out;
+  animation-range: contain calc((var(--i) - .43) * var(--st-u)) contain calc((var(--i) - .08) * var(--st-u)), contain calc((var(--i) + .15) * var(--st-u)) contain calc((var(--i) + .45) * var(--st-u));
+}
+/* the first step is there from the start, the last one stays */
+#stages .st__step:first-child { animation-name: stages-u, none, stages-hidden; }
+#stages .st__step:first-child .st__name { animation-name: none, stages-hidden; }
+#stages .st__step:first-child .st__ink { animation-name: none, motion-ink; }
+#stages .st__step:first-child .st__photo img { animation-name: none, stages-photo-out; }
+#stages .st__step:first-child .st__num, #stages .st__step:first-child .st__body { animation-name: none, stages-out; }
+#stages .st__step:last-child { animation-name: stages-u, stages-hidden, none; }
+#stages .st__step:last-child .st__name { animation-name: stages-hidden, none; }
+#stages .st__step:last-child .st__ink { animation-name: motion-ink, none; }
+#stages .st__step:last-child .st__photo img { animation-name: stages-photo-in, none; }
+#stages .st__step:last-child .st__num { animation-name: stages-num-in, none; }
+#stages .st__step:last-child .st__body { animation-name: stages-body-in, none; }
+/* a single step has nothing to change to */
+#stages .st__step:only-child, #stages .st__step:only-child * { animation: none; translate: none; }
+}
+}
+}
