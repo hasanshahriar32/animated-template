@@ -1,0 +1,25 @@
+/* section:navigation: from the HTML version's <style data-8b-part="section:navigation"> block */
+@layer template.sections {
+#navigation { position: sticky; top: 0; z-index: 50; height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 0 var(--space-1); background: var(--color-1); border-bottom: 1px solid var(--color-6); transition: transform .45s cubic-bezier(.6, 0, .3, 1); }
+:root #navigation:where(#navigation[data-8b-hidden]) { transform: translateY(-101%); }
+#navigation .nav__logo { display: inline-flex; align-items: center; gap: 10px; color: var(--color-2); text-decoration: none; font-size: 1.5rem; font-weight: 600; letter-spacing: -.04em; line-height: 1; }
+#navigation .nav__mark { width: 34px; height: 34px; color: var(--color-4); fill: currentColor; }
+#navigation .nav__links { display: flex; align-items: center; gap: clamp(18px, 2.4vw, 36px); }
+#navigation .nav__list { display: flex; gap: clamp(16px, 2.2vw, 32px); }
+#navigation .nav__list a { font-size: .9375rem; }
+#navigation .nav__toggle { display: none; }
+@keyframes nav-mark-turn { to { transform: rotate(360deg); } }
+@media (max-width: 899.98px) {
+  #navigation { height: 64px; }
+  #navigation .nav__toggle { display: inline-grid; position: relative; z-index: 2; }
+  #navigation .nav__links { position: fixed; inset: 0; z-index: 1; flex-direction: column; align-items: flex-start; justify-content: center; gap: 40px; padding: 96px 24px 40px; background: var(--color-1); visibility: hidden; opacity: 0; transition: opacity .3s, visibility 0s .3s; }
+  :root #navigation:where(:root:has(#navigation:popover-open) #navigation) .nav__links { visibility: visible; opacity: 1; transition: opacity .3s; }
+  #navigation .nav__list { flex-direction: column; gap: 14px; }
+  #navigation .nav__list a { font-size: 2.25rem; font-weight: 500; letter-spacing: -.035em; }
+}
+}
+@layer template.sections {
+#navigation:popover-open { position: fixed; inset: 0 0 auto 0; }
+}
+@layer template.base { #navigation:where([popover]) { position: static; inset: auto; margin: 0; border: 0; padding: 0; width: auto; height: auto; max-width: none; max-height: none; overflow: visible; color: inherit; background-color: transparent; } }
+@layer template.base { #navigation:where([popover]) { display: flex; } }

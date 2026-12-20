@@ -1,0 +1,26 @@
+/* scene:opening: from the HTML version's <style data-8b-part="scene:opening"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.scenes {
+  #opening .op-mark__in { animation: op-rise 1s cubic-bezier(.2, .8, .2, 1) backwards; }
+  #opening .op-tag, #opening .op-tonight { animation: op-up .9s .25s cubic-bezier(.2, .8, .2, 1) backwards; }
+  #opening .op-meter__level { animation: op-meter-in .7s .15s cubic-bezier(.3, .7, .2, 1) backwards, op-level 1.6s .85s ease-in-out infinite alternate; }
+  #opening .op-meter:nth-of-type(3) .op-meter__level { animation-delay: .25s, .95s; animation-duration: .7s, 1.25s; }
+  #opening .op-meter:nth-of-type(4) .op-meter__level { animation-delay: .35s, 1.05s; animation-duration: .7s, 1.9s; }
+
+  #opening { view-timeline: --opening-t block; }
+  #opening .op-s2 { height: 160svh; }
+  #opening .op-screen { position: sticky; top: 0; height: 100svh; }
+  #opening .op-s1::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--color-2); pointer-events: none; animation-name: opening-dim; animation-timeline: --opening-t; animation-range: contain 28% contain 50%; animation-timing-function: linear; animation-fill-mode: both; }
+  #opening .op-row > .op-meter { --opening-k: calc(var(--n) - 1 - var(--i)); animation-name: opening-meter; animation-timeline: --opening-t; animation-range: contain calc(3% + 4.5% * var(--opening-k)) contain calc(16% + 4.5% * var(--opening-k)); animation-timing-function: cubic-bezier(.3333, 0, .6667, 0); animation-fill-mode: both; }
+  #opening .op-lyric .w { display: inline-block; background-image: linear-gradient(90deg, currentColor 0 50%, var(--color-1) 50% 100%); background-size: 200% 100%; background-position: 100% 0; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation-name: motion-sing; animation-timeline: --opening-t; animation-range: contain calc(46% + 46% * var(--i) / var(--n)) contain calc(46% + 46% * (var(--i) + 1) / var(--n)); animation-timing-function: linear; animation-fill-mode: both; }
+  #opening .op-rail__fill { animation-name: opening-rail; animation-timeline: --opening-t; animation-range: contain 46% contain 92%; animation-timing-function: linear; animation-fill-mode: both; }
+  #opening .op-singer img { animation-name: opening-singer; animation-timeline: --opening-t; animation-range: contain 62% contain 92%; animation-timing-function: linear; animation-fill-mode: both; }
+@keyframes opening-dim { 0% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes opening-meter { 0% { clip-path: inset(0% 0% 0% 0%); } 100% { clip-path: inset(100% 0% 0% 0%); } }
+@keyframes opening-rail { 0% { transform: scaleX(0); } 100% { transform: scaleX(1); } }
+@keyframes opening-singer { 0% { filter: brightness(0.18) saturate(0.4); } 100% { filter: brightness(1) saturate(1); } }
+}
+}
+}

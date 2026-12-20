@@ -1,0 +1,23 @@
+/* scene:bundle-curtain: from the HTML version's <style data-8b-part="scene:bundle-curtain"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@property --bundles-spread { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --bundles-rise { syntax: '<number>'; inherits: false; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.scenes {
+  #bundles .bun-panel { view-timeline: --bundles-panel block; view-timeline-inset: 0; }
+  #bundles .bun-word { scale: calc(.28 + .72 * var(--bundles-spread)) 1; animation: bundles-spread cubic-bezier(0.3333, 1, 0.6667, 1) both; animation-timeline: --bundles-panel; animation-range: cover 15vh cover calc(15vh + 77vh * .7 / .95); }
+  #bundles .bun-word .c { display: inline-block; scale: calc(1 / (.28 + .72 * var(--bundles-spread))) 1; }
+  #bundles .bun-card { translate: 0 calc(var(--bun-panel-h, 0px) * var(--bundles-k) * (1 - var(--bundles-rise))); animation: bundles-rise cubic-bezier(0.3333, 1, 0.6667, 1) both; animation-timeline: --bundles-panel; animation-range: cover calc(15vh + 77vh * .1 / .95) cover calc(15vh + 77vh * (.1 + var(--bundles-d)) / .95); }
+  #bundles .bun-card:nth-child(1) { --bundles-k: .32; --bundles-d: .6; }
+  #bundles .bun-card:nth-child(2) { --bundles-k: .5; --bundles-d: .85; }
+  #bundles .bun-card:nth-child(3) { --bundles-k: .4; --bundles-d: .72; }
+  @keyframes bundles-spread { from { --bundles-spread: 0; } to { --bundles-spread: 1; } }
+  @keyframes bundles-rise { from { --bundles-rise: 0; } to { --bundles-rise: 1; } }
+  @media (max-width: 899.98px) {
+    #bundles .bun-word { animation-range: cover 15vh cover calc(15vh + (100% - 95vh) * .7 / 1.25); }
+    #bundles .bun-card:nth-child(n) { --bundles-k: .12; animation-range: cover calc(15vh + (100% - 95vh) * (.2 + .3 * var(--i)) / 1.25) cover calc(15vh + (100% - 95vh) * (.65 + .3 * var(--i)) / 1.25); }
+  }
+}
+}
+}

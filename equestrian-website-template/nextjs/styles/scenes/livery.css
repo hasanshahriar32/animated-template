@@ -1,0 +1,46 @@
+/* scene:livery: from the HTML version's <style data-8b-part="scene:livery"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@property --livery-s { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --livery-k { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --livery-n { syntax: '<number>'; inherits: true; initial-value: 1; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.scenes {
+  #livery { timeline-scope: --livery-wrap; }
+  #livery .lv__wrap { view-timeline: --livery-wrap block; }
+  #livery .lv__table tbody tr { --livery-k: calc(sibling-index() - 1); --livery-n: sibling-count(); }
+  #livery .lv__table tbody tr:nth-child(1) { anchor-name: --livery-row-1; }
+  #livery .lv__table tbody tr:nth-child(2) { anchor-name: --livery-row-2; }
+  #livery .lv__table tbody tr:nth-child(3) { anchor-name: --livery-row-3; }
+  #livery .lv__table tbody tr:nth-child(4) { anchor-name: --livery-row-4; }
+  #livery .lv__table tbody tr:nth-child(5) { anchor-name: --livery-row-5; }
+  #livery .lv__table tbody tr:nth-child(6) { anchor-name: --livery-row-6; }
+  #livery .lv__table tbody tr:nth-child(7) { anchor-name: --livery-row-7; }
+  #livery .lv__band {
+    display: block;
+    --livery-s1: clamp(0, var(--livery-s), 1); --livery-s2: clamp(0, var(--livery-s) - 1, 1); --livery-s3: clamp(0, var(--livery-s) - 2, 1);
+    --livery-s4: clamp(0, var(--livery-s) - 3, 1); --livery-s5: clamp(0, var(--livery-s) - 4, 1); --livery-s6: clamp(0, var(--livery-s) - 5, 1);
+    top: calc(anchor(--livery-row-1 top) + var(--livery-s1) * (anchor(--livery-row-2 top) - anchor(--livery-row-1 top)) + var(--livery-s2) * (anchor(--livery-row-3 top) - anchor(--livery-row-2 top)) + var(--livery-s3) * (anchor(--livery-row-4 top) - anchor(--livery-row-3 top)) + var(--livery-s4) * (anchor(--livery-row-5 top) - anchor(--livery-row-4 top)) + var(--livery-s5) * (anchor(--livery-row-6 top) - anchor(--livery-row-5 top)) + var(--livery-s6) * (anchor(--livery-row-7 top) - anchor(--livery-row-6 top)));
+    height: calc(anchor-size(--livery-row-1 height) + var(--livery-s1) * (anchor-size(--livery-row-2 height) - anchor-size(--livery-row-1 height)) + var(--livery-s2) * (anchor-size(--livery-row-3 height) - anchor-size(--livery-row-2 height)) + var(--livery-s3) * (anchor-size(--livery-row-4 height) - anchor-size(--livery-row-3 height)) + var(--livery-s4) * (anchor-size(--livery-row-5 height) - anchor-size(--livery-row-4 height)) + var(--livery-s5) * (anchor-size(--livery-row-6 height) - anchor-size(--livery-row-5 height)) + var(--livery-s6) * (anchor-size(--livery-row-7 height) - anchor-size(--livery-row-6 height)));
+    animation-name: livery-band; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --livery-wrap; animation-range: cover 32vh cover calc(100% - 58vh);
+  }
+  #livery .lv__table tbody th::before {
+    --livery-at: calc(max(0, var(--livery-k) - 0.1) + 0.3); --livery-of: calc(var(--livery-n) - 0.5);
+    animation-name: livery-mark; animation-timing-function: linear(0, 0.1221 2.1%, 0.2364 4.2%, 0.3433 6.3%, 0.4474 8.5%, 0.5439 10.7%, 0.6328 12.9%, 0.7146 15.1%, 0.7926 17.4%, 0.8633 19.7%, 0.927 22%, 0.9863 24.4%, 1.0386 26.8%, 1.0842 29.2%, 1.125 31.7%, 1.1593 34.2%, 1.1885 36.8%, 1.2084 39%, 1.224 41.2%, 1.2358 43.4%, 1.2441 45.7%, 1.2489 48.1%, 1.2499 50.5%, 1.2474 53%, 1.2413 55.6%, 1.2336 57.8%, 1.2235 60.1%, 1.1954 65.1%, 1.1627 69.9%, 1.0753 81.8%, 1.0534 85.1%, 1.0357 88.1%, 1.0196 91.4%, 1.0087 94.4%, 1.0021 97.3%, 1); animation-fill-mode: both; animation-timeline: --livery-wrap;
+    animation-range: cover calc(32vh + (100% - 90vh) * var(--livery-at) / var(--livery-of)) cover calc(32vh + (100% - 90vh) * (var(--livery-at) + 0.3) / var(--livery-of));
+  }
+  @keyframes livery-mark { 0% { transform: scale(0); } 100% { transform: scale(1); } }
+  @keyframes livery-band {
+    0% { opacity: 0; --livery-s: 0; }
+    4.6154% { opacity: 1; --livery-s: 0; animation-timing-function: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); }
+    20% { --livery-s: 1; animation-timing-function: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); }
+    35.3846% { --livery-s: 2; animation-timing-function: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); }
+    50.7692% { --livery-s: 3; animation-timing-function: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); }
+    66.1538% { --livery-s: 4; animation-timing-function: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); }
+    81.5385% { --livery-s: 5; animation-timing-function: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); }
+    96.9231% { --livery-s: 6; }
+    100% { opacity: 1; --livery-s: 6; }
+  }
+}
+}
+}

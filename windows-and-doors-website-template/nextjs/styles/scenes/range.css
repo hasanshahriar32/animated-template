@@ -1,0 +1,33 @@
+/* scene:range: from the HTML version's <style data-8b-part="scene:range"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@property --range-p { syntax: '<number>'; inherits: false; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.scenes {
+  #range { --wt: 18%; --wr: 49%; --wb: 18%; --wl: 19%; }
+  #range .rg-stage { view-timeline: --range-t block; height: calc(100svh + var(--range-list-h, 310svh) * 68 / 62); }
+  #range .rg-view { position: sticky; top: 0; height: 100svh; overflow: clip; }
+  #range .rg-rail { position: absolute; left: 0; right: 0; top: 0; }
+  #range .rg-item { grid-template-columns: minmax(0, 7fr) minmax(0, 3fr); grid-template-areas: "name info"; align-items: center; min-height: 62svh; padding-block: 0; border-top: 0; }
+  /* Both rails travel by the first row's margin: the first name's centre from the window's middle to the last one's. */
+  #range .rg-item:first-child { animation: range-travel linear both; animation-timeline: --range-t; animation-range: cover 100vh cover calc(100% - 100vh); margin-top: calc(19svh - var(--range-p) * (var(--range-list-h, 310svh) - 62svh)); }
+  #range .rg-rail:not(.is-copy) .rg-photo { display: none; }
+  #range .rg-rail.is-copy { bottom: 0; clip-path: inset(var(--wt) var(--wr) var(--wb) var(--wl) round var(--radius-1)); pointer-events: none; color: var(--color-3); background: var(--color-7); }
+  #range .rg-rail.is-copy::after { content: ""; position: absolute; inset: 0; background: color-mix(in srgb, var(--color-2) 34%, transparent); }
+  #range .rg-rail.is-copy .rg-name { position: relative; z-index: 1; }
+  #range .rg-rail.is-copy .rg-info { visibility: hidden; }
+  #range .rg-rail.is-copy .rg-photo { position: absolute; top: var(--wt); right: var(--wr); bottom: var(--wb); left: var(--wl); aspect-ratio: auto; border-radius: 0; }
+  #range .rg-rail.is-copy .rg-item:not(:first-child) .rg-photo { animation: range-wipe linear both; animation-timeline: --range-t; animation-range: cover calc(100vh + (var(--i) - .78) / (var(--n) - 1) * (100% - 200vh)) cover calc(100vh + (var(--i) - .08) / (var(--n) - 1) * (100% - 200vh)); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  @keyframes range-travel { from { --range-p: 0; } to { --range-p: 1; } }
+  @keyframes range-wipe { from { clip-path: inset(100% 0% 0% 0%); } to { clip-path: inset(0% 0% 0% 0%); } }
+  @media (max-width: 760px) {
+    #range { --wt: 8%; --wr: 4.5%; --wb: 52%; --wl: 4.5%; }
+    #range .rg-stage { height: calc(100svh + var(--range-list-h, 300svh) * 62 / 60); }
+    #range .rg-item { grid-template-columns: 1fr; grid-template-areas: "name" "info"; align-content: start; align-items: start; min-height: 60svh; gap: 0; }
+    #range .rg-info { margin-top: 13svh; }
+    /* The first name's centre at a third of the window's height; a name is one line of .9 line height. */
+    #range .rg-item:first-child { margin-top: calc(33svh - clamp(40px, 13.4vw, 64px) * .45 - var(--range-p) * (var(--range-list-h, 300svh) - 60svh)); }
+  }
+}
+}
+}

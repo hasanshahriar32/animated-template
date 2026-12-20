@@ -1,0 +1,21 @@
+/* scene:evenings-stack: from the HTML version's <style data-8b-part="scene:evenings-stack"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.scenes {
+  #evenings .evenings__list { --evenings-stick: 9svh; --evenings-step: 16px; }
+  #evenings .evenings__ticket { position: sticky; top: calc(var(--evenings-stick) + var(--i) * var(--evenings-step)); }
+  #evenings .evenings__ticket:not(:last-child) {
+    --evenings-next: calc(var(--evenings-ticket-py) + var(--evenings-ticket-h) + 24px);
+    --evenings-from: calc(var(--evenings-next) - 100vh);
+    --evenings-to: calc(var(--evenings-next) - var(--evenings-stick) - (var(--i) + 1) * var(--evenings-step));
+  }
+  #evenings .evenings__ticket:not(:last-child) .evenings__photo img { animation-timeline: scroll(root block); animation-range: var(--evenings-from) var(--evenings-to); animation-timing-function: linear; animation-fill-mode: both; }
+  #evenings .evenings__ticket:not(:last-child) .evenings__photo img { animation-name: evenings-dim; }
+  @keyframes evenings-dim { from { filter: brightness(1); } to { filter: brightness(.55); } }
+  @media (max-width: 720px) {
+    #evenings .evenings__list { --evenings-stick: 4svh; --evenings-step: 12px; }
+  }
+}
+}
+}

@@ -1,0 +1,14 @@
+/* scene:land: from the HTML version's <style data-8b-part="scene:land"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@property --land-p { syntax: '<number>'; inherits: false; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.scenes {
+  #land .ld-stage { view-timeline: --land-stage block; }
+  #land .ld-field { animation: land-surge linear both; animation-timeline: --land-stage; animation-range: cover 20vh cover 115vh; translate: 0 calc(var(--land-p) * (var(--ld-head-y, 0px) - var(--ld-field-y, 0px))); }
+  #land .ld-head.is-copy { position: absolute; top: 0; left: 0; right: 0; z-index: 3; pointer-events: none; color: transparent; -webkit-text-stroke: 1.2px var(--color-1); animation: land-ghost linear both; animation-timeline: --land-stage; animation-range: cover 20vh cover 115vh; }
+@keyframes land-surge { 0% { --land-p: 0; animation-timing-function: linear(0, 0.0005, 0.004, 0.0135, 0.032, 0.0625, 0.108, 0.1715, 0.256, 0.3645, 0.5, 0.6355, 0.744, 0.8285, 0.892, 0.9375, 0.968, 0.9865, 0.996, 0.9995, 1); } 40.816% { --land-p: 1; } 59.184% { --land-p: 1; animation-timing-function: linear(0, 0.0005, 0.004, 0.0135, 0.032, 0.0625, 0.108, 0.1715, 0.256, 0.3645, 0.5, 0.6355, 0.744, 0.8285, 0.892, 0.9375, 0.968, 0.9865, 0.996, 0.9995, 1); } 100% { --land-p: 0; } }
+@keyframes land-ghost { 0% { visibility: hidden; opacity: 0; } 0.041%, 99.959% { visibility: visible; opacity: 1; } 100% { visibility: hidden; opacity: 0; } }
+}
+}
+}

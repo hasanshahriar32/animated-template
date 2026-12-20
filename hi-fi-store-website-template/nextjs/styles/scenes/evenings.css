@@ -1,0 +1,28 @@
+/* scene:evenings: from the HTML version's <style data-8b-part="scene:evenings"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.scenes {
+  #evenings .ev-pin { min-height: 100svh; align-content: center; gap: 40px; }
+  #evenings .ev-track { display: flex; width: max-content; gap: 16px; }
+  #evenings .ev-card { width: min(380px, 78vw); min-height: min(440px, 52svh); flex: none; }
+  #evenings .ev-card--photo { width: min(560px, 86vw); }
+}
+@layer template.scenes {
+#evenings .ev-track > figure:nth-of-type(1) > .m-photo { max-width: none; left: -9%; width: 118%; }
+#evenings .ev-track > figure:nth-of-type(2) > .m-photo { max-width: none; left: -9%; width: 118%; }
+#evenings .wrap-room { display: block; view-timeline: --evenings-t1 block; view-timeline-inset: 0; }
+#evenings .wrap { position: sticky; top: 0%; }
+#evenings .wrap-room > .wrap-room-space { display: block; }
+#evenings .ev-track, #evenings .ev-track > figure:nth-of-type(-n+2) > .m-photo { animation-timeline: --evenings-t1; animation-timing-function: linear; animation-fill-mode: both; transform: none; }
+#evenings .ev-track > figure:nth-of-type(-n+2) > .m-photo { animation-name: evenings-img-m-photo-translate; }
+@keyframes evenings-div-ev-track-translate { 0% { translate: 0px 0px; } 100% { translate: calc(100cqw - 100%) 0px; } }
+@keyframes evenings-img-m-photo-translate { 0% { translate: 6% 0px; } 100% { translate: -6% 0px; } }
+#evenings { --evenings-d: max(0px, var(--evenings-track-w, 0px) - var(--evenings-head-w, 0px)); }
+#evenings .ev-pin { container-type: inline-size; }
+#evenings .wrap-room > .wrap-room-space { height: var(--evenings-d); }
+#evenings .ev-track { animation-name: evenings-div-ev-track-translate; }
+#evenings .ev-track, #evenings .ev-track > figure:nth-of-type(-n+2) > .m-photo { animation-range: cover 100vh cover calc(100vh + var(--evenings-d)); }
+}
+}
+}

@@ -1,0 +1,27 @@
+/* motion: from the HTML version's <style data-8b-part="motion"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@property --motion-pressure { syntax: '<number>'; inherits: false; initial-value: 1; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.scenes {
+html { --ease-power2-inout: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); }
+[data-8b-motion~="ring"] path { animation-name: motion-ring-path-strokedashoffset, motion-ring-path-strokedasharray; animation-duration: 1.1s; animation-delay: 0s; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1), linear; animation-fill-mode: both; animation-play-state: paused; }
+[data-8b-motion~="ring"].is-in path { animation-play-state: running; }
+[data-8b-motion~="mark"] { animation-name: motion-mark-backgroundsize; animation-duration: 0.8s; animation-delay: 0s; animation-timing-function: var(--ease-power2-inout); animation-fill-mode: both; animation-play-state: paused; }
+[data-8b-motion~="mark"].is-in { animation-play-state: running; }
+[data-8b-motion~="mount"], [data-8b-motion~="mount"] img { animation-timeline: --motion-mount; animation-range: cover 0% cover 42vh; animation-timing-function: linear; transform: none; }
+[data-8b-motion~="mount"] { view-timeline: --motion-mount block; view-timeline-inset: 0; animation-name: motion-mount-scale; animation-fill-mode: both; }
+[data-8b-motion~="mount"] img { animation-name: motion-mount-img-scale; animation-fill-mode: both; }
+[data-8b-motion~="press"], [data-8b-motion~="stroke"] { animation-name: motion-pressure; animation-timeline: view(); animation-range: cover calc(50% - 100vh) cover calc(50% + 100vh); animation-timing-function: linear; animation-fill-mode: both; }
+[data-8b-motion~="press"] { display: inline-block; translate: calc((mod(var(--i), 2) * 2 - 1) * (1 - exp(-1 * pow(var(--motion-pressure) / .3, 2))) * min(10vw, 140px)) 0; transition: font-weight .6s cubic-bezier(.2, .7, .2, 1); }
+[data-8b-motion~="press"].is-in { font-weight: 600; }
+[data-8b-motion~="stroke"] { scale: calc(.2 + .8 * exp(-1 * pow(var(--motion-pressure) / .3, 2))) 1; }
+@keyframes motion-pressure { 0% { --motion-pressure: 1; } 100% { --motion-pressure: -1; } }
+@keyframes motion-ring-path-strokedashoffset { 0% { stroke-dashoffset: 327px; } 100% { stroke-dashoffset: 0px; } }
+@keyframes motion-ring-path-strokedasharray { 0% { stroke-dasharray: 326.697px; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); } 100% { stroke-dasharray: 326.697px; } }
+@keyframes motion-mark-backgroundsize { 0% { background-size: 0% 100%; } 100% { background-size: 100% 100%; } }
+@keyframes motion-mount-scale { 0% { scale: 0.92; } 100% { scale: 1; } }
+@keyframes motion-mount-img-scale { 0% { scale: 1.14; } 100% { scale: 1; } }
+}
+}
+}

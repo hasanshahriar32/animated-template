@@ -1,0 +1,27 @@
+/* scene:setup: from the HTML version's <style data-8b-part="scene:setup"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.scenes {
+    #setup .su-steps { gap: 18vh; }
+    #setup .su-step { position: sticky; top: calc(var(--nav-height, 68px) + 20px + var(--su-i) * 26px); }
+    @media (max-width: 899px) { #setup .su-step { top: calc(var(--nav-height, 68px) + 12px + var(--su-i) * 14px); } }
+}
+@layer template.scenes {
+#setup { timeline-scope: --setup-t1, --setup-t2; }
+#setup .su-steps > li:nth-of-type(2) { view-timeline: --setup-t1 block; view-timeline-inset: 0; }
+#setup .su-steps > li:nth-of-type(3) { view-timeline: --setup-t2 block; view-timeline-inset: 0; }
+#setup .su-card--ink { animation-name: setup-div-su-card-scale; animation-timeline: --setup-t1; animation-timing-function: linear; animation-fill-mode: both; transform: none; transform-origin: 50% 0%; }
+#setup .su-card--accent { animation-name: setup-div-su-card-scale; animation-timeline: --setup-t2; animation-timing-function: linear; animation-fill-mode: both; transform: none; transform-origin: 50% 0%; }
+@keyframes setup-div-su-card-scale { 0% { scale: 1; } 100% { scale: 0.92; } }
+@media (min-width: 900px) {
+  #setup .su-card--ink { animation-range: cover 0% cover calc(100vh - 114px); }
+  #setup .su-card--accent { animation-range: cover 0% cover calc(100vh - 140px); }
+}
+@media (max-width: 899px) {
+  #setup .su-card--ink { animation-range: cover 0% cover calc(100vh - 94px); }
+  #setup .su-card--accent { animation-range: cover 0% cover calc(100vh - 108px); }
+}
+}
+}
+}

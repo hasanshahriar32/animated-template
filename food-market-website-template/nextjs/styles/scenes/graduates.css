@@ -1,0 +1,47 @@
+/* scene:graduates: from the HTML version's <style data-8b-part="scene:graduates"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.scenes {
+/* The ribbon: GSAP moved the textPath's startOffset from 4% to -58% of the wave while the section crosses the screen.
+   CSS cannot animate startOffset, so the text's path (#gr-wave) grows a straight lead-in off the left edge: with the
+   offset still 4% of the longer path, a lead of 0.62 / 0.96 of the wave's 1629.64 units (1052.46) puts the text where
+   -58% put it, linearly in between. Chrome lays text on a path out again only when the text's own style changes, so
+   word-spacing moves by a thousandth of a pixel on the same timeline. */
+#graduates { view-timeline: --graduates-run block; }
+#graduates #gr-wave, #graduates .gr-ribbon-text { animation-timeline: --graduates-run; animation-range: cover 0% cover 100%; animation-timing-function: linear; animation-fill-mode: both; }
+#graduates #gr-wave { animation-name: graduates-ribbon-path; }
+#graduates .gr-ribbon-text { animation-name: graduates-ribbon-relayout; }
+@keyframes graduates-ribbon-path { from { d: path("M-40 170 L-40 170 C 160 60, 360 60, 560 140 S 960 230, 1160 120 S 1440 60, 1520 110"); } to { d: path("M-1092.46 170 L-40 170 C 160 60, 360 60, 560 140 S 960 230, 1160 120 S 1440 60, 1520 110"); } }
+@keyframes graduates-ribbon-relayout { from { word-spacing: 0px; } to { word-spacing: 0.001px; } }
+#graduates .gr-rows > .gr-row { view-timeline-inset: 0; }
+#graduates .gr-rows > article:nth-of-type(1) { view-timeline: --graduates-item block, --graduates-t1 block; }
+#graduates .gr-row--flip { view-timeline: --graduates-item block, --graduates-t2 block; }
+#graduates .gr-rows > .gr-row > .gr-photo, #graduates .g-accent, #graduates .gr-rows > .gr-row > .gr-photo > img, #graduates .g-dark { animation-range: cover 0% cover calc(50% - 8vh); animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; transform: none; }
+#graduates .gr-rows > .gr-row > .gr-photo { animation-timeline: --graduates-item; }
+#graduates .g-accent { animation-timeline: --graduates-t1; }
+#graduates .gr-rows > .gr-row > .gr-photo > img { animation-name: graduates-figure-gr-photo-img-scale; animation-timeline: --graduates-item; }
+#graduates .g-dark { animation-timeline: --graduates-t2; }
+@keyframes graduates-figure-gr-photo-translate-d { 0% { translate: -16vw 0px; } 100% { translate: 0px 0px; } }
+@keyframes graduates-figure-gr-photo-translate-m { 0% { translate: -30vw 0px; } 100% { translate: 0px 0px; } }
+@keyframes graduates-figure-gr-photo-rotate { 0% { rotate: var(--graduates-figure-gr-photo-rotate-from, -4deg); } 100% { rotate: 0deg; } }
+@keyframes graduates-div-gr-text-translate-d { 0% { translate: 16vw 0px; } 100% { translate: 0px 0px; } }
+@keyframes graduates-div-gr-text-translate-m { 0% { translate: 30vw 0px; } 100% { translate: 0px 0px; } }
+@keyframes graduates-div-gr-text-rotate { 0% { rotate: 3deg; } 100% { rotate: 0deg; } }
+@keyframes graduates-figure-gr-photo-img-scale { 0% { scale: 1.25; } 100% { scale: 1; } }
+@keyframes graduates-div-gr-text-rotate-2 { 0% { rotate: -3deg; } 100% { rotate: 0deg; } }
+@media (min-width: 861px) {
+  #graduates .gr-rows > article:nth-of-type(1) > .gr-photo { animation-name: graduates-figure-gr-photo-translate-d, graduates-figure-gr-photo-rotate; }
+  #graduates .g-accent { animation-name: graduates-div-gr-text-translate-d, graduates-div-gr-text-rotate; }
+  #graduates .gr-row--flip > .gr-photo { animation-name: graduates-div-gr-text-translate-d, graduates-figure-gr-photo-rotate; }
+  #graduates .g-dark { animation-name: graduates-figure-gr-photo-translate-d, graduates-div-gr-text-rotate-2; }
+}
+@media (max-width: 860px) {
+  #graduates .gr-rows > article:nth-of-type(1) > .gr-photo { animation-name: graduates-figure-gr-photo-translate-m, graduates-figure-gr-photo-rotate; }
+  #graduates .g-accent { animation-name: graduates-div-gr-text-translate-m, graduates-div-gr-text-rotate; }
+  #graduates .gr-row--flip > .gr-photo { animation-name: graduates-div-gr-text-translate-m, graduates-figure-gr-photo-rotate; }
+  #graduates .g-dark { animation-name: graduates-figure-gr-photo-translate-m, graduates-div-gr-text-rotate-2; }
+}
+}
+}
+}

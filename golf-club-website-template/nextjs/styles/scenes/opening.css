@@ -1,0 +1,25 @@
+/* scene:opening: from the HTML version's <style data-8b-part="scene:opening"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.sections {
+  #opening .op-photo { animation: op-unroll 1s cubic-bezier(.3,.7,.2,1) backwards; }
+  #opening .op-name, #opening .op-ghost-wrap { animation: op-rise 1.05s cubic-bezier(.2,.7,.2,1) backwards; }
+  #opening .op-caps, #opening .op-desc, #opening .op-card { animation: op-in .7s cubic-bezier(.2,.7,.2,1) backwards; }
+  #opening .op-caps { animation-delay: .3s; }
+  #opening .op-desc { animation-delay: .4s; }
+  #opening .op-card { animation-delay: .45s; }
+  #opening .op-drift { animation: op-drift 7s ease-in-out infinite alternate; }
+  #opening .op-shade { animation: op-cloud 13s linear infinite; }
+}
+@layer template.scenes {
+  #opening .op-name, #opening .op-ghost { position: sticky; top: round(calc(var(--navigation-h, 0px) + var(--op-hold-y, 0px) + clamp(6px, 1.2vw, 16px)), 1px); }
+  #opening .op-land { height: round(calc(var(--op-name-h, 0px) * 1.12), 1px); }
+  #opening .op-ghost-wrap { bottom: calc(-1 * round(calc(var(--op-name-h, 0px) * 1.12), 1px)); }
+  #opening .op-cam { animation: opening-cam linear both; animation-timeline: scroll(root block); animation-range: max(0px, var(--op-field-py, 0px) - var(--op-field-y, 0px) - var(--navigation-h, 0px)) calc(var(--op-field-py, 0px) + var(--op-field-h, 0px)); }
+  #opening .op-statement > .line { --opening-t: calc(0.5 + (var(--n) - 1) * 0.12); animation: opening-line linear both; animation-timeline: scroll(root block); animation-range: calc(var(--op-statement-py, 0px) - 100vh + 55vh * var(--i) * 0.12 / var(--opening-t)) calc(var(--op-statement-py, 0px) - 100vh + 55vh * (var(--i) * 0.12 + 0.5) / var(--opening-t)); }
+@keyframes opening-cam { 0% { scale: 1; } 100% { scale: 1.16; } }
+@keyframes opening-line { 0% { translate: 0 calc(70% - .168em); opacity: .15; } 100% { translate: 0 0; opacity: 1; } }
+}
+}
+}

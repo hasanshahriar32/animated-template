@@ -1,0 +1,30 @@
+/* scene:rooms: from the HTML version's <style data-8b-part="scene:rooms"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@property --rooms-t { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --rooms-c { syntax: '<number>'; inherits: true; initial-value: 1; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.scenes {
+#rooms { --rooms-card-w: min(410px, 31vw); padding-top: 0; container-type: inline-size; view-timeline: --rooms-run block; }
+#rooms::after { content: ''; display: block; padding-top: max(0px, calc(var(--rooms-track-w, 100%) - 100%)); }
+#rooms .rooms__pin { position: sticky; top: 0; height: 100svh; justify-content: center; padding-top: calc(var(--navigation-py, 14px) + var(--navigation-h, 62px) + 8px); padding-bottom: 3svh; }
+#rooms .rooms__track { display: flex; width: max-content; gap: 18px; animation-name: rooms-track; animation-duration: auto; animation-timeline: --rooms-run; animation-range: contain 0% contain 100%; animation-timing-function: linear; animation-fill-mode: both; }
+#rooms .room { flex: none; width: var(--rooms-card-w); }
+#rooms .rooms__title { font-size: min(24vw, 26svh, calc((100vw - 2 * var(--space-1)) / (var(--len) * .62))); animation-name: rooms-title; animation-duration: auto; animation-timeline: --rooms-run; animation-range: contain 0% contain 100%; animation-timing-function: linear; animation-fill-mode: both; }
+#rooms .room__photo {
+  animation-name: rooms-t; animation-duration: auto; animation-timeline: --rooms-run; animation-range: contain 0% contain 100%; animation-timing-function: linear; animation-fill-mode: both;
+  --rooms-c: clamp(0, (var(--rooms-t) * max(0px, var(--rooms-track-w, 100cqw) - 100cqw) + 100cqw - var(--space-1) - var(--i) * (var(--rooms-card-w) + 18px)) / (60cqw), 1);
+  --rooms-e: mod(var(--i), 2);
+  border-radius: calc(var(--radius-1) * (var(--rooms-e) + var(--rooms-c) - 2 * var(--rooms-e) * var(--rooms-c))) calc(var(--radius-1) * (1 - var(--rooms-e) - var(--rooms-c) + 2 * var(--rooms-e) * var(--rooms-c)));
+}
+#rooms .room__photo img { translate: calc(16% * (1 - var(--rooms-c))) 0px; scale: calc(1.24 - 0.24 * var(--rooms-c)); }
+@keyframes rooms-track { 0% { translate: 0px 0px; } 100% { translate: min(0px, 100cqw - 100%) 0px; } }
+@keyframes rooms-title { 0% { translate: 12cqw 0px; } 100% { translate: 0px 0px; } }
+@keyframes rooms-t { 0% { --rooms-t: 0; } 100% { --rooms-t: 1; } }
+@media (max-width: 900px) {
+  #rooms { --rooms-card-w: min(380px, 72vw); }
+  #rooms .room__photo { aspect-ratio: 3 / 2; }
+}
+}
+}
+}

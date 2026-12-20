@@ -1,0 +1,13 @@
+/* scene:chart: from the HTML version's <style data-8b-part="scene:chart"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.scenes {
+  #chart .ch-row { position: static; color: var(--color-1); transition: color .22s cubic-bezier(.25, .46, .45, .94); }
+  #chart .ch-row > :not(.ch-mark) { position: relative; z-index: 1; }
+  #chart .ch-row > .ch-mark { top: calc(100% * var(--i) / var(--n)); }
+  #chart .ch-row:is(:first-child, :has(> .ch-mark.is-in)):not(:has(+ .ch-row > .ch-mark.is-in)) { anchor-name: --chart-on; color: var(--color-2); }
+  #chart .ch-list::before { content: ""; position: absolute; left: 0; right: 0; top: anchor(--chart-on top); height: anchor-size(--chart-on height); z-index: 0; background: var(--color-1); pointer-events: none; transition: top .36s cubic-bezier(.165, .84, .44, 1); }
+}
+}
+}

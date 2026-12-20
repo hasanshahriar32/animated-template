@@ -1,0 +1,31 @@
+/* scene:footer: from the HTML version's <style data-8b-part="scene:footer"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.scenes {
+  #footer { view-timeline: --footer-band block; }
+  #footer .ft-band { position: relative; overflow: hidden; background: none; container-type: inline-size; }
+  #footer .ft-band > i {
+    --k: var(--copy, 0);
+    --cols: round(up, 100cqw / var(--sq), 1);
+    --half: round(down, var(--cols) / 2, 1);
+    --r: clamp(0, var(--k) - var(--half) + 1, 1);
+    --c: calc((1 - var(--r)) * (2 * var(--k) + 1) + var(--r) * 2 * (var(--k) - var(--half)));
+    --on: clamp(0, var(--cols) - var(--k), 1);
+    --at: calc((var(--c) / var(--cols) * 0.78 + var(--r) * 0.1 + mod(var(--c) * 7, 5) * 0.02) * 0.85);
+    position: absolute;
+    left: calc(var(--c) * var(--sq));
+    top: calc(var(--r) * var(--sq));
+    width: calc(var(--sq) * var(--on));
+    height: calc(var(--sq) * var(--on));
+    background: var(--color-3);
+    scale: 0;
+    transform-origin: 0 100%;
+    animation: footer-grow auto cubic-bezier(0.3333, 1, 0.6667, 1) both;
+    animation-timeline: --footer-band;
+    animation-range: entry-crossing calc(var(--at) * 100%) entry-crossing calc((var(--at) + 0.14) * 100%);
+  }
+  @keyframes footer-grow { from { scale: 0; } to { scale: 1; } }
+}
+}
+}

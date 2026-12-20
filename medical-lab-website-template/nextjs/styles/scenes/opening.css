@@ -1,0 +1,42 @@
+/* scene:opening: from the HTML version's <style data-8b-part="scene:opening"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@property --opening-flood { syntax: '<number>'; inherits: false; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.sections {
+  #opening .op__line-in { animation: op-rise .95s cubic-bezier(.2, .75, .1, 1) backwards; }
+  #opening .op__line + .op__line .op__line-in { animation-delay: .09s; }
+  #opening .op__band { animation: op-open 1.1s cubic-bezier(.3, .7, .1, 1) backwards; }
+  #opening .op__card { animation: op-slide .9s .15s cubic-bezier(.2, .75, .1, 1) backwards; }
+  #opening .op__band-img { animation: op-breathe 9s ease-in-out infinite alternate; }
+  #opening .op__card-img { animation: op-pan 6s ease-in-out infinite alternate; }
+}
+@layer template.scenes {
+#opening { view-timeline: --opening-run block; --opening-d: calc(var(--opening-two-y, 100vh) - var(--space-1)); }
+#opening .op__one { container-type: size; animation-name: opening-sink; animation-timeline: --opening-run; animation-range: cover calc(100vh + var(--opening-d) * 0.5) cover calc(100vh + var(--opening-d)); animation-timing-function: linear; animation-fill-mode: both; }
+#opening .op__copy, #opening .op__card-wrap, #opening .op__band-move { animation-timeline: --opening-run; animation-range: cover 100vh cover calc(100vh + var(--opening-d)); animation-timing-function: linear; animation-fill-mode: both; }
+#opening .op__copy { animation-name: opening-copy; }
+#opening .op__card-wrap { animation-name: opening-card; }
+#opening .op__band-move { animation-name: opening-band; }
+#opening .op__flood {
+  --opening-cx: calc(var(--opening-dot-x) - var(--opening-one-x) + var(--opening-dot-w) / 2);
+  --opening-cy: calc(var(--opening-dot-y) - var(--opening-one-y) + var(--opening-dot-h) * 0.74);
+  clip-path: circle(calc(var(--opening-flood) * (hypot(max(var(--opening-cx), var(--opening-one-w) - var(--opening-cx)), max(var(--opening-cy), var(--opening-one-h) - var(--opening-cy))) + 24px)) at var(--opening-cx) var(--opening-cy));
+  animation-name: opening-flood; animation-timeline: --opening-run; animation-range: cover 100vh cover calc(100vh + var(--opening-d) * 0.62); animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0.3333); animation-fill-mode: both;
+}
+#opening .op__statement { view-timeline: --opening-statement block; }
+#opening .op__statement .w { animation-name: opening-word; animation-timeline: --opening-statement; animation-range: cover calc(10vh + (50% - 12vh) * var(--i) * 0.06 / ((var(--n) - 1) * 0.06 + 0.4)) cover calc(10vh + (50% - 12vh) * (var(--i) * 0.06 + 0.4) / ((var(--n) - 1) * 0.06 + 0.4)); animation-timing-function: linear; animation-fill-mode: both; }
+@keyframes opening-flood { from { --opening-flood: 0; } to { --opening-flood: 1; } }
+@keyframes opening-sink { from { scale: 1; } to { scale: 0.92; } }
+@keyframes opening-copy { from { translate: 0 0; } to { translate: 0 -8cqh; } }
+@keyframes opening-card { from { translate: 0 0; } to { translate: 0 -14cqh; } }
+@keyframes opening-band { from { translate: 0 0; } to { translate: 0 7cqh; } }
+@keyframes opening-word { from { opacity: 0.3; } to { opacity: 1; } }
+}
+@layer template.scenes {
+#opening .op__two { view-timeline: --opening-t1 block; view-timeline-inset: 0; }
+#opening .op__bento > .op__cell { animation-name: opening-article-op-cell-translate; animation-timeline: --opening-t1; animation-range: cover calc(25vh - 11.9048vh * var(--i) + 9.5238% * var(--i)) cover calc(71.4286% + 9.5238% * var(--i) - 64.2857vh - 11.9048vh * var(--i)); animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); animation-fill-mode: both; transform: none; }
+@keyframes opening-article-op-cell-translate { 0% { translate: 0px var(--opening-article-op-cell-translate-from-2, 70px); } 100% { translate: 0px 0px; } }
+}
+}
+}

@@ -1,0 +1,39 @@
+/* section:nav: from the HTML version's <style data-8b-part="section:nav"> block */
+@layer template.sections {
+#nav { position: fixed; z-index: 50; inset: 0 0 auto; transition: transform .5s cubic-bezier(.7, 0, .2, 1), background-color .4s; }
+:root #nav:where(#nav:has(> .nav-mark-1):has(> .nav-mark-1.is-in)) { background: var(--color-1); box-shadow: var(--shadow-1); }
+:root #nav:where(#nav[data-8b-hidden]) { transform: translateY(-100%); }
+#nav .nav__row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 16px; align-items: center; height: 64px; }
+#nav .nav__logo { grid-column: 1 / 4; justify-self: start; font-size: 19px; font-weight: 700; letter-spacing: -0.045em; text-transform: uppercase; line-height: 1; }
+#nav .nav__clock { grid-column: 5 / 8; }
+#nav .nav__bench { grid-column: 9 / 11; justify-self: start; }
+#nav .nav__count { color: var(--color-3); font-weight: 500; }
+#nav .nav__menu { grid-column: 12 / 13; justify-self: end; margin-right: -9px; }
+#nav .nav__menu .m-iconbtn__bar { transform-origin: right center; }
+@media (max-width: 760px) {
+  #nav .nav__row { height: 56px; }
+  #nav .nav__logo { grid-column: 1 / 7; font-size: 17px; }
+  #nav .nav__clock, #nav .nav__bench { display: none; }
+  #nav .nav__menu { grid-column: 7 / 13; }
+}
+#nav #menu { position: fixed; z-index: 70; inset: 0; background: var(--color-1); overflow-y: auto; }
+#nav #menu[hidden] { display: none; }
+#nav #menu .menu__inner { min-height: 100%; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 16px; grid-template-rows: 64px 1fr auto; padding-bottom: 32px; }
+#nav #menu .menu__top { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; }
+#nav #menu .menu__close .m-iconbtn__bar:first-child { transform: translateY(4px) rotate(45deg); transform-origin: center; }
+#nav #menu .menu__close .m-iconbtn__bar + .m-iconbtn__bar { transform: translateY(-4px) rotate(-45deg); transform-origin: center; }
+#nav #menu .menu__links { grid-column: 5 / -1; align-self: center; display: grid; gap: 2px; padding-block: 40px; }
+#nav #menu .menu__links a { justify-self: start; font-size: clamp(30px, 4.4vw, 56px); line-height: 1.06; font-weight: 600; letter-spacing: -0.045em; color: var(--color-3); transition: color .25s; }
+#nav #menu .menu__links a:focus-visible { color: var(--color-2); }
+@media (hover: hover) { #nav #menu .menu__links a:hover { color: var(--color-2); } }
+#nav #menu .menu__meta { grid-column: 1 / 5; align-self: end; display: grid; gap: 6px; color: var(--color-3); }
+@media (max-width: 760px) {
+  #nav #menu .menu__inner { grid-template-rows: 56px 1fr auto; }
+  #nav #menu .menu__links { grid-column: 1 / -1; }
+  #nav #menu .menu__meta { grid-column: 1 / -1; padding-top: 24px; }
+}
+}
+@layer template.sections {
+#nav #menu[popover]:not(:popover-open) { display: none; }
+}
+@layer template.base { #nav :where(#menu[popover]) { position: static; inset: auto; margin: 0; border: 0; padding: 0; width: auto; height: auto; max-width: none; max-height: none; overflow: visible; color: inherit; background-color: transparent; } }

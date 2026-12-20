@@ -1,0 +1,29 @@
+/* scene:retreats: from the HTML version's <style data-8b-part="scene:retreats"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.scenes {
+  #retreats { height: calc(100svh + var(--track-distance, 0px)); }
+  #retreats .retreats__stage { position: sticky; top: 0; display: flex; align-items: center; height: 100svh; padding: 0; overflow: hidden; }
+  #retreats .retreats__track { display: flex; gap: 28px; width: max-content; padding: calc(var(--nav-h, 72px) * .5) var(--space-1) 0; }
+  #retreats .retreats__intro { flex: none; width: min(34vw, 470px); margin: 0 5vw 0 0; align-self: center; }
+  #retreats .retreat { flex: none; width: clamp(280px, 24vw, 340px); }
+  #retreats .retreat__photo { aspect-ratio: auto; height: 36svh; }
+  #retreats .retreat__photo img { width: 120%; max-width: none; margin-left: -10%; }
+@media (prefers-reduced-motion: no-preference) and (max-width: 767.98px) {
+  #retreats .retreats__intro { width: 80vw; margin-right: 6vw; }
+  #retreats .retreat { width: 78vw; }
+  #retreats .retreat__photo { height: 28svh; }
+}
+}
+@layer template.scenes {
+#retreats { --track-distance: max(0px, calc(var(--retreats-track-sw, 0px) - var(--retreats-w, 0px))); }
+#retreats { view-timeline: --retreats-t1 block; view-timeline-inset: 0; }
+#retreats .retreats__track, #retreats .retreats__track > .retreat > .retreat__photo > img { animation-timeline: --retreats-t1; animation-range: cover 100vh cover calc(100% - 100vh); animation-timing-function: linear; animation-fill-mode: both; transform: none; }
+#retreats .retreats__track { animation-name: retreats-div-retreats-track-translate; }
+#retreats .retreats__track > .retreat > .retreat__photo > img { animation-name: retreats-figure-retreat-photo-img-translate; }
+@keyframes retreats-div-retreats-track-translate { 0% { translate: 0px 0px; } 100% { translate: calc(-99.989% + 99.986vw) 0px; } }
+@keyframes retreats-figure-retreat-photo-img-translate { 0% { translate: 7% 0px; } 100% { translate: -7% 0px; } }
+}
+}
+}

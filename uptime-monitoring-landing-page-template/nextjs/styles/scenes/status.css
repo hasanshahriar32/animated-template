@@ -1,0 +1,27 @@
+/* scene:status: from the HTML version's <style data-8b-part="scene:status"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@property --status-p { syntax: '<number>'; inherits: false; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.scenes {
+html { --ease-power2-inout: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); }
+#status .st-frame { view-timeline: --status-t1 block; view-timeline-inset: 0; }
+#status .st-zoom {
+  --status-ox: calc(var(--status-mark-x, 0px) - var(--status-zoom-x, 0px) + var(--status-mark-w, 0px) / 2);
+  --status-oy: calc(var(--status-mark-y, 0px) - var(--status-zoom-y, 0px) + var(--status-mark-h, 0px) / 2);
+  transform-origin: var(--status-ox) var(--status-oy);
+  translate: var(--8b-keep, 0 calc(var(--status-p) * -1 * max(0px, var(--status-oy) - min(var(--status-frame-h, 0px) * 0.3, 16vh))));
+  animation-timeline: --status-t1; animation-timing-function: var(--ease-power2-inout); animation-fill-mode: both; transform: none;
+}
+@keyframes status-zoom-scale-d { 0% { scale: 4; } 100% { scale: 1; } }
+@keyframes status-zoom-scale-m { 0% { scale: 3; } 100% { scale: 1; } }
+@keyframes status-zoom-p { 0% { --status-p: 1; } 100% { --status-p: 0; } }
+@media (min-width: 900px) {
+  #status .st-zoom { animation-name: status-zoom-scale-d, status-zoom-p; animation-range: cover 28vh cover 84vh; }
+}
+@media (max-width: 899px) {
+  #status .st-zoom { animation-name: status-zoom-scale-m, status-zoom-p; animation-range: cover 28vh cover 80vh; }
+}
+}
+}
+}

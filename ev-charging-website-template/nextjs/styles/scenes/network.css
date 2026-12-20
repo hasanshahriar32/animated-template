@@ -1,0 +1,17 @@
+/* scene:network: from the HTML version's <style data-8b-part="scene:network"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@property --network-load { syntax: '<number>'; inherits: true; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.scenes {
+@keyframes network-load { 0% { --network-load: .1; } 20% { --network-load: .36; } 40% { --network-load: .54; } 60% { --network-load: .83; } 80% { --network-load: .6; } 100% { --network-load: .24; } }
+#network .nw__matrix { view-timeline: --network-matrix block; }
+  #network .nw__dots { animation: network-load auto linear both; animation-timeline: --network-matrix; animation-range: cover 28vh cover calc(100% - 32vh); }
+  #network .m-dots__dot { --lit: clamp(0, round(calc(var(--network-load) * (var(--copies, 0) + 1))) - var(--motion-wake-r), 1); transition: background-color .3s ease-out; }
+  #network .nw__hours li { transition: border-color .3s ease; }
+  #network .nw__hours .nw__time { color: var(--color-6); transition: color .3s ease; }
+  #network .nw__hours li:is(:first-child, :has(> .nw__mark.is-in)):not(:has(+ li > .nw__mark.is-in)) { border-top-color: var(--color-5); }
+  #network .nw__hours li:is(:first-child, :has(> .nw__mark.is-in)):not(:has(+ li > .nw__mark.is-in)) .nw__time { color: var(--color-5); }
+}
+}
+}

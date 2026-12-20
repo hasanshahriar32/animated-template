@@ -1,0 +1,62 @@
+/* scene:moments: from the HTML version's <style data-8b-part="scene:moments"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@property --moments-p { syntax: '<number>'; inherits: true; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.scenes {
+#moments { --mo-reach: calc(var(--mo-last-x) + var(--mo-last-w) / 2 - 50vw); }
+#moments .mo__track { height: 360svh; padding: 0; view-timeline: --moments-track block; }
+#moments .mo__stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+#moments .mo__line { position: absolute; z-index: 1; left: 0; top: calc(50% - .55em); width: max-content; margin: 0; padding-left: 46vw; white-space: nowrap; font-size: clamp(96px, 15vw, 230px); line-height: 1.1; color: var(--color-5); will-change: transform; }
+#moments .mo__line { animation: moments-line linear both; animation-timeline: --moments-track; animation-range: contain 0% contain 100%; translate: calc(var(--moments-p) * -1 * var(--mo-reach)) 0; }
+#moments .mo__photos { position: absolute; z-index: 2; inset: 0; display: block; margin: 0; pointer-events: none; }
+#moments .mo__photo { position: absolute; margin: 0; width: 20svh; top: calc(var(--mo-top) * 1%); will-change: transform; }
+#moments .mo__photo:nth-child(1) { width: 17svh; left: 7%; --mo-top: 13; }
+#moments .mo__photo:nth-child(2) { width: 24svh; left: 14%; --mo-top: 64; }
+#moments .mo__photo:nth-child(3) { left: 41%; --mo-top: 67; }
+#moments .mo__photo:nth-child(4) { left: 47%; --mo-top: 12; }
+#moments .mo__photo:nth-child(5) { width: 21svh; left: 73%; --mo-top: 12; }
+#moments .mo__photo:nth-child(6) { left: 67%; --mo-top: 66; }
+#moments .mo__photo:nth-child(7) { width: 17svh; left: 25%; --mo-top: 15; }
+@media (max-width: 700px) {
+  #moments .mo__track { height: 320svh; }
+  #moments .mo__line { font-size: 27vw; }
+  #moments .mo__photo { width: 28vw; }
+  #moments .mo__photo:nth-child(1) { width: 24vw; left: 6%; --mo-top: 12; }
+  #moments .mo__photo:nth-child(2) { width: 32vw; left: 4%; --mo-top: 60; }
+  #moments .mo__photo:nth-child(3) { left: 39%; --mo-top: 64; }
+  #moments .mo__photo:nth-child(4) { left: 38%; --mo-top: 14; }
+  #moments .mo__photo:nth-child(5) { width: 32vw; left: 66%; --mo-top: 12; }
+  #moments .mo__photo:nth-child(6) { left: 69%; --mo-top: 59; }
+  #moments .mo__photo:nth-child(7) { width: 24vw; left: 30%; --mo-top: 81; }
+}
+/* the centre of word n along the line, and where the line has brought it to the middle (0 to 1 of the run) */
+#moments .mo__stage { --mo-c1: calc(var(--mo-1-x) + var(--mo-1-w) / 2); --mo-c2: calc(var(--mo-2-x) + var(--mo-2-w) / 2); --mo-c3: calc(var(--mo-3-x) + var(--mo-3-w) / 2); --mo-c4: calc(var(--mo-4-x) + var(--mo-4-w) / 2); --mo-c5: calc(var(--mo-5-x) + var(--mo-5-w) / 2); --mo-c6: calc(var(--mo-6-x) + var(--mo-6-w) / 2); --mo-c7: calc(var(--mo-7-x) + var(--mo-7-w) / 2); }
+/* photo n rises from below the stage (power2.out) over its lift, ending when word n reaches the middle */
+#moments .mo__photo:nth-child(n + 2) { animation: moments-rise cubic-bezier(0.3333, 1, 0.6667, 1) both; animation-timeline: --moments-track; animation-range: contain calc((var(--mo-land) - min(var(--mo-lift), var(--mo-land))) * 100%) contain calc(var(--mo-land) * 100%); --mo-y0: calc(100svh * (1 - var(--mo-top) / 100) + 40px); }
+#moments .mo__photo:nth-child(3n + 2) { --mo-lift: 0.28; }
+#moments .mo__photo:nth-child(3n + 3) { --mo-lift: 0.16; }
+#moments .mo__photo:nth-child(3n + 4) { --mo-lift: 0.2; }
+#moments .mo__photo:nth-child(2) { --mo-land: clamp(0.1, (var(--mo-c2) - 50vw) / var(--mo-reach), 1); }
+#moments .mo__photo:nth-child(3) { --mo-land: clamp(0.1, (var(--mo-c3) - 50vw) / var(--mo-reach), 1); }
+#moments .mo__photo:nth-child(4) { --mo-land: clamp(0.1, (var(--mo-c4) - 50vw) / var(--mo-reach), 1); }
+#moments .mo__photo:nth-child(5) { --mo-land: clamp(0.1, (var(--mo-c5) - 50vw) / var(--mo-reach), 1); }
+#moments .mo__photo:nth-child(6) { --mo-land: clamp(0.1, (var(--mo-c6) - 50vw) / var(--mo-reach), 1); }
+#moments .mo__photo:nth-child(7) { --mo-land: clamp(0.1, (var(--mo-c7) - 50vw) / var(--mo-reach), 1); }
+/* word n is heard (ink) while its centre is the nearest to the middle: from the midpoint with word n-1 to the one with word n+1 */
+#moments .mo__word { animation: moments-heard linear none; animation-timeline: --moments-track; animation-range: contain calc(var(--mo-from) * 100%) contain calc(var(--mo-to) * 100%); }
+#moments .mo__word:first-child { animation-fill-mode: backwards; --mo-from: 0; }
+#moments .mo__word:last-child { animation-fill-mode: forwards; --mo-to: 1; }
+#moments .mo__word:nth-child(1) { --mo-to: calc(((var(--mo-c1) + var(--mo-c2)) / 2 - 50vw) / var(--mo-reach)); }
+#moments .mo__word:nth-child(2) { --mo-from: calc(((var(--mo-c1) + var(--mo-c2)) / 2 - 50vw) / var(--mo-reach)); --mo-to: calc(((var(--mo-c2) + var(--mo-c3)) / 2 - 50vw) / var(--mo-reach)); }
+#moments .mo__word:nth-child(3) { --mo-from: calc(((var(--mo-c2) + var(--mo-c3)) / 2 - 50vw) / var(--mo-reach)); --mo-to: calc(((var(--mo-c3) + var(--mo-c4)) / 2 - 50vw) / var(--mo-reach)); }
+#moments .mo__word:nth-child(4) { --mo-from: calc(((var(--mo-c3) + var(--mo-c4)) / 2 - 50vw) / var(--mo-reach)); --mo-to: calc(((var(--mo-c4) + var(--mo-c5)) / 2 - 50vw) / var(--mo-reach)); }
+#moments .mo__word:nth-child(5) { --mo-from: calc(((var(--mo-c4) + var(--mo-c5)) / 2 - 50vw) / var(--mo-reach)); --mo-to: calc(((var(--mo-c5) + var(--mo-c6)) / 2 - 50vw) / var(--mo-reach)); }
+#moments .mo__word:nth-child(6) { --mo-from: calc(((var(--mo-c5) + var(--mo-c6)) / 2 - 50vw) / var(--mo-reach)); --mo-to: calc(((var(--mo-c6) + var(--mo-c7)) / 2 - 50vw) / var(--mo-reach)); }
+#moments .mo__word:nth-child(7) { --mo-from: calc(((var(--mo-c6) + var(--mo-c7)) / 2 - 50vw) / var(--mo-reach)); }
+@keyframes moments-line { from { --moments-p: 0; } to { --moments-p: 1; } }
+@keyframes moments-rise { from { translate: 0 var(--mo-y0); } to { translate: 0 0; } }
+@keyframes moments-heard { from, to { color: var(--color-2); } }
+}
+}
+}

@@ -1,0 +1,43 @@
+/* scene:opening: from the HTML version's <style data-8b-part="scene:opening"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.scenes {
+  /* The first screen's intro (time-based, on load) and its loops. */
+  #opening .op-row { --opening-row: var(--i); }
+  #opening .op-track .m-slab { animation: op-slab .75s cubic-bezier(.2, .8, .2, 1) backwards; animation-delay: calc(.05s + .12s * var(--opening-row)); }
+  #opening .op-polaroid-in { animation: op-drop .9s cubic-bezier(.2, .9, .3, 1.15) .2s backwards; }
+  #opening .op-oval .m-sticker { animation: op-pop .6s cubic-bezier(.3, 1.6, .5, 1) .45s backwards; }
+  /* Every second row sways the other way and faster: alternate started one iteration in is alternate-reverse. */
+  #opening .op-track { animation: op-sway 3.4s ease-in-out infinite alternate; animation-duration: calc(3.4s - .4s * mod(var(--i), 2)); animation-delay: calc(-3s * mod(var(--i), 2)); }
+  #opening .op-burst .m-sticker-2 { animation: op-pop .6s cubic-bezier(.3, 1.6, .5, 1) .45s backwards, op-spin 16s linear infinite; }
+  #opening .op-a::before { animation: op-chev 9s linear infinite; }
+
+  /* The scroll: one timeline from the section's top at the top of the screen to its bottom at the bottom (GSAP's 0.97 s
+     timeline; every range below is its tween's start and end over 0.97). */
+  #opening { view-timeline: --opening-run block; --opening-row-x: 62vw; --opening-row-r: 3deg; --opening-wall-y: 30vh; --opening-frame-r: -12deg; }
+  #opening .op-row, #opening .op-wall, #opening .op-polaroid, #opening .op-oval, #opening .op-burst, #opening .op-wave path, #opening .op-frame, #opening .op-frame .m-sticker, #opening .op-manifesto .w { animation-timeline: --opening-run; animation-fill-mode: both; animation-timing-function: linear; }
+  #opening .op-row { --opening-side: calc(mod(var(--i), 2) * 2 - 1); animation-name: opening-row; animation-range: contain calc(4.1237% * var(--i)) contain calc(56.701% + 4.1237% * var(--i)); }
+  #opening .op-wall { animation-name: opening-wall; animation-range: contain 0% contain 61.856%; }
+  #opening .op-polaroid { animation-name: opening-polaroid; animation-range: contain 2.0619% contain 53.608%; }
+  #opening .op-oval { animation-name: opening-oval; animation-range: contain 0% contain 46.392%; }
+  #opening .op-burst { animation-name: opening-burst; animation-range: contain 3.0928% contain 49.485%; }
+  #opening .op-wave path { animation-name: opening-wave; animation-range: contain 15.464% contain 67.01%; }
+  #opening .op-frame { animation-name: opening-frame; animation-range: contain 43.299% contain 94.845%; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); }
+  #opening .op-frame .m-sticker { animation-name: opening-sticker; animation-range: contain 84.536% contain 98.969%; animation-timing-function: linear(0, 0.1207, 0.2329, 0.3369, 0.433, 0.5215, 0.6026, 0.6767, 0.744, 0.8048, 0.8594, 0.908, 0.951, 0.9886, 1.0211, 1.0488, 1.072, 1.0909, 1.1059, 1.1171, 1.125, 1.1297, 1.1316, 1.131, 1.128, 1.123, 1.1164, 1.1083, 1.099, 1.0889, 1.0781, 1.0671, 1.056, 1.0452, 1.0349, 1.0254, 1.017, 1.01, 1.0046, 1.0012, 1); }
+  /* The manifesto fills word by word: the fill effect over 0.42–0.97 of the timeline. */
+  #opening .op-manifesto .w { --opening-fill-d: calc((var(--n) - 1) * 0.8 + 4); animation-name: motion-fill; animation-range: contain calc(43.299% + 56.701% * var(--i) * 0.8 / var(--opening-fill-d)) contain calc(43.299% + 56.701% * (var(--i) * 0.8 + 4) / var(--opening-fill-d)); }
+  @media (max-width: 860px) {
+    #opening { --opening-row-x: 90vw; --opening-row-r: 5deg; --opening-wall-y: 22vh; --opening-frame-r: -7deg; }
+  }
+@keyframes opening-row { from { translate: 0 0; rotate: 0deg; } to { translate: calc(var(--opening-side) * var(--opening-row-x)) 0; rotate: calc(var(--opening-side) * var(--opening-row-r)); } }
+@keyframes opening-wall { from { translate: 0 0; rotate: 0deg; } to { translate: 0 var(--opening-wall-y); rotate: -5deg; } }
+@keyframes opening-polaroid { from { translate: var(--8b-keep, 0 0); transform: none; } to { translate: var(--8b-keep, -18vw 55vh); transform: rotate(-28deg); } }
+@keyframes opening-oval { from { translate: 0 0; rotate: 0deg; scale: 1; } to { translate: 0 -50vh; rotate: 70deg; scale: .6; } }
+@keyframes opening-burst { from { translate: 0 0; rotate: 0deg; } to { translate: 12vw -40vh; rotate: -120deg; } }
+@keyframes opening-wave { from { d: path("M0 100 V62 C60 62 60 40 120 40 S180 62 240 62 S300 40 360 40 S420 62 480 62 S540 40 600 40 S660 62 720 62 S780 40 840 40 S900 62 960 62 S1020 40 1080 40 S1140 62 1200 62 S1260 40 1320 40 S1380 62 1440 62 V100 Z"); } to { d: path("M0 100 V70 C60 70 60 4 120 4 S180 70 240 70 S300 4 360 4 S420 70 480 70 S540 4 600 4 S660 70 720 70 S780 4 840 4 S900 70 960 70 S1020 4 1080 4 S1140 70 1200 70 S1260 4 1320 4 S1380 70 1440 70 V100 Z"); } }
+@keyframes opening-frame { from { translate: 0 12vh; rotate: var(--opening-frame-r); scale: .9; } to { translate: 0 0; rotate: 0deg; scale: 1; } }
+@keyframes opening-sticker { from { transform: rotate(20deg) scale(1.6); opacity: 0; } to { transform: none; opacity: 1; } }
+}
+}
+}

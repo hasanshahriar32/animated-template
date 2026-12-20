@@ -1,0 +1,14 @@
+/* scene:letters: from the HTML version's <style data-8b-part="scene:letters"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@property --letters-p { syntax: '<number>'; inherits: false; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.scenes {
+html { --ease-power2-inout: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); }
+#letters .letters__grid { view-timeline: --letters-t1 block; }
+#letters .letters__grid > .letter { animation-name: letters-pile, letters-tilt; animation-timeline: --letters-t1; animation-range: entry-crossing calc(15vh + (40vh + 50%) * 0.14 * (var(--n) - 1 - var(--i)) / (1 + 0.14 * (var(--n) - 1))) entry-crossing calc(15vh + (40vh + 50%) * (0.14 * (var(--n) - 1 - var(--i)) + 1) / (1 + 0.14 * (var(--n) - 1))); animation-timing-function: var(--ease-power2-inout); animation-fill-mode: both; transform: none; translate: var(--8b-keep, calc(var(--letters-p) * (var(--letters-grid-w) / 2 - var(--letters-item-x) + var(--letters-grid-x) - var(--letters-item-w) / 2 + 14px * (var(--i) - (var(--n) - 1) / 2))) calc(var(--letters-p) * (min(var(--letters-grid-h), 60vh) / 2 - var(--letters-item-y) + var(--letters-grid-y) - var(--letters-item-h) / 2 - 8px * var(--i)))); }
+@keyframes letters-pile { 0% { --letters-p: 1; } 100% { --letters-p: 0; } }
+@keyframes letters-tilt { 0% { rotate: var(--letters-tilt, 0deg); } 100% { rotate: 0deg; } }
+}
+}
+}

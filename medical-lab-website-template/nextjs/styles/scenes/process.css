@@ -1,0 +1,38 @@
+/* scene:process: from the HTML version's <style data-8b-part="scene:process"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@property --process-ol-ps-track-tx { syntax: '<number>'; inherits: true; initial-value: 2; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.scenes {
+  #process .ps__sticky { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; justify-content: center; gap: 28px; overflow: hidden; }
+  #process .ps__track { display: flex; width: max-content; gap: var(--space-1); }
+  #process .ps__step { width: min(780px, 60vw); height: min(62svh, 560px); flex: none; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+  #process .ps__photo { aspect-ratio: auto; height: 100%; }
+  #process .ps__text { padding: 18px 14px 14px 4px; }
+  #process .ps__text .m-text-5 { font-size: clamp(26px, 2.6vw, 36px); }
+  #process .ps__progress { display: block; height: 2px; max-width: 100%; background: color-mix(in oklab, var(--color-3) 10%, transparent); }
+  #process .ps__progress span { display: block; height: 100%; background: var(--color-5); transform-origin: 0 50%; }
+  @media (max-width: 860px) {
+    #process .ps__step { width: 82vw; height: auto; grid-template-columns: 1fr; }
+    #process .ps__photo { aspect-ratio: 4 / 3; height: auto; }
+    #process .ps__text .m-text-5 { font-size: 24px; }
+  }
+}
+@layer template.scenes {
+#process .ps__stage { height: calc(100vh + max(0px, 2 * (var(--process-m1-x) + var(--process-m1-w) / 2 - var(--process-m2-x) - var(--process-m2-w) / 2))); }
+#process .ps__stage { view-timeline: --process-t1 block; view-timeline-inset: 0; }
+#process .ps__track, #process .ps__progress > span { animation-timeline: --process-t1; animation-range: cover 100vh cover calc(100% - 100vh); animation-timing-function: linear; animation-fill-mode: both; transform: none; }
+#process .ps__track { translate: calc(var(--process-ol-ps-track-tx) * (var(--process-m2-x) + var(--process-m2-w) / 2 - var(--process-m1-x) - var(--process-m1-w) / 2)) 0px; }
+#process .ps__progress > span { animation-name: process-div-ps-progress-span-scale; }
+@keyframes process-ol-ps-track---process-ol-ps-track-tx-d { 0% { --process-ol-ps-track-tx: 0; } 0.002% { --process-ol-ps-track-tx: 0.0002; } 100% { --process-ol-ps-track-tx: 2.00002; } }
+@keyframes process-ol-ps-track---process-ol-ps-track-tx-m { 0% { --process-ol-ps-track-tx: 0; } 100% { --process-ol-ps-track-tx: 2; } }
+@keyframes process-div-ps-progress-span-scale { 0% { scale: 0 1; } 100% { scale: 1; } }
+@media (min-width: 861px) {
+  #process .ps__track { animation-name: process-ol-ps-track---process-ol-ps-track-tx-d; }
+}
+@media (max-width: 860px) {
+  #process .ps__track { animation-name: process-ol-ps-track---process-ol-ps-track-tx-m; }
+}
+}
+}
+}

@@ -1,0 +1,33 @@
+/* scene:hubs: from the HTML version's <style data-8b-part="scene:hubs"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@property --hubs-p { syntax: '<number>'; inherits: false; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.scenes {
+@keyframes hubs-dock { 0% { --hubs-p: 0; animation-timing-function: cubic-bezier(.3333, 0, .6667, 0); } 50% { --hubs-p: .5; animation-timing-function: cubic-bezier(.3333, 1, .6667, 1); } 100% { --hubs-p: 1; } }
+@keyframes hubs-photo { from { transform: scale(1.22); } to { transform: scale(1); } }
+@keyframes hubs-article-m-surface-translate { 0% { translate: -42% 0px; } 100% { translate: 0px 0px; } }
+@keyframes hubs-article-m-surface-translate-2 { 0% { translate: 42% 0px; } 100% { translate: 0px 0px; } }
+@media (min-width: 760px) {
+  #hubs .hb__grid { view-timeline: --hubs-grid block; }
+  #hubs .hb__grid > * { animation-name: hubs-dock; animation-duration: auto; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --hubs-grid; animation-range: cover calc(var(--i) * 1.2%) cover calc(24% + var(--i) * 1.2%);
+    --hubs-cx: calc(var(--hubs-mod-x, 0px) + var(--hubs-mod-w, 0px) / 2 - var(--hubs-grid-x, 0px) - var(--hubs-grid-w, 0px) / 2);
+    --hubs-cy: calc(var(--hubs-mod-y, 0px) + var(--hubs-mod-h, 0px) / 2 - var(--hubs-grid-y, 0px));
+    translate: calc((var(--hubs-cx) * .42 + clamp(-28px, var(--hubs-cx) * 1000, 28px)) * (1 - var(--hubs-p))) calc((48px + var(--hubs-cy) * .3) * (1 - var(--hubs-p))); }
+  #hubs .hb__hub img { animation: hubs-photo auto linear both; animation-timing-function: cubic-bezier(.3333, 1, .6667, 1); animation-timeline: --hubs-grid; animation-range: cover 0% cover 26.4%; }
+  #hubs .m-dots__dot { animation: motion-wake auto linear both; animation-timeline: --hubs-grid; animation-range: cover calc((.7 + var(--motion-wake-r) * 1.2 / var(--motion-wake-lit)) * 24%) cover calc((.95 + var(--motion-wake-r) * 1.2 / var(--motion-wake-lit)) * 24%); }
+}
+@media (max-width: 759px) {
+  #hubs .l-bento > .hb__hub { view-timeline: --hubs-item block; view-timeline-inset: 0; animation-timeline: --hubs-item; animation-range: cover 0% cover 42vh; animation-timing-function: cubic-bezier(.3333, 1, .6667, 1); animation-fill-mode: both; }
+  #hubs .hb__hub--big { animation-name: hubs-article-m-surface-translate; }
+  #hubs .hb__hub--kerb { animation-name: hubs-article-m-surface-translate-2; }
+  #hubs .hb__hub--depot { animation-name: hubs-article-m-surface-translate; }
+  #hubs .hb__hub--dest { animation-name: hubs-article-m-surface-translate-2; }
+  #hubs .m-surface-2 { view-timeline: --hubs-t5 block; view-timeline-inset: 0; animation-name: hubs-article-m-surface-translate; animation-timeline: --hubs-t5; animation-range: cover 0% cover 42vh; animation-timing-function: cubic-bezier(.3333, 1, .6667, 1); animation-fill-mode: both; }
+  #hubs .m-dots { view-timeline: --hubs-dots block; }
+  #hubs .m-dots__dot { --hubs-wake: calc((var(--motion-wake-lit) - 1) * 1.2 / var(--motion-wake-lit) + .25); animation: motion-wake auto linear both; animation-timeline: --hubs-dots;
+    animation-range: cover calc(15vh + (100% - 60vh) * var(--motion-wake-r) * 1.2 / var(--motion-wake-lit) / var(--hubs-wake)) cover calc(15vh + (100% - 60vh) * (var(--motion-wake-r) * 1.2 / var(--motion-wake-lit) + .25) / var(--hubs-wake)); }
+}
+}
+}
+}

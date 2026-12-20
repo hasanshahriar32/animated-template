@@ -1,0 +1,45 @@
+/* scene:opening: from the HTML version's <style data-8b-part="scene:opening"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@property --opening-p { syntax: '<number>'; inherits: true; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.sections {
+    #opening .op-intro { animation: op-open .95s cubic-bezier(.2, .75, .15, 1) backwards; }
+    #opening .op-word-in { animation: op-rise .9s cubic-bezier(.2, .75, .15, 1) backwards; }
+    #opening .op-word + .op-word .op-word-in { animation-delay: .08s; }
+    #opening .op-drift { animation: op-pan 9s ease-in-out infinite alternate; }
+    #opening .op-light { animation: op-sun 7s ease-in-out infinite alternate; }
+}
+@layer template.scenes {
+#opening { view-timeline: --opening-t block; view-timeline-inset: 0;
+  --opening-e1: linear(0 0%, 0.0006 2.5%, 0.0025 5%, 0.0056 7.5%, 0.01 10%, 0.0156 12.5%, 0.0225 15%, 0.0306 17.5%, 0.04 20%, 0.0506 22.5%, 0.0625 25%, 0.0756 27.5%, 0.09 30%, 0.1056 32.5%, 0.1225 35%, 0.1406 37.5%, 0.16 40%, 0.1806 42.5%, 0.2025 45%, 0.2256 47.5%, 0.25 50%, 0.2756 52.5%, 0.3025 55%, 0.3306 57.5%, 0.36 60%, 0.3906 62.5%, 0.4225 65%, 0.4556 67.5%, 0.49 70%, 0.5256 72.5%, 0.5625 75%, 0.6006 77.5%, 0.64 80%, 0.6806 82.5%, 0.7225 85%, 0.7656 87.5%, 0.81 90%, 0.8556 92.5%, 0.9025 95%, 0.9506 97.5%, 1 100%);
+  --opening-e2: linear(0 0%, 0.0001 2.5%, 0.0005 5%, 0.0017 7.5%, 0.004 10%, 0.0078 12.5%, 0.0135 15%, 0.0214 17.5%, 0.032 20%, 0.0456 22.5%, 0.0625 25%, 0.0832 27.5%, 0.108 30%, 0.1373 32.5%, 0.1715 35%, 0.2109 37.5%, 0.256 40%, 0.3071 42.5%, 0.3645 45%, 0.4287 47.5%, 0.5 50%, 0.5713 52.5%, 0.6355 55%, 0.6929 57.5%, 0.744 60%, 0.7891 62.5%, 0.8285 65%, 0.8627 67.5%, 0.892 70%, 0.9168 72.5%, 0.9375 75%, 0.9544 77.5%, 0.968 80%, 0.9786 82.5%, 0.9865 85%, 0.9922 87.5%, 0.996 90%, 0.9983 92.5%, 0.9995 95%, 0.9999 97.5%, 1 100%);
+  --opening-e3: linear(0 0%, 0 2.5%, 0.0001 5%, 0.0003 7.5%, 0.0008 10%, 0.002 12.5%, 0.004 15%, 0.0075 17.5%, 0.0128 20%, 0.0205 22.5%, 0.0313 25%, 0.0458 27.5%, 0.0648 30%, 0.0893 32.5%, 0.12 35%, 0.1582 37.5%, 0.2048 40%, 0.261 42.5%, 0.3281 45%, 0.4073 47.5%, 0.5 50%, 0.5927 52.5%, 0.672 55%, 0.739 57.5%, 0.7952 60%, 0.8418 62.5%, 0.88 65%, 0.9107 67.5%, 0.9352 70%, 0.9542 72.5%, 0.9688 75%, 0.9795 77.5%, 0.9872 80%, 0.9925 82.5%, 0.996 85%, 0.998 87.5%, 0.9992 90%, 0.9997 92.5%, 1 95%, 1 97.5%, 1 100%); }
+#opening .op-panel, #opening .op-zoom, #opening .op-dim, #opening .op-word, #opening .op-second, #opening .op-pic, #opening .op-statement { animation-timeline: --opening-t; animation-fill-mode: both; animation-timing-function: linear; }
+#opening .op-panel { animation-name: opening-panel; animation-range: cover 100vh cover 170vh; }
+#opening .op-zoom { animation-name: opening-zoom; animation-range: cover 100vh cover 180vh; }
+#opening .op-dim { animation-name: opening-dim; animation-range: cover 100vh cover 170vh; }
+#opening .op-word { animation-name: opening-word-a; animation-range: cover 100vh cover 160vh; animation-timing-function: var(--opening-e1); }
+#opening .op-word + .op-word { animation-name: opening-word-b; }
+#opening .op-foot { animation: op-rise-small .8s .18s cubic-bezier(.2, .75, .15, 1) backwards, opening-foot linear both; animation-duration: .8s, auto; animation-timeline: auto, --opening-t; animation-range: normal, cover 100vh cover 134vh; }
+#opening .op-second { animation-name: opening-second; animation-range: cover 100vh cover 170vh; animation-timing-function: var(--opening-e2); }
+#opening .op-pic { animation-name: opening-pic-a; animation-range: cover 100vh cover 195vh; animation-timing-function: var(--opening-e3); }
+#opening .op-pic + .op-pic { animation-name: opening-pic-b; animation-range: cover 100vh cover 200vh; }
+#opening .op-statement { animation-name: opening-fill; animation-range: cover 146vh cover 200vh; }
+#opening .op-statement .w { opacity: calc(.18 + .82 * clamp(0, (var(--opening-p) * (var(--n) + 6) - var(--i)) / 6, 1)); }
+@keyframes opening-panel { from { scale: 1; border-radius: 20px; } to { scale: var(--opening-scale, .86); border-radius: var(--opening-radius, 56px); } }
+@keyframes opening-zoom { from { scale: 1; } to { scale: 1.3; } }
+@keyframes opening-dim { from { opacity: 0; } to { opacity: .55; } }
+@keyframes opening-word-a { from { translate: 0 0; } to { translate: calc(-1 * var(--opening-part, 42vw)) 0; } }
+@keyframes opening-word-b { from { translate: 0 0; } to { translate: var(--opening-part, 42vw) 0; } }
+@keyframes opening-foot { from { translate: 0 0; opacity: 1; } to { translate: 0 -90px; opacity: 0; } }
+@keyframes opening-second { from { clip-path: var(--opening-strip, inset(0% 34% 0% 34% round 28px)); } to { clip-path: inset(0% 0% 0% 0% round 0px); } }
+@keyframes opening-pic-a { from { translate: 25vw 0; } to { translate: 0 0; } }
+@keyframes opening-pic-b { from { translate: -18vw 0; } to { translate: 0 0; } }
+@keyframes opening-fill { from { --opening-p: 0; } to { --opening-p: 1; } }
+@media (max-width: 767.98px) {
+  #opening { --opening-scale: .9; --opening-radius: 36px; --opening-part: 62vw; --opening-strip: inset(0% 24% 0% 24% round 22px); }
+}
+}
+}
+}

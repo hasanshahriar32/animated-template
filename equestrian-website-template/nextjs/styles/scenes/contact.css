@@ -1,0 +1,13 @@
+/* scene:contact: from the HTML version's <style data-8b-part="scene:contact"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.scenes {
+  #contact { view-timeline: --contact-t block; }
+  #contact .ct__burst { transform-box: view-box; transform-origin: 0 0; animation-name: contact-turn; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; animation-timeline: --contact-t; animation-range: cover 12vh cover 78vh; }
+  #contact .ct__burst line { stroke-dasharray: 1 1; --contact-at: calc(mod((sibling-index() - 1) * 17, sibling-count()) / max(1, sibling-count() - 1) * 0.5); animation-name: contact-draw; animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); animation-fill-mode: both; animation-timeline: --contact-t; animation-range: cover calc(12vh + 66vh * var(--contact-at)) cover calc(12vh + 66vh * (var(--contact-at) + 0.5)); }
+  @keyframes contact-turn { 0% { rotate: -32deg; } 100% { rotate: 0deg; } }
+  @keyframes contact-draw { 0% { stroke-dashoffset: 1; } 100% { stroke-dashoffset: 0; } }
+}
+}
+}

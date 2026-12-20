@@ -1,0 +1,32 @@
+/* section:practice: from the HTML version's <style data-8b-part="section:practice"> block */
+@layer template.sections {
+#practice { position: relative; background: var(--color-1); color: var(--color-2); }
+#practice .practice__stage { position: relative; height: 100svh; min-height: 680px; overflow: hidden; }
+#practice .practice__center { position: absolute; left: 50%; top: 50%; z-index: 1; width: min(460px, 38vw); translate: -50% -50%; display: grid; justify-items: center; gap: 16px; text-align: center; }
+#practice .practice__title { font-size: clamp(34px, 3.7vw, 54px); }
+#practice .practice__note { color: var(--color-3); }
+#practice .practice__wheel { position: absolute; inset: 0; --rx: min(30vw, 440px); --ry: min(32svh, 300px); }
+#practice .practice__item { position: absolute; left: 50%; top: 50%; width: 0; height: 0; --px: calc(cos(var(--a)) * var(--rx)); --py: calc(sin(var(--a)) * var(--ry)); --r: hypot(var(--px), var(--py)); }
+#practice .practice__item:nth-child(1) { --a: -90deg; } #practice .practice__item:nth-child(2) { --a: -45deg; }
+#practice .practice__item:nth-child(3) { --a: 0deg; } #practice .practice__item:nth-child(4) { --a: 45deg; }
+#practice .practice__item:nth-child(5) { --a: 90deg; } #practice .practice__item:nth-child(6) { --a: 135deg; }
+#practice .practice__item:nth-child(7) { --a: 180deg; } #practice .practice__item:nth-child(8) { --a: 225deg; }
+#practice .practice__ray { position: absolute; left: 0; top: 0; width: calc(var(--r) * .34); height: 1px; transform-origin: 0 50%; transform: rotate(atan2(var(--py), var(--px))) translateX(calc(var(--r) * .58)); }
+#practice .practice__line { display: block; width: 100%; height: 100%; background: var(--color-3); transform-origin: 0 50%; }
+#practice .practice__pos { position: absolute; left: var(--px); top: var(--py); transform-origin: 0 0; }
+#practice .practice__label { position: absolute; left: 0; top: 0; width: 176px; display: grid; gap: 4px; translate: calc((cos(var(--a)) - 1) * 50%) calc((sin(var(--a)) - 1) * 50%); }
+#practice .practice__label p { color: var(--color-3); }
+#practice .practice__item:nth-child(4n+1) .practice__label { text-align: center; }
+#practice .practice__item:nth-child(n+6) .practice__label { text-align: right; }
+@media (max-width: 767.98px) {
+  #practice .practice__stage { height: auto; min-height: 100svh; display: grid; align-content: center; gap: 44px; padding: 88px var(--space-1) 56px; }
+  #practice .practice__center { position: relative; left: auto; top: auto; width: auto; translate: none; }
+  #practice .practice__title { font-size: 36px; }
+  #practice .practice__wheel { position: relative; inset: auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 26px 20px; }
+  #practice .practice__item { position: relative; left: auto; top: auto; width: auto; height: auto; display: grid; gap: 12px; align-content: start; }
+  #practice .practice__ray { position: relative; width: 40px; transform: none; }
+  #practice .practice__pos { position: relative; left: auto; top: auto; }
+  #practice .practice__label { position: relative; width: auto; translate: none; }
+  #practice .practice__item .practice__label, #practice .practice__item:nth-child(n) .practice__label { text-align: left; }
+}
+}

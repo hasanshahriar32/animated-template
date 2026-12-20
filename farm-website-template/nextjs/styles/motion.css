@@ -1,0 +1,17 @@
+/* motion: from the HTML version's <style data-8b-part="motion"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+  @layer template.scenes {
+    @keyframes motion-write { from { clip-path: inset(-40% 100% -40% 0%); } to { clip-path: inset(-40% 0% -40% 0%); } }
+    @keyframes motion-rule { from { scale: 0 1; } to { scale: 1 1; } }
+    @keyframes motion-stamp { from { scale: 1.6; rotate: -16deg; opacity: 0; visibility: hidden; } to { scale: 1; rotate: 0deg; opacity: 1; visibility: visible; } }
+    /* Each effect waits at its start, paused, until 8b.js marks the element past its line (data-8b-enter, 92% in this page); it fills only backwards, so the finished element is its resting self, as GSAP's clearProps left it. */
+    [data-8b-motion~="write"] { animation-name: motion-write; animation-duration: 1.2s; animation-timing-function: linear(0, 0.0078 6.25%, 0.0313 12.5%, 0.0703 18.75%, 0.125 25%, 0.1953 31.25%, 0.2813 37.5%, 0.3828 43.75%, 0.5 50%, 0.6172 56.25%, 0.7188 62.5%, 0.8047 68.75%, 0.875 75%, 0.9297 81.25%, 0.9688 87.5%, 0.9922 93.75%, 1); animation-fill-mode: backwards; animation-play-state: paused; }
+    [data-8b-motion~="rule"] { transform-origin: 0% 50%; animation-name: motion-rule; animation-duration: 1.1s; animation-timing-function: linear(0, 0.002 12.5%, 0.0099 18.75%, 0.0183 21.875%, 0.0313 25%, 0.0501 28.125%, 0.0763 31.25%, 0.1117 34.375%, 0.1582 37.5%, 0.2179 40.625%, 0.2534 42.1875%, 0.2931 43.75%, 0.3373 45.3125%, 0.3862 46.875%, 0.4404 48.4375%, 0.5 50%, 0.5596 51.5625%, 0.6138 53.125%, 0.6627 54.6875%, 0.7069 56.25%, 0.7466 57.8125%, 0.7821 59.375%, 0.8418 62.5%, 0.8883 65.625%, 0.9237 68.75%, 0.9499 71.875%, 0.9688 75%, 0.9817 78.125%, 0.9901 81.25%, 0.998 87.5%, 1); animation-fill-mode: backwards; animation-play-state: paused; }
+    /* Stamps of one group land in threes, 80ms apart, by their item number. */
+    [data-8b-motion~="stamp"] { animation-name: motion-stamp; animation-duration: .6s; animation-delay: calc(mod(var(--i), 3) * 80ms); animation-timing-function: linear(0, 0.1495 3.125%, 0.2859 6.25%, 0.4097 9.375%, 0.5215 12.5%, 0.6218 15.625%, 0.7112 18.75%, 0.7902 21.875%, 0.8594 25%, 0.9193 28.125%, 0.9705 31.25%, 1.0135 34.375%, 1.0488 37.5%, 1.0771 40.625%, 1.0989 43.75%, 1.1147 46.875%, 1.125 50%, 1.1305 53.125%, 1.1316 56.25%, 1.123 62.5%, 1.1038 68.75%, 1.0781 75%, 1.0254 87.5%, 1.0071 93.75%, 1); animation-fill-mode: backwards; animation-play-state: paused; }
+    [data-8b-motion].is-in { animation-play-state: running; }
+  }
+}
+}

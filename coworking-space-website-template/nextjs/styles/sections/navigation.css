@@ -1,0 +1,31 @@
+/* section:navigation: from the HTML version's <style data-8b-part="section:navigation"> block */
+@layer template.sections {
+#navigation { position: fixed; inset: 14px 0 auto; z-index: 50; display: flex; justify-content: center; padding: 0 var(--space-1); pointer-events: none; transition: transform .5s cubic-bezier(.6, 0, .2, 1); }
+:root #navigation:where(#navigation[data-8b-hidden]) { transform: translateY(calc(-100% - 20px)); }
+#navigation .nav__bar { pointer-events: auto; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; width: min(940px, 100%); min-height: 62px; padding: 7px 7px 7px 22px; }
+#navigation .nav__links { display: flex; gap: 22px; }
+#navigation .nav__links .m-link { font-size: 15px; }
+#navigation .nav__logo { justify-self: center; display: inline-flex; align-items: flex-start; font-size: 30px; line-height: 1; font-weight: 900; letter-spacing: -0.06em; text-decoration: none; }
+#navigation .nav__logo sup { font-size: 10px; letter-spacing: 0; margin-left: 2px; }
+#navigation .nav__cta { justify-self: end; min-height: 48px; padding: 12px 20px; font-size: 15px; }
+#navigation .nav__menu { display: none; justify-self: start; min-width: 0; height: 44px; border: 0; padding: 0 6px; }
+#navigation .nav__overlay { pointer-events: auto; position: fixed; inset: 0; z-index: 60; display: grid; grid-template-rows: auto 1fr auto; gap: 24px; padding: 24px var(--space-1) 32px; background: var(--color-1); overflow-y: auto; }
+#navigation .nav__overlay[hidden] { display: none; }
+#navigation .nav__overlay-top { display: flex; justify-content: space-between; align-items: center; }
+#navigation .nav__overlay-links { display: grid; align-content: center; gap: 6px; }
+#navigation .nav__overlay-links a { font-size: clamp(40px, 11vw, 64px); line-height: 1.1; font-weight: 600; letter-spacing: -0.04em; text-decoration: none; }
+#navigation .nav__overlay-note { color: var(--color-3); }
+@media (max-width: 900px) {
+  #navigation .nav__links { display: none; }
+  #navigation .nav__menu { display: inline-flex; }
+  #navigation .nav__bar { padding-left: 10px; }
+}
+@media (max-width: 420px) {
+  #navigation .nav__logo { font-size: 26px; }
+  #navigation .nav__cta { padding: 12px 14px; }
+}
+}
+@layer template.sections {
+#navigation #nav-overlay[popover]:not(:popover-open) { display: none; }
+}
+@layer template.base { #navigation :where(#nav-overlay[popover]) { position: static; inset: auto; margin: 0; border: 0; padding: 0; width: auto; height: auto; max-width: none; max-height: none; overflow: visible; color: inherit; background-color: transparent; } }

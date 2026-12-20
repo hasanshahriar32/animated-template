@@ -1,0 +1,30 @@
+/* scene:opening: from the HTML version's <style data-8b-part="scene:opening"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@property --opening-h { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --opening-down { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --opening-up { syntax: '<number>'; inherits: false; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.scenes {
+@keyframes opening-h { 0% { --opening-h: 0; animation-timing-function: cubic-bezier(.3333, 0, .6667, 0); } 10% { --opening-h: .5; animation-timing-function: cubic-bezier(.3333, 1, .6667, 1); } 20%, 100% { --opening-h: 1; } }
+@keyframes opening-down { 0%, 10% { --opening-down: 0; animation-timing-function: cubic-bezier(.3333, 0, .6667, 0); } 23% { --opening-down: .5; animation-timing-function: cubic-bezier(.3333, 1, .6667, 1); } 36%, 100% { --opening-down: 1; } }
+@keyframes opening-up { 0%, 16% { --opening-up: 0; animation-timing-function: cubic-bezier(.3333, 0, .6667, 0); } 31% { --opening-up: .5; animation-timing-function: cubic-bezier(.3333, 1, .6667, 1); } 46%, 100% { --opening-up: 1; } }
+@keyframes opening-field { 0%, 0.2% { visibility: hidden; } 0.21%, 100% { visibility: visible; } }
+@keyframes opening-zoom { from { transform: scale(1); } to { transform: scale(1.14); } }
+@keyframes opening-lift { from { transform: translateY(0px); } to { transform: translateY(calc(max(100svh, 600px) * -.06)); } }
+@keyframes opening-word { from { opacity: .14; } to { opacity: 1; } }
+#opening .op__title { animation: op-rise .9s cubic-bezier(.2,.7,.2,1) backwards; }
+  #opening .op__aside, #opening .op__find, #opening .op__facts, #opening .op__card { animation: op-in .8s .2s cubic-bezier(.2,.7,.2,1) backwards; }
+  #opening .op__zoom img { animation: op-zoom 1.1s cubic-bezier(.2,.7,.2,1) backwards; }
+  #opening .op__media { animation: op-drift 9s ease-in-out infinite alternate; }
+  #opening .op__bar i { animation: op-charge 3.4s cubic-bezier(.45,0,.2,1) infinite; }
+  #opening { view-timeline: --opening-run block; }
+  #opening .op__next { background: transparent; }
+  #opening .op__field { display: block; animation-name: opening-h, opening-down, opening-up, opening-field; animation-duration: auto; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --opening-run; animation-range: contain 0% contain max(100svh, 600px);
+    clip-path: inset(calc(var(--opening-dash-y, 0px) * (1 - var(--opening-up))) calc((100% - var(--opening-dash-x, 0px) - var(--opening-dash-w, 0px)) * (1 - var(--opening-h))) calc((100% - var(--opening-dash-y, 0px) - var(--opening-dash-h, 0px)) * (1 - var(--opening-down))) calc(var(--opening-dash-x, 0px) * (1 - var(--opening-h)))); }
+  #opening .op__zoom { animation: opening-zoom auto linear both; animation-timeline: --opening-run; animation-range: contain 0% contain calc(max(100svh, 600px) * .5); }
+  #opening .op__grid { animation: opening-lift auto linear both; animation-timeline: --opening-run; animation-range: contain 0% contain calc(max(100svh, 600px) * .5); }
+  #opening .op__statement .w { animation: opening-word auto linear both; animation-timeline: --opening-run; animation-range: contain calc(max(100svh, 600px) * (.3 + var(--i) * .62 / max(var(--n), 1))) contain calc(max(100svh, 600px) * (.4 + var(--i) * .62 / max(var(--n), 1))); }
+}
+}
+}

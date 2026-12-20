@@ -1,0 +1,53 @@
+/* scene:together: from the HTML version's <style data-8b-part="scene:together"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@property --together-a { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --together-b { syntax: '<number>'; inherits: false; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.scenes {
+  #together { height: 300svh; }
+  #together .together__stage { position: sticky; top: 0; min-height: 0; }
+}
+@layer template.scenes {
+#together { view-timeline: --together-t1 block; view-timeline-inset: 0; --together-ease2: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); }
+#together .together__frame, #together .together__shade, #together .together__grid, #together .together__text, #together .together__word { animation-timeline: --together-t1; animation-fill-mode: both; }
+#together .together__frame:not(.is-copy) { animation-name: together-frame-a-x, together-frame-a-clip; animation-range: cover calc(6% + 88vh) cover calc(42% + 16vh), cover calc(46% + 8vh) cover calc(78% - 56vh); animation-timing-function: var(--together-ease2), linear; }
+#together .together__frame.is-copy { animation-name: together-frame-b-x, together-frame-b-clip, together-frame-b-hide; animation-range: cover calc(6% + 88vh) cover calc(42% + 16vh), cover calc(46% + 8vh) cover calc(76% - 52vh), cover calc(77% - 54vh) cover calc(78% - 56vh); animation-timing-function: var(--together-ease2), var(--together-ease2), linear; }
+#together .together__shade { animation-name: together-shade; animation-range: cover calc(46% + 8vh) cover calc(76% - 52vh); animation-timing-function: linear; }
+#together .together__grid { animation-name: together-grid; animation-range: cover calc(44% + 12vh) cover calc(58% - 16vh); animation-timing-function: linear; }
+#together .together__text { animation-name: together-text; animation-range: cover calc(78% - 56vh) cover calc(92% - 84vh); animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); }
+/* The words: --together-a carries them from apart to the halves' centres, --together-b from there into the line. */
+#together .together__word { animation-name: together-a, together-b; animation-range: cover calc(6% + 88vh) cover calc(42% + 16vh), cover calc(46% + 8vh) cover calc(76% - 52vh); animation-timing-function: var(--together-ease2); transform: none;
+  --together-cx: calc(var(--together-word-x) - var(--together-stage-x) + var(--together-word-w) / 2);
+  --together-cy: calc(var(--together-word-y) - var(--together-stage-y) + var(--together-word-h) / 2);
+  --together-s: min(1, var(--together-k) * var(--together-stage-w-n) / var(--together-word-w-n));
+  --together-x: calc(var(--together-stage-w) * (var(--together-apart) + var(--together-a) * (var(--together-near) - var(--together-apart))) - var(--together-cx));
+  translate: var(--8b-keep, calc((1 - var(--together-b)) * var(--together-x)) calc((1 - var(--together-b)) * (var(--together-stage-h) / 2 - var(--together-cy))));
+  scale: var(--8b-keep, calc(var(--together-s) + var(--together-b) * (1 - var(--together-s)))); }
+@keyframes together-a { 0% { --together-a: 0; } 100% { --together-a: 1; } }
+@keyframes together-b { 0% { --together-b: 0; } 100% { --together-b: 1; } }
+@keyframes together-frame-b-hide { 0%, 99% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes together-shade { 0% { opacity: 0.4; } 100% { opacity: 1; } }
+@keyframes together-grid { 0% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes together-text { 0% { opacity: 0; translate: 0px 30px; } 100% { opacity: 1; translate: 0px 0px; } }
+@media (min-width: 768px) {
+  #together .together__word { --together-k: 0.1804; }
+  #together .together__word:first-of-type { --together-apart: 0.29; --together-near: 0.39; }
+  #together .together__word:last-of-type { --together-apart: 0.71; --together-near: 0.61; }
+  @keyframes together-frame-a-x { 0% { translate: -10vw 0px; } 100% { translate: 0px 0px; } }
+  @keyframes together-frame-b-x { 0% { translate: 10vw 0px; } 100% { translate: 0px 0px; } }
+  @keyframes together-frame-a-clip { 0% { clip-path: inset(20% 50% 20% 28%); animation-timing-function: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); } 93.75% { clip-path: inset(0% 50% 0% 0%); } 96.875% { clip-path: inset(0% 50% 0% 0%); } 100% { clip-path: inset(0% 0% 0% 0%); } }
+  @keyframes together-frame-b-clip { 0% { clip-path: inset(20% 28% 20% 50%); } 100% { clip-path: inset(0% 0% 0% 50%); } }
+}
+@media (max-width: 767.98px) {
+  #together .together__word { --together-k: 0.328; }
+  #together .together__word:first-of-type { --together-apart: 0.25; --together-near: 0.3; }
+  #together .together__word:last-of-type { --together-apart: 0.75; --together-near: 0.7; }
+  @keyframes together-frame-a-x { 0% { translate: -5vw 0px; } 100% { translate: 0px 0px; } }
+  @keyframes together-frame-b-x { 0% { translate: 5vw 0px; } 100% { translate: 0px 0px; } }
+  @keyframes together-frame-a-clip { 0% { clip-path: inset(26% 50% 26% 10%); animation-timing-function: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); } 93.75% { clip-path: inset(0% 50% 0% 0%); } 96.875% { clip-path: inset(0% 50% 0% 0%); } 100% { clip-path: inset(0% 0% 0% 0%); } }
+  @keyframes together-frame-b-clip { 0% { clip-path: inset(26% 10% 26% 50%); } 100% { clip-path: inset(0% 0% 0% 50%); } }
+}
+}
+}
+}

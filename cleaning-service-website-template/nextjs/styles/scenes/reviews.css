@@ -1,0 +1,23 @@
+/* scene:reviews: from the HTML version's <style data-8b-part="scene:reviews"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.scenes {
+  #reviews .reviews__row { max-width: none; padding-inline: 0; }
+  #reviews .reviews__track { display: flex; width: max-content; animation: reviews-loop var(--loop, 70s) linear infinite; }
+  #reviews .reviews__row[data-row="2"] .reviews__track { animation-direction: reverse; --loop: 80s; }
+  #reviews .reviews__card { width: 360px; flex: none; }
+  #reviews .reviews__track:hover, #reviews .reviews__track:focus-within { animation-play-state: paused; }
+@keyframes reviews-loop { to { transform: translateX(calc(-50% - 8px)); } }
+@media (max-width: 760px) { #reviews .reviews__card { width: 300px; } }
+}
+@layer template.scenes {
+#reviews { view-timeline: --reviews-t1 block; view-timeline-inset: 0; }
+#reviews .reviews__rows > div:nth-of-type(-n+2) { animation-timeline: --reviews-t1; animation-range: cover 0% cover 100%; animation-timing-function: linear; animation-fill-mode: both; transform: none; }
+#reviews .reviews__rows > div:nth-of-type(1) { animation-name: reviews-div-reviews-row-translate; }
+#reviews .reviews__rows > div:nth-of-type(2) { animation-name: reviews-div-reviews-row-translate-2; }
+@keyframes reviews-div-reviews-row-translate { 0% { translate: 8vw 0px; } 100% { translate: -8vw 0px; } }
+@keyframes reviews-div-reviews-row-translate-2 { 0% { translate: -8vw 0px; } 100% { translate: 8vw 0px; } }
+}
+}
+}

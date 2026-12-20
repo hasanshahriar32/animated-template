@@ -1,0 +1,38 @@
+/* section:nav: from the HTML version's <style data-8b-part="section:nav"> block */
+@layer template.sections {
+#nav { position: fixed; z-index: 50; inset: 0 0 auto 0; background: var(--color-1); border-bottom: 1px solid transparent; transition: transform .45s cubic-bezier(.3, .7, .2, 1), border-color .3s ease; }
+:root #nav:where(#nav[data-8b-hidden]) { transform: translateY(-100%); }
+:root #nav:where(#nav:has(> .nav-mark-1):has(> .nav-mark-1.is-in)) { border-bottom-color: color-mix(in srgb, var(--color-2) 8%, transparent); }
+#nav .nav__bar { display: flex; align-items: center; gap: 28px; height: 76px; }
+#nav .nav__logo { display: inline-flex; align-items: center; gap: 10px; color: var(--color-2); text-decoration: none; font-family: var(--font-1); font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
+#nav .nav__mark { display: grid; grid-template-columns: repeat(2, 9px); gap: 3px; }
+#nav .nav__mark span { width: 9px; height: 9px; border-radius: 3px; background: var(--color-5); }
+#nav .nav__mark span:nth-child(2) { background: var(--color-6); }
+#nav .nav__mark span:nth-child(3) { background: var(--color-8); }
+#nav .nav__mark span:nth-child(4) { background: var(--color-7); }
+#nav .nav__links { display: flex; gap: 26px; margin-left: 18px; }
+#nav .nav__actions { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+#nav .nav__actions .m-btn, #nav .nav__actions .m-btn-2 { min-height: 42px; padding: 0 18px; font-size: 15px; }
+#nav .nav__menu { display: none; }
+#nav .nav__overlay { position: fixed; inset: 0; z-index: 60; display: none; flex-direction: column; padding: 24px var(--space-1) 40px; background: var(--color-1); }
+:root #nav .nav__overlay:where(:root:has(#nav-overlay:popover-open) #nav-overlay) { display: flex; }
+#nav .nav__overlay-top { display: flex; align-items: center; justify-content: space-between; height: 52px; }
+#nav .nav__overlay-links { display: grid; gap: 6px; margin-top: 40px; }
+#nav .nav__overlay-links a { font-family: var(--font-1); font-size: 40px; font-weight: 500; letter-spacing: -0.03em; line-height: 1.2; text-decoration: none; }
+#nav .nav__overlay .m-btn { margin-top: auto; }
+@media (max-width: 900px) {
+  #nav .nav__links, #nav .nav__login { display: none; }
+  #nav .nav__menu { display: inline-grid; }
+  #nav .nav__bar { height: 68px; gap: 12px; }
+}
+@media (max-width: 389px) {
+  #nav .nav__bar { gap: 8px; padding-inline: 16px; }
+  #nav .nav__logo { gap: 8px; font-size: 19px; }
+  #nav .nav__actions { gap: 6px; }
+  #nav .nav__actions .m-btn, #nav .nav__actions .m-btn-2 { padding: 0 12px; font-size: 14px; }
+}
+}
+@layer template.sections {
+#nav #nav-overlay[popover]:not(:popover-open) { display: none; }
+}
+@layer template.base { #nav :where(#nav-overlay[popover]) { position: static; inset: auto; margin: 0; border: 0; padding: 0; width: auto; height: auto; max-width: none; max-height: none; overflow: visible; color: inherit; background-color: transparent; } }

@@ -1,0 +1,23 @@
+/* scene:drop-track: from the HTML version's <style data-8b-part="scene:drop-track"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@property --drop-p { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --drop-q { syntax: '<number>'; inherits: false; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.scenes {
+  #drop { --drop-day-w: min(860px, 82vw); --drop-gap: clamp(72px, 9vw, 150px); --drop-name-from: 32vw; container-type: inline-size; view-timeline: --drop-room block; view-timeline-inset: 0; }
+  #drop::after { content: ""; display: block; height: max(0px, calc(var(--drop-track-sw, 100cqw) - 100cqw)); }
+  #drop .drop-pin { position: sticky; top: 0; display: flex; flex-direction: column; justify-content: center; height: 100svh; overflow: clip; }
+  #drop .drop-track { display: flex; width: max-content; gap: var(--drop-gap); padding-right: clamp(40px, 8vw, 120px); translate: calc(var(--drop-x) * -1) 0; }
+  #drop .drop-track, #drop .drop-day__name, #drop .drop-day__photo { --drop-x: calc((var(--drop-track-sw, 100cqw) - 100cqw) * var(--drop-p)); animation: drop-slide linear both; animation-timeline: --drop-room; animation-range: cover calc(100vh + var(--space-2)) cover calc(100% - 100vh); }
+  #drop .drop-day { --drop-name: clamp(4.25rem, 11vw, 10.5rem); --drop-at: calc(var(--space-1) + var(--i) * (var(--drop-day-w) + var(--drop-gap)) - 100vw); flex: none; width: var(--drop-day-w); grid-template-columns: clamp(170px, 19vw, 250px) minmax(0, 340px); padding-top: calc(var(--drop-name) * 1.08); }
+  #drop .drop-day__name { --drop-q: clamp(0, (var(--drop-x) - var(--drop-at)) / 70vw, 1); position: absolute; grid-area: auto; top: 0; left: 0; margin: 0; font-size: var(--drop-name); line-height: .84; white-space: nowrap; translate: calc(var(--drop-name-from) * (1 - var(--drop-q)) * (1 - var(--drop-q))) 0; }
+  #drop .drop-day__photo { --drop-q: calc(clamp(0, (var(--drop-x) - var(--drop-at)) / 65vw, 1) - 1); rotate: calc(-14deg * (2.4 * var(--drop-q) + 1.4) * var(--drop-q) * var(--drop-q)); translate: 0 calc(-10% * (2.4 * var(--drop-q) + 1.4) * var(--drop-q) * var(--drop-q)); }
+  @keyframes drop-slide { from { --drop-p: 0; } to { --drop-p: 1; } }
+  @media (max-width: 759.98px) {
+    #drop { --drop-day-w: 84vw; --drop-name-from: 16vw; }
+    #drop .drop-day { --drop-name: 3rem; grid-template-columns: 132px minmax(0, 1fr); }
+  }
+}
+}
+}

@@ -1,0 +1,20 @@
+/* scene:sweep: from the HTML version's <style data-8b-part="scene:sweep"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.scenes {
+@keyframes services-band { from { --services-band: 0; } to { --services-band: 1; } }
+  #services .services__list { view-timeline: --services-list block; }
+  #services .services__list::before { content: ""; position: absolute; left: 0; top: 0; width: 3px; height: 96px; border-radius: 3px; background: var(--color-3); transform: translateY(calc(max(0px, var(--services-list-h, 96px) - 96px) * var(--services-band))); animation-name: services-band; animation-timeline: --services-list; animation-range: cover 26vh cover calc(100% - 74vh); animation-timing-function: linear; animation-fill-mode: both; }
+}
+@layer template.scenes {
+html { --ease-power2-inout: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); }
+#services .services__list > li { view-timeline: --services-item block; view-timeline-inset: 0; }
+#services .services__list > li > .m-text-4, #services .services__list > li > .m-text { animation-name: services-h3-m-text-4-opacity; animation-timeline: --services-item; animation-range: cover 12vh cover 42vh; animation-timing-function: linear; animation-fill-mode: both; }
+#services .services__list > li > .m-frame { animation-name: services-figure-m-frame-clippath; animation-timeline: --services-item; animation-range: cover 12vh cover 42vh; animation-timing-function: var(--ease-power2-inout); animation-fill-mode: both; }
+@keyframes services-h3-m-text-4-opacity { 0% { opacity: 0.28; } 100% { opacity: 1; } }
+@keyframes services-figure-m-frame-clippath { 0% { clip-path: inset(0% 46%); } 100% { clip-path: inset(0%); } }
+}
+}
+@property --services-band { syntax: '<number>'; inherits: false; initial-value: 0; }
+}

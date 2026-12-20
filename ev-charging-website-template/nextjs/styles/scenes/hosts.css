@@ -1,0 +1,26 @@
+/* scene:hosts: from the HTML version's <style data-8b-part="scene:hosts"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@property --hosts-k { syntax: '<number>'; inherits: false; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.scenes {
+@keyframes hosts-slat { 0% { --hosts-k: 1; animation-timing-function: cubic-bezier(.3333, 1, .6667, 1); } 50% { --hosts-k: 0; animation-timing-function: cubic-bezier(.3333, 0, .6667, 0); } 100% { --hosts-k: -.5; } }
+#hosts .ho__photo { view-timeline: --hosts-photo block; --hosts-n: 6; }
+  #hosts .ho__photo > img:not(.is-copy) { visibility: hidden; }
+  #hosts .ho__photo > img.is-copy { --hosts-s: calc(var(--copy) - 1); --hosts-y: calc(var(--hosts-o, 0) * var(--hosts-k) * 1%); top: -20%; height: 140%; max-width: none;
+    animation: hosts-slat auto linear both; animation-timeline: --hosts-photo; animation-range: cover 0% cover 100%;
+    translate: 0px var(--hosts-y);
+    clip-path: inset(calc(100% / 7 - var(--hosts-y)) calc(100% - (var(--hosts-s) + 1) * (100% + var(--space-1)) / var(--hosts-n) + var(--space-1)) calc(100% / 7 + var(--hosts-y)) calc(var(--hosts-s) * (100% + var(--space-1)) / var(--hosts-n)) round 2px); }
+  #hosts .ho__photo > img.is-copy:nth-of-type(2) { --hosts-o: 13; }
+  #hosts .ho__photo > img.is-copy:nth-of-type(3) { --hosts-o: -10; }
+  #hosts .ho__photo > img.is-copy:nth-of-type(4) { --hosts-o: 12; }
+  #hosts .ho__photo > img.is-copy:nth-of-type(5) { --hosts-o: -13; }
+  #hosts .ho__photo > img.is-copy:nth-of-type(6) { --hosts-o: 9; }
+  #hosts .ho__photo > img.is-copy:nth-of-type(7) { --hosts-o: -12; }
+  @media (max-width: 759px) {
+    #hosts .ho__photo { --hosts-n: 4; }
+    #hosts .ho__photo > img.is-copy:nth-of-type(n+6) { display: none; }
+  }
+}
+}
+}

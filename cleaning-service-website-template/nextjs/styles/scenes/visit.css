@@ -1,0 +1,45 @@
+/* scene:visit: from the HTML version's <style data-8b-part="scene:visit"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.scenes {
+  #visit .visit__step { position: relative; opacity: .38; }
+  #visit .visit__step > .visit__mark { top: 0; }
+  #visit .visit__steps:not(:has(.visit__mark.is-in)) > .visit__step:first-child, #visit .visit__step:has(> .visit__mark.is-in):not(:has(+ .visit__step > .visit__mark.is-in)) { opacity: 1; }
+  #visit .visit__room { --visit-state: waiting; }
+  #visit:has(.visit__step[data-now~="kitchen"] > .visit__mark.is-in) .visit__room[data-room="kitchen"] { --visit-state: cleaning; }
+  #visit:has(.visit__step[data-now~="bathroom"] > .visit__mark.is-in) .visit__room[data-room="bathroom"] { --visit-state: cleaning; }
+  #visit:has(.visit__step[data-now~="bedrooms"] > .visit__mark.is-in) .visit__room[data-room="bedrooms"] { --visit-state: cleaning; }
+  #visit:has(.visit__step[data-now~="living"] > .visit__mark.is-in) .visit__room[data-room="living"] { --visit-state: cleaning; }
+  #visit:has(.visit__step[data-now~="laundry"] > .visit__mark.is-in) .visit__room[data-room="laundry"] { --visit-state: cleaning; }
+  #visit:has(.visit__step[data-done~="kitchen"] > .visit__mark.is-in) .visit__room[data-room="kitchen"] { --visit-state: done; }
+  #visit:has(.visit__step[data-done~="bathroom"] > .visit__mark.is-in) .visit__room[data-room="bathroom"] { --visit-state: done; }
+  #visit:has(.visit__step[data-done~="bedrooms"] > .visit__mark.is-in) .visit__room[data-room="bedrooms"] { --visit-state: done; }
+  #visit:has(.visit__step[data-done~="living"] > .visit__mark.is-in) .visit__room[data-room="living"] { --visit-state: done; }
+  #visit:has(.visit__step[data-done~="laundry"] > .visit__mark.is-in) .visit__room[data-room="laundry"] { --visit-state: done; }
+  #visit:has(.visit__step[data-now~="laundry"] > .visit__mark.is-in):not(:has(.visit__step[data-done~="laundry"] > .visit__mark.is-in)) .visit__card { --visit-now: var(--color-9); }
+  #visit:has(.visit__step[data-now~="living"] > .visit__mark.is-in):not(:has(.visit__step[data-done~="living"] > .visit__mark.is-in)) .visit__card { --visit-now: var(--color-8); }
+  #visit:has(.visit__step[data-now~="bedrooms"] > .visit__mark.is-in):not(:has(.visit__step[data-done~="bedrooms"] > .visit__mark.is-in)) .visit__card { --visit-now: var(--color-7); }
+  #visit:has(.visit__step[data-now~="bathroom"] > .visit__mark.is-in):not(:has(.visit__step[data-done~="bathroom"] > .visit__mark.is-in)) .visit__card { --visit-now: var(--color-6); }
+  #visit:has(.visit__step[data-now~="kitchen"] > .visit__mark.is-in):not(:has(.visit__step[data-done~="kitchen"] > .visit__mark.is-in)) .visit__card { --visit-now: var(--color-5); }
+  @container style(--visit-state: waiting) {
+    #visit .visit__room .visit__sweep { transform: scaleX(0); }
+    #visit .visit__room [data-label="done"] { opacity: 0; }
+    #visit .visit__room [data-label="waiting"] { opacity: 1; }
+  }
+  @container style(--visit-state: cleaning) {
+    #visit .visit__room .visit__sweep { transform: scaleX(.55); }
+    #visit .visit__room [data-label="done"] { opacity: 0; }
+    #visit .visit__room [data-label="cleaning"] { opacity: 1; }
+  }
+  #visit:not(:has(.visit__step:last-child > .visit__mark.is-in)) .visit__note-live { opacity: 1; }
+  #visit:not(:has(.visit__step:last-child > .visit__mark.is-in)) .visit__note-done { opacity: 0; }
+}
+@layer template.scenes {
+#visit { timeline-scope: --visit-t1; }
+#visit .visit__steps { view-timeline: --visit-t1 block; view-timeline-inset: 0; }
+#visit .visit__fill { animation-name: visit-span-visit-fill-scale; animation-timeline: --visit-t1; animation-range: cover 40vh cover calc(100% - 60vh); animation-timing-function: linear; animation-fill-mode: both; transform: none; }
+@keyframes visit-span-visit-fill-scale { 0% { scale: 0 1; } 100% { scale: 1; } }
+}
+}
+}

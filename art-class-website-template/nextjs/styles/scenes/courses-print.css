@@ -1,0 +1,56 @@
+/* scene:courses-print: from the HTML version's <style data-8b-part="scene:courses-print"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.scenes {
+  #courses .cr-list { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 6vw; row-gap: 0; }
+  #courses .cr-item { display: contents; }
+  #courses .cr-body { grid-column: 1; grid-row: var(--cr-row); min-height: 76svh; display: flex; flex-direction: column; justify-content: center; }
+  #courses .cr-print { grid-column: 2; grid-row: 1 / span var(--cr-count); align-self: start; position: sticky; top: 15svh; height: 70svh; }
+  #courses .cr-print .m-surface__photo { aspect-ratio: auto; height: 100%; }
+@media (prefers-reduced-motion: no-preference) and (max-width: 700px) {
+  #courses .cr-list { grid-template-columns: minmax(0, 1fr); }
+  #courses .cr-body { grid-column: 1; min-height: 0; justify-content: flex-start; padding: 0 0 9svh; }
+  #courses .cr-item:first-child .cr-body { padding-top: calc(34svh + 30px); }
+  #courses .cr-print { grid-column: 1; top: 74px; height: 34svh; }
+}
+}
+@layer template.scenes {
+#courses .m-mark { background-size: 100% 100%; }
+#courses .cr-list { --cr-count: 5; }
+#courses .cr-list > .cr-item > .cr-body { --cr-row: calc(1 + var(--i) * 1); }
+#courses .cr-list > .cr-item > .cr-print { z-index: calc(1 + var(--i) * 1); }
+html { --ease-power1-inout: linear(0, 0.0019 3.1%, 0.0077 6.2%, 0.0173 9.3%, 0.0313 12.5%, 0.0487 15.6%, 0.0699 18.7%, 0.095 21.8%, 0.125 25%, 0.1602 28.3%, 0.201 31.7%, 0.2464 35.1%, 0.2964 38.5%, 0.3478 41.7%, 0.4032 44.9%, 0.4551 47.7%, 0.5713 53.7%, 0.6163 56.2%, 0.6589 58.7%, 0.7066 61.7%, 0.7508 64.7%, 0.7913 67.7%, 0.8295 70.8%, 0.8689 74.4%, 0.9041 78.1%, 0.933 81.7%, 0.9574 85.4%, 0.9758 89%, 0.9893 92.7%, 0.9973 96.3%, 1); }
+#courses { timeline-scope: --courses-t2, --courses-t3, --courses-t4, --courses-t5; }
+#courses .cr-list > .cr-item > .cr-body { view-timeline-inset: 0; animation-name: courses-div-cr-body-opacity-2; animation-timing-function: linear; animation-fill-mode: both; }
+#courses .cr-list > article:first-of-type > .cr-body { animation-name: courses-div-cr-body-opacity; }
+#courses .cr-list > article:last-of-type > .cr-body { animation-name: courses-div-cr-body-opacity-5; }
+#courses .cr-list > article:nth-of-type(1) > .cr-body { view-timeline: --courses-t1 block; animation-timeline: --courses-t1; }
+#courses .cr-list > article:nth-of-type(2) > .cr-body { view-timeline: --courses-t2 block; animation-timeline: --courses-t2; }
+#courses .cr-list > article:nth-of-type(3) > .cr-body { view-timeline: --courses-t3 block; animation-timeline: --courses-t3; }
+#courses .cr-list > article:nth-of-type(4) > .cr-body { view-timeline: --courses-t4 block; animation-timeline: --courses-t4; }
+#courses .cr-list > article:nth-of-type(5) > .cr-body { view-timeline: --courses-t5 block; animation-timeline: --courses-t5; }
+#courses .cr-list > article:is(:nth-of-type(2), :nth-of-type(3), :nth-of-type(4), :nth-of-type(5)) > .cr-print { animation-name: courses-figure-cr-print-clippath; animation-timing-function: var(--ease-power1-inout); }
+#courses .cr-list > article:nth-of-type(2) > .cr-print { animation-timeline: --courses-t2; animation-fill-mode: both; }
+#courses .cr-list > article:nth-of-type(3) > .cr-print { animation-timeline: --courses-t3; animation-fill-mode: both; }
+#courses .cr-list > article:nth-of-type(4) > .cr-print { animation-timeline: --courses-t4; animation-fill-mode: both; }
+#courses .cr-list > article:nth-of-type(5) > .cr-print { animation-timeline: --courses-t5; animation-fill-mode: both; }
+@keyframes courses-div-cr-body-opacity { 0% { opacity: 1; } 100% { opacity: 0.3; } }
+@keyframes courses-figure-cr-print-clippath { 0% { clip-path: polygon(0% 0%, 0% 0%, -32% 100%, -32% 100%); } 99.998% { clip-path: polygon(0% 0%, 132% 0%, 100% 100%, -32% 100%); } 100% { clip-path: none; } }
+@keyframes courses-div-cr-body-opacity-2 { 0% { opacity: 0.3; } 30% { opacity: 1; } 75% { opacity: 1; } 100% { opacity: 0.3; } }
+@keyframes courses-div-cr-body-opacity-5 { 0% { opacity: 0.3; } 100% { opacity: 1; } }
+@media (min-width: 701px) {
+  #courses .cr-list > .cr-item > .cr-body { animation-range: cover 26vh cover calc(100% - 34vh); }
+  #courses .cr-list > article:first-of-type > .cr-body { animation-range: cover calc(75% - 19vh) cover calc(100% - 34vh); }
+  #courses .cr-list > article:last-of-type > .cr-body { animation-range: cover 26vh cover calc(30% + 8vh); }
+  #courses .cr-list > article:is(:nth-of-type(2), :nth-of-type(3), :nth-of-type(4), :nth-of-type(5)) > .cr-print { animation-range: cover 26vh cover 68vh; }
+}
+@media (max-width: 700px) {
+  #courses .cr-list > .cr-item > .cr-body { animation-range: cover 18vh cover calc(100% - 42vh); }
+  #courses .cr-list > article:first-of-type > .cr-body { animation-range: cover calc(75% - 27vh) cover calc(100% - 42vh); }
+  #courses .cr-list > article:last-of-type > .cr-body { animation-range: cover 18vh cover 30%; }
+  #courses .cr-list > article:is(:nth-of-type(2), :nth-of-type(3), :nth-of-type(4), :nth-of-type(5)) > .cr-print { animation-range: cover 18vh cover 48vh; }
+}
+}
+}
+}

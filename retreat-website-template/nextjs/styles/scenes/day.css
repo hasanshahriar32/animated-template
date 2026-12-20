@@ -1,0 +1,64 @@
+/* scene:day: from the HTML version's <style data-8b-part="scene:day"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@property --day-morning-u { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --day-morning-v { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --day-noon-u { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --day-noon-v { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --day-afternoon-u { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --day-afternoon-v { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --day-evening-u { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --day-evening-v { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --day-dusk-u { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --day-dusk-v { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --day-night-u { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --day-night-v { syntax: '<number>'; inherits: true; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.scenes {
+  #day [data-band] { background-color: transparent; color: inherit; }
+}
+@layer template.scenes {
+#day { timeline-scope: --day-morning-a, --day-morning-b, --day-noon-a, --day-noon-b, --day-afternoon-a, --day-afternoon-b, --day-evening-a, --day-evening-b, --day-dusk-a, --day-dusk-b, --day-night-a, --day-night-b; animation-name: day-morning-u, day-morning-v, day-noon-u, day-noon-v, day-afternoon-u, day-afternoon-v, day-evening-u, day-evening-v, day-dusk-u, day-dusk-v, day-night-u, day-night-v; animation-timeline: --day-morning-a, --day-morning-b, --day-noon-a, --day-noon-b, --day-afternoon-a, --day-afternoon-b, --day-evening-a, --day-evening-b, --day-dusk-a, --day-dusk-b, --day-night-a, --day-night-b; animation-range: cover 50% cover calc(50% + 500px), cover calc(50% - 500px) cover calc(50% + 500px), cover 50% cover calc(50% + 500px), cover calc(50% - 500px) cover calc(50% + 500px), cover 50% cover calc(50% + 500px), cover calc(50% - 500px) cover calc(50% + 500px), cover 50% cover calc(50% + 500px), cover calc(50% - 500px) cover calc(50% + 500px), cover 50% cover calc(50% + 500px), cover calc(50% - 500px) cover calc(50% + 500px), cover 50% cover calc(50% + 500px), cover calc(50% - 500px) cover calc(50% + 500px); animation-timing-function: linear; animation-fill-mode: both;
+  --day-morning-e: calc(min(4 * pow(clamp(0, var(--day-morning-u) / (var(--day-morning-u) - var(--day-morning-v)), 1), 3), 0.5) + max(1 - 4 * pow(1 - clamp(0, var(--day-morning-u) / (var(--day-morning-u) - var(--day-morning-v)), 1), 3), 0.5) - 0.5);
+  --day-noon-e: calc(min(4 * pow(clamp(0, var(--day-noon-u) / (var(--day-noon-u) - var(--day-noon-v)), 1), 3), 0.5) + max(1 - 4 * pow(1 - clamp(0, var(--day-noon-u) / (var(--day-noon-u) - var(--day-noon-v)), 1), 3), 0.5) - 0.5);
+  --day-afternoon-e: calc(min(4 * pow(clamp(0, var(--day-afternoon-u) / (var(--day-afternoon-u) - var(--day-afternoon-v)), 1), 3), 0.5) + max(1 - 4 * pow(1 - clamp(0, var(--day-afternoon-u) / (var(--day-afternoon-u) - var(--day-afternoon-v)), 1), 3), 0.5) - 0.5);
+  --day-evening-e: calc(min(4 * pow(clamp(0, var(--day-evening-u) / (var(--day-evening-u) - var(--day-evening-v)), 1), 3), 0.5) + max(1 - 4 * pow(1 - clamp(0, var(--day-evening-u) / (var(--day-evening-u) - var(--day-evening-v)), 1), 3), 0.5) - 0.5);
+  --day-dusk-e: calc(min(4 * pow(clamp(0, var(--day-dusk-u) / (var(--day-dusk-u) - var(--day-dusk-v)), 1), 3), 0.5) + max(1 - 4 * pow(1 - clamp(0, var(--day-dusk-u) / (var(--day-dusk-u) - var(--day-dusk-v)), 1), 3), 0.5) - 0.5);
+  --day-night-e: calc(min(4 * pow(clamp(0, var(--day-night-u) / (var(--day-night-u) - var(--day-night-v)), 1), 3), 0.5) + max(1 - 4 * pow(1 - clamp(0, var(--day-night-u) / (var(--day-night-u) - var(--day-night-v)), 1), 3), 0.5) - 0.5);
+  --day-c1: color-mix(in srgb, var(--color-7), var(--color-1) calc(var(--day-morning-e) * 100%));
+  --day-c2: color-mix(in srgb, var(--day-c1), var(--color-4) calc(var(--day-noon-e) * 100%));
+  --day-c3: color-mix(in srgb, var(--day-c2), var(--color-1) calc(var(--day-afternoon-e) * 100%));
+  --day-c4: color-mix(in srgb, var(--day-c3), var(--color-5) calc(var(--day-evening-e) * 100%));
+  --day-c5: color-mix(in srgb, var(--day-c4), var(--color-8) calc(var(--day-dusk-e) * 100%));
+  --day-c6: color-mix(in srgb, var(--day-c5), var(--color-2) calc(var(--day-night-e) * 100%));
+  color: color-mix(in srgb, var(--color-2), var(--color-4) calc(clamp(0, (var(--day-dusk-e) - 0.5329) * 100000, 1) * 100%)); }
+#day .day__field { background-color: var(--day-c6); }
+/* The last row of a kind and the first row of the next one carry the timelines of that change. */
+#day [data-band] { view-timeline-name: var(--day-tl-a, none), var(--day-tl-b, none); view-timeline-axis: block; }
+#day [data-band="dawn"]:has(+ [data-band="morning"]) { --day-tl-a: --day-morning-a; }
+#day [data-band="morning"]:not([data-band="morning"] + *) { --day-tl-b: --day-morning-b; }
+#day [data-band="morning"]:has(+ [data-band="noon"]) { --day-tl-a: --day-noon-a; }
+#day [data-band="noon"]:not([data-band="noon"] + *) { --day-tl-b: --day-noon-b; }
+#day [data-band="noon"]:has(+ [data-band="afternoon"]) { --day-tl-a: --day-afternoon-a; }
+#day [data-band="afternoon"]:not([data-band="afternoon"] + *) { --day-tl-b: --day-afternoon-b; }
+#day [data-band="afternoon"]:has(+ [data-band="evening"]) { --day-tl-a: --day-evening-a; }
+#day [data-band="evening"]:not([data-band="evening"] + *) { --day-tl-b: --day-evening-b; }
+#day [data-band="evening"]:has(+ [data-band="dusk"]) { --day-tl-a: --day-dusk-a; }
+#day [data-band="dusk"]:not([data-band="dusk"] + *) { --day-tl-b: --day-dusk-b; }
+#day [data-band="dusk"]:has(+ [data-band="night"]) { --day-tl-a: --day-night-a; }
+#day [data-band="night"]:not([data-band="night"] + *) { --day-tl-b: --day-night-b; }
+@keyframes day-morning-u { 0% { --day-morning-u: 0; } 100% { --day-morning-u: 500; } }
+@keyframes day-morning-v { 0% { --day-morning-v: -500; } 100% { --day-morning-v: 500; } }
+@keyframes day-noon-u { 0% { --day-noon-u: 0; } 100% { --day-noon-u: 500; } }
+@keyframes day-noon-v { 0% { --day-noon-v: -500; } 100% { --day-noon-v: 500; } }
+@keyframes day-afternoon-u { 0% { --day-afternoon-u: 0; } 100% { --day-afternoon-u: 500; } }
+@keyframes day-afternoon-v { 0% { --day-afternoon-v: -500; } 100% { --day-afternoon-v: 500; } }
+@keyframes day-evening-u { 0% { --day-evening-u: 0; } 100% { --day-evening-u: 500; } }
+@keyframes day-evening-v { 0% { --day-evening-v: -500; } 100% { --day-evening-v: 500; } }
+@keyframes day-dusk-u { 0% { --day-dusk-u: 0; } 100% { --day-dusk-u: 500; } }
+@keyframes day-dusk-v { 0% { --day-dusk-v: -500; } 100% { --day-dusk-v: 500; } }
+@keyframes day-night-u { 0% { --day-night-u: 0; } 100% { --day-night-u: 500; } }
+@keyframes day-night-v { 0% { --day-night-v: -500; } 100% { --day-night-v: 500; } }
+}
+}
+}

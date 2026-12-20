@@ -1,0 +1,36 @@
+/* scene:test: from the HTML version's <style data-8b-part="scene:test"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@property --test-b1 { syntax: '<number>'; inherits: false; initial-value: 1; }
+@property --test-b2 { syntax: '<number>'; inherits: false; initial-value: 1; }
+@property --test-b3 { syntax: '<number>'; inherits: false; initial-value: 1; }
+@property --test-b4 { syntax: '<number>'; inherits: false; initial-value: 1; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.scenes {
+  #test .te__step { min-height: 62svh; align-content: center; transition: opacity .5s ease; }
+  #test .te__step:not(.is-in), #test .te__step:has(> .te__end.is-in) { opacity: .34; }
+  #test .te__frame { display: block; top: 13svh; height: 74svh; }
+  #test .te__shot { position: absolute; inset: 0; aspect-ratio: auto; }
+  @media (max-width: 900px) {
+    #test .te__frame { position: sticky; top: 72px; z-index: 1; height: 42svh; }
+    #test .te__step { min-height: 46svh; padding: 28px 0 32px; }
+  }
+}
+@layer template.scenes {
+#test { timeline-scope: --test-t1, --test-t2, --test-t3; }
+#test .te__steps > li:nth-of-type(2) { view-timeline: --test-t1 block; view-timeline-inset: 0; }
+#test .te__steps > li:nth-of-type(3) { view-timeline: --test-t2 block; view-timeline-inset: 0; }
+#test .te__steps > li:nth-of-type(4) { view-timeline: --test-t3 block; view-timeline-inset: 0; }
+/* four bands sweep in from the left one after another (each 0.55 of the step's run, 0.15 apart, power2.inOut); the clip is none once all are full */
+#test .te__frame > div:is(:nth-of-type(2), :nth-of-type(3), :nth-of-type(4)) { animation-name: test-band-1, test-band-2, test-band-3, test-band-4, test-unclip; animation-range: cover calc(14vh + 0.00vh) cover calc(14vh + 14.30vh), cover calc(14vh + 3.90vh) cover calc(14vh + 18.20vh), cover calc(14vh + 7.80vh) cover calc(14vh + 22.10vh), cover calc(14vh + 11.70vh) cover calc(14vh + 26.00vh), cover 40vh cover 41vh; animation-timing-function: linear(0, 0.0001 3.125%, 0.001 6.25%, 0.0033 9.375%, 0.0078 12.5%, 0.0153 15.625%, 0.0264 18.75%, 0.0419 21.875%, 0.0625 25%, 0.089 28.125%, 0.1221 31.25%, 0.1625 34.375%, 0.2109 37.5%, 0.2682 40.625%, 0.335 43.75%, 0.412 46.875%, 0.5 50%, 0.588 53.125%, 0.665 56.25%, 0.7318 59.375%, 0.7891 62.5%, 0.8375 65.625%, 0.8779 68.75%, 0.911 71.875%, 0.9375 75%, 0.9581 78.125%, 0.9736 81.25%, 0.9847 84.375%, 0.9922 87.5%, 0.9967 90.625%, 0.999 93.75%, 0.9999 96.875%, 1), linear(0, 0.0001 3.125%, 0.001 6.25%, 0.0033 9.375%, 0.0078 12.5%, 0.0153 15.625%, 0.0264 18.75%, 0.0419 21.875%, 0.0625 25%, 0.089 28.125%, 0.1221 31.25%, 0.1625 34.375%, 0.2109 37.5%, 0.2682 40.625%, 0.335 43.75%, 0.412 46.875%, 0.5 50%, 0.588 53.125%, 0.665 56.25%, 0.7318 59.375%, 0.7891 62.5%, 0.8375 65.625%, 0.8779 68.75%, 0.911 71.875%, 0.9375 75%, 0.9581 78.125%, 0.9736 81.25%, 0.9847 84.375%, 0.9922 87.5%, 0.9967 90.625%, 0.999 93.75%, 0.9999 96.875%, 1), linear(0, 0.0001 3.125%, 0.001 6.25%, 0.0033 9.375%, 0.0078 12.5%, 0.0153 15.625%, 0.0264 18.75%, 0.0419 21.875%, 0.0625 25%, 0.089 28.125%, 0.1221 31.25%, 0.1625 34.375%, 0.2109 37.5%, 0.2682 40.625%, 0.335 43.75%, 0.412 46.875%, 0.5 50%, 0.588 53.125%, 0.665 56.25%, 0.7318 59.375%, 0.7891 62.5%, 0.8375 65.625%, 0.8779 68.75%, 0.911 71.875%, 0.9375 75%, 0.9581 78.125%, 0.9736 81.25%, 0.9847 84.375%, 0.9922 87.5%, 0.9967 90.625%, 0.999 93.75%, 0.9999 96.875%, 1), linear(0, 0.0001 3.125%, 0.001 6.25%, 0.0033 9.375%, 0.0078 12.5%, 0.0153 15.625%, 0.0264 18.75%, 0.0419 21.875%, 0.0625 25%, 0.089 28.125%, 0.1221 31.25%, 0.1625 34.375%, 0.2109 37.5%, 0.2682 40.625%, 0.335 43.75%, 0.412 46.875%, 0.5 50%, 0.588 53.125%, 0.665 56.25%, 0.7318 59.375%, 0.7891 62.5%, 0.8375 65.625%, 0.8779 68.75%, 0.911 71.875%, 0.9375 75%, 0.9581 78.125%, 0.9736 81.25%, 0.9847 84.375%, 0.9922 87.5%, 0.9967 90.625%, 0.999 93.75%, 0.9999 96.875%, 1), linear; animation-fill-mode: both, both, both, both, forwards; clip-path: polygon(0% 0%, calc(var(--test-b1) * 100%) 0%, calc(var(--test-b1) * 100%) 25%, calc(var(--test-b2) * 100%) 25%, calc(var(--test-b2) * 100%) 50%, calc(var(--test-b3) * 100%) 50%, calc(var(--test-b3) * 100%) 75%, calc(var(--test-b4) * 100%) 75%, calc(var(--test-b4) * 100%) 100%, 0% 100%); }
+#test .te__frame > div:nth-of-type(2) { animation-timeline: --test-t1; }
+#test .te__frame > div:nth-of-type(3) { animation-timeline: --test-t2; }
+#test .te__frame > div:nth-of-type(4) { animation-timeline: --test-t3; }
+@keyframes test-band-1 { from { --test-b1: 0; } to { --test-b1: 1; } }
+@keyframes test-band-2 { from { --test-b2: 0; } to { --test-b2: 1; } }
+@keyframes test-band-3 { from { --test-b3: 0; } to { --test-b3: 1; } }
+@keyframes test-band-4 { from { --test-b4: 0; } to { --test-b4: 1; } }
+@keyframes test-unclip { from, to { clip-path: none; } }
+}
+}
+}

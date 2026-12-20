@@ -1,0 +1,27 @@
+/* motion: from the HTML version's <style data-8b-part="motion"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@property --motion-lit { syntax: '<number>'; inherits: false; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.atoms {
+.m-dots { background-image: none; }
+}
+@layer template.scenes {
+@keyframes motion-wake { from { --motion-lit: 0; } to { --motion-lit: 1; } }
+.m-dots__dot { --motion-wake-r: mod(calc(var(--copy, 0) * 17 + var(--seed, 0)), calc(var(--copies, 0) + 1)); --motion-wake-lit: max(1, round(calc((var(--copies, 0) + 1) * var(--share, .3)))); --lit: calc(var(--motion-lit) * clamp(0, var(--motion-wake-lit) - var(--motion-wake-r), 1)); }
+[data-8b-motion~="wake"] > .m-dots__dot { animation-name: motion-wake; animation-duration: .25s; animation-delay: calc(var(--motion-wake-r) * 1.2s / var(--motion-wake-lit)); animation-timing-function: linear; animation-fill-mode: both; animation-play-state: paused; }
+[data-8b-motion~="wake"].is-in > .m-dots__dot { animation-play-state: running; }
+[data-8b-motion~="mark"] { display: block; position: absolute; inset-inline-start: 0; width: 0; height: 0; pointer-events: none; }
+html { --ease-power3-out: linear(0, 0.0776 2%, 0.1542 4.1%, 0.2259 6.2%, 0.2929 8.3%, 0.3555 10.4%, 0.4165 12.6%, 0.4731 14.8%, 0.5277 17.1%, 0.578 19.4%, 0.626 21.8%, 0.6699 24.2%, 0.7097 26.6%, 0.7473 29.1%, 0.7824 31.7%, 0.8137 34.3%, 0.8425 37%, 0.8669 39.6%, 0.8884 42.2%, 0.9085 45%, 0.9258 47.8%, 0.9409 50.7%, 0.9544 53.8%, 0.9658 57%, 0.9752 60.3%, 0.9883 67.1%, 0.9961 75%, 0.9994 84.3%, 1); }
+[data-8b-motion~="rise"] { animation-name: motion-rise-translate, motion-rise-clippath; animation-duration: 1s; animation-delay: 0s; animation-timing-function: var(--ease-power3-out); animation-fill-mode: both; animation-play-state: paused; transform: none; }
+[data-8b-motion~="rise"].is-in { animation-play-state: running; }
+[data-8b-motion~="dock"] { animation-name: motion-dock-translate, motion-dock-opacity, motion-dock-visibility; animation-duration: 0.9s; animation-delay: 0s; animation-timing-function: var(--ease-power3-out), var(--ease-power3-out), linear; animation-fill-mode: both; animation-play-state: paused; transform: none; }
+[data-8b-motion~="dock"].is-in { animation-play-state: running; }
+@keyframes motion-rise-translate { 0% { translate: 0px 35%; } 100% { translate: 0px 0px; } }
+@keyframes motion-rise-clippath { 0% { clip-path: inset(0% 0% 100%); } 99.998% { clip-path: inset(0%); } 100% { clip-path: none; } }
+@keyframes motion-dock-translate { 0% { translate: var(--dock-translate-x-from, 56px) var(--dock-translate-y-from, 0px); } 100% { translate: 0px 0px; } }
+@keyframes motion-dock-opacity { 0% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes motion-dock-visibility { 0% { visibility: hidden; } 0.002% { visibility: visible; animation-timing-function: linear(0, 0.0776 2%, 0.1542 4.1%, 0.2259 6.2%, 0.2929 8.3%, 0.3555 10.4%, 0.4165 12.6%, 0.4731 14.8%, 0.5277 17.1%, 0.578 19.4%, 0.626 21.8%, 0.6699 24.2%, 0.7097 26.6%, 0.7473 29.1%, 0.7824 31.7%, 0.8137 34.3%, 0.8425 37%, 0.8669 39.6%, 0.8884 42.2%, 0.9085 45%, 0.9258 47.8%, 0.9409 50.7%, 0.9544 53.8%, 0.9658 57%, 0.9752 60.3%, 0.9883 67.1%, 0.9961 75%, 0.9994 84.3%, 1); } 100% { visibility: visible; } }
+}
+}
+}

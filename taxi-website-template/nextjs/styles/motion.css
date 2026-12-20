@@ -1,0 +1,24 @@
+/* motion: from the HTML version's <style data-8b-part="motion"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.scenes {
+html { --ease-power3-out: linear(0, 0.0776 2%, 0.1542 4.1%, 0.2259 6.2%, 0.2929 8.3%, 0.3555 10.4%, 0.4165 12.6%, 0.4731 14.8%, 0.5277 17.1%, 0.578 19.4%, 0.626 21.8%, 0.6699 24.2%, 0.7097 26.6%, 0.7473 29.1%, 0.7824 31.7%, 0.8137 34.3%, 0.8425 37%, 0.8669 39.6%, 0.8884 42.2%, 0.9085 45%, 0.9258 47.8%, 0.9409 50.7%, 0.9544 53.8%, 0.9658 57%, 0.9752 60.3%, 0.9883 67.1%, 0.9961 75%, 0.9994 84.3%, 1); --ease-f0245f: linear(0, 0.0982 2.2%, 0.1906 4.4%, 0.2773 6.6%, 0.3621 8.9%, 0.4378 11.1%, 0.5113 13.4%, 0.5794 15.7%, 0.6449 18.1%, 0.7048 20.5%, 0.7595 22.9%, 0.809 25.3%, 0.8555 27.8%, 0.8969 30.3%, 0.9349 32.9%, 0.968 35.5%, 0.9974 38.2%, 1.0188 40.5%, 1.0376 42.9%, 1.0538 45.4%, 1.0666 47.9%, 1.0767 50.5%, 1.0839 53.2%, 1.0882 55.9%, 1.0898 58.8%, 1.0873 63%, 1.0795 67.6%, 1.0655 73%, 1.0281 84.7%, 1.0139 89.8%, 1.0034 95.2%, 1); }
+[data-8b-motion~="stepRise"] { animation-name: motion-steprise-translate, motion-steprise-opacity, motion-steprise-visibility; animation-duration: 0.75s, 0.45s, 0.45s; animation-delay: 0s; animation-timing-function: var(--ease-power3-out), cubic-bezier(0.3333, 0.6667, 0.6667, 1), linear; animation-fill-mode: both; animation-play-state: paused; transform: none; }
+[data-8b-motion~="stepRise"].is-in { animation-play-state: running; }
+[data-8b-motion~="markerPop"] { animation-name: motion-markerpop-scale; animation-duration: 0.5s; animation-delay: 0s; animation-timing-function: var(--ease-f0245f); animation-fill-mode: both; animation-play-state: paused; transform-origin: 0% 100%; }
+[data-8b-motion~="markerPop"].is-in { animation-play-state: running; }
+/* A marker whose entry line toggles plays back on the way up (GSAP's play none none reverse): a transition, with back.out(1.6) forward and its time reverse, back.in(1.6), going back. */
+[data-8b-motion~="markerPop"][data-8b-enter*="toggle"] { animation: none; scale: 0; transition: scale 0.5s cubic-bezier(0.3333, 0, 0.6667, -0.5333); }
+[data-8b-motion~="markerPop"][data-8b-enter*="toggle"].is-in { scale: 1; transition-timing-function: cubic-bezier(0.3333, 1.5333, 0.6667, 1); }
+html { --ease-power1-inout: linear(0, 0.0019 3.1%, 0.0077 6.2%, 0.0173 9.3%, 0.0313 12.5%, 0.0487 15.6%, 0.0699 18.7%, 0.095 21.8%, 0.125 25%, 0.1602 28.3%, 0.201 31.7%, 0.2464 35.1%, 0.2964 38.5%, 0.3478 41.7%, 0.4032 44.9%, 0.4551 47.7%, 0.5713 53.7%, 0.6163 56.2%, 0.6589 58.7%, 0.7066 61.7%, 0.7508 64.7%, 0.7913 67.7%, 0.8295 70.8%, 0.8689 74.4%, 0.9041 78.1%, 0.933 81.7%, 0.9574 85.4%, 0.9758 89%, 0.9893 92.7%, 0.9973 96.3%, 1); }
+[data-8b-motion~="stairReveal"] { animation-name: motion-stairreveal; animation-duration: 1s; animation-delay: 0s; animation-timing-function: var(--ease-power1-inout); animation-fill-mode: both; animation-play-state: paused; }
+[data-8b-motion~="stairReveal"].is-in { animation-play-state: running; }
+@keyframes motion-stairreveal { 0% { clip-path: polygon(0% 100%, 0% 100%, 16.667% 100%, 16.667% 122%, 33.333% 122%, 33.333% 144%, 50% 144%, 50% 166%, 66.667% 166%, 66.667% 188%, 83.333% 188%, 83.333% 210%, 100% 210%, 100% 100%); } 99.998% { clip-path: polygon(0% 100%, 0% -110%, 16.667% -110%, 16.667% -88%, 33.333% -88%, 33.333% -66%, 50% -66%, 50% -44%, 66.667% -44%, 66.667% -22%, 83.333% -22%, 83.333% 0%, 100% 0%, 100% 100%); } 100% { clip-path: none; } }
+@keyframes motion-steprise-translate { 0% { translate: 0px 32px; } 100% { translate: 0px 0px; } }
+@keyframes motion-steprise-opacity { 0% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes motion-steprise-visibility { 0% { visibility: hidden; } 0.002% { visibility: visible; animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); } 100% { visibility: visible; } }
+@keyframes motion-markerpop-scale { 0% { scale: 0; } 100% { scale: 1; } }
+}
+}
+}

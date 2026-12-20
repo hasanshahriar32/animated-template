@@ -1,0 +1,70 @@
+/* scene:opening: from the HTML version's <style data-8b-part="scene:opening"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@property --opening-a { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --opening-b { syntax: '<number>'; inherits: false; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.sections {
+  #opening .opening__mark-in { animation: opening-mark 1s cubic-bezier(.2, .7, .2, 1) backwards; }
+  #opening .opening__strip { animation: opening-strip .9s .15s cubic-bezier(.2, .7, .2, 1) backwards; }
+  #opening .opening__photo { animation: opening-frame 1.1s cubic-bezier(.6, 0, .2, 1) backwards; }
+  #opening .opening__drift { animation: opening-drift 7s ease-in-out infinite alternate; }
+}
+@layer template.scenes {
+  #opening .opening__stage { background: var(--color-2); }
+  #opening .opening__stage::after { content: ""; display: block; height: 120svh; }
+  #opening .opening__photo { position: sticky; top: 0; z-index: 2; background: transparent; }
+  #opening .opening__second { position: sticky; top: 0; z-index: 1; height: 100svh; }
+
+  #opening { timeline-scope: --opening-first, --opening-stage; --opening-bands: 6; }
+  #opening .opening__first { view-timeline: --opening-first block; }
+  #opening .opening__stage { view-timeline: --opening-stage block; }
+
+  /* The rise: from the top of the page (the first screen's top 100vh into its cover range) to the stage at the top (its bottom past the top). */
+  #opening .opening__mark, #opening .opening__zoom { animation-timeline: --opening-first; animation-range: cover 100vh cover 100%; animation-timing-function: linear; animation-fill-mode: both; }
+  #opening .opening__mark { animation-name: opening-mark-rise; }
+  #opening .opening__zoom { animation-name: opening-zoom-rise; }
+  @keyframes opening-mark-rise { from { translate: 0 0; } to { translate: 0 38%; } }
+  @keyframes opening-zoom-rise { from { scale: 1; } to { scale: 1.08; } }
+
+  /* The split. */
+  #opening .opening__img:not(.is-copy) { animation-name: opening-img-out; animation-timeline: --opening-stage; animation-range: contain calc(.03 * 100% / 2.2) contain calc(.04 * 100% / 2.2); animation-timing-function: linear(0, 0.1211 6.25%, 0.2344 12.5%, 0.3398 18.75%, 0.4375 25%, 0.5273 31.25%, 0.6094 37.5%, 0.6836 43.75%, 0.75 50%, 0.8086 56.25%, 0.8594 62.5%, 0.9023 68.75%, 0.9375 75%, 0.9648 81.25%, 0.9844 87.5%, 0.9961 93.75%, 1); animation-fill-mode: both; }
+  @keyframes opening-img-out { from { opacity: 1; visibility: visible; } to { opacity: 0; visibility: hidden; } }
+
+  #opening .opening__img.is-copy {
+    --opening-k: calc(var(--copy) - 1);
+    --opening-dir: calc(mod(var(--opening-k), 2) * 2 - 1);
+    clip-path: inset(max(0%, var(--opening-k) * 100% / var(--opening-bands) - .05%) 0 max(0%, 100% - (var(--opening-k) + 1) * 100% / var(--opening-bands) - .05%) 0);
+    transform-origin: 50% calc((var(--opening-k) + .5) * 100% / var(--opening-bands));
+    translate: calc(var(--opening-dir) * (4% * var(--opening-a) + 100% * var(--opening-b))) 0;
+    scale: 1 calc(1 - .2 * var(--opening-a));
+    animation-name: opening-band-in, opening-band-loosen, opening-band-out;
+    animation-timeline: --opening-stage, --opening-stage, --opening-stage;
+    animation-range: contain calc(.02 * 100% / 2.2) contain calc(.03 * 100% / 2.2), contain calc(.06 * 100% / 2.2) contain calc(.96 * 100% / 2.2), contain calc((1.04 + .07 * var(--opening-k)) * 100% / 2.2) contain calc((1.54 + .07 * var(--opening-k)) * 100% / 2.2);
+    animation-timing-function: linear(0, 0.1211 6.25%, 0.2344 12.5%, 0.3398 18.75%, 0.4375 25%, 0.5273 31.25%, 0.6094 37.5%, 0.6836 43.75%, 0.75 50%, 0.8086 56.25%, 0.8594 62.5%, 0.9023 68.75%, 0.9375 75%, 0.9648 81.25%, 0.9844 87.5%, 0.9961 93.75%, 1), linear(0, 0.0078 6.25%, 0.0313 12.5%, 0.0703 18.75%, 0.125 25%, 0.1953 31.25%, 0.2813 37.5%, 0.3828 43.75%, 0.5 50%, 0.6172 56.25%, 0.7188 62.5%, 0.8047 68.75%, 0.875 75%, 0.9297 81.25%, 0.9688 87.5%, 0.9922 93.75%, 1), linear(0, 0.002 12.5%, 0.0066 18.75%, 0.0156 25%, 0.0305 31.25%, 0.0527 37.5%, 0.0837 43.75%, 0.125 50%, 0.178 56.25%, 0.2441 62.5%, 0.325 68.75%, 0.3713 71.875%, 0.4219 75%, 0.4768 78.125%, 0.5364 81.25%, 0.6007 84.375%, 0.6699 87.5%, 0.7443 90.625%, 0.824 93.75%, 0.9091 96.875%, 1);
+    animation-fill-mode: both;
+  }
+  @keyframes opening-band-in { from { opacity: 0; visibility: hidden; } to { opacity: 1; visibility: visible; } }
+  @keyframes opening-band-loosen { from { --opening-a: 0; } to { --opening-a: 1; } }
+  @keyframes opening-band-out { from { --opening-b: 0; } to { --opening-b: 1; } }
+
+  #opening .opening__line {
+    --opening-k: calc(sibling-index() - 1);
+    --opening-dir: calc(mod(var(--opening-k), 2) * 2 - 1);
+    animation-name: opening-line-in; animation-timeline: --opening-stage;
+    animation-range: contain calc((1.18 + .09 * var(--opening-k)) * 100% / 2.2) contain calc((1.58 + .09 * var(--opening-k)) * 100% / 2.2);
+    animation-timing-function: linear(0, 0.1193 3.125%, 0.2275 6.25%, 0.3255 9.375%, 0.4138 12.5%, 0.4932 15.625%, 0.5642 18.75%, 0.6275 21.875%, 0.6836 25%, 0.7331 28.125%, 0.7766 31.25%, 0.8145 34.375%, 0.8474 37.5%, 0.8757 40.625%, 0.8999 43.75%, 0.9375 50%, 0.9634 56.25%, 0.9802 62.5%, 0.9905 68.75%, 0.9961 75%, 1);
+    animation-fill-mode: both;
+  }
+  @keyframes opening-line-in { from { translate: calc(var(--opening-dir) * 45%) 0; opacity: 0; } to { translate: 0 0; opacity: 1; } }
+
+  #opening .opening__foot { animation-name: opening-foot-in; animation-timeline: --opening-stage; animation-range: contain calc(1.62 * 100% / 2.2) contain calc(1.9 * 100% / 2.2); animation-timing-function: linear(0, 0.0909 3.125%, 0.176 6.25%, 0.2557 9.375%, 0.3301 12.5%, 0.3993 15.625%, 0.4636 18.75%, 0.5232 21.875%, 0.5781 25%, 0.6287 28.125%, 0.675 31.25%, 0.7559 37.5%, 0.822 43.75%, 0.875 50%, 0.9163 56.25%, 0.9473 62.5%, 0.9695 68.75%, 0.9844 75%, 0.9934 81.25%, 0.998 87.5%, 1); animation-fill-mode: both; }
+  @keyframes opening-foot-in { from { translate: 0 40px; opacity: 0; } to { translate: 0 0; opacity: 1; } }
+
+  @media (max-width: 720px) {
+    #opening { --opening-bands: 5; }
+    #opening .opening__img.is-copy:last-child { display: none; }
+  }
+}
+}
+}

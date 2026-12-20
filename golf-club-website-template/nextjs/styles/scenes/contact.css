@@ -1,0 +1,14 @@
+/* scene:contact: from the HTML version's <style data-8b-part="scene:contact"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.scenes {
+  #contact .ct-photo { view-timeline: --contact-photo block; }
+  #contact .ct-photo > img.is-copy { position: absolute; inset: 0; animation: contact-hide linear both; animation-timeline: --contact-photo; animation-range: cover 0% cover 82vh; }
+  #contact .ct-photo > img.is-copy:nth-child(2) { box-sizing: border-box; padding-inline-start: 100%; background: var(--color-1); }
+  #contact .ct-photo > img.is-copy ~ img.is-copy { --contact-k: calc(var(--copy) - 2); --contact-t: calc((var(--copies) - 2) * 0.09 + 1); --contact-from: calc((mod(var(--contact-k), 2) * 2 - 1) * (48 + var(--contact-k) * 7) * 1%); clip-path: inset(calc(var(--contact-k) * 100% / (var(--copies) - 1)) 0% calc(100% - (var(--contact-k) + 1) * 100% / (var(--copies) - 1)) 0%); animation: contact-slide linear both, contact-hide linear both; animation-duration: auto, auto; animation-timing-function: linear(0, 0.005, 0.02, 0.045, 0.08, 0.125, 0.18, 0.245, 0.32, 0.405, 0.5, 0.595, 0.68, 0.755, 0.82, 0.875, 0.92, 0.955, 0.98, 0.995, 1), linear; animation-timeline: --contact-photo, --contact-photo; animation-range: cover calc(82vh * var(--contact-k) * 0.09 / var(--contact-t)) cover calc(82vh * (var(--contact-k) * 0.09 + 1) / var(--contact-t)), cover 0% cover 82vh; }
+@keyframes contact-slide { 0% { translate: var(--contact-from) 0; } 100% { translate: 0 0; } }
+@keyframes contact-hide { 0%, 99.9% { visibility: visible; } 100% { visibility: hidden; } }
+}
+}
+}

@@ -1,0 +1,29 @@
+/* section:drivers: from the HTML version's <style data-8b-part="section:drivers"> block */
+@layer template.sections {
+#drivers { padding: clamp(56px, 9vh, 104px) 0; }
+#drivers h2 { margin-bottom: 40px; }
+#drivers .dr__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-areas: "quote quote quote rate" "tabs tabs tabs tabs"; }
+#drivers .dr__quotes { grid-area: quote; display: grid; gap: 40px; min-height: 380px; }
+#drivers .dr__quote { display: flex; flex-direction: column; justify-content: space-between; gap: 36px; }
+#drivers:has(.dr__tab :checked) .dr__quote { display: none; }
+#drivers:has(#dr-t1 :checked) #dr-p1, #drivers:has(#dr-t2 :checked) #dr-p2, #drivers:has(#dr-t3 :checked) #dr-p3, #drivers:has(#dr-t4 :checked) #dr-p4 { display: flex; }
+#drivers .dr__quote blockquote { max-width: 24em; font-size: clamp(26px, 2.9vw, 40px); }
+#drivers .dr__quote figcaption { display: grid; gap: 4px; }
+#drivers .dr__quote figcaption span { color: var(--color-6); }
+#drivers .dr__rate { grid-area: rate; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
+#drivers .dr__rate p { font-size: clamp(26px, 2.4vw, 34px); }
+#drivers .dr__tabs { grid-area: tabs; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-1); }
+#drivers .dr__tab { position: relative; padding: 0; border: 0; border-radius: var(--radius-1); overflow: hidden; aspect-ratio: 16 / 9; background: var(--color-2); cursor: pointer; }
+#drivers .dr__tab img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; filter: grayscale(1) brightness(.7); transition: filter .4s ease; }
+#drivers .dr__tab::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--color-5); transform: scaleX(0); transform-origin: left center; transition: transform .45s cubic-bezier(.7,0,.2,1); }
+#drivers .dr__tab { display: block; }
+#drivers .dr__tab:has(:checked) img { filter: grayscale(.1) brightness(1); }
+#drivers .dr__tab:has(:checked)::after { transform: scaleX(1); }
+#drivers .dr__tab:has(:focus-visible) { outline: 2px solid var(--color-5); outline-offset: 3px; }
+@media (hover: hover) { #drivers .dr__tab:hover img { filter: grayscale(.4) brightness(.95); } }
+@media (max-width: 899px) {
+  #drivers .dr__grid { grid-template-columns: 1fr 1fr; grid-template-areas: "quote quote" "tabs tabs" "rate rate"; }
+  #drivers .dr__tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  #drivers .dr__tab { aspect-ratio: 3 / 4; }
+}
+}

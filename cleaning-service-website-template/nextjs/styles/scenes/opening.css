@@ -1,0 +1,118 @@
+/* scene:opening: from the HTML version's <style data-8b-part="scene:opening"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@property --opening-copy-p { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --opening-dot-p { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --opening-ground-p { syntax: '<number>'; inherits: false; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.scenes {
+  #opening .opening__pop { animation: opening-pop .8s cubic-bezier(.25, 1.5, .45, 1) backwards; animation-delay: calc(var(--i, 0) * 55ms); }
+  #opening .opening__bob { animation: opening-bob var(--bob, 4s) ease-in-out infinite alternate; }
+  #opening .opening__dot > span { animation: opening-bob var(--bob, 4s) ease-in-out infinite alternate; }
+  #opening .opening__line { animation: opening-rise .9s cubic-bezier(.2, .8, .2, 1) backwards; }
+  #opening .opening__line + .opening__line { animation-delay: .08s; }
+  #opening .opening__lead { animation: opening-rise .9s cubic-bezier(.2, .8, .2, 1) backwards .16s; }
+  #opening .opening__actions { animation: opening-rise .9s cubic-bezier(.2, .8, .2, 1) backwards .24s; }
+
+  #opening {
+    view-timeline: --opening-t1 block;
+    --opening-run: max(var(--opening-screen-y), var(--opening-screen-y) + var(--opening-screen-h) - 100vh);
+    --opening-u: calc(var(--opening-run) / 1.02);
+    --opening-ease-1: linear(0, 0.0019 3.1%, 0.0077 6.2%, 0.0173 9.3%, 0.0313 12.5%, 0.0487 15.6%, 0.0699 18.7%, 0.095 21.8%, 0.125 25%, 0.1602 28.3%, 0.201 31.7%, 0.2464 35.1%, 0.2964 38.5%, 0.3478 41.7%, 0.4032 44.9%, 0.4551 47.7%, 0.5713 53.7%, 0.6163 56.2%, 0.6589 58.7%, 0.7066 61.7%, 0.7508 64.7%, 0.7913 67.7%, 0.8295 70.8%, 0.8689 74.4%, 0.9041 78.1%, 0.933 81.7%, 0.9574 85.4%, 0.9758 89%, 0.9893 92.7%, 0.9973 96.3%, 1);
+    --opening-ease-2: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1);
+  }
+  #opening .opening__cluster { container-type: size; }
+
+  #opening .opening__copy {
+    animation-name: opening-copy-p; animation-timing-function: linear; animation-fill-mode: both;
+    animation-timeline: --opening-t1; animation-range: cover 100vh cover calc(100vh + 0.5 * var(--opening-u));
+    translate: 0 calc(var(--opening-copy-p) * 0.1 * var(--opening-screen-y));
+  }
+
+  #opening .opening__blob {
+    animation-name: opening-pop, opening-blob-out; animation-duration: .8s, auto; animation-delay: .2s, 0s;
+    animation-timing-function: cubic-bezier(.25, 1.5, .45, 1), cubic-bezier(0.3333, 0, 0.6667, 0.3333); animation-fill-mode: backwards, both;
+    animation-timeline: auto, --opening-t1; animation-range: normal, cover 100vh cover calc(100vh + 0.3 * var(--opening-u));
+  }
+
+  #opening [data-n="1"] { --opening-lag: 0; --opening-side: 0; --opening-slot: 0; --opening-row: 0; --opening-pslot: 0; }
+  #opening [data-n="2"] { --opening-lag: 1; --opening-side: 0; --opening-slot: 1; --opening-row: 0; --opening-pslot: 1; }
+  #opening [data-n="3"] { --opening-lag: 2; --opening-side: 0; --opening-slot: 2; --opening-row: 1; --opening-pslot: 0; }
+  #opening [data-n="4"] { --opening-lag: 3; --opening-side: 0; --opening-slot: 3; --opening-row: 1; --opening-pslot: 1; }
+  #opening [data-n="5"] { --opening-lag: 0; --opening-side: 1; --opening-slot: 0; --opening-row: 0; --opening-pslot: 2; }
+  #opening [data-n="6"] { --opening-lag: 1; --opening-side: 1; --opening-slot: 1; --opening-row: 0; --opening-pslot: 3; }
+  #opening [data-n="7"] { --opening-lag: 2; --opening-side: 1; --opening-slot: 2; --opening-row: 1; --opening-pslot: 2; }
+  #opening [data-n="8"] { --opening-lag: 3; --opening-side: 1; --opening-slot: 3; --opening-row: 1; --opening-pslot: 3; }
+  #opening .opening__sticker {
+    transform: none; rotate:var(--8b-keep, var(--r));
+    --opening-gutter: max(24px, (100cqw - min(100cqw, 1308px)) / 2 + 28px);
+    --opening-to-x: calc(var(--opening-gutter) + 39px + var(--opening-side) * (100cqw - 2 * var(--opening-gutter) - 78px) - var(--x) / 1% * 1cqw - 50%);
+    --opening-to-y: calc(54cqh - 141px + 94px * var(--opening-slot) - var(--y) / 1% * 1cqh - 50%);
+    --opening-to-s: calc(78px / var(--w));
+    animation-name: opening-sticker-file; animation-timing-function: var(--opening-ease-2); animation-fill-mode: both;
+    animation-timeline: --opening-t1;
+    animation-range: cover calc(100vh + 0.015 * var(--opening-lag) * var(--opening-u)) cover calc(100vh + (0.3 + 0.015 * var(--opening-lag)) * var(--opening-u));
+  }
+
+  #opening [data-room="kitchen"] { --opening-k: 0; --opening-bx: var(--opening-badge-kitchen-x); --opening-by: var(--opening-badge-kitchen-y); --opening-bw: var(--opening-badge-kitchen-w); --opening-bh: var(--opening-badge-kitchen-h); }
+  #opening [data-room="bathroom"] { --opening-k: 1; --opening-bx: var(--opening-badge-bathroom-x); --opening-by: var(--opening-badge-bathroom-y); --opening-bw: var(--opening-badge-bathroom-w); --opening-bh: var(--opening-badge-bathroom-h); }
+  #opening [data-room="bedrooms"] { --opening-k: 2; --opening-bx: var(--opening-badge-bedrooms-x); --opening-by: var(--opening-badge-bedrooms-y); --opening-bw: var(--opening-badge-bedrooms-w); --opening-bh: var(--opening-badge-bedrooms-h); }
+  #opening [data-room="living"] { --opening-k: 3; --opening-bx: var(--opening-badge-living-x); --opening-by: var(--opening-badge-living-y); --opening-bw: var(--opening-badge-living-w); --opening-bh: var(--opening-badge-living-h); }
+  #opening [data-room="laundry"] { --opening-k: 4; --opening-bx: var(--opening-badge-laundry-x); --opening-by: var(--opening-badge-laundry-y); --opening-bw: var(--opening-badge-laundry-w); --opening-bh: var(--opening-badge-laundry-h); }
+  #opening :is(.opening__dot, .opening__room) { --opening-land: calc(0.66 + 0.025 * var(--opening-k)); }
+
+  #opening .opening__dot {
+    --opening-leave: max(0.02, var(--opening-land) - 0.48);
+    animation-name: opening-pop, opening-dot-p, opening-gone; animation-duration: .8s, auto, auto; animation-delay: .2s, 0s, 0s;
+    animation-timing-function: cubic-bezier(.25, 1.5, .45, 1), var(--opening-ease-1), linear; animation-fill-mode: backwards, both, both;
+    animation-timeline: auto, --opening-t1, --opening-t1;
+    animation-range: normal, cover calc(100vh + var(--opening-leave) * var(--opening-u)) cover calc(100vh + var(--opening-land) * var(--opening-u)), cover calc(100vh + var(--opening-land) * var(--opening-u)) cover calc(100vh + var(--opening-land) * var(--opening-u) + 1px);
+    translate: calc(var(--opening-dot-p) * (var(--opening-bx) + var(--opening-bw) / 2 - var(--x) / 1% * 1cqw - 50%)) calc(var(--opening-dot-p) * (var(--opening-by) + var(--opening-bh) / 2 - var(--y) / 1% * 1cqh - 50%));
+    scale: calc(1 + var(--opening-dot-p) * (var(--opening-bw) / var(--w) - 1));
+  }
+
+  #opening .opening__badge {
+    animation-name: opening-badge-in; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --opening-t1;
+    animation-range: cover calc(100vh + var(--opening-land) * var(--opening-u)) cover calc(100vh + (var(--opening-land) + 0.01) * var(--opening-u));
+  }
+  #opening .opening__ground {
+    --opening-gx: calc(var(--opening-bx) + var(--opening-bw) / 2 - var(--opening-room-x));
+    --opening-gy: calc(var(--opening-by) + var(--opening-bh) / 2 - var(--opening-room-y));
+    animation-name: opening-ground-p, opening-ground-clear; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1), linear; animation-fill-mode: both; animation-timeline: --opening-t1;
+    animation-range: cover calc(100vh + var(--opening-land) * var(--opening-u)) cover calc(100vh + (var(--opening-land) + 0.2) * var(--opening-u)), cover calc(100vh + (var(--opening-land) + 0.2) * var(--opening-u)) cover calc(100vh + (var(--opening-land) + 0.2) * var(--opening-u) + 1px);
+    clip-path: var(--opening-clip-off, circle(calc(var(--opening-ground-p) * (hypot(max(var(--opening-gx), var(--opening-room-w) - var(--opening-gx)), max(var(--opening-gy), var(--opening-room-h) - var(--opening-gy))) + 4px)) at var(--opening-gx) var(--opening-gy)));
+  }
+  #opening .opening__photo img {
+    animation-name: opening-photo-in; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; animation-timeline: --opening-t1;
+    animation-range: cover calc(100vh + (var(--opening-land) + 0.02) * var(--opening-u)) cover calc(100vh + (var(--opening-land) + 0.26) * var(--opening-u));
+  }
+
+  @media (min-width: 761px) {
+    #opening .opening__list > li {
+      --opening-at: calc(var(--opening-land) + 0.06 + 0.035 * (sibling-index() - 1));
+      animation-name: opening-item-in; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --opening-t1;
+      animation-range: cover calc(100vh + var(--opening-at) * var(--opening-u)) cover calc(100vh + (var(--opening-at) + 0.08) * var(--opening-u));
+    }
+  }
+  @media (max-width: 760px) {
+    #opening { --opening-u: calc(var(--opening-run) / 1.06); }
+    #opening .opening__sticker {
+      --opening-to-x: calc(50cqw - 99px + 66px * var(--opening-pslot) - var(--x) / 1% * 1cqw - 50%);
+      --opening-to-y: calc(13.5cqh + 76.5cqh * var(--opening-row) - var(--y) / 1% * 1cqh - 50%);
+      --opening-to-s: calc(54px / var(--w));
+    }
+    #opening :is(.opening__dot, .opening__room) { --opening-land: calc(0.46 + 0.085 * var(--opening-k)); }
+  }
+@keyframes opening-copy-p { from { --opening-copy-p: 0; } to { --opening-copy-p: 1; } }
+@keyframes opening-blob-out { to { scale: .3; opacity: 0; visibility: hidden; } }
+@keyframes opening-sticker-file { to { translate: var(--opening-to-x) var(--opening-to-y); scale: var(--opening-to-s); rotate: 0deg; } }
+@keyframes opening-dot-p { from { --opening-dot-p: 0; } to { --opening-dot-p: 1; } }
+@keyframes opening-gone { to { opacity: 0; visibility: hidden; } }
+@keyframes opening-badge-in { from { opacity: 0; visibility: hidden; } to { opacity: 1; visibility: visible; } }
+@keyframes opening-ground-p { from { --opening-ground-p: 0; } to { --opening-ground-p: 1; } }
+@keyframes opening-ground-clear { to { --opening-clip-off: none; } }
+@keyframes opening-photo-in { from { translate: 0 16%; scale: 1.14; } }
+@keyframes opening-item-in { from { opacity: 0; visibility: hidden; translate: 0 10px; } }
+}
+}
+}

@@ -1,0 +1,21 @@
+/* scene:areas-shuffle: from the HTML version's <style data-8b-part="scene:areas-shuffle"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.scenes {
+html { --ease-power2-inout: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); }
+#areas .ar__wall { --areas-cols: 6; --areas-gap: 8px; view-timeline: --areas-wall block; }
+#areas .ar__wall > .ar__tile {
+  --areas-dx: calc((mod(var(--areas-from, var(--i)), var(--areas-cols)) - mod(var(--i), var(--areas-cols))) * (100% + var(--areas-gap)));
+  --areas-dy: calc((round(down, var(--areas-from, var(--i)) / var(--areas-cols), 1) - round(down, var(--i) / var(--areas-cols), 1)) * (100% + var(--areas-gap)));
+  --areas-turn: calc(8deg * mod(var(--i), 2) - 4deg);
+  animation-name: areas-tile-shuffle; animation-timeline: --areas-wall;
+  animation-range: cover calc(14vh + (50% - 20vh) * mod(var(--i), 6) * 0.035 / 0.975) cover calc(14vh + (50% - 20vh) * (mod(var(--i), 6) * 0.035 + 0.8) / 0.975);
+  animation-timing-function: var(--ease-power2-inout); animation-fill-mode: both;
+}
+@keyframes areas-tile-shuffle { 0% { translate: var(--areas-dx) var(--areas-dy); rotate: var(--areas-turn); } 100% { translate: 0 0; rotate: 0deg; } }
+@media (max-width: 1080px) { #areas .ar__wall { --areas-cols: 4; } }
+@media (max-width: 640px) { #areas .ar__wall { --areas-cols: 3; --areas-gap: 6px; } }
+}
+}
+}

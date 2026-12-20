@@ -1,0 +1,30 @@
+/* scene:gathering: from the HTML version's <style data-8b-part="scene:gathering"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.sections {
+    #opening .op__deal { animation: op-deal .95s cubic-bezier(.2,.8,.2,1) backwards; animation-delay: calc(var(--op-i) * 55ms); }
+    #opening .op__tilt { animation: op-sway var(--op-t) ease-in-out infinite alternate; }
+    #opening .op__mark-in { animation: op-mark .9s cubic-bezier(.2,.8,.2,1) .08s backwards; }
+}
+@layer template.scenes {
+#opening { view-timeline: --opening-t block; view-timeline-inset: 0; }
+#opening .op__leaves > .op__leaf { animation-name: opening-leaf; animation-timeline: --opening-t; animation-range: contain calc((var(--n) - 1 - var(--i)) * 2.0408%) contain calc((var(--n) - 1 - var(--i)) * 2.0408% + 26.5306%); animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0); animation-fill-mode: both; }
+#opening .op__mark { animation-name: opening-mark; animation-timeline: --opening-t; animation-range: contain 0% contain 30.6122%; animation-timing-function: linear; animation-fill-mode: both; }
+#opening .op__body { animation-name: opening-body; animation-timeline: --opening-t; animation-range: contain 81.6327% contain 100%; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; }
+#opening .op__hold { overflow: hidden; }
+#opening .op__manifesto .w { --opening-w: calc((var(--opening-lx) + var(--opening-sw)) * 1px); display: inline-block; transform-origin: 0 0; animation-name: opening-g, opening-lx, opening-ly, opening-sw; animation-timeline: --opening-t, view(inline), view(block), view(inline); animation-range: contain calc((0.38 + var(--i) * 0.42 / max(1, var(--n) - 1)) * calc(102.04% + .0008%)) contain calc((0.56 + var(--i) * 0.42 / max(1, var(--n) - 1)) * calc(102.04% + .0008%)), exit-crossing -2000px exit-crossing 2000px, exit-crossing -2000px exit-crossing 2000px, cover -2000px cover 2000px; animation-timing-function: var(--ease-power2-inout), linear, linear, linear; animation-fill-mode: both; translate: calc((1 - var(--opening-g)) * (clamp(0px, (mod(var(--i), 3) * 0.33 + mod(round(down, var(--i) / 3), 2) * 0.06) * var(--opening-w), var(--opening-w) - 75%) - var(--opening-lx) * 1px)) calc((1 - var(--opening-g)) * (100vh * (0.1 + 0.8 * var(--i) / max(1, var(--n) - 1)) - var(--opening-ly) * 1px)); scale: calc(0.75 + 0.25 * var(--opening-g)); rotate: calc((1 - var(--opening-g)) * (mod(var(--i) * 7, 9) - 4) * 1deg); }
+@keyframes opening-leaf { to { translate: calc(var(--op-gx) * 100vw + var(--op-gs) * 75%) calc(var(--op-gy) * 100vh); rotate: var(--op-gr); scale: 0.86; } }
+@keyframes opening-mark { to { translate: 0 -110%; } }
+@keyframes opening-body { from { translate: 0 75vh; } to { translate: 0 0; } }
+@keyframes opening-g { from { --opening-g: 0; } to { --opening-g: 1; } }
+@keyframes opening-lx { from { --opening-lx: 2000; } to { --opening-lx: -2000; } }
+@keyframes opening-ly { from { --opening-ly: 2000; } to { --opening-ly: -2000; } }
+@keyframes opening-sw { from { --opening-sw: -2000; } to { --opening-sw: 2000; } }
+}
+}
+@property --opening-g { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --opening-lx { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --opening-ly { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --opening-sw { syntax: '<number>'; inherits: false; initial-value: 0; }
+}

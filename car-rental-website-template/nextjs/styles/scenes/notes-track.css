@@ -1,0 +1,19 @@
+/* scene:notes-track: from the HTML version's <style data-8b-part="scene:notes-track"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.scenes {
+  #notes { overflow: clip; padding: 0; view-timeline: --notes-t1 block; }
+  #notes::after { content: ""; display: block; padding-top: max(0px, calc(var(--notes-track-w, 0px) + 2 * var(--space-1) - 100%)); }
+  #notes .notes__pin { position: sticky; top: 0; display: grid; align-content: center; min-height: 100svh; padding: calc(var(--nav-h, 72px) + 24px) var(--space-1) 64px; container-type: inline-size; }
+  #notes .notes__track { display: flex; width: max-content; }
+  #notes .notes__note { flex: none; width: clamp(290px, 32vw, 440px); min-height: 320px; }
+  #notes .notes__road { display: block; position: absolute; left: var(--space-1); right: var(--space-1); bottom: 32px; height: 2px; background: var(--color-6); transform-origin: 0 50%; }
+  #notes .notes__track, #notes .notes__road { animation-timeline: --notes-t1; animation-range: cover 100vh cover calc(100% - var(--notes-pin-h, 100vh)); animation-timing-function: linear; animation-fill-mode: both; }
+  #notes .notes__track { animation-name: notes-track-run; }
+  #notes .notes__road { animation-name: notes-road-draw; }
+  @keyframes notes-track-run { 0% { translate: 0px 0px; } 100% { translate: min(0px, calc(100cqw - 100%)) 0px; } }
+  @keyframes notes-road-draw { 0% { scale: 0 1; } 100% { scale: 1 1; } }
+}
+}
+}

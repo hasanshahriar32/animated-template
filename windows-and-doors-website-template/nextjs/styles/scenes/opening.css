@@ -1,0 +1,48 @@
+/* scene:opening: from the HTML version's <style data-8b-part="scene:opening"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.sections {
+    #opening .op-photo { animation: op-settle 1.2s cubic-bezier(.2,.7,.2,1) backwards; }
+    #opening .op-w-in { animation: op-lift .95s cubic-bezier(.2,.75,.2,1) backwards; }
+    #opening .op-w:nth-child(2) .op-w-in { animation-delay: .08s; }
+    #opening .op-w:nth-child(3) .op-w-in { animation-delay: .16s; }
+    #opening .op-lead { animation: op-rise .9s .12s cubic-bezier(.2,.7,.2,1) backwards; }
+    #opening .op-card-wrap { animation: op-slide .8s .3s cubic-bezier(.2,.7,.2,1) backwards; }
+    #opening .op-drift { animation: op-drift 7s ease-in-out infinite alternate; }
+    #opening .op-sheen { animation: op-sheen 6.5s cubic-bezier(.45,0,.3,1) 1.2s infinite; }
+}
+@layer template.scenes {
+  /* One timeline: the section's view from its top at the screen's top to one screen further (the stage's height);
+     the original's timeline is 1.07 long, so time t sits at 100vh + t / 1.07 * 100vh of the cover range. */
+  #opening { view-timeline: --opening-t block; }
+  #opening .op-second { background: transparent; }
+  /* The four column panes are 8b.js copies of the photo pane (data-8b-copies="4"), each clipped to its grid column. */
+  #opening .op-pane.is-copy { --k: calc(var(--copy) - 1); clip-path: inset(0% calc((var(--copies) - 1 - var(--k)) * 100% / var(--copies)) 0% calc(var(--k) * 100% / var(--copies))); z-index: 2; }
+  #opening .op-pane.is-copy:is(:nth-child(2), :last-child) { z-index: 3; }
+  #opening .op-pane:not(.is-copy) { animation: opening-hide linear both; animation-timeline: --opening-t; animation-range: cover 115.888vh cover 116.388vh; }
+  #opening .op-pane.is-copy, #opening .op-pane.is-copy > .op-shift { animation-timeline: --opening-t; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); animation-fill-mode: both; }
+  #opening .op-pane.is-copy:nth-child(2) { animation-name: opening-pane-out; --to: -26%; }
+  #opening .op-pane.is-copy:nth-child(3) { animation-name: opening-pane-in; --to: -50%; }
+  #opening .op-pane.is-copy:nth-child(4) { animation-name: opening-pane-in; --to: 50%; }
+  #opening .op-pane.is-copy:nth-child(5) { animation-name: opening-pane-out; --to: 26%; }
+  #opening .op-pane.is-copy:nth-child(2) > .op-shift { animation-name: opening-pane-out; --to: 8%; }
+  #opening .op-pane.is-copy:nth-child(3) > .op-shift { animation-name: opening-pane-in; --to: 12%; }
+  #opening .op-pane.is-copy:nth-child(4) > .op-shift { animation-name: opening-pane-in; --to: -12%; }
+  #opening .op-pane.is-copy:nth-child(5) > .op-shift { animation-name: opening-pane-out; --to: -8%; }
+  #opening .op-pane.is-copy:is(:nth-child(3), :nth-child(4)), #opening .op-pane.is-copy:is(:nth-child(3), :nth-child(4)) > .op-shift { animation-range: cover 116.822vh cover 157.944vh; }
+  #opening .op-pane.is-copy:is(:nth-child(2), :nth-child(5)), #opening .op-pane.is-copy:is(:nth-child(2), :nth-child(5)) > .op-shift { animation-range: cover 133.645vh cover 174.766vh; }
+  #opening .op-giant > .op-w:is(:first-child, :last-child) { animation: opening-word linear both; animation-timeline: --opening-t; animation-range: cover 100vh cover 146.729vh; }
+  #opening .op-giant > .op-w:first-child { --to: -7vw; }
+  #opening .op-giant > .op-w:last-child { --to: 7vw; }
+  #opening .op-statement { animation: opening-statement linear both; animation-timeline: --opening-t; animation-range: cover 128.037vh cover 185.981vh; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); }
+  #opening .op-facts > .op-fact { animation: opening-fact linear both; animation-timeline: --opening-t; animation-range: cover calc(165.421vh + 5.6075vh * var(--i)) cover calc(188.785vh + 5.6075vh * var(--i)); animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); }
+  @keyframes opening-hide { from { opacity: 1; visibility: visible; } to { opacity: 0; visibility: hidden; } }
+  @keyframes opening-pane-in { from { translate: 0 0; } to { translate: var(--to) 0; } }
+  @keyframes opening-pane-out { from { translate: 0 0; } to { translate: var(--to) 0; } }
+  @keyframes opening-word { from { translate: 0 0; } to { translate: var(--to) 0; } }
+  @keyframes opening-statement { from { translate: 0 30vh; } to { translate: 0 0; } }
+  @keyframes opening-fact { from { translate: 0 70px; opacity: 0; } to { translate: 0 0; opacity: 1; } }
+}
+}
+}

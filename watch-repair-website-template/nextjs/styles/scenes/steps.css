@@ -1,0 +1,43 @@
+/* scene:steps: from the HTML version's <style data-8b-part="scene:steps"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.scenes {
+  @keyframes steps-open-x { from { translate: calc(100% - 72px) 0; clip-path: inset(0 calc(100% - 72px) 0 0); } to { translate: 0 0; clip-path: inset(0); } }
+  @keyframes steps-fold-x { from { clip-path: inset(0); } to { clip-path: inset(0 calc(100% - 72px) 0 0); } }
+  @keyframes steps-open-y { from { translate: 0 calc(100% - 46px); clip-path: inset(0 0 calc(100% - 46px) 0); } to { translate: 0 0; clip-path: inset(0); } }
+  @keyframes steps-fold-y { from { clip-path: inset(0); } to { clip-path: inset(0 0 calc(100% - 46px) 0); } }
+  @keyframes steps-show { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes steps-hide { from { opacity: 1; } to { opacity: 0; } }
+  #steps .steps__track { --rack-strip: 72px; --rack-gap: 10px; --rack-scroll: calc((7 - 1) * 64vh); height: calc(100vh - 128px + var(--rack-scroll)); height: calc(100svh - 128px + var(--rack-scroll)); view-timeline: --steps-run block; view-timeline-inset: 88px 40px; }
+  #steps .steps__stage { position: sticky; top: 88px; display: block; height: calc(100vh - 128px); height: calc(100svh - 128px); border: 0; overflow: clip; }
+  #steps .steps__step { position: absolute; display: block; padding: 0; background: var(--color-4); border: 1px solid var(--color-5); overflow: hidden; top: 0; bottom: 0; left: calc(var(--i) * (var(--rack-strip) + var(--rack-gap))); width: max(100% - (var(--n) - 1) * (var(--rack-strip) + var(--rack-gap)), 4 * var(--rack-strip)); }
+  #steps .steps__num { position: absolute; left: 0; top: 0; width: var(--rack-strip); padding-top: 22px; display: grid; justify-items: center; writing-mode: vertical-rl; color: var(--color-2); }
+  #steps .steps__photo { position: absolute; margin: 0; aspect-ratio: auto; left: var(--rack-strip); right: 0; top: 0; bottom: 0; }
+  #steps .steps__body { position: absolute; padding: 22px 26px 26px; background: var(--color-4); border-top: 1px solid var(--color-5); left: var(--rack-strip); right: 0; bottom: 0; }
+  @media (max-width: 900px) {
+    #steps .steps__track { --rack-strip: 46px; --rack-gap: 8px; --rack-scroll: calc((7 - 1) * 72vh); height: calc(100vh - 96px + var(--rack-scroll)); height: calc(100svh - 96px + var(--rack-scroll)); view-timeline-inset: 72px 24px; }
+    #steps .steps__stage { top: 72px; height: calc(100vh - 96px); height: calc(100svh - 96px); }
+    #steps .steps__step { left: 0; right: 0; bottom: auto; width: auto; top: calc(var(--i) * (var(--rack-strip) + var(--rack-gap))); height: max(100% - (var(--n) - 1) * (var(--rack-strip) + var(--rack-gap)), 4 * var(--rack-strip)); }
+    #steps .steps__num { width: auto; height: var(--rack-strip); padding-top: 0; padding-left: 16px; margin: 0; display: flex; align-items: center; writing-mode: horizontal-tb; }
+    #steps .steps__photo { left: 0; right: 0; top: var(--rack-strip); bottom: 0; }
+    #steps .steps__body { left: 0; right: 0; bottom: 0; padding: 16px 16px 18px; }
+  }
+  /* the rack's timeline: the track's top at 88px (phones 72px) to its bottom 40px (24px) above the screen's bottom */
+  #steps .steps__step, #steps .steps__body { animation-timeline: --steps-run, --steps-run; animation-duration: auto; }
+  #steps .steps__step { animation-name: steps-open-x, steps-fold-x; animation-timing-function: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1), linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); animation-fill-mode: both, forwards;
+    animation-range: contain calc((0.35 + (var(--i) - 1) * 1.5 + 0) / (1.5 * var(--n) - 1.05) * 100%) contain calc((0.35 + (var(--i) - 1) * 1.5 + 1) / (1.5 * var(--n) - 1.05) * 100%), contain calc((0.35 + var(--i) * 1.5 + 0) / (1.5 * var(--n) - 1.05) * 100%) contain calc((0.35 + var(--i) * 1.5 + 1) / (1.5 * var(--n) - 1.05) * 100%); }
+  #steps .steps__step:first-child { animation-name: none, steps-fold-x; }
+  #steps .steps__step:last-child { animation-name: steps-open-x, none; }
+  #steps .steps__body { animation-name: steps-show, steps-hide; animation-timing-function: linear, linear; animation-fill-mode: both, forwards;
+    animation-range: contain calc((0.35 + (var(--i) - 1) * 1.5 + 0.65) / (1.5 * var(--n) - 1.05) * 100%) contain calc((0.35 + (var(--i) - 1) * 1.5 + 1) / (1.5 * var(--n) - 1.05) * 100%), contain calc((0.35 + var(--i) * 1.5 + 0) / (1.5 * var(--n) - 1.05) * 100%) contain calc((0.35 + var(--i) * 1.5 + 0.3) / (1.5 * var(--n) - 1.05) * 100%); }
+  #steps .steps__step:first-child > .steps__body { animation-name: none, steps-hide; }
+  #steps .steps__step:last-child > .steps__body { animation-name: steps-show, none; }
+  @media (max-width: 900px) {
+    #steps .steps__step { animation-name: steps-open-y, steps-fold-y; }
+    #steps .steps__step:first-child { animation-name: none, steps-fold-y; }
+    #steps .steps__step:last-child { animation-name: steps-open-y, none; }
+  }
+}
+}
+}

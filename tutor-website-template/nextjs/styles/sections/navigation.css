@@ -1,0 +1,51 @@
+/* section:navigation: from the HTML version's <style data-8b-part="section:navigation"> block */
+@layer template.sections {
+#navigation { position: relative; z-index: 50; }
+#navigation .nav__card { position: fixed; top: 12px; left: 12px; right: 12px; display: flex; flex-direction: column; border-radius: 28px; background: var(--color-2); color: var(--color-1); box-shadow: var(--shadow-1); transition: transform .45s cubic-bezier(.2,.8,.2,1); }
+#navigation .nav__strip { display: none; }
+#navigation .nav__id { display: flex; align-items: center; gap: 12px; padding: 10px 10px 10px 12px; }
+#navigation .nav__mark { flex: none; border-radius: 30%; }
+#navigation .nav__mark .mark { --mark: 46px; }
+#navigation .nav__who { display: grid; gap: 4px; justify-items: start; margin-right: auto; }
+#navigation .nav__name { color: var(--color-1); font-size: 19px; }
+#navigation .nav__panel { display: none; flex-direction: column; gap: 24px; padding: 8px 20px 20px; }
+#navigation .nav__intro { color: var(--color-7); font-size: 15px; font-weight: 500; line-height: 1.5; padding-top: 18px; border-top: 1px dashed var(--color-6); }
+#navigation .nav__links { display: grid; gap: 2px; }
+#navigation .nav__link { display: flex; align-items: center; gap: 14px; min-height: 44px; padding: 0 14px; margin-inline: -14px; border-radius: var(--radius-4); font-size: 16px; font-weight: 550; letter-spacing: -0.01em; transition: background-color .3s; }
+#navigation .nav__link svg { width: 18px; height: 18px; flex: none; color: var(--color-7); transition: transform .4s cubic-bezier(.2,.8,.2,1), color .3s; }
+#navigation .nav__link[aria-current="true"] { background: var(--color-6); }
+#navigation .nav__link[aria-current="true"] svg { color: var(--color-1); }
+#navigation :focus-visible { outline-color: var(--color-1); }
+#navigation .nav__bar { transform-box: fill-box; transform-origin: center; transition: transform .4s cubic-bezier(.2,.8,.2,1); }
+:root #navigation:where(:root:has(#navigation:popover-open) #navigation) .nav__bar:first-child { transform: translateY(3px) rotate(45deg); }
+:root #navigation:where(:root:has(#navigation:popover-open) #navigation) .nav__bar:last-child { transform: translateY(-3px) rotate(-45deg); }
+#navigation .nav__foot { display: grid; gap: 14px; margin-top: auto; }
+#navigation .nav__social { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+#navigation .nav__social .m-iconbtn-2 { width: 100%; }
+#navigation .nav__foot .m-btn-2 { width: 100%; }
+@media (hover: hover) {
+  #navigation .nav__link:hover { background: var(--color-6); }
+  #navigation .nav__link:hover svg { color: var(--color-1); transform: translateX(3px); }
+}
+@media (max-width: 1023px) {
+  :root #navigation:where(#navigation[data-8b-hidden]) .nav__card { transform: translateY(calc(-100% - 20px)); }
+  :root #navigation:where(:root:has(#navigation:popover-open) #navigation) .nav__card { transform: none; bottom: 12px; overflow-y: auto; overscroll-behavior: contain; }
+  :root #navigation:where(:root:has(#navigation:popover-open) #navigation) .nav__panel { display: flex; flex: 1; }
+}
+@media (min-width: 1024px) {
+  #navigation { padding: 16px; grid-row: 1 / span 2; }
+  #navigation .nav__card { position: sticky; top: 16px; left: auto; right: auto; height: calc(100svh - 32px); min-height: 600px; max-height: 920px; border-radius: 40px; padding: 10px; overflow: hidden; }
+  #navigation .nav__strip { display: block; height: 128px; margin-bottom: -40px; border-radius: 32px 32px 0 0; overflow: hidden; -webkit-mask-image: linear-gradient(var(--color-2) 45%, transparent); mask-image: linear-gradient(var(--color-2) 45%, transparent); }
+  #navigation .nav__strip img { width: 100%; height: 100%; object-fit: cover; filter: blur(6px) saturate(1.15); transform: scale(1.15); }
+  #navigation .nav__id { position: relative; padding: 0 10px; }
+  #navigation .nav__mark .mark { --mark: 64px; }
+  #navigation .nav__toggle { display: none; }
+  #navigation .nav__panel { display: flex; flex: 1; padding: 22px 10px 8px; gap: 26px; }
+  #navigation .nav__intro { font-size: 14px; }
+}
+}
+@layer template.sections {
+#navigation:popover-open { position: absolute; inset: 0px 0 auto 0; }
+@media (max-width: 1023px) { :root:not(:has(#navigation:popover-open)) #navigation #nav-panel { display: none; } }
+}
+@layer template.base { #navigation:where([popover]) { display: block; position: static; inset: auto; margin: 0; border: 0; padding: 0; width: auto; height: auto; max-width: none; max-height: none; overflow: visible; color: inherit; background-color: transparent; } }

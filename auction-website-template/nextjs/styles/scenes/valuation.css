@@ -1,0 +1,26 @@
+/* scene:valuation: from the HTML version's <style data-8b-part="scene:valuation"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@property --valuation-lx { syntax: '<number>'; inherits: true; initial-value: 21; }
+@property --valuation-ly { syntax: '<number>'; inherits: true; initial-value: 22; }
+@property --valuation-on { syntax: '<number>'; inherits: true; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.scenes {
+html { --ease-power2-inout: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); }
+#valuation { timeline-scope: --valuation-notes; }
+#valuation .notes { view-timeline: --valuation-notes block; }
+#valuation .map__plate { container-type: size; --valuation-r: round(nearest, min(24cqw, 24cqh), 1px); animation-name: valuation-lens; animation-timing-function: var(--ease-power2-inout); animation-fill-mode: both; animation-timeline: --valuation-notes; animation-range: entry-crossing 42vh entry-crossing calc(42vh + 100%); }
+#valuation .map__plate > img.is-copy { position: absolute; left: calc(3px - 1.4cqw * var(--valuation-lx)); top: calc(3px - 1.4cqh * var(--valuation-ly)); z-index: 4; width: 240cqw; height: 240cqh; max-width: none; clip-path: circle(calc(var(--valuation-r) - 3px) at calc(2.4cqw * var(--valuation-lx) - 3px) calc(2.4cqh * var(--valuation-ly) - 3px)); pointer-events: none; }
+#valuation .map__lens { position: absolute; left: calc(1cqw * var(--valuation-lx) - var(--valuation-r)); top: calc(1cqh * var(--valuation-ly) - var(--valuation-r)); z-index: 3; display: block; width: calc(2 * var(--valuation-r)); height: calc(2 * var(--valuation-r)); border: 3px solid var(--color-2); border-radius: 50%; background: var(--color-4); box-shadow: var(--shadow-1); pointer-events: none; }
+#valuation .note, #valuation .map__pin { animation-name: valuation-on; animation-timing-function: linear; animation-fill-mode: none; animation-timeline: --valuation-notes; animation-range: entry-crossing calc(42vh + 100% * (var(--i) - 0.5) / max(1, var(--n) - 1)) entry-crossing calc(42vh + 100% * (var(--i) + 0.5) / max(1, var(--n) - 1)); }
+#valuation .note:first-child, #valuation .map__pin:first-child { animation-fill-mode: backwards; }
+#valuation .note:last-child, #valuation .map__pin:last-child { animation-fill-mode: forwards; }
+#valuation .map__pin { background-color: color-mix(in srgb, var(--color-3) calc(100% * var(--valuation-on)), var(--color-2)); }
+@container style(--valuation-on: 1) {
+  #valuation .note__no { border-color: var(--color-3); background: var(--color-3); color: var(--color-4); }
+}
+@keyframes valuation-lens { 0% { --valuation-lx: 21; --valuation-ly: 22; } 33.333% { --valuation-lx: 21; --valuation-ly: 38; } 66.667% { --valuation-lx: 47; --valuation-ly: 77; } 100% { --valuation-lx: 61; --valuation-ly: 15; } }
+@keyframes valuation-on { 0%, 100% { --valuation-on: 1; } }
+}
+}
+}

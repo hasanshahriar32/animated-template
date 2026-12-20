@@ -1,0 +1,75 @@
+/* scene:opening: from the HTML version's <style data-8b-part="scene:opening"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@property --opening-turn { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
+@property --opening-tight { syntax: '<number>'; inherits: true; initial-value: 1; }
+@property --opening-f { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --opening-g { syntax: '<number>'; inherits: false; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.sections {
+  #opening .op__line { animation: op-line .95s cubic-bezier(.2,.7,.1,1) backwards; }
+  #opening .op__line:nth-child(2) { animation-delay: .08s; }
+  #opening .op__line:nth-child(3) { animation-delay: .16s; }
+  #opening .op__card { animation: op-card .9s cubic-bezier(.2,.7,.1,1) .18s backwards; }
+  #opening .op__intro { animation: op-settle 1.2s cubic-bezier(.2,.7,.1,1) backwards; }
+  #opening .op__breath { animation: op-breath 6.5s ease-in-out infinite alternate; }
+}
+@layer template.scenes {
+  #opening { view-timeline: --opening-t block; --opening-u: 1.2vmax; }
+  #opening .op__stage { container-type: size; }
+  #opening :where(.op__frame, .op__shift, .op__shade, .op__rays, .op__burst, .op__burst line, .op__rule) { animation-fill-mode: both; animation-timeline: --opening-t; animation-range: cover 100vh cover calc(100vh + 100svh); animation-timing-function: linear; }
+  #opening .op__frame { animation-name: opening-plate; }
+  #opening .op__shift { transform-origin: var(--fx) var(--fy); animation-name: opening-shift; }
+  #opening .op__shade { animation-name: opening-shade; }
+  #opening .op__rays { animation-name: opening-rays, opening-ink; }
+  #opening .op__burst { animation-name: opening-turn, opening-tight; animation-timing-function: var(--ease-power2-inout); animation-range: cover 100vh cover calc(100vh + 60svh), cover 100vh cover calc(100vh + 50svh); }
+  #opening .op__burst line {
+    --opening-k: calc(sibling-index() - 1); --opening-n: sibling-count();
+    --opening-a: calc(-90deg + var(--opening-k) * 360deg / var(--opening-n));
+    --opening-r: calc(9 + 4 * mod(var(--opening-k), 2));
+    --opening-long: clamp(0, 1 - mod(var(--opening-k), 7), 1);
+    --opening-at: calc(var(--opening-k) / var(--opening-n));
+    --opening-step: calc(var(--opening-k) / max(1, var(--opening-n) - 1));
+    --opening-b: calc(var(--opening-a) + var(--opening-turn));
+    --opening-x1: calc(cos(var(--opening-b)) * var(--opening-r) * var(--opening-tight) * (1 - var(--opening-f)) + var(--opening-e1x) * var(--opening-f));
+    --opening-y1: calc(sin(var(--opening-b)) * var(--opening-r) * var(--opening-tight) * (1 - var(--opening-f)) + var(--opening-e1y) * var(--opening-f));
+    --opening-x2: calc(cos(var(--opening-b)) * 100 * (1 - var(--opening-f)) + var(--opening-e2x) * var(--opening-f));
+    --opening-y2: calc(sin(var(--opening-b)) * 100 * (1 - var(--opening-f)) + var(--opening-e2y) * var(--opening-f));
+    --opening-up: clamp(0, (var(--opening-y1) - var(--opening-y2)) * 1000, 1);
+    transform: matrix(1, 0, calc((var(--opening-x2) - var(--opening-x1)) * (1 - 2 * var(--opening-up))), max(var(--opening-y2) - var(--opening-y1), var(--opening-y1) - var(--opening-y2), 0.01), calc(var(--opening-x1) + (var(--opening-x2) - var(--opening-x1)) * var(--opening-up)), calc(var(--opening-y1) + (var(--opening-y2) - var(--opening-y1)) * var(--opening-up)));
+    animation-name: opening-fold; animation-timing-function: var(--ease-power2-inout);
+    animation-range: cover calc(100vh + 100svh * (0.28 + 0.34 * var(--opening-at))) cover calc(100vh + 100svh * (0.66 + 0.34 * var(--opening-at)));
+  }
+  #opening .op__rule { visibility: visible; animation-name: opening-rule; animation-timing-function: var(--ease-power2-inout); animation-range: cover calc(100vh + 62svh) cover calc(100vh + 96svh); --opening-l: calc(var(--opening-len) * var(--opening-g)); transform: matrix(1, 0, calc(var(--opening-ux) * var(--opening-l)), max(0.01, var(--opening-uy) * var(--opening-l)), calc(var(--opening-mx) - var(--opening-ux) * var(--opening-l) / 2), calc(var(--opening-my) - var(--opening-uy) * var(--opening-l) / 2)); }
+  @media (min-width: 900px) {
+    #opening .op__burst line {
+      --opening-e1x: calc((19.125cqw + 22px) / var(--opening-u)); --opening-e1y: calc((75cqh * var(--opening-step) - 37.5cqh) / var(--opening-u));
+      --opening-e2x: calc(var(--opening-e1x) + (9px + 9px * var(--opening-long)) / var(--opening-u)); --opening-e2y: var(--opening-e1y);
+    }
+    #opening .op__rule { --opening-mx: calc((19.125cqw + 22px) / var(--opening-u)); --opening-my: 0; --opening-ux: 0; --opening-uy: 1; --opening-len: calc(75cqh / var(--opening-u)); }
+  }
+  @media (max-width: 899px) {
+    #opening .op__frame { animation-name: opening-plate-m; }
+    #opening .op__shift { transform-origin: var(--fx) calc(var(--fy) * 1.3); animation-name: opening-shift-m; }
+    #opening .op__rays { animation-name: opening-rays-m, opening-ink; }
+    #opening .op__burst line {
+      --opening-e1x: calc((87.2cqw * var(--opening-step) - 57.6cqw) / var(--opening-u)); --opening-e1y: calc((10.98cqh + 16px) / var(--opening-u));
+      --opening-e2x: var(--opening-e1x); --opening-e2y: calc(var(--opening-e1y) + (7px + 7px * var(--opening-long)) / var(--opening-u));
+    }
+    #opening .op__rule { --opening-mx: calc(-14cqw / var(--opening-u)); --opening-my: calc((10.98cqh + 16px) / var(--opening-u)); --opening-ux: 1; --opening-uy: 0; --opening-len: calc(87.2cqw / var(--opening-u)); }
+  }
+  @keyframes opening-plate { 0%, 14% { clip-path: inset(0% 0% 0% 0%); animation-timing-function: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); } 76%, 100% { clip-path: inset(13% 58% 12% 3.75%); } }
+  @keyframes opening-plate-m { 0%, 14% { clip-path: inset(0% 0% 0% 0%); animation-timing-function: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); } 76%, 100% { clip-path: inset(9.5% 6.4% 60% 6.4%); } }
+  @keyframes opening-shift { 0%, 14% { translate: 0 0; scale: 1; animation-timing-function: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); } 76%, 100% { translate: -41.125cqw -21.5cqh; scale: 1.32; } }
+  @keyframes opening-shift-m { 0%, 14% { translate: 0 0; scale: 1; animation-timing-function: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); } 76%, 100% { translate: 0 -34.58cqh; scale: 1.02; } }
+  @keyframes opening-rays { 0%, 14% { translate: 0 0; animation-timing-function: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); } 76%, 100% { translate: -41.125cqw -21.5cqh; } }
+  @keyframes opening-rays-m { 0%, 14% { translate: 0 0; animation-timing-function: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); } 76%, 100% { translate: 0 -34.58cqh; } }
+  @keyframes opening-ink { 0%, 42% { color: var(--color-8); } 72%, 100% { color: var(--color-2); } }
+  @keyframes opening-shade { 0%, 20% { opacity: 1; } 60%, 100% { opacity: 0.25; } }
+  @keyframes opening-turn { 0% { --opening-turn: 0deg; } 100% { --opening-turn: 24.0642deg; } }
+  @keyframes opening-tight { 0% { --opening-tight: 1; } 100% { --opening-tight: 0.55; } }
+  @keyframes opening-fold { 0% { --opening-f: 0; } 100% { --opening-f: 1; } }
+  @keyframes opening-rule { 0% { --opening-g: 0; } 100% { --opening-g: 1; } }
+}
+}
+}

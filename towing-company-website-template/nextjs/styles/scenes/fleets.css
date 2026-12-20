@@ -1,0 +1,26 @@
+/* scene:fleets: from the HTML version's <style data-8b-part="scene:fleets"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@property --fleets-q { syntax: '<number>'; inherits: true; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.scenes {
+html { --ease-power2-inout: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); }
+@keyframes fleets-q { 0% { --fleets-q: 1; } 100% { --fleets-q: 0; } }
+@keyframes fleets-cell-in { 0% { translate: 70% 0; opacity: 0; } 100% { translate: 0 0; opacity: 1; } }
+#fleets { --fleets-b: 100vh; --fleets-ty: calc(50vh - (var(--fleets-lead-y, 0px) - var(--fleets-stage-y, 0px)) - var(--fleets-lead-h, 0px) / 2); }
+#fleets .fl-stage-room { display: block; view-timeline: --fleets-t1 block; view-timeline-inset: 0; }
+#fleets .fl__grid > li { animation-timeline: --fleets-t1; animation-fill-mode: both; animation-duration: auto; }
+#fleets .fl__cell--lead { animation-name: fleets-q; animation-timing-function: var(--ease-power2-inout); animation-range: cover calc(var(--fleets-b) + 110vh * 0.1 / 1.3) cover calc(var(--fleets-b) + 110vh * 1.1 / 1.3); translate: calc(var(--fleets-q) * (50vw - var(--fleets-lead-x, 0px) - var(--fleets-lead-w, 0px) / 2)) calc(var(--fleets-q) * var(--fleets-ty)); scale: calc(1 + var(--fleets-q) * (max(100vw / var(--fleets-lead-w, 100vw), 100vh / var(--fleets-lead-h, 100vh)) * 1.02 - 1)); }
+#fleets .fl__grid > li:not(.fl__cell--lead) { animation-name: fleets-cell-in; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-range: cover calc(var(--fleets-b) + 110vh * (0.45 + 0.1 * var(--i)) / 1.3) cover calc(var(--fleets-b) + 110vh * (0.9 + 0.1 * var(--i)) / 1.3); }
+@media (min-width: 900px) {
+  #fleets .fl__stage { position: sticky; top: 0; }
+  #fleets .fl-stage-room > .fl-stage-room-space { display: block; height: 110vh; }
+}
+@media (max-width: 899px) {
+  #fleets { --fleets-b: calc(var(--fleets-head-y, 0px) + var(--fleets-head-h, 0px) + 40px + var(--fleets-grid-h, 0px) / 2 + 50vh); --fleets-ty: calc(var(--fleets-grid-h, 0px) / 2 - (var(--fleets-lead-y, 0px) - var(--fleets-grid-y, 0px)) - var(--fleets-lead-h, 0px) / 2); }
+  #fleets .fl__grid { position: sticky; top: calc(50vh - var(--fleets-grid-h, 0px) / 2); }
+  #fleets .fl__stage::after { content: ""; display: block; height: calc(110vh - 40px); }
+}
+}
+}
+}

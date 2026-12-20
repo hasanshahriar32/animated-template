@@ -1,0 +1,66 @@
+/* scene:opening: from the HTML version's <style data-8b-part="scene:opening"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.sections {
+    #opening .op-title > span { animation: op-rise .9s cubic-bezier(.2, .7, .1, 1) backwards; }
+    #opening .op-title > span + span { animation-delay: .08s; }
+    #opening .op-lead { animation: op-lift .85s .14s cubic-bezier(.2, .7, .1, 1) backwards; }
+    #opening .op-facts { animation: op-lift .85s .2s cubic-bezier(.2, .7, .1, 1) backwards; }
+    #opening .op-actions { animation: op-lift .85s .26s cubic-bezier(.2, .7, .1, 1) backwards; }
+    #opening .op-visual { animation: op-slide 1s .06s cubic-bezier(.2, .7, .1, 1) backwards; }
+    @media (max-width: 1023px) { #opening .op-visual { animation-name: op-lift; } }
+    #opening .op-strip { animation: op-strip 11s linear infinite; }
+    #opening .op-facts::before { animation: op-pulse 3.4s cubic-bezier(.65, 0, .35, 1) infinite; }
+}
+@layer template.scenes {
+#opening { timeline-scope: --opening-t1, --opening-panel; --op-stage: 1; }
+#opening .op-sheet { view-timeline: --opening-t1 block; view-timeline-inset: 0; anchor-name: --opening-sheet; }
+#opening .op-panel { view-timeline: --opening-panel block; view-timeline-inset: 0; anchor-name: --opening-panel; }
+#opening .op-sheet__bg, #opening .op-words > .op-word > .m-text-2, #opening .op-steps__fill, #opening .op-down, #opening .op-up, #opening .op-strip__spike { animation-timing-function: linear; animation-fill-mode: both; }
+#opening .op-sheet__bg { animation-name: opening-sheet-scale; transform: none; }
+#opening .op-words > .op-word > .m-text-2 { animation-name: opening-word-color; }
+#opening .op-steps__fill { animation-name: opening-fill; }
+#opening .op-down { animation-name: opening-down; }
+#opening .op-up { animation-name: opening-up; }
+#opening .op-strip__spike { animation-name: opening-spike; }
+@media (min-width: 1024px) and (min-height: 640px) {
+  #opening .op-depth { animation-name: opening-depth; animation-timeline: --opening-t1; animation-range: cover 0% cover 100vh; animation-timing-function: linear; animation-fill-mode: both; transform-origin: 50% 35%; }
+  #opening .op-sheet__bg { --op-sheet-from: 0.92; animation-timeline: --opening-t1; animation-range: cover 0% cover 70vh; }
+  #opening .op-words > .op-word > .m-text-2 { animation-timeline: --opening-t1; animation-range: cover 30vh cover 42vh; }
+  #opening .op-words > .op-word:nth-child(2) > .m-text-2 { animation-range: cover 44vh cover 56vh; }
+  #opening .op-words > .op-word:nth-child(3) > .m-text-2 { animation-range: cover 56vh cover 68vh; }
+  #opening .op-steps__fill { animation-timeline: --opening-t1; animation-range: cover 0% cover 58vh; }
+  #opening .op-down, #opening .op-up { animation-timeline: --opening-t1; animation-range: cover 44.08vh cover 48.08vh; }
+  #opening .op-strip__spike { animation-timeline: --opening-t1; animation-range: cover 33.64vh cover 45.24vh; }
+  #opening .op-mark { top: anchor(--opening-sheet top); }
+}
+@media (max-width: 1023px), (max-height: 639px) {
+  #opening .op-sheet__bg { --op-sheet-from: 0.9; animation-timeline: --opening-t1; animation-range: cover 0% cover 49.4845vh; }
+  #opening .op-words > .op-word > .m-text-2 { animation-timeline: --opening-t1; animation-range: cover calc(28.866vh + 20.6185vh * var(--i)) cover calc(38.7629vh + 20.6185vh * var(--i)); }
+  #opening .op-steps__fill { animation-timeline: --opening-panel; animation-range: cover 25vh cover 88vh; }
+  #opening .op-down, #opening .op-up { animation-timeline: --opening-panel; animation-range: cover 72.88vh cover 75.4vh; }
+  #opening .op-strip__spike { animation-timeline: --opening-panel; animation-range: cover 61.54vh cover 74.14vh; }
+  #opening .op-mark { top: calc(anchor(--opening-panel top) + var(--op-mark-shift)); }
+  #opening .op-mark[data-op-stage="2"] { --op-mark-shift: 26.25vh; }
+  #opening .op-mark[data-op-stage="3"] { --op-mark-shift: 27.5vh; }
+  #opening .op-mark[data-op-stage="4"] { --op-mark-shift: 28.75vh; }
+}
+#opening:has(> .op-mark[data-op-stage="2"].is-in) { --op-stage: 2; }
+#opening:has(> .op-mark[data-op-stage="3"].is-in) { --op-stage: 3; }
+#opening:has(> .op-mark[data-op-stage="4"].is-in) { --op-stage: 4; }
+#opening .op-log__row { color: color-mix(in srgb, var(--color-2) calc(clamp(0, var(--op-stage) - var(--i) + 1, 1) * 100%), var(--color-3)); }
+#opening:has(> .op-mark[data-op-stage="2"].is-in) .op-steps > :nth-child(4), #opening:has(> .op-mark[data-op-stage="3"].is-in) .op-steps > :nth-child(5) { color: var(--color-5); }
+#opening:has(> .op-mark[data-op-stage="2"].is-in) .op-steps > :nth-child(4) .op-step__mark, #opening:has(> .op-mark[data-op-stage="3"].is-in) .op-steps > :nth-child(5) .op-step__mark { border-color: var(--color-5); background: linear-gradient(90deg, var(--color-5) 50%, var(--color-7) 50%); }
+#opening:has(> .op-mark[data-op-stage="2"].is-in) .op-steps > :nth-child(3), #opening:has(> .op-mark[data-op-stage="3"].is-in) .op-steps > :nth-child(4), #opening:has(> .op-mark[data-op-stage="4"].is-in) .op-steps > :nth-child(5), #opening:has(> .op-mark[data-op-stage="4"].is-in) .op-steps > :nth-child(6) { color: var(--color-2); }
+#opening:has(> .op-mark[data-op-stage="2"].is-in) .op-steps > :nth-child(3) .op-step__mark, #opening:has(> .op-mark[data-op-stage="3"].is-in) .op-steps > :nth-child(4) .op-step__mark, #opening:has(> .op-mark[data-op-stage="4"].is-in) .op-steps > :nth-child(5) .op-step__mark, #opening:has(> .op-mark[data-op-stage="4"].is-in) .op-steps > :nth-child(6) .op-step__mark { border-color: var(--color-9); background: var(--color-9); }
+@keyframes opening-depth { 0% { scale: 1; opacity: 1; } 100% { scale: 0.94; opacity: 0.35; } }
+@keyframes opening-sheet-scale { 0% { scale: var(--op-sheet-from) 1; } 100% { scale: 1; } }
+@keyframes opening-word-color { 0% { color: var(--color-3); } 100% { color: var(--color-1); } }
+@keyframes opening-fill { 0% { transform: scaleX(.25); } 100% { transform: scaleX(1); } }
+@keyframes opening-down { 0% { opacity: 1; visibility: visible; } 100% { opacity: 0; visibility: hidden; } }
+@keyframes opening-up { 0% { opacity: 0; visibility: hidden; } 0.01% { visibility: visible; } 100% { opacity: 1; visibility: visible; } }
+@keyframes opening-spike { 0% { stroke: var(--color-10); } 100% { stroke: var(--color-9); } }
+}
+}
+}

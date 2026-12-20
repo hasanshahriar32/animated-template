@@ -1,0 +1,28 @@
+/* scene:callout: from the HTML version's <style data-8b-part="scene:callout"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@property --callout-p { syntax: '<number>'; inherits: true; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.scenes {
+@keyframes callout-p { 0% { --callout-p: 0; } 100% { --callout-p: 1; } }
+#callout { --callout-d: max(0px, var(--callout-rail-sw, 0px) - var(--callout-stage-cw, 0px)); view-timeline: --callout-t block; }
+#callout::after { content: ""; display: block; height: calc(var(--callout-d) * 1.2); }
+#callout .co__stage { position: sticky; top: 0; display: flex; flex-direction: column; justify-content: center; gap: clamp(22px, 4svh, 40px); height: 100svh; padding: clamp(84px, 12svh, 112px) 0 clamp(24px, 5svh, 48px); }
+#callout .co__rail { display: flex; align-items: center; gap: clamp(32px, 4vw, 72px); width: max-content; }
+#callout .co__head { flex: none; width: clamp(280px, 30vw, 460px); }
+#callout .co__track { display: flex; }
+#callout .co__step { flex: none; width: clamp(290px, 33vw, 470px); }
+#callout .co__photo { max-height: 34svh; aspect-ratio: auto; height: min(34svh, calc(clamp(290px, 33vw, 470px) * 0.62)); }
+#callout .co__rail, #callout .co__fill, #callout .co__step { animation-name: callout-p; animation-duration: auto; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --callout-t; animation-range: contain 0% contain 100%; }
+#callout .co__rail { translate: calc(var(--callout-p) * -1 * var(--callout-d)) 0; }
+#callout .co__fill { scale: var(--callout-p) 1; }
+#callout .co__step { --callout-left: calc(var(--callout-step-x, 0px) - var(--callout-d) * var(--callout-p)); --callout-settle: max(var(--callout-step-x, 0px) - var(--callout-d), 55vw); translate: 0 calc(-1 * min(13vh, 110px) * clamp(0, (var(--callout-left) - max(var(--callout-settle), 62vw)) / 38vw, 1)); }
+#callout .co__photo { clip-path: inset(calc((1 - clamp(0, (var(--callout-settle) + 40vw - var(--callout-left)) / 40vw, 1)) * 44%) 0%); }
+@media (max-width: 899px) {
+  #callout .co__head { width: 78vw; }
+  #callout .co__step { width: 80vw; }
+  #callout .co__photo { height: min(30svh, 52vw); }
+}
+}
+}
+}

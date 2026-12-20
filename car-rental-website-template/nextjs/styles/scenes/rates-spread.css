@@ -1,0 +1,12 @@
+/* scene:rates-spread: from the HTML version's <style data-8b-part="scene:rates-spread"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@property --rates-k { syntax: '<number>'; inherits: false; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.scenes {
+#rates .rates__plans { view-timeline: --rates-t1 block; view-timeline-inset: 0; }
+#rates .rates__plans > li { --rates-lean: calc(var(--i) - round(down, var(--n) / 2, 1)); animation-name: rates-spread; animation-timeline: --rates-t1; animation-range: cover 8vh cover 70vh; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; transform: none; translate: var(--8b-keep, calc(var(--rates-k) * 0.86 * (var(--rates-mid-x) + var(--rates-mid-w) / 2 - var(--rates-plan-x) - var(--rates-plan-w) / 2)) calc(var(--rates-k) * (0.86 * (var(--rates-mid-y) + var(--rates-mid-h) / 2 - var(--rates-plan-y) - var(--rates-plan-h) / 2) + max(var(--rates-lean), -1 * var(--rates-lean)) * 24px))); rotate: var(--8b-keep, calc(var(--rates-k) * var(--rates-lean) * 7deg)); }
+@keyframes rates-spread { 0% { --rates-k: 1; } 100% { --rates-k: 0; } }
+}
+}
+}

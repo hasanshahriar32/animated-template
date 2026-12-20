@@ -1,0 +1,21 @@
+/* motion: from the HTML version's <style data-8b-part="motion"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.scenes {
+#footer, #visit { overflow-x: clip; overflow-y: clip; }
+[data-8b-motion~="tilt"] { view-timeline: --motion-tilt block; view-timeline-inset: 0; animation-name: motion-tilt-rotate, motion-tilt-translate; animation-timeline: --motion-tilt; animation-range: cover 0% cover 45vh; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; transform: none; }
+#visit .vi__photo { view-timeline: --motion-drift block; view-timeline-inset: 0; }
+[data-8b-motion~="drift"] { animation-name: motion-drift-translate; animation-timeline: --motion-drift; animation-range: cover 0% cover 50%; animation-timing-function: linear; animation-fill-mode: both; transform: none; }
+[data-8b-motion~="slide"] { view-timeline: --motion-slide block; view-timeline-inset: 0; animation-name: motion-slide-translate; animation-timeline: --motion-slide; animation-range: cover 0% cover calc(100% - 100vh); animation-timing-function: linear; animation-fill-mode: both; transform: none; }
+@keyframes motion-tilt-rotate { 0% { rotate: var(--tilt-rotate-from, -11deg); } 100% { rotate: var(--tilt-rotate-to, -3deg); } }
+@keyframes motion-tilt-translate { 0% { translate: 0px 14%; } 100% { translate: 0px 0px; } }
+@keyframes motion-drift-translate { 0% { translate: 0px -12%; } 100% { translate: 0px 0px; } }
+@keyframes motion-slide-translate { 0% { translate: 14% 0px; } 100% { translate: 0px 0px; } }
+[data-8b-motion~="light"] { view-timeline: --motion-light block; view-timeline-inset: 0; }
+[data-8b-motion~="light"] .w { animation-name: motion-light-opacity; animation-timeline: --motion-light; animation-range: cover calc(12vh + 36vh * 0.3 * var(--i) / (0.3 * var(--n) + 0.7)) cover calc(12vh + 36vh * (0.3 * var(--i) + 1) / (0.3 * var(--n) + 0.7)); animation-timing-function: linear; animation-fill-mode: both; }
+@keyframes motion-light-opacity { 0% { opacity: 0.2; } 100% { opacity: 1; } }
+[data-8b-motion~="mark"] { display: block; position: absolute; inset-inline-start: 0; width: 0; height: 0; pointer-events: none; }
+}
+}
+}

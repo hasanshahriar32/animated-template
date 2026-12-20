@@ -1,0 +1,20 @@
+/* scene:courts: from the HTML version's <style data-8b-part="scene:courts"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@property --courts-p { syntax: '<number>'; inherits: true; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.sections {
+  :root #courts { height: calc(100vh + var(--ct-run, 0px)); height: calc(100svh + var(--ct-run, 0px)); padding-block: 0; }
+  :root #courts .ct-hold { position: sticky; top: 0; height: 100vh; height: 100svh; padding-top: 64px; overflow: hidden; }
+  :root #courts .ct-viewport { overflow: visible; }
+}
+@layer template.scenes {
+#courts { --ct-run: max(0px, var(--ct-track-w, 0px) - var(--ct-view-cw, 0px)); view-timeline: --courts-t1 block; view-timeline-inset: 0; }
+#courts .ct-track, #courts .ct-word { animation-timeline: --courts-t1; animation-timing-function: linear; animation-fill-mode: both; animation-range: cover 100vh cover calc(100vh + var(--ct-run)); transform: none; }
+#courts .ct-track { animation-name: courts-ul-ct-track-translate; }
+#courts .ct-word { animation-name: courts-word; translate: calc(var(--courts-p) * var(--ct-run) * .3) 0; }
+@keyframes courts-ul-ct-track-translate { 0% { translate: 0px 0px; } 100% { translate: min(0px, -100% + 100vw) 0px; } }
+@keyframes courts-word { from { --courts-p: 0; } to { --courts-p: 1; } }
+}
+}
+}

@@ -1,0 +1,31 @@
+/* scene:voices: from the HTML version's <style data-8b-part="scene:voices"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@property --voices-p { syntax: '<number>'; inherits: true; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.scenes {
+    #voices { padding: 0; --voices-board: min(580px, 46vw); --voices-gap: 28px; }
+    #voices .vc-stage { height: 100svh; align-content: center; overflow: hidden; }
+    #voices .vc-track { display: flex; width: max-content; gap: var(--voices-gap); }
+    #voices .vc-board { flex: none; width: var(--voices-board); }
+    @media (max-width: 767.98px) {
+      #voices { --voices-board: 84vw; --voices-gap: 16px; }
+    }
+}
+@layer template.scenes {
+#voices .vc-stage-room { display: block; view-timeline: --voices-t1 block; view-timeline-inset: 0; }
+#voices .vc-stage { position: sticky; top: 0%; container-type: inline-size; }
+/* GSAP's run: the track's scroll width less the stage's content box. The scroll width counts the last name waiting
+   120px to the right of its place: its board's padding, its width (wider than the board when a long word widens the
+   board's grid on a narrow screen) and 120px, past the board's width. Every name writes its box on the section and the
+   last one's stays */
+#voices { --voices-board-pad: clamp(28px, 3.6vw, 48px); --voices-over: max(0px, var(--voices-board-pad) + var(--voices-shop-w, 0px) + 120px - var(--voices-board)); --voices-run: max(0px, var(--voices-track-w, 0px) + var(--voices-over) - 100cqw); }
+#voices .vc-stage-room > .vc-stage-room-space { display: block; height: 0; padding-top: max(0px, calc(var(--voices-track-w, 0px) + var(--voices-over) - 100% + 2 * var(--space-2))); }
+#voices .vc-track { animation-name: voices-ul-vc-track-progress; animation-timeline: --voices-t1; animation-range: contain 0% contain 100%; animation-timing-function: linear; animation-fill-mode: both; translate: var(--8b-keep, calc(-1 * var(--voices-p) * var(--voices-run)) 0px); transform: none; }
+/* each name follows the track's progress (GSAP's containerAnimation): from its board's left at the screen's right to
+   two-fifths across, held where it is before and after the run */
+#voices .vc-shop { --voices-left: calc(var(--space-2) + var(--i) * (var(--voices-board) + var(--voices-gap))); --voices-q: clamp(0, (var(--voices-p) * var(--voices-run) - var(--voices-left) + 100vw) / (60vw), 1); translate: var(--8b-keep, calc(120px * pow(1 - var(--voices-q), 3)) 0px); transform: none; }
+@keyframes voices-ul-vc-track-progress { 0% { --voices-p: 0; } 100% { --voices-p: 1; } }
+}
+}
+}

@@ -1,0 +1,26 @@
+/* section:nav: from the HTML version's <style data-8b-part="section:nav"> block */
+@layer template.sections {
+#nav { position: fixed; inset: 12px 12px auto; z-index: 50; pointer-events: none; }
+#nav .nav__bar { display: flex; align-items: stretch; gap: var(--space-1); transition: transform .5s cubic-bezier(.7,0,.2,1); }
+:root #nav:where(#nav[data-8b-hidden]) .nav__bar { transform: translateY(calc(-100% - 16px)); }
+#nav .nav__mod { pointer-events: auto; display: flex; align-items: center; background: var(--color-2); border-radius: var(--radius-1); }
+#nav .nav__logo { position: relative; overflow: hidden; padding: 0 18px; min-height: 48px; color: var(--color-5); font-family: var(--font-1); font-size: 24px; font-weight: 500; letter-spacing: -.05em; line-height: 1; }
+#nav .nav__charge { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: linear-gradient(var(--color-5), var(--color-5)) left / calc(var(--p, 0) * 100%) 100% no-repeat; }
+#nav .nav__spacer { flex: 1; }
+#nav .nav__links { gap: 22px; padding: 0 20px; }
+#nav .nav__links a { font-size: 15px; }
+#nav .nav__cta { pointer-events: auto; min-height: 48px; }
+#nav .nav__menu { display: none; pointer-events: auto; min-height: 48px; padding: 0 16px; border: 0; background: var(--color-2); color: var(--color-4); border-radius: var(--radius-1); font-weight: 500; cursor: pointer; align-items: center; gap: 10px; }
+#nav .nav__menu i { display: block; width: 18px; height: 12px; background: linear-gradient(var(--color-5), var(--color-5)) 0 0 / 100% 2px no-repeat, linear-gradient(var(--color-5), var(--color-5)) 0 5px / 100% 2px no-repeat, linear-gradient(var(--color-5), var(--color-5)) 0 10px / 100% 2px no-repeat; }
+@media (max-width: 1023px) {
+  #nav .nav__menu { display: inline-flex; }
+  #nav .nav__cta { display: none; }
+  #nav .nav__links { position: fixed; inset: 0; z-index: 60; flex-direction: column; align-items: flex-start; justify-content: center; gap: 6px; padding: 96px 24px 40px; border-radius: 0; background: var(--color-1); visibility: hidden; opacity: 0; transition: opacity .3s ease, visibility 0s linear .3s; }
+  #nav .nav__links a { font-family: var(--font-1); font-size: 40px; letter-spacing: -.04em; line-height: 1.15; }
+  :root #nav:where(:root:has(#nav:popover-open) #nav) .nav__links { visibility: visible; opacity: 1; transition: opacity .3s ease; }
+  :root #nav:where(:root:has(#nav:popover-open) #nav) .nav__menu { position: relative; z-index: 61; }
+  :root #nav:where(:root:has(#nav:popover-open) #nav) .nav__logo { position: relative; z-index: 61; }
+}
+}
+@layer template.base { #nav:where([popover]) { position: static; inset: auto; margin: 0; border: 0; padding: 0; width: auto; height: auto; max-width: none; max-height: none; overflow: visible; color: inherit; background-color: transparent; } }
+@layer template.base { #nav:where([popover]) { display: block; } }

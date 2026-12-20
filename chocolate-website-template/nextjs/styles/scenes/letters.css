@@ -1,0 +1,30 @@
+/* scene:letters: from the HTML version's <style data-8b-part="scene:letters"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@property --letters-p { syntax: '<number>'; inherits: false; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.scenes {
+#letters { overflow: clip; padding: 0; container-type: inline-size; view-timeline: --letters-pin block; view-timeline-inset: 0; }
+#letters::after { content: ""; display: block; height: calc(max(0px, var(--letters-stage-w, 0px) + var(--space-1) - 100cqw) * 1.05); }
+#letters .le__pin { position: sticky; top: 0; height: 100svh; min-height: 700px; display: flex; flex-direction: column; justify-content: center; padding: clamp(80px, 11svh, 110px) var(--space-1) clamp(20px, 4svh, 40px); }
+#letters .le__title { margin-bottom: clamp(16px, 3svh, 36px); white-space: nowrap; }
+#letters .le__stage { display: flex; flex-wrap: nowrap; width: max-content; gap: clamp(28px, 4vw, 64px); padding-right: var(--space-1); }
+#letters .le__letter { width: clamp(300px, 30vw, 420px); flex: none; }
+#letters .le__letter:nth-child(3n+2) { margin-top: clamp(30px, 10svh, 96px); width: clamp(260px, 25vw, 340px); }
+#letters .le__letter:nth-child(3n) { margin-top: clamp(14px, 4svh, 40px); }
+#letters .le__photo { aspect-ratio: 16 / 10; }
+#letters .le__stage, #letters .le__title { animation-timeline: --letters-pin; animation-range: cover 100vh cover calc(100vh + max(1px, (var(--letters-stage-w, 0px) + var(--space-1) - 100cqw) * 1.05)); animation-timing-function: linear; animation-fill-mode: both; }
+#letters .le__stage { animation-name: letters-pan; }
+#letters .le__title { animation-name: letters-title; translate: calc(min(max(0px, (var(--letters-stage-w, 0px) + var(--space-1) - 100cqw)) * 0.2, 20vw) * var(--letters-p)) 0px; }
+@keyframes letters-pan { 0% { translate: 0px 0px; } 100% { translate: min(0px, calc(100cqw - var(--space-1) - 100%)) 0px; } }
+@keyframes letters-title { 0% { --letters-p: 0; } 100% { --letters-p: 1; } }
+@media (max-width: 760px) {
+  #letters .le__title { white-space: normal; animation-name: none; translate: none; }
+  #letters .le__photo { aspect-ratio: 4 / 3; }
+  #letters .le__letter, #letters .le__letter:nth-child(3n+2) { width: 76vw; }
+  #letters .le__letter:nth-child(3n+2) { margin-top: 36px; }
+  #letters .le__letter:nth-child(3n) { margin-top: 14px; }
+}
+}
+}
+}

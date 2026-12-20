@@ -1,0 +1,24 @@
+/* scene:opening-dive: from the HTML version's <style data-8b-part="scene:opening-dive"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@property --opening-p { syntax: '<number>'; inherits: false; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.sections {
+  #opening .op-line { animation: op-rise .9s cubic-bezier(.2, .7, .2, 1) backwards; }
+  #opening .op-line + .op-line { animation-delay: .07s; }
+  #opening .op-mark::before { animation: op-stroke .7s cubic-bezier(.6, 0, .2, 1) .15s backwards, op-restroke 6s ease-in-out 1.3s infinite; }
+  #opening .op-note, #opening .op-caption, #opening .op-slot { animation: op-float .8s cubic-bezier(.2, .7, .2, 1) .2s backwards; }
+  #opening .op-pan { animation: op-pan 9s ease-in-out infinite alternate; }
+}
+@layer template.scenes {
+@keyframes opening-dive { 0% { --opening-p: 0; } 100% { --opening-p: 1; } }
+@keyframes opening-shade { 0% { opacity: 0; } 100% { opacity: .64; } }
+  #opening { view-timeline: --opening-t block; --opening-s: calc(max(1 / var(--op-wx), 1 / var(--op-hx)) * 1.02); --opening-ox: calc((var(--opening-s) * (var(--op-lx) + var(--op-wx) / 2) - .5) / (var(--opening-s) - 1)); --opening-oy: calc((var(--opening-s) * (var(--op-tx) + var(--op-hx) / 2) - .5) / (var(--opening-s) - 1)); }
+  #opening .op-second { background-color: transparent; }
+  #opening .op-sheet, #opening .op-window { animation-name: opening-dive; animation-timeline: --opening-t; animation-range: cover 100vh cover calc(100vh + 90svh); animation-timing-function: linear; animation-fill-mode: both; }
+  #opening .op-sheet { transform-origin: calc(var(--opening-ox) * 100%) calc(var(--opening-oy) * 100%); scale: calc(1 + (var(--opening-s) - 1) * var(--opening-p)); }
+  #opening .op-window { --opening-k: calc(1 + (var(--opening-s) - 1) * var(--opening-p)); clip-path: inset(max(0%, (var(--opening-oy) + (var(--op-tx) - var(--opening-oy)) * var(--opening-k)) * 100%) max(0%, (1 - var(--opening-ox) - (var(--op-lx) + var(--op-wx) - var(--opening-ox)) * var(--opening-k)) * 100%) max(0%, (1 - var(--opening-oy) - (var(--op-tx) + var(--op-hx) - var(--opening-oy)) * var(--opening-k)) * 100%) max(0%, (var(--opening-ox) + (var(--op-lx) - var(--opening-ox)) * var(--opening-k)) * 100%)); }
+  #opening .op-shade { animation-name: opening-shade; animation-timeline: --opening-t; animation-range: cover calc(100vh + 28.8svh) cover calc(100vh + 82.8svh); animation-timing-function: linear; animation-fill-mode: both; }
+}
+}
+}

@@ -1,0 +1,30 @@
+/* section:navigation: from the HTML version's <style data-8b-part="section:navigation"> block */
+@layer template.sections {
+#navigation { position: sticky; top: 0; z-index: 50; display: grid; grid-template-columns: 3fr 3fr 3fr 3fr; column-gap: var(--space-1); align-items: start; padding: 18px var(--space-1); background: var(--color-1); transition: transform .45s cubic-bezier(.2,.7,.2,1); }
+:root #navigation:where(#navigation[data-8b-hidden]) { transform: translateY(-100%); }
+#navigation .nav__mark { display: inline-flex; width: 30px; height: 30px; color: var(--color-2); }
+#navigation .nav__mark svg { width: 100%; height: 100%; }
+#navigation .nav__cols { grid-column: 2 / 4; display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--space-1); }
+#navigation .nav__cols li { font-size: 13px; line-height: 1.25; }
+#navigation .nav__cols a { text-decoration: none; background-size: 0 1px; background-position: 100% 100%; }
+#navigation .nav__end { display: flex; justify-content: space-between; align-items: start; gap: 16px; }
+#navigation .nav__place { max-width: 16em; padding-top: 1px; }
+#navigation .nav__book { flex: none; white-space: nowrap; }
+#navigation .nav__menu { display: none; }
+@media (hover: hover) { #navigation .nav__cols a:hover { background-size: 100% 1px; background-position: 0 100%; } }
+@media (max-width: 899px) {
+  #navigation { grid-template-columns: auto 1fr auto auto; align-items: center; padding: 12px var(--space-1); }
+  #navigation .nav__place { display: none; }
+  #navigation .nav__end { grid-column: 3; }
+  #navigation .nav__menu { display: inline-flex; grid-column: 4; align-items: center; min-height: 44px; padding: 0 0 0 16px; border: 0; background: none; cursor: pointer; }
+  #navigation .nav__cols { position: fixed; inset: 0; z-index: -1; grid-column: auto; grid-template-columns: 1fr; align-content: center; padding: 96px var(--space-1) 48px; background: var(--color-1); visibility: hidden; opacity: 0; transition: opacity .3s, visibility 0s .3s; }
+  #navigation .nav__cols li { padding-block: 6px; }
+  #navigation .nav__cols a { font-size: 30px; letter-spacing: -.02em; }
+  :root #navigation:where(:root:has(#navigation:popover-open) #navigation) .nav__cols { visibility: visible; opacity: 1; transition: opacity .3s; }
+}
+}
+@layer template.sections {
+#navigation:popover-open { position: fixed; inset: 0 0 auto 0; }
+}
+@layer template.base { #navigation:where([popover]) { position: static; inset: auto; margin: 0; border: 0; padding: 0; width: auto; height: auto; max-width: none; max-height: none; overflow: visible; color: inherit; background-color: transparent; } }
+@layer template.base { #navigation:where([popover]) { display: grid; } }

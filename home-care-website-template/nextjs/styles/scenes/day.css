@@ -1,0 +1,29 @@
+/* scene:day: from the HTML version's <style data-8b-part="scene:day"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.scenes {
+  #day .day-stage { height: 100svh; display: flex; align-items: center; overflow: hidden; }
+  #day .day-track { display: flex; width: max-content; max-width: none; margin: 0; padding-inline: var(--space-1); }
+  #day .day-card { width: clamp(300px, 34vw, 470px); flex: none; }
+  @media (max-width: 640px) { #day .day-card { width: 78vw; } }
+}
+@layer template.scenes {
+#day .m-hush { color: var(--color-4); }
+#day .day-stage-room { display: block; view-timeline: --day-t1 block; view-timeline-inset: 0; container-type: inline-size; --day-d: max(0px, var(--day-track-w, 0px) - 100cqw); }
+#day .day-stage { position: sticky; top: 0%; }
+#day .day-stage-room > .day-stage-room-space { display: block; }
+#day .day-track, #day .day-sun, #day .day-dusk { animation-timeline: --day-t1; animation-timing-function: linear; animation-fill-mode: both; }
+#day .day-track { transform: none; }
+#day .day-sun { animation-name: day-div-day-sun-opacity; }
+#day .day-dusk { animation-name: day-div-day-dusk-opacity; }
+@keyframes day-ol-day-track-translate { 0% { translate: 0px 0px; } 100% { translate: calc(100cqw - 100%) 0px; } }
+@keyframes day-div-day-sun-opacity { 0% { opacity: 0; } 50% { opacity: 1; } 64.2857% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes day-div-day-dusk-opacity { 0% { opacity: 0; } 100% { opacity: 1; } }
+#day .day-stage-room > .day-stage-room-space { height: var(--day-d); }
+#day .day-track { animation-name: day-ol-day-track-translate; animation-range: cover 100vh cover calc(100vh + var(--day-d)); }
+#day .day-sun { animation-range: cover calc(100vh + .1 * var(--day-d)) cover calc(100vh + .66 * var(--day-d)); }
+#day .day-dusk { animation-range: cover calc(100vh + .68 * var(--day-d)) cover calc(100vh + .98 * var(--day-d)); }
+}
+}
+}

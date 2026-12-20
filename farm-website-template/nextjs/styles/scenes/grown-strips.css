@@ -1,0 +1,95 @@
+/* scene:grown-strips: from the HTML version's <style data-8b-part="scene:grown-strips"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@property --grown-o { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --grown-wy { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --grown-wa { syntax: '<number>'; inherits: false; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.scenes {
+  #grown .grown__track::after { content: ""; display: block; height: 280svh; }
+  #grown .grown__body { position: sticky; top: 5svh; display: grid; align-content: center; min-height: 90svh; }
+  #grown .grown__track { view-timeline: --grown-track block; }
+  #grown .grown__list { --grown-cols: 4; --grown-rh: var(--grown-h); --grown-u: calc(280vh / 4.16); }
+  #grown .grown__item {
+    --grown-c: mod(var(--i), var(--grown-cols));
+    --grown-r: round(down, var(--i) / var(--grown-cols), 1);
+    --grown-rows: round(up, var(--n) / var(--grown-cols), 1);
+    --grown-ex: calc((var(--grown-cols) - 1) / 2);
+    --grown-ey: calc((var(--grown-rows) - 1) / 2);
+    /* how many strips (and gaps) the opened frame reaches past its own on each side */
+    --grown-l: min(var(--grown-c), var(--grown-ex));
+    --grown-rt: min(var(--grown-cols) - 1 - var(--grown-c), var(--grown-ex));
+    --grown-t: min(var(--grown-r), var(--grown-ey));
+    --grown-b: min(var(--grown-rows) - 1 - var(--grown-r), var(--grown-ey));
+  }
+  #grown .grown__photo {
+    clip-path: inset(calc(var(--grown-o) * var(--grown-t) * -1 * (100% + var(--grown-gap))) calc(var(--grown-o) * var(--grown-rt) * -1 * (100% + var(--grown-gap))) calc(var(--grown-o) * var(--grown-b) * -1 * (100% + var(--grown-gap))) calc(var(--grown-o) * var(--grown-l) * -1 * (100% + var(--grown-gap))));
+    animation-name: grown-open, grown-raise;
+    animation-timeline: --grown-track, --grown-track;
+    animation-range: cover calc(95vh + (var(--i) + .04) * var(--grown-u)) cover calc(95vh + (var(--i) + .94) * var(--grown-u)), cover calc(95vh + var(--i) * var(--grown-u)) cover calc(95vh + (var(--i) + .96) * var(--grown-u));
+    animation-timing-function: linear, linear;
+    animation-fill-mode: both, none;
+  }
+  /* The first strip is raised from the start, as GSAP renders its set at 0 before the scene begins. */
+  #grown .grown__item:first-child .grown__photo { animation-fill-mode: both, backwards; }
+  @keyframes grown-open {
+    0% { --grown-o: 0; animation-timing-function: linear(0, 0.001 6.25%, 0.0078 12.5%, 0.0264 18.75%, 0.0419 21.875%, 0.0625 25%, 0.089 28.125%, 0.1221 31.25%, 0.1625 34.375%, 0.2109 37.5%, 0.2682 40.625%, 0.335 43.75%, 0.412 46.875%, 0.5 50%, 0.588 53.125%, 0.665 56.25%, 0.7318 59.375%, 0.7891 62.5%, 0.8375 65.625%, 0.8779 68.75%, 0.911 71.875%, 0.9375 75%, 0.9581 78.125%, 0.9736 81.25%, 0.9922 87.5%, 0.999 93.75%, 1); }
+    40% { --grown-o: 1; }
+    64.4444% { --grown-o: 1; animation-timing-function: linear(0, 0.001 6.25%, 0.0078 12.5%, 0.0264 18.75%, 0.0419 21.875%, 0.0625 25%, 0.089 28.125%, 0.1221 31.25%, 0.1625 34.375%, 0.2109 37.5%, 0.2682 40.625%, 0.335 43.75%, 0.412 46.875%, 0.5 50%, 0.588 53.125%, 0.665 56.25%, 0.7318 59.375%, 0.7891 62.5%, 0.8375 65.625%, 0.8779 68.75%, 0.911 71.875%, 0.9375 75%, 0.9581 78.125%, 0.9736 81.25%, 0.9922 87.5%, 0.999 93.75%, 1); }
+    100% { --grown-o: 0; }
+  }
+  @keyframes grown-raise { from, to { z-index: 3; } }
+
+  /* The opened frame over each strip: the caption name's copy (8b.js), placed in .grown__list's box over the rect its photo opens to, clipped as the photo is (the same --grown-o, inset from that rect towards the strip). Its ::before is the shade; its text is the stage word, its single .9em line moved by the top padding and faded by its colour. A strip is --grown-w wide and --grown-rh tall. */
+  #grown .grown__name.is-copy {
+    --grown-w: calc((100% - (var(--grown-cols) - 1) * var(--grown-gap)) / var(--grown-cols));
+    --grown-oh: calc(var(--grown-rh) + (var(--grown-t) + var(--grown-b)) * (var(--grown-rh) + var(--grown-gap)));
+    --grown-ow: calc(var(--grown-w) + (var(--grown-l) + var(--grown-rt)) * (var(--grown-w) + var(--grown-gap)));
+    --grown-at: calc(95vh + var(--i) * var(--grown-u));
+    position: absolute; z-index: 4; box-sizing: border-box; margin: 0; pointer-events: none;
+    left: calc((var(--grown-c) - var(--grown-l)) * (var(--grown-w) + var(--grown-gap)));
+    top: calc((var(--grown-r) - var(--grown-t)) * (var(--grown-rh) + var(--grown-gap)));
+    width: var(--grown-ow);
+    height: var(--grown-oh);
+    padding: calc(var(--grown-oh) - max(14px, .06 * var(--grown-oh)) - .9em + var(--grown-wy) * .009em) 0 0 max(16px, .05 * var(--grown-ow));
+    clip-path: inset(calc((1 - var(--grown-o)) * var(--grown-t) * (100% + var(--grown-gap)) / (1 + var(--grown-t) + var(--grown-b))) calc((1 - var(--grown-o)) * var(--grown-rt) * (100% + var(--grown-gap)) / (1 + var(--grown-l) + var(--grown-rt))) calc((1 - var(--grown-o)) * var(--grown-b) * (100% + var(--grown-gap)) / (1 + var(--grown-t) + var(--grown-b))) calc((1 - var(--grown-o)) * var(--grown-l) * (100% + var(--grown-gap)) / (1 + var(--grown-l) + var(--grown-rt))));
+    color: rgb(from var(--color-1) r g b / var(--grown-wa)); font-family: var(--font-1); font-size: clamp(52px, 10vw, 176px); font-weight: 500; line-height: .9; letter-spacing: -.02em; white-space: nowrap;
+    animation-name: grown-open, grown-word-y, grown-word-a;
+    animation-timeline: --grown-track, --grown-track, --grown-track;
+    animation-range: cover calc(var(--grown-at) + .04 * var(--grown-u)) cover calc(var(--grown-at) + .94 * var(--grown-u)), cover calc(var(--grown-at) + .2 * var(--grown-u)) cover calc(var(--grown-at) + .78 * var(--grown-u)), cover calc(var(--grown-at) + .2 * var(--grown-u)) cover calc(var(--grown-at) + .78 * var(--grown-u));
+    animation-timing-function: linear, linear, linear;
+    animation-fill-mode: both, forwards, both;
+  }
+  #grown .grown__name.is-copy::before {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background: linear-gradient(to top, color-mix(in oklab, var(--color-2) 80%, transparent), transparent 66%);
+    animation-name: grown-shade; animation-timeline: --grown-track;
+    animation-range: cover calc(var(--grown-at) + .18 * var(--grown-u)) cover calc(var(--grown-at) + .76 * var(--grown-u));
+    animation-timing-function: linear; animation-fill-mode: both;
+  }
+  @keyframes grown-shade {
+    0% { opacity: 0; visibility: hidden; animation-timing-function: linear(0, 0.1211 6.25%, 0.2344 12.5%, 0.3398 18.75%, 0.4375 25%, 0.5273 31.25%, 0.6094 37.5%, 0.6836 43.75%, 0.75 50%, 0.8086 56.25%, 0.8594 62.5%, 0.9023 68.75%, 0.9375 75%, 0.9648 81.25%, 0.9844 87.5%, 0.9961 93.75%, 1); }
+    34.4828% { opacity: 1; visibility: visible; }
+    72.4138% { opacity: 1; visibility: visible; animation-timing-function: linear(0, 0.1211 6.25%, 0.2344 12.5%, 0.3398 18.75%, 0.4375 25%, 0.5273 31.25%, 0.6094 37.5%, 0.6836 43.75%, 0.75 50%, 0.8086 56.25%, 0.8594 62.5%, 0.9023 68.75%, 0.9375 75%, 0.9648 81.25%, 0.9844 87.5%, 0.9961 93.75%, 1); }
+    100% { opacity: 0; visibility: hidden; }
+  }
+  /* The word: yPercent 50 → 0 (power2.out) and 0 → -30 (power2.in) of its .9em line box; alpha 0 → 1 → 0 with the same eases. */
+  @keyframes grown-word-y {
+    0% { --grown-wy: 50; animation-timing-function: linear(0, 0.0909 3.125%, 0.176 6.25%, 0.2557 9.375%, 0.3301 12.5%, 0.3993 15.625%, 0.4636 18.75%, 0.5232 21.875%, 0.5781 25%, 0.6287 28.125%, 0.675 31.25%, 0.7559 37.5%, 0.822 43.75%, 0.875 50%, 0.9163 56.25%, 0.9473 62.5%, 0.9695 68.75%, 0.9844 75%, 0.9934 81.25%, 0.998 87.5%, 1); }
+    37.931% { --grown-wy: 0; }
+    68.9655% { --grown-wy: 0; animation-timing-function: linear(0, 0.002 12.5%, 0.0066 18.75%, 0.0156 25%, 0.0305 31.25%, 0.0527 37.5%, 0.0837 43.75%, 0.125 50%, 0.178 56.25%, 0.2441 62.5%, 0.325 68.75%, 0.3713 71.875%, 0.4219 75%, 0.4768 78.125%, 0.5364 81.25%, 0.6007 84.375%, 0.6699 87.5%, 0.7443 90.625%, 0.824 93.75%, 0.9091 96.875%, 1); }
+    100% { --grown-wy: -30; }
+  }
+  @keyframes grown-word-a {
+    0% { --grown-wa: 0; animation-timing-function: linear(0, 0.0909 3.125%, 0.176 6.25%, 0.2557 9.375%, 0.3301 12.5%, 0.3993 15.625%, 0.4636 18.75%, 0.5232 21.875%, 0.5781 25%, 0.6287 28.125%, 0.675 31.25%, 0.7559 37.5%, 0.822 43.75%, 0.875 50%, 0.9163 56.25%, 0.9473 62.5%, 0.9695 68.75%, 0.9844 75%, 0.9934 81.25%, 0.998 87.5%, 1); }
+    37.931% { --grown-wa: 1; }
+    68.9655% { --grown-wa: 1; animation-timing-function: linear(0, 0.002 12.5%, 0.0066 18.75%, 0.0156 25%, 0.0305 31.25%, 0.0527 37.5%, 0.0837 43.75%, 0.125 50%, 0.178 56.25%, 0.2441 62.5%, 0.325 68.75%, 0.3713 71.875%, 0.4219 75%, 0.4768 78.125%, 0.5364 81.25%, 0.6007 84.375%, 0.6699 87.5%, 0.7443 90.625%, 0.824 93.75%, 0.9091 96.875%, 1); }
+    100% { --grown-wa: 0; }
+  }
+
+  @media (max-width: 720px) {
+    #grown .grown__list { --grown-cols: 2; --grown-rh: var(--grown-cell); }
+  }
+}
+}
+}

@@ -1,0 +1,22 @@
+/* scene:pricing: from the HTML version's <style data-8b-part="scene:pricing"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@property --pricing-p { syntax: '<number>'; inherits: false; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.scenes {
+#pricing .pr-plans { view-timeline: --pricing-t1 block; view-timeline-inset: 0; }
+#pricing .pr-plans > .pr-plan {
+  --pricing-mid: round(down, var(--n) / 2, 1);
+  --pricing-side: clamp(-1, var(--i) - var(--pricing-mid), 1);
+  animation-name: pricing-plan-p; animation-timeline: --pricing-t1; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; transform: none;
+}
+@media (min-width: 900px) {
+  #pricing .pr-plans > .pr-plan { animation-range: cover 8vh cover 68vh; translate: calc(var(--pricing-p) * (var(--pricing-mid) - var(--i)) * (100% + 16px)) calc(var(--pricing-p) * var(--pricing-side) * var(--pricing-side) * 36px); rotate: calc(var(--pricing-p) * var(--pricing-side) * 6deg); }
+}
+@media (max-width: 899px) {
+  #pricing .pr-plans > .pr-plan { z-index: calc(var(--n) - var(--i)); animation-range: cover 25vh cover calc(100% - 85vh); translate: 0 calc(var(--pricing-p) * (var(--pricing-list-y, 0px) - var(--pricing-plan-y, 0px)) * 0.86); scale: calc(1 - 0.06 * var(--pricing-p) * min(1, var(--i))); }
+}
+@keyframes pricing-plan-p { 0% { --pricing-p: 1; } 100% { --pricing-p: 0; } }
+}
+}
+}

@@ -1,0 +1,43 @@
+/* scene:faces: from the HTML version's <style data-8b-part="scene:faces"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@property --faces-p { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --faces-j { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --faces-q { syntax: '<number>'; inherits: false; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.scenes {
+#faces { view-timeline: --faces-t block; --faces-s: calc(var(--space-2) + var(--faces-stage-h, 0px) / 2 + 50vh); --faces-cols: 8; --faces-gap: 10px; --faces-c0: 2; }
+#faces::after { content: ""; display: block; height: 120vh; }
+#faces .faces-stage { position: sticky; top: calc(50vh - var(--faces-stage-h, 0px) / 2); }
+#faces .faces-pair { container-type: inline-size; --faces-tw: calc((100cqw - (var(--faces-cols) - 1) * var(--faces-gap)) / var(--faces-cols)); }
+#faces .faces-person { position: relative; z-index: 1; }
+#faces .faces-crowd { position: absolute; inset: 0; z-index: 0; display: grid; grid-template-columns: repeat(var(--faces-cols), minmax(0, 1fr)); grid-template-rows: repeat(auto-fill, calc(var(--faces-tw) * 1.25)); grid-auto-rows: 0; gap: var(--faces-gap); align-content: start; overflow: clip; pointer-events: none; }
+#faces .faces-tile { display: block; border-radius: 10px; background: var(--color-6); min-height: 0; overflow: clip;
+  --faces-j: calc(sibling-index() - 1 - clamp(0, sibling-index() - (var(--faces-cols) + var(--faces-c0) + 1), 1) - clamp(0, sibling-index() - (2 * var(--faces-cols) + var(--faces-c0) + 4), 1));
+  --faces-q: calc((rem(sin(var(--faces-j) * 12.9898) * calc(43758 + .5453), 1) + 1) / 2);
+  animation: faces-tile linear both; animation-timeline: --faces-t;
+  animation-range: cover calc(var(--faces-s) + 4.8vh + 55.2vh * var(--faces-q)) cover calc(var(--faces-s) + 24vh + 55.2vh * var(--faces-q)); }
+#faces .faces-tile:nth-child(3n) { background: var(--color-7); }
+#faces .faces-tile:nth-child(5n + 1) { background: var(--color-3); }
+@media (min-width: 641px) { #faces .faces-tile:nth-child(11), #faces .faces-tile:nth-child(22) { visibility: hidden; } }
+#faces .faces-person .m-frame {
+  --faces-fw: calc((100cqw - clamp(14px, 2.4vw, 32px)) / 2);
+  --faces-s0: calc(var(--faces-tw) / var(--faces-fw));
+  --faces-x0: calc((var(--faces-c0) + 3 * var(--i)) * (var(--faces-tw) + var(--faces-gap)) + var(--faces-tw) / 2 - var(--i) * (var(--faces-fw) + clamp(14px, 2.4vw, 32px)) - var(--faces-fw) / 2);
+  --faces-y0: calc((1 + var(--i)) * (var(--faces-tw) * 1.25 + var(--faces-gap)) + var(--faces-tw) * .625 - var(--faces-fw) * .625);
+  animation: faces-frame linear both; animation-timeline: --faces-t;
+  animation-range: cover calc(var(--faces-s) + 50.4vh) cover calc(var(--faces-s) + 110.4vh);
+  translate: calc(var(--faces-x0) * (1 - var(--faces-p))) calc(var(--faces-y0) * (1 - var(--faces-p)));
+  scale: calc(var(--faces-s0) + (1 - var(--faces-s0)) * var(--faces-p));
+  filter: grayscale(calc(1 - var(--faces-p))); }
+#faces .faces-person figcaption { animation: faces-caption linear both; animation-timeline: --faces-t; animation-range: cover calc(var(--faces-s) + 103.2vh) cover calc(var(--faces-s) + 120vh); }
+@keyframes faces-tile { 0% { scale: 1; opacity: 1; } 100% { scale: 0; opacity: 0; } }
+@keyframes faces-frame { 0% { --faces-p: 0; animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0.3333); } 50% { --faces-p: .5; animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); } 100% { --faces-p: 1; } }
+@keyframes faces-caption { 0% { opacity: 0; } 100% { opacity: 1; } }
+@media (max-width: 640px) {
+  #faces { --faces-cols: 6; --faces-gap: 6px; --faces-c0: 1; }
+  #faces .faces-tile:nth-child(8), #faces .faces-tile:nth-child(17) { visibility: hidden; }
+}
+}
+}
+}

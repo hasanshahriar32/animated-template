@@ -1,0 +1,23 @@
+/* motion: from the HTML version's <style data-8b-part="motion"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.scenes {
+:has(> [data-8b-motion~="drift"]) { view-timeline: --motion-drift block; view-timeline-inset: 0; }
+[data-8b-motion~="drift"] { animation-name: motion-drift-translate; animation-timeline: --motion-drift; animation-range: cover 0% cover 100%; animation-timing-function: linear; animation-fill-mode: both; transform: none; }
+@keyframes motion-drift-translate { 0% { translate: 0px -5%; } 42% { translate: 0px 0px; } 58% { translate: 0px 0px; } 100% { translate: 0px 5%; } }
+[data-8b-motion~="marquee"] { container-type: inline-size; view-timeline: --motion-marquee block; }
+[data-8b-motion~="marquee"] .mq__star { display: block; }
+[data-8b-motion~="marquee"] .mq__pair { padding-right: 0.16em; translate: -100% 0; }
+[data-8b-motion~="marquee"] .mq__track { animation-name: motion-marquee-track; animation-timeline: --motion-marquee; animation-range: cover 0% cover 100%; animation-timing-function: linear; animation-fill-mode: both; }
+[data-8b-motion~="marquee"] .mq__star svg { animation-name: motion-marquee-star; animation-timeline: --motion-marquee; animation-range: cover 0% cover 100%; animation-timing-function: linear; animation-fill-mode: both; }
+@keyframes motion-marquee-track { 0% { translate: min(0.28 * (100cqw + 2 * clamp(24px, 4vw, 52px)), 420px) 0; } 42% { translate: 0 0; } 58% { translate: 0 0; } 100% { translate: max(-0.28 * (100cqw + 2 * clamp(24px, 4vw, 52px)), -420px) 0; } }
+@keyframes motion-marquee-star { from { rotate: -90deg; } to { rotate: 90deg; } }
+[data-8b-motion~="ink"] { view-timeline: --motion-ink block; }
+[data-8b-motion~="ink"] .w { animation-name: motion-ink; animation-timeline: --motion-ink; animation-range: entry calc(12vh + (50% + 32vh) * var(--i) * 0.08 / ((var(--n) - 1) * 0.08 + 0.5)) entry calc(12vh + (50% + 32vh) * (var(--i) * 0.08 + 0.5) / ((var(--n) - 1) * 0.08 + 0.5)); animation-timing-function: linear; animation-fill-mode: both; }
+@keyframes motion-ink { from { opacity: 0.24; } to { opacity: 1; } }
+[data-8b-motion~="step"] { --motion-step: 0; }
+[data-8b-motion~="step"].is-in { --motion-step: 1; }
+}
+}
+}

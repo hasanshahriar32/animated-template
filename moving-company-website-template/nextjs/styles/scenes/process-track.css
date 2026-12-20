@@ -1,0 +1,46 @@
+/* scene:process-track: from the HTML version's <style data-8b-part="scene:process-track"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.scenes {
+    #process .pr__pin { position: relative; height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-top: 76px; padding-bottom: 56px; overflow: clip; }
+    #process .pr__track { display: flex; width: max-content; gap: 0 4vw; align-items: start; }
+    #process .pr__intro { flex: 0 0 28vw; grid-template-columns: minmax(0, 1fr); row-gap: 18px; align-self: center; }
+    #process .pr__intro .m-text-4 { margin-bottom: 0; }
+    #process .pr__title { font-size: min(6.2vw, 12svh); }
+    #process .pr__step { flex: 0 0 min(36vw, 520px); }
+    #process .pr__photo { aspect-ratio: auto; height: 40svh; }
+    #process .pr__progress { display: block; position: absolute; left: var(--space-1); right: var(--space-1); bottom: 30px; height: 2px; background: color-mix(in srgb, var(--color-4) 16%, transparent); }
+    #process .pr__progress-bar { display: block; height: 100%; background: var(--color-2); transform-origin: 0% 50%; }
+  @media (max-width: 760px) {
+    #process .pr__pin { padding-top: 68px; padding-bottom: 44px; }
+    #process .pr__intro { flex-basis: 80vw; }
+    #process .pr__title { font-size: min(15vw, 11svh); }
+    #process .pr__step { flex-basis: 80vw; }
+    #process .pr__word { font-size: min(15vw, 9svh); }
+    #process .pr__photo { height: 32svh; }
+  }
+}
+@layer template.scenes {
+html { --ease-power2-inout: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); }
+#process { --process-travel: round(max(0px, calc(var(--process-track-sw, 0px) + 2 * var(--space-1) - var(--process-pin-cw, 0px))), 1px); }
+#process .pr-pin-room { display: block; view-timeline: --process-t1 block; }
+#process .pr-pin-room > .pr-pin-room-space { display: block; height: var(--process-travel); }
+#process .pr__pin { position: sticky; top: 0; container-type: inline-size; }
+#process .pr__track, #process .pr__progress-bar { animation-timeline: --process-t1; animation-range: contain 0% contain 100%; animation-timing-function: linear; animation-fill-mode: both; }
+#process .pr__track { animation-name: process-track-travel; }
+#process .pr__progress-bar { animation-name: process-bar-fill; }
+#process .pr__track > .pr__step > .pr__photo {
+  --process-enter: calc(var(--process-step-x, 0px) + var(--space-1) - 0.88 * var(--process-pin-cw, 0px));
+  --process-on: clamp(0, var(--process-enter) / 1px, 1);
+  --process-from: calc(var(--process-on) * min(var(--process-enter), 0.86 * var(--process-travel)) - (1 - var(--process-on)) * 100vh);
+  animation-name: process-photo-slash; animation-timeline: --process-t1;
+  animation-range: contain var(--process-from) contain calc(var(--process-from) + var(--process-on) * 0.14 * var(--process-travel) + (1 - var(--process-on)) * 1px);
+  animation-timing-function: var(--ease-power2-inout); animation-fill-mode: both;
+}
+@keyframes process-track-travel { 0% { translate: 0 0; } 100% { translate: min(0px, calc(100cqw - 100%)) 0; } }
+@keyframes process-bar-fill { 0% { scale: 0 1; } 100% { scale: 1; } }
+@keyframes process-photo-slash { 0% { clip-path: polygon(56% 0%, 61% 0%, 44% 100%, 39% 100%); } 99.998% { clip-path: polygon(-40% 0%, 140% 0%, 140% 100%, -40% 100%); } 100% { clip-path: none; } }
+}
+}
+}

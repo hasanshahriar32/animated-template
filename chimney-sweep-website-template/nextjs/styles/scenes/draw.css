@@ -1,0 +1,57 @@
+/* scene:draw: from the HTML version's <style data-8b-part="scene:draw"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.sections {
+  #opening .opening__copy { animation: opening-rise .9s cubic-bezier(.2, .7, .2, 1) backwards; }
+  #opening .opening__aside { animation: opening-rise .9s .12s cubic-bezier(.2, .7, .2, 1) backwards; }
+  #opening .opening__ph { animation: opening-open 1s .1s cubic-bezier(.2, .7, .2, 1) backwards; }
+  #opening .opening__ph--narrow { animation-delay: .2s; }
+  #opening .opening__haze-a { animation: opening-haze 10s linear infinite; }
+  #opening .opening__haze-b { animation: opening-haze 13s -6s linear infinite; }
+}
+@layer template.scenes {
+@keyframes opening-pull { from { clip-path: inset(0px 0px 0px 0% round 12px); } to { clip-path: inset(0px 0px 0px 100% round 12px); } }
+@keyframes opening-grow { from { scale: 1; } to { scale: 1.08; } }
+@keyframes opening-lift { from { --opening-lp: 0; } to { --opening-lp: 1; } }
+@keyframes opening-q { from { --opening-q: 0; } to { --opening-q: 1; } }
+@keyframes opening-c { from { --opening-c: 0; } to { --opening-c: 1; } }
+@keyframes opening-b { from { --opening-b: 0; } to { --opening-b: 1; } }
+@keyframes opening-a { from { --opening-a: 0; } to { --opening-a: 1; } }
+  #opening { timeline-scope: --opening-top, --opening-second; --opening-p2io: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); --opening-pad: 24px; --opening-round: 28px; }
+  #opening .opening__top { view-timeline: --opening-top block; background: transparent; }
+  #opening .opening__second { view-timeline: --opening-second block; }
+  #opening .opening__ph--wide { background: transparent; }
+  #opening .opening__flue { display: block; position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+  #opening .opening__soot {
+    position: sticky; top: 0; height: 100vh; background: var(--color-1);
+    animation-name: opening-a, opening-b, opening-c, opening-q;
+    animation-timeline: --opening-top, --opening-top, --opening-top, --opening-second;
+    animation-range: cover 100vh cover calc(29.9% + 70.1vh), cover calc(27.6% + 72.4vh) cover calc(71.3% + 28.7vh), cover calc(69% + 31vh) cover calc(115% - 15vh), cover 0% cover 100vh;
+    animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1), var(--opening-p2io), cubic-bezier(0.3333, 0, 0.6667, 0), linear;
+    animation-fill-mode: both;
+    --opening-side: calc(2.5% * var(--opening-a));
+    --opening-l: max(0px, var(--opening-narrow-x, 0px) - var(--opening-pad));
+    --opening-r: max(0px, 100% - var(--opening-narrow-x, 0px) - var(--opening-narrow-w, 0px) - var(--opening-pad));
+    clip-path: inset(0px calc(var(--opening-side) + (var(--opening-r) - var(--opening-side)) * var(--opening-b)) calc(100% - 100vh * (1 - var(--opening-q)) * (1 - var(--opening-c))) calc(var(--opening-side) + (var(--opening-l) - var(--opening-side)) * var(--opening-b)) round calc(var(--opening-round) * var(--opening-a)));
+  }
+  #opening .opening__ph img { animation-name: opening-grow; animation-timeline: --opening-top; animation-range: cover 100vh cover calc(92% + 8vh); animation-timing-function: linear; animation-fill-mode: both; }
+  #opening .opening__ph--wide img { animation-name: opening-grow, opening-pull; animation-timeline: --opening-top, --opening-top; animation-range: cover 100vh cover calc(92% + 8vh), cover calc(23% + 77vh) cover calc(66.7% + 33.3vh); animation-timing-function: linear, var(--opening-p2io); animation-fill-mode: both, forwards; }
+  #opening .opening__line, #opening .opening__aside-in {
+    animation-name: opening-lift; animation-timeline: --opening-top; animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0.3333); animation-fill-mode: both;
+    animation-range: cover calc(115% * var(--opening-p0) + 100vh - 115vh * var(--opening-p0)) cover calc(115% * var(--opening-p1) + 100vh - 115vh * var(--opening-p1));
+    translate: 0 calc(-100vh * var(--opening-rise) * var(--opening-lp)); opacity: calc(1 - var(--opening-lp));
+  }
+  #opening .opening__line { --opening-k: calc(sibling-index() - 1); --opening-p0: calc(0.015 * var(--opening-k)); --opening-p1: calc(0.24 + 0.045 * var(--opening-k)); --opening-rise: calc(0.22 + 0.09 * var(--opening-k)); }
+  #opening .opening__aside-in { --opening-p0: 0.04; --opening-p1: 0.34; --opening-rise: 0.2; }
+  @media (max-width: 699px) {
+    #opening { --opening-pad: 10px; --opening-round: 18px; }
+  }
+}
+}
+@property --opening-a { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --opening-b { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --opening-c { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --opening-q { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --opening-lp { syntax: '<number>'; inherits: false; initial-value: 0; }
+}

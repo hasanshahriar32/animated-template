@@ -1,0 +1,44 @@
+/* scene:opening: from the HTML version's <style data-8b-part="scene:opening"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@property --opening-sheet-p { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --opening-pair-p { syntax: '<number>'; inherits: true; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.sections {
+  #opening .op-top { animation: op-drop .8s cubic-bezier(.2,.8,.2,1) backwards; }
+  #opening .op-new { animation: op-rise .8s cubic-bezier(.2,.8,.2,1) backwards; }
+  #opening .op-line { animation: op-rise .9s .05s cubic-bezier(.2,.8,.2,1) backwards; }
+  #opening .op-line + .op-line { animation-delay: .12s; }
+  #opening .op-lead, #opening .op-actions { animation: op-rise .9s .18s cubic-bezier(.2,.8,.2,1) backwards; }
+  #opening .op-row { animation: op-slide 1.1s cubic-bezier(.2,.8,.2,1) backwards; }
+  #opening .op-tile .mark i { animation: op-orbit 3.6s linear infinite; }
+  #opening .op-tile .mark i + i { animation-delay: -1.8s; }
+  #opening .op-track { animation: op-ticker 48s linear infinite; animation-duration: round(calc(var(--opening-track-w-n) / 68 * 1s), 1s); }
+}
+@layer template.scenes {
+  #opening .op-second { min-height: 150svh; }
+  #opening .op-stage { height: 100svh; }
+  #opening .op-sheet { display: block; position: absolute; inset: 0; z-index: 0; background: var(--color-1); }
+}
+@layer template.scenes {
+html { --ease-power2-inout: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); }
+#opening .op-second { view-timeline: --opening-t1 block; view-timeline-inset: 0; }
+#opening .op-sheet { animation-timeline: --opening-t1; animation-range: cover calc(28.8462% - 28.8462vh) cover calc(81.7308% - 81.7308vh), cover calc(91.3462% - 91.3462vh) cover calc(96.1538% - 96.1538vh), cover calc(91.3462% - 91.3462vh) cover calc(96.1538% - 96.1538vh); animation-timing-function: var(--ease-power2-inout), linear, linear; animation-fill-mode: both; }
+#opening .op-half--a, #opening .op-half--b { animation-name: opening-pair-p; animation-timeline: --opening-t1; animation-range: cover calc(40.3846% - 40.3846vh) cover calc(88.4615% - 88.4615vh); animation-timing-function: var(--ease-power2-inout); animation-fill-mode: both; transform: none; --op-r: calc(var(--op-pair-h) / 2); --op-spread: calc(50cqw + var(--pad) - 35%); }
+#opening .op-stage { container-type: inline-size; }
+#opening .op-half--a { translate: calc(var(--op-spread) * (var(--opening-pair-p) - 1)) 0; border-radius: var(--op-r) calc(var(--op-r) * (1 - var(--opening-pair-p))) calc(var(--op-r) * (1 - var(--opening-pair-p))) var(--op-r); }
+#opening .op-half--b { translate: calc(var(--op-spread) * (1 - var(--opening-pair-p))) 0; border-radius: calc(var(--op-r) * (1 - var(--opening-pair-p))) var(--op-r) var(--op-r) calc(var(--op-r) * (1 - var(--opening-pair-p))); }
+#opening .op-sheet { clip-path: inset(calc((var(--opcard-y) - var(--opstage-y)) * var(--opening-sheet-p)) calc((var(--opstage-x) + var(--opstage-w) - var(--opcard-x) - var(--opcard-w)) * var(--opening-sheet-p)) calc((var(--opstage-y) + var(--opstage-h) - var(--opcard-y) - var(--opcard-h)) * var(--opening-sheet-p)) calc((var(--opcard-x) - var(--opstage-x)) * var(--opening-sheet-p)) round calc(var(--radius-2) * var(--opening-sheet-p))); }
+#opening .op-promise { animation-name: opening-h2-op-promise-translate; animation-timeline: --opening-t1; animation-range: cover calc(48.0769% - 48.0769vh) cover calc(86.5385% - 86.5385vh); animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; transform: none; }
+#opening .op-facts > li { animation-name: opening-li-m-badge-translate, opening-li-m-badge-scale; animation-timeline: --opening-t1; animation-range: cover calc(59.6154% + 5.7692% * var(--i) - 59.6154vh - 5.7692vh * var(--i)) cover calc(88.4615% + 5.7693% * var(--i) - 88.4615vh - 5.7693vh * var(--i)); animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; transform: none; }
+@keyframes opening-sheet-p { 0% { --opening-sheet-p: 0; } 100% { --opening-sheet-p: 1; } }
+@keyframes opening-div-op-sheet-opacity { 0% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes opening-div-op-sheet-visibility { 0% { visibility: visible; } 99.998% { visibility: visible; } 100% { visibility: hidden; } }
+@keyframes opening-pair-p { 0% { --opening-pair-p: 0; } 100% { --opening-pair-p: 1; } }
+@keyframes opening-h2-op-promise-translate { 0% { translate: 0px 46px; } 100% { translate: 0px 0px; } }
+@keyframes opening-li-m-badge-translate { 0% { translate: 0px 30px; } 100% { translate: 0px 0px; } }
+@keyframes opening-li-m-badge-scale { 0% { scale: 0.86; } 100% { scale: 1; } }
+#opening .op-sheet { animation-name: opening-sheet-p, opening-div-op-sheet-opacity, opening-div-op-sheet-visibility; }
+}
+}
+}

@@ -1,0 +1,21 @@
+/* scene:app: from the HTML version's <style data-8b-part="scene:app"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.scenes {
+  #app .app__bento { position: relative; }
+  #app .app__mark { top: calc(var(--app-at) * (100% + 10vh)); }
+  #app .app__bubble { position: relative; }
+  #app .app__bubble > .app__mark { top: calc(var(--app-bento-y) - var(--app-bubble-y) + (0.38 + 0.1 * var(--i)) * (var(--app-bento-h) + 10vh)); }
+  #app .app__stars > .app__mark { top: calc((0.72 + 0.04 * (sibling-index() / 2 - 1)) * (100% + 10vh)); }
+  #app .app__day[data-picked] { background: var(--color-3); color: inherit; }
+  #app .app__day:has(> .app__mark.is-in):not(:has(~ .app__day > .app__mark.is-in)) { background: var(--color-2); color: var(--color-1); }
+  #app .app__slot[data-picked] { background: none; border-color: color-mix(in srgb, var(--color-2) 14%, transparent); }
+  #app .app__slot:has(> .app__mark.is-in):not(:has(~ .app__slot > .app__mark.is-in)) { background: var(--color-9); border-color: var(--color-9); }
+  #app .app__tip[data-picked] { background: none; border-color: color-mix(in srgb, var(--color-2) 14%, transparent); }
+  #app .app__tip:has(> .app__mark.is-in) { background: var(--color-8); border-color: var(--color-8); }
+  #app .app__bubble:not(:has(> .app__mark.is-in)) { opacity: 0; transform: translateY(14px) scale(.96); }
+  #app .app__star:not(:has(+ .app__mark.is-in)) { fill: var(--color-1); transform: scale(.82); }
+}
+}
+}

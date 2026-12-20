@@ -1,0 +1,24 @@
+/* scene:herd: from the HTML version's <style data-8b-part="scene:herd"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@property --herd-p { syntax: '<number>'; inherits: true; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.scenes {
+  #herd { --hd-run: max(0px, var(--hd-track-w, 0px) - var(--hd-view-cw, 100vw)); height: calc(100svh + var(--hd-run)); view-timeline: --herd-t block; }
+  #herd .hd__viewport { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: 64px 0 40px; overflow: hidden; }
+  #herd .hd__head { padding-bottom: 32px; }
+  #herd .hd__track { display: flex; gap: 20px; width: max-content; animation-name: herd-slide; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --herd-t; animation-range: cover 100vh cover calc(100vh + max(1px, var(--hd-run))); translate: calc(var(--hd-run) * var(--herd-p) * -1) 0; }
+  #herd .hd__card { --herd-w: clamp(260px, 27vw, 400px); width: var(--herd-w); flex: none; }
+  #herd .hd__photo { aspect-ratio: auto; height: min(50svh, 27vw * 5 / 4); }
+  #herd .hd__photo img { --herd-at: calc(var(--space-1) + var(--i) * (var(--herd-w) + 20px)); --herd-from: calc(var(--herd-at) - 96vw); --herd-to: calc(var(--herd-at) + var(--herd-w) / 2 - 52vw); --herd-q: clamp(0, (var(--hd-run) * var(--herd-p) - var(--herd-from)) / (var(--herd-to) - var(--herd-from)), 1); filter: grayscale(calc(1 - var(--herd-q))) brightness(calc(0.78 + 0.22 * var(--herd-q))); }
+  @keyframes herd-slide { 0% { --herd-p: 0; } 100% { --herd-p: 1; } }
+  @media (max-width: 899px) {
+    #herd .hd__viewport { padding: 64px 0 24px; }
+    #herd .hd__head { padding-bottom: 20px; gap: 12px; }
+    #herd .hd__lead { font-size: 18px; }
+    #herd .hd__card { --herd-w: 66vw; }
+    #herd .hd__photo { height: 40svh; }
+  }
+}
+}
+}

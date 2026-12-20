@@ -1,0 +1,40 @@
+/* section:nav: from the HTML version's <style data-8b-part="section:nav"> block */
+@layer template.sections {
+#nav { position: fixed; inset: 18px 0 auto; z-index: 40; display: flex; justify-content: center; padding-inline: 16px; pointer-events: none; }
+#nav .nav__bar { display: flex; align-items: stretch; gap: 8px; pointer-events: auto; transition: translate .45s cubic-bezier(.6, 0, .2, 1); }
+#nav[data-8b-hidden] .nav__bar { translate: 0 calc(-100% - 30px); }
+#nav .nav__box { display: flex; align-items: stretch; background: var(--color-2); color: var(--color-1); border: 2px solid var(--color-1); }
+#nav .nav__logo { display: flex; align-items: center; gap: 10px; padding: 0 18px; box-shadow: var(--shadow-2); background: var(--color-1); color: var(--color-2); text-decoration: none; font-family: var(--font-1); font-size: 18px; font-weight: 900; text-transform: uppercase; letter-spacing: -.01em; }
+#nav .nav__logo svg { width: 26px; height: 26px; }
+#nav .nav__links { display: flex; }
+#nav .nav__links li { display: flex; border-left: 2px solid color-mix(in oklab, var(--color-1) 25%, transparent); }
+#nav .nav__links .m-link { display: flex; align-items: center; padding: 14px 18px 12px; font-size: 14px; }
+#nav .nav__links .m-link::after { left: 18px; right: 18px; bottom: 7px; height: 6px; opacity: 0; transition: opacity .2s, -webkit-mask-position .6s cubic-bezier(.3, .7, .2, 1), mask-position .6s cubic-bezier(.3, .7, .2, 1); }
+@media (hover: hover) { #nav .nav__links .m-link:hover::after { opacity: 1; } }
+#nav .nav__links .m-link:focus-visible { outline-offset: -6px; outline-color: var(--color-1); }
+#nav .nav__menu { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 18px; border: 2px solid var(--color-1); position: relative; overflow: hidden; isolation: isolate; background: var(--color-2); color: var(--color-1); font-family: var(--font-1); font-size: 14px; font-weight: 900; text-transform: uppercase; cursor: pointer; }
+#nav .nav__menu::before { content: ""; position: absolute; inset: -4px -20px; z-index: -1; background: var(--color-1); transform: translateX(-108%) skewX(-18deg); transition: transform .45s cubic-bezier(.7, 0, .2, 1); }
+#nav .nav__menu span { transition: color .3s; }
+#nav .nav__menu svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 3; fill: none; transition: stroke .3s; }
+@media (hover: hover) { #nav .nav__menu:hover::before { transform: translateX(0) skewX(-18deg); } #nav .nav__menu:hover { color: var(--color-2); } }
+#nav .nav__menu:focus-visible, #nav .nav__logo:focus-visible { outline-color: var(--color-3); }
+#nav #menu { position: fixed; inset: 0; z-index: 50; pointer-events: auto; display: grid; grid-template-rows: auto 1fr; gap: 24px; padding: 18px var(--space-1) 32px; background: var(--color-3); color: var(--color-1); overflow-y: auto; }
+#nav #menu[hidden] { display: none; }
+#nav #menu .menu__top { display: flex; justify-content: space-between; align-items: center; }
+#nav #menu .menu__brand { font-family: var(--font-1); font-size: 22px; font-weight: 900; text-transform: uppercase; }
+#nav #menu .menu__list { display: grid; align-content: center; gap: 4px; }
+#nav #menu .menu__list a { display: inline-block; font-family: var(--font-1); font-size: clamp(32px, 6vw, 72px); font-weight: 900; line-height: 1.02; text-transform: uppercase; letter-spacing: -.02em; text-decoration: none; padding-bottom: 6px; }
+#nav #menu .menu__list a::after { height: 9px; bottom: -2px; opacity: 0; transition: opacity .2s, -webkit-mask-position .6s, mask-position .6s; }
+@media (hover: hover) { #nav #menu .menu__list a:hover::after { opacity: 1; } }
+@media (max-width: 860px) {
+  #nav { inset: 12px 0 auto; justify-content: stretch; }
+  #nav .nav__bar { width: 100%; justify-content: space-between; }
+  #nav .nav__links { display: none; }
+  #nav .nav__box { border: 0; }
+  #nav .nav__logo { min-height: 52px; }
+}
+}
+@layer template.sections {
+#nav #menu[popover]:not(:popover-open) { display: none; }
+}
+@layer template.base { #nav :where(#menu[popover]) { position: static; inset: auto; margin: 0; border: 0; padding: 0; width: auto; height: auto; max-width: none; max-height: none; overflow: visible; color: inherit; background-color: transparent; } }

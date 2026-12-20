@@ -1,0 +1,26 @@
+/* section:site-nav: from the HTML version's <style data-8b-part="section:site-nav"> block */
+@layer template.sections {
+  #site-nav { position: fixed; inset: 0 0 auto 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 20px var(--space-1); transition: transform .5s cubic-bezier(.3,.7,.2,1), background-color .3s; }
+  :root #site-nav:where(#site-nav:has(> .site-nav-mark-1):has(> .site-nav-mark-1.is-in)) { background: var(--color-1); }
+  :root #site-nav:where(#site-nav[data-8b-hidden]) { transform: translateY(-100%); }
+  #site-nav .nav__logo { position: relative; z-index: 2; font-size: 22px; text-decoration: none; }
+  #site-nav .nav__links ul { display: flex; gap: clamp(20px, 4vw, 56px); }
+  #site-nav .nav__toggle { display: none; position: relative; z-index: 2; }
+  @media (max-width: 759px) {
+    #site-nav { padding: 14px var(--space-1); }
+    #site-nav .nav__toggle { display: inline-flex; }
+    #site-nav .nav__links { display: none; position: fixed; inset: 0; z-index: 1; padding: 96px var(--space-1) 40px; background: var(--color-1); overflow-y: auto; }
+    :root #site-nav:where(:root:has(#site-nav:popover-open) #site-nav) .nav__links { display: block; }
+    :root #site-nav:where(:root:has(#site-nav:popover-open) #site-nav) { background: var(--color-1); }
+    #site-nav .nav__links ul { flex-direction: column; gap: 14px; }
+    #site-nav .nav__links .m-link-2 { font-size: 34px; letter-spacing: -0.03em; text-transform: none; font-weight: 800; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #site-nav { transition: none; }
+  }
+}
+@layer template.sections {
+@media (max-width: 759px) { :root:not(:has(#site-nav:popover-open)) #site-nav #nav-menu { display: none; } }
+}
+@layer template.base { #site-nav:where([popover]) { position: static; inset: auto; margin: 0; border: 0; padding: 0; width: auto; height: auto; max-width: none; max-height: none; overflow: visible; color: inherit; background-color: transparent; } }
+@layer template.base { #site-nav:where([popover]) { display: flex; } }

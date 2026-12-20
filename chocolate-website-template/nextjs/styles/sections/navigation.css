@@ -1,0 +1,25 @@
+/* section:navigation: from the HTML version's <style data-8b-part="section:navigation"> block */
+@layer template.sections {
+#navigation { position: fixed; inset: 0 0 auto 0; z-index: 50; transition: transform .5s cubic-bezier(.3,.7,.2,1); }
+:root #navigation:where(#navigation[data-8b-hidden]) { transform: translateY(-100%); }
+#navigation .nav__bar { display: block; text-align: center; padding: 8px var(--space-1); background: var(--color-5); color: var(--color-2); }
+#navigation .nav__row { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 16px var(--space-1); transition: background-color .4s; }
+:root #navigation:where(#navigation:has(> .navigation-mark-1):has(> .navigation-mark-1.is-in)) .nav__row { background: color-mix(in oklab, var(--color-1) 94%, transparent); }
+#navigation .nav__logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--font-1); font-size: 1.6rem; font-weight: 400; letter-spacing: -0.01em; line-height: 1; }
+#navigation .nav__mark { display: inline-flex; gap: 2px; }
+#navigation .nav__mark::before, #navigation .nav__mark::after { content: ""; width: 9px; height: 22px; background: var(--color-3); }
+#navigation .nav__mark::before { border-radius: 6px 0 0 6px; }
+#navigation .nav__mark::after { border-radius: 0 6px 6px 0; translate: 0 -5px; }
+#navigation .nav__links { display: flex; align-items: center; gap: clamp(16px, 2.2vw, 30px); }
+#navigation .nav__toggle { display: none; }
+@media (max-width: 900px) {
+  #navigation .nav__toggle { display: inline-flex; }
+  #navigation .nav__links { position: fixed; inset: 0; z-index: -1; flex-direction: column; align-items: flex-start; justify-content: center; gap: 18px; padding: 120px var(--space-1) 40px; background: var(--color-1); visibility: hidden; opacity: 0; transition: opacity .35s, visibility 0s .35s; }
+  #navigation .nav__links .m-link-2 { font-size: clamp(1.4rem, 6vw, 2rem); }
+  :root #navigation:where(:root:has(#navigation:popover-open) #navigation) .nav__links { visibility: visible; opacity: 1; transition: opacity .35s; }
+  :root #navigation:where(:root:has(#navigation:popover-open) #navigation) .nav__row { background: var(--color-1); }
+  :root #navigation:where(:root:has(#navigation:popover-open) #navigation) .nav__toggle .m-icon__mark { transform: rotate(45deg); }
+}
+}
+@layer template.base { #navigation:where([popover]) { position: static; inset: auto; margin: 0; border: 0; padding: 0; width: auto; height: auto; max-width: none; max-height: none; overflow: visible; color: inherit; background-color: transparent; } }
+@layer template.base { #navigation:where([popover]) { display: block; } }

@@ -1,0 +1,30 @@
+/* scene:crafts: from the HTML version's <style data-8b-part="scene:crafts"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.scenes {
+  /* staged: the frame holds beside the list, its photos stacked; each name an outline the paint fills */
+  #crafts { --crafts-item-h: 44svh; }
+  #crafts .cr-frame { display: block; position: sticky; top: 14svh; height: 72svh; }
+  #crafts .cr-photo { position: absolute; inset: 0; aspect-ratio: auto; }
+  #crafts .cr-item { min-height: var(--crafts-item-h); }
+  #crafts .cr-name { color: transparent; -webkit-text-stroke: 1.5px var(--color-2); background-image: linear-gradient(var(--color-2), var(--color-2)); background-repeat: no-repeat; background-position: 0 0; background-size: 0% 100%; -webkit-background-clip: text; background-clip: text; }
+  @media (max-width: 899.98px) {
+    #crafts { --crafts-item-h: 36svh; }
+    #crafts .cr-frame { top: 92px; z-index: 2; height: 30svh; }
+  }
+  html { --ease-power2-inout: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); }
+  /* item n: from its top at 78% of the screen to 36%; photo n (from the second) opens over the one before */
+  #crafts .cr-body { timeline-scope: --crafts-list; }
+  #crafts .cr-list { view-timeline: --crafts-list block; view-timeline-inset: 0; }
+  #crafts .cr-item { view-timeline: --crafts-item block; view-timeline-inset: 0; }
+  #crafts .cr-name { animation-name: crafts-h3-cr-name-paint; animation-timeline: --crafts-item; animation-range: cover 22vh cover 64vh; animation-timing-function: linear; animation-fill-mode: both; }
+  /* items sit one --crafts-item-h apart while staged, so item n's range on the list is n of those further on */
+  #crafts .cr-photo:not(:first-child) { animation-name: crafts-figure-cr-photo-clippath; animation-timeline: --crafts-list; animation-range: cover calc(22vh + var(--i) * var(--crafts-item-h)) cover calc(22vh + 37.8vh + var(--i) * var(--crafts-item-h)); animation-timing-function: var(--ease-power2-inout); animation-fill-mode: both; }
+  #crafts .cr-photo:not(:first-child) > img { animation-name: crafts-img-scale; animation-timeline: --crafts-list; animation-range: cover calc(22vh + var(--i) * var(--crafts-item-h)) cover calc(64vh + var(--i) * var(--crafts-item-h)); animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; transform: none; }
+  @keyframes crafts-h3-cr-name-paint { 0% { background-size: 0% 100%; } 99.5% { background-size: 99.5% 100%; color: transparent; -webkit-text-stroke-width: 1.5px; background-image: linear-gradient(var(--color-2), var(--color-2)); } 99.51%, 100% { background-size: 100% 100%; color: var(--color-2); -webkit-text-stroke-width: 0px; background-image: none; } }
+  @keyframes crafts-figure-cr-photo-clippath { 0% { clip-path: inset(100% 0% 0% 0%); } 100% { clip-path: inset(0% 0% 0% 0%); } }
+  @keyframes crafts-img-scale { 0% { scale: 1.25; } 100% { scale: 1; } }
+}
+}
+}

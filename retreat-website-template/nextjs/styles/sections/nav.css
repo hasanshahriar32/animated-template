@@ -1,0 +1,29 @@
+/* section:nav: from the HTML version's <style data-8b-part="section:nav"> block */
+@layer template.sections {
+#nav { position: fixed; inset: 0 0 auto 0; z-index: 50; color: var(--color-4); transition: transform .6s cubic-bezier(.6,0,.2,1), background-color .4s, color .4s; }
+#nav .nav__bar { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 14px var(--space-1); }
+#nav .nav__mark { font-family: var(--font-1); font-size: 19px; font-weight: 200; font-stretch: 125%; line-height: 1; letter-spacing: .04em; text-transform: uppercase; padding: 12px 0; }
+#nav .nav__links { display: flex; align-items: center; gap: clamp(14px, 1.8vw, 30px); }
+#nav .nav__links a:not(.m-btn-2) { font-size: 12px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; padding: 14px 0; position: relative; }
+#nav .nav__links a:not(.m-btn-2)::after { content: ''; position: absolute; left: 0; right: 0; bottom: 9px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: 50% 50%; transition: transform .5s cubic-bezier(.6,0,.2,1); }
+@media (hover: hover) { #nav .nav__links a:not(.m-btn-2):hover::after { transform: scaleX(1); } }
+#nav .nav__toggle { display: none; }
+:root #nav:where(#nav:has(> .nav-mark-1):has(> .nav-mark-1.is-in)) { background: var(--color-1); color: var(--color-2); }
+:root #nav:where(#nav:has(> .nav-mark-1):has(> .nav-mark-1.is-in)) .m-btn-2 { border-color: var(--color-2); background: var(--color-2); color: var(--color-4); }
+:root #nav:where(#nav:has(> .nav-mark-1):has(> .nav-mark-1.is-in)) .m-btn-2::before { background: var(--color-4); }
+:root #nav:where(#nav:has(> .nav-mark-1):has(> .nav-mark-1.is-in)) .m-btn-2:focus-visible { outline-color: var(--color-2); }
+@media (hover: hover) { :root #nav:where(#nav:has(> .nav-mark-1):has(> .nav-mark-1.is-in)) .m-btn-2:hover { color: var(--color-2); } }
+:root #nav:where(#nav[data-8b-hidden]) { transform: translateY(-100%); }
+@media (max-width: 899.98px) {
+  #nav .nav__toggle { display: inline-grid; position: relative; z-index: 2; }
+  #nav .nav__links { position: fixed; inset: 0; z-index: 1; flex-direction: column; align-items: flex-start; justify-content: center; gap: 4px; padding: 96px var(--space-1) 48px; background: var(--color-2); color: var(--color-4); visibility: hidden; opacity: 0; transition: opacity .4s, visibility 0s .4s; }
+  #nav .nav__links a:not(.m-btn-2) { font-family: var(--font-1); font-size: 34px; font-weight: 200; font-stretch: 125%; letter-spacing: 0; padding: 8px 0; }
+  #nav .nav__links .m-btn-2 { margin-top: 24px; }
+  :root #nav:where(:root:has(#nav:popover-open) #nav) .nav__links { visibility: visible; opacity: 1; transition: opacity .4s; }
+  :root #nav:where(:root:has(#nav:popover-open) #nav) { color: var(--color-4); background: transparent; }
+  :root #nav:where(#nav:has(> .nav-mark-1):has(> .nav-mark-1.is-in)) .nav__links .m-btn-2 { border-color: var(--color-4); background: var(--color-4); color: var(--color-2); }
+  #nav .nav__links .m-btn-2:focus-visible { outline-color: var(--color-4); }
+}
+}
+@layer template.base { #nav:where([popover]) { position: static; inset: auto; margin: 0; border: 0; padding: 0; width: auto; height: auto; max-width: none; max-height: none; overflow: visible; color: inherit; background-color: transparent; } }
+@layer template.base { #nav:where([popover]) { display: block; } }

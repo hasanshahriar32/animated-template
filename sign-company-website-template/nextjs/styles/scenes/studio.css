@@ -1,0 +1,60 @@
+/* scene:studio: from the HTML version's <style data-8b-part="scene:studio"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.scenes {
+    #studio { padding-top: 0; padding-bottom: 0; }
+    #studio .st-hold { height: 210svh; }
+    #studio .st-stage { position: sticky; top: 0; height: 100svh; min-height: 640px; }
+    @media (max-width: 767.98px) {
+      #studio .st-photo { width: 36vw; }
+      #studio .st-photo:nth-child(1) { top: 2%; }
+      #studio .st-photo:nth-child(2) { top: 4%; width: 40vw; }
+      #studio .st-photo:nth-child(3) { bottom: 2%; width: 40vw; }
+      #studio .st-photo:nth-child(4) { bottom: 1%; }
+    }
+}
+@layer template.scenes {
+html { --ease-power2-inout: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); }
+#studio .st-hold { view-timeline: --studio-t1 block; view-timeline-inset: 0; }
+/* each photo starts with its centre on the stage's centre: the stage's half (container units of .st-photos) less the photo's place and half its own size, set per the side and inset its rule uses */
+#studio .st-photos { container-type: size; }
+#studio .st-photo:nth-child(1) { --studio-from: calc(49cqw - 50%) calc(48cqh - 50%); }
+#studio .st-photo:nth-child(2) { --studio-from: calc(50% - 47cqw) calc(44cqh - 50%); }
+#studio .st-photo:nth-child(3) { --studio-from: calc(45cqw - 50%) calc(50% - 42cqh); }
+#studio .st-photo:nth-child(4) { --studio-from: calc(50% - 50cqw) calc(50% - 48cqh); }
+@media (max-width: 767.98px) {
+  #studio .st-photo:nth-child(1) { --studio-from: calc(50cqw - 50%) calc(48cqh - 50%); }
+  #studio .st-photo:nth-child(2) { --studio-from: calc(50% - 50cqw) calc(46cqh - 50%); }
+  #studio .st-photo:nth-child(3) { --studio-from: calc(50cqw - 50%) calc(50% - 48cqh); }
+  #studio .st-photo:nth-child(4) { --studio-from: calc(50% - 50cqw) calc(50% - 49cqh); }
+}
+@keyframes studio-li-st-photo-translate { 0% { translate: var(--studio-from); } 100% { translate: 0px 0px; } }
+#studio .st-photos > .st-photo { animation-timeline: --studio-t1; animation-range: cover calc(100vh - 5.9406vh * var(--i) + 2.9703% * var(--i)) cover calc(61.3861% + 2.9703% * var(--i) - 22.7723vh - 5.9406vh * var(--i)); animation-timing-function: var(--ease-power2-inout); animation-fill-mode: both; transform: none; }
+#studio .st-copy { animation-name: studio-div-st-copy-scale, studio-div-st-copy-translate; animation-timeline: --studio-t1; animation-range: cover calc(21.7822% + 56.4356vh) cover calc(71.2871% - 42.5743vh); animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; transform: none; }
+@keyframes studio-li-st-photo-rotate-d { 0% { rotate: -9deg; } 100% { rotate: 0deg; } }
+@keyframes studio-li-st-photo-rotate-m { 0% { rotate: -5.4deg; } 100% { rotate: 0deg; } }
+@keyframes studio-li-st-photo-scale { 0% { scale: 0.8; } 100% { scale: 1; } }
+@keyframes studio-li-st-photo-rotate-2-d { 0% { rotate: 7deg; } 100% { rotate: 0deg; } }
+@keyframes studio-li-st-photo-rotate-2-m { 0% { rotate: 4.2deg; } 100% { rotate: 0deg; } }
+@keyframes studio-li-st-photo-rotate-3-d { 0% { rotate: -5deg; } 100% { rotate: 0deg; } }
+@keyframes studio-li-st-photo-rotate-3-m { 0% { rotate: -3deg; } 100% { rotate: 0deg; } }
+@keyframes studio-li-st-photo-rotate-4-d { 0% { rotate: 10deg; } 100% { rotate: 0deg; } }
+@keyframes studio-li-st-photo-rotate-4-m { 0% { rotate: 6deg; } 100% { rotate: 0deg; } }
+@keyframes studio-div-st-copy-scale { 0% { scale: 0.9; } 100% { scale: 1; } }
+@keyframes studio-div-st-copy-translate { 0% { translate: 0px 30px; } 100% { translate: 0px 0px; } }
+@media (min-width: 768px) {
+  #studio .st-photos > li:nth-of-type(1) { animation-name: studio-li-st-photo-translate, studio-li-st-photo-rotate-d, studio-li-st-photo-scale; }
+  #studio .st-photos > li:nth-of-type(2) { animation-name: studio-li-st-photo-translate, studio-li-st-photo-rotate-2-d, studio-li-st-photo-scale; }
+  #studio .st-photos > li:nth-of-type(3) { animation-name: studio-li-st-photo-translate, studio-li-st-photo-rotate-3-d, studio-li-st-photo-scale; }
+  #studio .st-photos > li:nth-of-type(4) { animation-name: studio-li-st-photo-translate, studio-li-st-photo-rotate-4-d, studio-li-st-photo-scale; }
+}
+@media (max-width: 767px) {
+  #studio .st-photos > li:nth-of-type(1) { animation-name: studio-li-st-photo-translate, studio-li-st-photo-rotate-m, studio-li-st-photo-scale; }
+  #studio .st-photos > li:nth-of-type(2) { animation-name: studio-li-st-photo-translate, studio-li-st-photo-rotate-2-m, studio-li-st-photo-scale; }
+  #studio .st-photos > li:nth-of-type(3) { animation-name: studio-li-st-photo-translate, studio-li-st-photo-rotate-3-m, studio-li-st-photo-scale; }
+  #studio .st-photos > li:nth-of-type(4) { animation-name: studio-li-st-photo-translate, studio-li-st-photo-rotate-4-m, studio-li-st-photo-scale; }
+}
+}
+}
+}

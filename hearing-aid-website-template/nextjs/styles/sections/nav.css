@@ -1,0 +1,35 @@
+/* section:nav: from the HTML version's <style data-8b-part="section:nav"> block */
+@layer template.sections {
+#nav { position: fixed; z-index: 20; inset: 0 0 auto 0; display: flex; align-items: center; gap: 28px; padding: 18px var(--space-1); color: var(--color-1); transition: transform .45s cubic-bezier(.65, 0, .25, 1), background-color .35s ease, color .35s ease; }
+#nav::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(to bottom, color-mix(in srgb, var(--color-2) 62%, transparent), transparent); transition: opacity .35s ease; }
+:root:has(.nav-edge.is-in) #nav { background: var(--color-1); color: var(--color-2); box-shadow: var(--shadow-3); }
+:root:has(.nav-edge.is-in) #nav::before { opacity: 0; }
+:root #nav:where(#nav[data-8b-hidden]) { transform: translateY(-100%); }
+#nav .nav__brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-size: 25px; font-weight: 600; letter-spacing: -0.03em; line-height: 1; }
+#nav .nav__mark { width: 28px; height: 28px; }
+#nav .nav__links { display: flex; gap: 26px; margin-left: auto; font-size: 15px; font-weight: 500; }
+#nav .nav__links .m-link, #nav .menu__links .m-link { background-size: 0 1px; }
+#nav .nav__end { display: flex; align-items: center; gap: 20px; }
+#nav .nav__tel { font-size: 15px; font-weight: 500; white-space: nowrap; }
+#nav .nav__book { min-height: 46px; }
+#nav .nav__menu { display: none; }
+#nav .m-btn-2:focus-visible { outline-color: currentColor; }
+@media (hover: hover) { #nav .nav__links .m-link:hover, #nav .menu__links .m-link:hover { animation: none; background-size: 100% 1px; } #nav .nav__links .m-link, #nav .menu__links .m-link { transition: background-size .45s cubic-bezier(.65, 0, .25, 1); } }
+@media (max-width: 1100px) { #nav .nav__tel { display: none; } }
+@media (max-width: 900px) {
+  #nav .nav__links { display: none; }
+  #nav .nav__end { margin-left: auto; gap: 10px; }
+  #nav .nav__menu { display: inline-grid; }
+}
+@media (max-width: 420px) { #nav { gap: 10px; padding-left: 16px; padding-right: 16px; } #nav .nav__brand { font-size: 22px; gap: 8px; } #nav .nav__mark { width: 24px; height: 24px; } #nav .nav__end { gap: 8px; } #nav .nav__book { min-height: 42px; padding: 0 12px; font-size: 12px; letter-spacing: 0.05em; } #nav .nav__book .m-btn__dot { display: none; } #nav .nav__menu { width: 42px; height: 42px; } }
+#nav .menu { position: fixed; z-index: 30; inset: 0; display: grid; grid-template-rows: auto 1fr auto; gap: 32px; padding: 18px var(--space-1) 40px; background: var(--color-2); color: var(--color-1); overflow-y: auto; }
+#nav .menu[hidden] { display: none; }
+#nav .menu .menu__top { display: flex; justify-content: space-between; align-items: center; font-size: 25px; font-weight: 500; letter-spacing: -0.03em; }
+#nav .menu .menu__links { display: grid; align-content: center; gap: 10px; }
+#nav .menu .menu__links a { justify-self: start; font-size: clamp(32px, 9vw, 48px); line-height: 1.15; letter-spacing: -0.03em; }
+#nav .menu .menu__foot { display: grid; gap: 16px; justify-items: start; }
+}
+@layer template.sections {
+#nav #menu[popover]:not(:popover-open) { display: none; }
+}
+@layer template.base { #nav :where(#menu[popover]) { position: static; inset: auto; margin: 0; border: 0; padding: 0; width: auto; height: auto; max-width: none; max-height: none; overflow: visible; color: inherit; background-color: transparent; } }

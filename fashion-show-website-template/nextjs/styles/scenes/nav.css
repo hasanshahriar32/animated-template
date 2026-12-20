@@ -1,0 +1,25 @@
+/* scene:nav: from the HTML version's <style data-8b-part="scene:nav"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.sections {
+    #nav .nav__orb { animation: nav-orb 9s linear infinite; }
+}
+@layer template.scenes {
+  @keyframes nav-pill { to { position: fixed; top: auto; bottom: 16px; left: 0; right: 0; pointer-events: none; } }
+  @keyframes nav-pill-bar { to { pointer-events: auto; display: flex; width: fit-content; margin-inline: auto; padding: 7px 7px 7px 14px; gap: clamp(16px, 2.4vw, 32px); border-radius: var(--radius-2); background: var(--color-1); box-shadow: var(--shadow-2); } }
+  @keyframes nav-pill-bar-m { to { pointer-events: auto; display: flex; width: fit-content; margin-inline: auto; padding: 6px 6px 6px 12px; gap: 18px; border-radius: var(--radius-2); background: var(--color-1); box-shadow: var(--shadow-2); --nav-pill-cta: inline-flex; } }
+  @keyframes nav-pill-cta { to { min-height: 42px; padding: 0 20px; } }
+  @keyframes nav-pill-cta-before { to { box-shadow: none; } }
+  #nav, #nav .nav__bar, #nav .nav__cta, #nav .nav__cta::before { animation-timeline: scroll(root); animation-timing-function: linear; animation-fill-mode: forwards; animation-range: 119px 120px; }
+  #nav { animation-name: nav-pill; }
+  #nav .nav__bar { animation-name: nav-pill-bar; }
+  #nav .nav__cta { animation-name: nav-pill-cta; }
+  #nav .nav__cta::before { animation-name: nav-pill-cta-before; }
+  @media (max-width: 899px) {
+    #nav, #nav .nav__bar, #nav .nav__cta, #nav .nav__cta::before { animation-range: 108px 109px; }
+    #nav .nav__bar { animation-name: nav-pill-bar-m; }
+  }
+}
+}
+}

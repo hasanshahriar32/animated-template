@@ -1,0 +1,33 @@
+/* scene:lots: from the HTML version's <style data-8b-part="scene:lots"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@property --lots-on { syntax: '<number>'; inherits: true; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.scenes {
+#lots { --lots-marker: 36vw; --lots-w: clamp(250px, 22vw, 320px); --lots-end: clamp(380px, 38vw, 600px); padding-top: 0; padding-bottom: 0; view-timeline: --lots-run block; }
+#lots::after { content: ""; display: block; height: max(1px, calc(var(--lots-track-w, 100vw) - 100vw)); }
+#lots .lots__stage { position: sticky; top: 0; display: flex; flex-direction: column; justify-content: center; min-height: 100svh; padding-top: 66px; padding-bottom: 18px; }
+#lots .lots__title { font-size: clamp(44px, 5.2vw, 92px); }
+#lots .lots__rostrum { position: relative; display: block; height: 42px; margin-top: clamp(12px, 2.4svh, 28px); }
+#lots .lots__rostrum span { position: absolute; left: var(--lots-marker); bottom: 16px; transform: translateX(-50%); white-space: nowrap; }
+#lots .lots__rostrum::after { content: ""; position: absolute; left: var(--lots-marker); bottom: 0; width: 3px; height: 13px; margin-left: -1.5px; background: var(--color-3); }
+#lots .lots__track { display: flex; gap: 0; width: max-content; max-width: none; margin: 0; padding-left: max(0px, var(--lots-marker) - var(--lots-w) / 2); padding-right: max(16px, 100vw - var(--lots-marker) - var(--lots-w) / 2 - var(--lots-end)); animation-name: lots-track; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --lots-run; animation-range: exit-crossing 0% exit-crossing max(1px, calc(var(--lots-track-w, 100vw) - 100vw)); }
+#lots .lot { flex: none; width: var(--lots-w); padding-inline: clamp(14px, 1.3vw, 20px); border-left: 1px solid var(--color-2); animation-name: lots-current; animation-timing-function: linear; animation-fill-mode: none; animation-timeline: --lots-run; animation-range: exit-crossing calc(var(--lots-w) * (var(--i) - 0.5)) exit-crossing calc(var(--lots-w) * (var(--i) + 0.5)); }
+#lots .lot:first-child { animation-fill-mode: backwards; }
+#lots .lot:has(+ .lots__end) { animation-fill-mode: forwards; }
+#lots .lots__end { flex: none; flex-direction: column; align-items: flex-start; justify-content: center; gap: 22px; width: var(--lots-end); padding: 0 0 0 clamp(24px, 3vw, 48px); border-top: 0; border-left: 1px solid var(--color-2); }
+#lots .lot__media img { filter: grayscale(1) contrast(1.08); transition: filter 0.6s ease; }
+@container style(--lots-on: 1) {
+  #lots .lot__media img { filter: none; }
+  #lots .lot__no { background: var(--color-2); color: var(--color-4); }
+}
+@media (max-width: 719px) {
+  #lots { --lots-marker: 50vw; --lots-w: 76vw; --lots-end: 76vw; }
+  #lots .lots__stage { padding-top: 62px; }
+  #lots .lots__lead { font-size: 19px; }
+}
+@keyframes lots-track { 0% { translate: 0 0; } 100% { translate: calc(100vw - 100%) 0; } }
+@keyframes lots-current { 0%, 100% { --lots-on: 1; } }
+}
+}
+}

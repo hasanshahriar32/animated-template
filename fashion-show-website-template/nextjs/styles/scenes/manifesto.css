@@ -1,0 +1,43 @@
+/* scene:manifesto: from the HTML version's <style data-8b-part="scene:manifesto"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@property --manifesto-line { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --manifesto-lines { syntax: '<number>'; inherits: true; initial-value: 1; }
+@property --manifesto-in { syntax: '<number>'; inherits: false; initial-value: 1; }
+@property --manifesto-out { syntax: '<number>'; inherits: false; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.scenes {
+  @keyframes manifesto-in { from { --manifesto-in: 0; } to { --manifesto-in: 1; } }
+  @keyframes manifesto-out { from { --manifesto-out: 0; } to { --manifesto-out: 1; } }
+  @keyframes manifesto-shown { 0% { visibility: hidden; } 0.001%, 99.999% { visibility: visible; } 100% { visibility: hidden; } }
+  @keyframes manifesto-shown-first { 0%, 99.999% { visibility: visible; } 100% { visibility: hidden; } }
+  @keyframes manifesto-shown-last { 0% { visibility: hidden; } 0.001%, 100% { visibility: visible; } }
+  #manifesto .manifesto__track { height: calc(100svh + 3.5 * 75svh); view-timeline: --manifesto-t block; }
+  #manifesto .manifesto__stage { position: sticky; top: 0; height: 100svh; grid-template-rows: auto minmax(0, 1fr) auto; padding-block: clamp(72px, 12vh, 112px) clamp(40px, 8vh, 72px); }
+  #manifesto .manifesto__lines { align-items: center; justify-items: center; }
+  #manifesto .manifesto__line { grid-area: 1 / 1; --manifesto-line: calc(sibling-index() - 1); --manifesto-lines: sibling-count(); }
+  #manifesto .manifesto__line:not(:first-child):not(:has(.c)) { visibility: hidden; }
+  #manifesto .manifesto__line .c {
+    --manifesto-u: calc(100% / (var(--manifesto-lines) - 0.5));
+    --manifesto-at: calc((var(--manifesto-line) + var(--i) * 0.24 / var(--n)) * var(--manifesto-u));
+    --manifesto-d: calc(cos(var(--manifesto-out) * 90deg) - sin(var(--manifesto-in) * 90deg));
+    translate: 0 calc(var(--manifesto-d) * (125 + sin(var(--i) * 0.6rad) * 45) * 1%);
+    rotate: calc(var(--manifesto-d) * 10deg);
+    opacity: calc(sin(var(--manifesto-in) * 90deg) + cos(var(--manifesto-out) * 90deg) - 1);
+    animation-name: manifesto-in, manifesto-out, manifesto-shown;
+    animation-timeline: --manifesto-t;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-range: contain calc(var(--manifesto-at) - 0.5 * var(--manifesto-u)) contain calc(var(--manifesto-at) - 0.24 * var(--manifesto-u)), contain calc(var(--manifesto-at) + 0.36 * var(--manifesto-u)) contain calc(var(--manifesto-at) + 0.62 * var(--manifesto-u)), contain calc(var(--manifesto-at) - 0.5 * var(--manifesto-u)) contain calc(var(--manifesto-at) + 0.62 * var(--manifesto-u));
+  }
+  #manifesto .manifesto__line:first-child .c {
+    animation-name: manifesto-out, manifesto-shown-first;
+    animation-range: contain calc(var(--manifesto-at) + 0.36 * var(--manifesto-u)) contain calc(var(--manifesto-at) + 0.62 * var(--manifesto-u)), contain 0% contain calc(var(--manifesto-at) + 0.62 * var(--manifesto-u));
+  }
+  #manifesto .manifesto__line:last-child .c {
+    animation-name: manifesto-in, manifesto-shown-last;
+    animation-range: contain calc(var(--manifesto-at) - 0.5 * var(--manifesto-u)) contain calc(var(--manifesto-at) - 0.24 * var(--manifesto-u)), contain calc(var(--manifesto-at) - 0.5 * var(--manifesto-u)) contain 100%;
+  }
+}
+}
+}

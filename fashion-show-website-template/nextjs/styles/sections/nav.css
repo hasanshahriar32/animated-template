@@ -1,0 +1,30 @@
+/* section:nav: from the HTML version's <style data-8b-part="section:nav"> block */
+@layer template.sections {
+  #nav { position: absolute; top: 0; left: 0; right: 0; z-index: 50; }
+  #nav .nav__bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; padding: 18px var(--space-1); transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  #nav .nav__logo { display: inline-flex; align-items: center; gap: 10px; justify-self: start; font-size: 20px; font-weight: 600; letter-spacing: -0.04em; text-decoration: none; }
+  #nav .nav__orb { width: 28px; height: 28px; border-radius: 50%; background: conic-gradient(from 40deg, var(--color-8), var(--color-9), var(--color-2), var(--color-8)); }
+  #nav .nav__list { display: flex; gap: clamp(20px, 3.4vw, 48px); }
+  #nav .nav__close { display: none; }
+  #nav .nav__cta { justify-self: end; }
+  #nav .nav__menu { display: none; justify-self: end; }
+  @keyframes nav-orb { to { transform: rotate(1turn); } }
+
+  :root #nav:where(#nav[data-8b-hidden]) .nav__bar { transform: translateY(calc(100% + 40px)); }
+
+  @media (max-width: 899px) {
+    #nav .nav__bar { grid-template-columns: 1fr auto; padding-block: 12px; }
+    #nav .nav__links { display: none; }
+    #nav .nav__cta { display: var(--nav-pill-cta, none); }
+    #nav .nav__menu { display: inline-flex; }
+    :root #nav:where(:root:has(#nav-menu:popover-open) #nav) .nav__links { display: flex; position: fixed; inset: 0; z-index: 60; flex-direction: column; justify-content: space-between; padding: 24px var(--space-1) 32px; background: var(--color-1); pointer-events: auto; }
+    :root #nav:where(:root:has(#nav-menu:popover-open) #nav) .nav__list { flex-direction: column; gap: 6px; margin-top: 56px; }
+    :root #nav:where(:root:has(#nav-menu:popover-open) #nav) .nav__list .m-link-2 { font-size: 44px; font-weight: 600; letter-spacing: -0.045em; line-height: 1.1; }
+    :root #nav:where(:root:has(#nav-menu:popover-open) #nav) .nav__close { display: inline-flex; align-self: flex-start; }
+  }
+}
+@layer template.sections {
+@media (max-width: 899px) { #nav #nav-menu[popover]:not(:popover-open) { display: none; } }
+}
+@layer template.base { #nav :where(#nav-menu[popover]) { position: static; inset: auto; margin: 0; border: 0; padding: 0; width: auto; height: auto; max-width: none; max-height: none; overflow: visible; color: inherit; background-color: transparent; } }
+@layer template.base { @media (min-width: 900px) { #nav :where(#nav-menu[popover]) { display: block; } } }

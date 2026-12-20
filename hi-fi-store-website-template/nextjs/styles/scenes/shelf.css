@@ -1,0 +1,54 @@
+/* scene:shelf: from the HTML version's <style data-8b-part="scene:shelf"> block */
+/* media gate: on only where the HTML version's <style> applies (media="(prefers-reduced-motion: no-preference) and (scripting: enabled)") */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer template.scenes {
+  #shelf { height: 460svh; }
+  #shelf .sh-stage { position: sticky; top: 0; height: 100svh; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.25fr); grid-template-rows: auto 1fr auto; column-gap: 48px; padding-top: 96px; padding-bottom: 4svh; }
+  #shelf .sh-head { grid-column: 1; grid-template-columns: 1fr; margin-bottom: 28px; gap: 14px; }
+  #shelf .sh-head .m-text-6 { font-size: 16px; }
+  #shelf .sh-list { grid-column: 1; align-content: start; gap: 4px; }
+  #shelf .sh-item { grid-template-columns: 1fr; padding: 10px 16px; color: var(--color-4); }
+  #shelf .sh-item__text { gap: 2px; }
+  #shelf .sh-item__text .m-text { display: none; }
+  #shelf .sh-item { animation-timeline: --shelf-t1; animation-duration: auto; animation-timing-function: linear; animation-fill-mode: none; animation-range: contain calc((var(--i) - 0.3) / (var(--n) - 0.6) * 100%) contain calc((var(--i) + 0.7) / (var(--n) - 0.6) * 100%); }
+  #shelf .sh-item:first-child { animation-fill-mode: backwards; }
+  #shelf .sh-item:last-child { animation-fill-mode: forwards; }
+  #shelf .sh-item { animation-name: shelf-on; }
+  @container style(--shelf-on: 1) {
+    #shelf .sh-item__text { color: var(--color-3); }
+    #shelf .sh-item__text .m-text { display: block; }
+    #shelf .sh-item__name::before { background: var(--color-5); transform: scale(1.2); }
+  }
+  #shelf .sh-item__panel { position: absolute; top: 96px; bottom: 4svh; right: var(--space-1); width: calc(55% - var(--space-1)); aspect-ratio: auto; }
+  #shelf .sh-cta { grid-column: 1; margin-top: 20px; }
+  #shelf .sh-item:not(:first-child) .sh-item__panel { background: transparent; mix-blend-mode: multiply; }
+@media (prefers-reduced-motion: no-preference) and (max-width: 760px) {
+  #shelf .sh-stage { grid-template-columns: 1fr; padding-top: 84px; }
+  #shelf .sh-head { margin-bottom: 10px; }
+  #shelf .sh-head .m-text-6 { display: none; }
+  #shelf .sh-head .m-text-3 { font-size: 34px; }
+  #shelf .sh-list { gap: 0; }
+  #shelf .sh-item { padding: 5px 0; }
+  #shelf .sh-item .m-text-5 { font-size: 19px; }
+  #shelf .sh-item__text .m-text { font-size: 14px; }
+  #shelf .sh-item__panel { top: auto; height: 38svh; bottom: 3svh; left: 10px; right: 10px; width: auto; }
+  #shelf .sh-cta { display: none; }
+}
+}
+@layer template.scenes {
+#shelf { view-timeline: --shelf-t1 block; view-timeline-inset: 0; }
+#shelf .sh-list > li:is(:nth-of-type(1), :nth-of-type(2), :nth-of-type(3), :nth-of-type(5)) > .sh-item__panel > .m-photo-2, #shelf .sh-item__img--bright { animation-timeline: --shelf-t1; animation-fill-mode: both; transform: none; }
+#shelf .sh-list > li:nth-of-type(1) > .sh-item__panel > .m-photo-2 { animation-name: shelf-img-m-photo-2-translate; animation-range: cover calc(8.1395% + 83.7209vh) cover calc(19.7674% + 60.4651vh); animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0); }
+#shelf .sh-list > li:is(:nth-of-type(2), :nth-of-type(3)) > .sh-item__panel > .m-photo-2, #shelf .sh-item__img--bright { animation-name: shelf-img-m-photo-2-translate-2; animation-timing-function: linear; }
+#shelf .sh-list > li:nth-of-type(2) > .sh-item__panel > .m-photo-2 { animation-range: cover calc(11.6279% + 76.7442vh) cover calc(43.0233% + 13.9535vh); }
+#shelf .sh-list > li:nth-of-type(3) > .sh-item__panel > .m-photo-2 { animation-range: cover calc(34.8837% + 30.2326vh) cover calc(66.2791% - 32.5581vh); }
+#shelf .sh-item__img--bright { animation-range: cover calc(58.1395% - 16.2791vh) cover calc(89.5349% - 79.0698vh); }
+#shelf .sh-list > li:nth-of-type(5) > .sh-item__panel > .m-photo-2 { animation-name: shelf-img-m-photo-2-translate-5; animation-range: cover calc(81.3953% - 62.7907vh) cover calc(94.186% - 88.3721vh); animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); }
+@keyframes shelf-on { from, to { --shelf-on: 1; } }
+@keyframes shelf-img-m-photo-2-translate { 0% { translate: 0px 0px; } 100% { translate: 0px -125%; } }
+@keyframes shelf-img-m-photo-2-translate-2 { 0% { translate: 0px 125%; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); } 40.7407% { translate: 0px 0px; } 62.963% { translate: 0px 0px; animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0); } 100% { translate: 0px -125%; } }
+@keyframes shelf-img-m-photo-2-translate-5 { 0% { translate: 0px 125%; } 100% { translate: 0px 0px; } }
+}
+}
+}
